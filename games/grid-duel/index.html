@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>光路 / GRID DUEL</title>
+<style>
+:root {
+  color-scheme: dark;
+  --base:#090d17;
+  --panel:#121a2a;
+  --line:#2a3850;
+  --dim:#a6b5cd;
+  --ink:#f4f8ff;
+  --p:#40edff;
+  --a:#ff5ca8;
+  --pad:clamp(36px,6.2dvh,54px);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+* { box-sizing:border-box }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none }
+body { background:var(--base); color:var(--ink); user-select:none; -webkit-user-select:none }
+button { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button:focus-visible { outline:2px solid var(--p); outline-offset:2px }
+button[hidden], [hidden] { display:none!important }
+.app {
+  height:100vh; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  gap:8px; padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 50% 45%,#18253e 0%,#090d17 70%);
+}
+header { width:min(100%,760px); margin:auto; display:grid; gap:6px }
+.top,.scores { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.brand { margin:0; white-space:nowrap; font-size:clamp(15px,4vw,22px); letter-spacing:.12em }
+.brand small { font-size:.52em; color:var(--dim); letter-spacing:.09em; margin-left:.3em }
+.actions { display:flex; gap:5px }
+.chip,.choice,.pad button {
+  border:1px solid var(--line); background:#172135; border-radius:9px;
+}
+.chip { min-height:34px; padding:4px 8px; font-size:11px; white-space:nowrap }
+.home-link { display:inline-flex; align-items:center; color:inherit; text-decoration:none }
+.home-link:focus-visible { outline:2px solid var(--p); outline-offset:2px }
+@media (max-width:360px) { .brand small { display:none } }
+.scores { font-size:clamp(10px,2.9vw,12px); color:var(--dim); font-variant-numeric:tabular-nums }
+.scores strong { color:var(--ink); margin-left:.25em; font-weight:650; white-space:nowrap }
+.scores .chip { min-height:24px; padding-block:2px }
+main { position:relative; min-height:0; min-width:0; display:grid; place-items:center; overflow:hidden }
+.arena { position:relative; display:grid; place-items:center }
+#board {
+  display:block; border:1px solid #394962; border-radius:10px; background:#0a111e;
+  box-shadow:0 0 45px #0009; touch-action:none;
+}
+.count { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  font-size:clamp(48px,13vmin,110px); font-weight:900; letter-spacing:-.05em;
+  color:white; text-shadow:0 0 26px var(--p),0 3px 12px #000; }
+.count.pop { animation:pop .28s ease-out }
+@keyframes pop { from { opacity:.45; transform:scale(1.22) } to { opacity:1; transform:scale(1) } }
+.scrim { position:absolute; inset:0; background:#070c1570; display:grid; place-items:center; padding:4px; z-index:2 }
+.scrim.loss { background:#03050bd0 }
+.card {
+  width:min(100%,380px); padding:clamp(9px,2.5dvh,20px);
+  background:#111a2bf5; border:1px solid #36465f; border-radius:16px;
+  box-shadow:0 18px 50px #0008; text-align:center;
+}
+.card h2 { margin:0 0 8px; font-size:clamp(18px,4.8vmin,30px); letter-spacing:.06em }
+.card p { margin:7px 0 12px; color:var(--dim); font-size:13px }
+form { display:grid; gap:clamp(4px,1.1dvh,9px); text-align:left }
+fieldset { border:0; margin:0; padding:0; min-width:0 }
+legend { padding:0 0 3px; color:var(--dim); font-size:11px; font-weight:700 }
+.choices { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:4px }
+.choice { position:relative; display:grid; place-content:center; justify-items:center;
+  text-align:center; min-height:clamp(27px,5.4dvh,40px); padding:2px; font-size:clamp(10px,2.9vw,12px); cursor:pointer }
+.choice input { position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer }
+.choice:has(:checked) { border-color:var(--p); background:#233449 }
+.choice:focus-within { outline:2px solid var(--p); outline-offset:1px }
+.swatch { display:flex; gap:4px; align-items:center }
+.swatch i,.legend i { display:inline-block; height:9px; width:9px; border-radius:50%; background:var(--dot); box-shadow:0 0 7px var(--dot) }
+.theme-name { font-size:9px; margin-top:2px; white-space:nowrap }
+.primary { border:0; border-radius:9px; min-height:clamp(32px,6dvh,44px); padding:5px 12px;
+  background:var(--p); color:#09101a; font-weight:850 }
+.result-actions { display:grid; gap:7px }
+#result.win h2 { color:var(--p); text-shadow:0 0 25px var(--p) }
+footer { display:grid; justify-items:center; gap:5px }
+.legend { display:flex; gap:16px; font-size:10px; color:var(--dim); letter-spacing:.08em }
+.legend span { display:flex; align-items:center; gap:6px }
+.pad { display:grid; grid-template-columns:repeat(3,var(--pad)); grid-template-rows:repeat(2,var(--pad)); gap:4px }
+.pad button { font-size:20px; padding:0; touch-action:none }
+.pad button:active,.pad button.pressed { background:#344761; border-color:var(--p) }
+.pad button:disabled { opacity:.48; cursor:default }
+.pad button:first-child { grid-column:2 }
+.pad button:nth-child(2) { grid-column:1; grid-row:2 }
+.pad button:nth-child(3) { grid-column:2; grid-row:2 }
+.pad button:nth-child(4) { grid-column:3; grid-row:2 }
+#confetti { position:fixed; inset:0; width:100%; height:100%; z-index:4; pointer-events:none }
+dialog {
+  width:min(430px,calc(100% - 24px)); max-height:calc(100dvh - 24px); overflow:auto;
+  overscroll-behavior:contain; background:var(--panel); color:var(--ink);
+  border:1px solid var(--line); border-radius:14px; padding:16px;
+}
+dialog::backdrop { background:#03050bdf }
+dialog h2 { margin:0 0 10px; font-size:19px }
+dialog p { margin:8px 0; color:#d3def0; font-size:13px; line-height:1.55 }
+dialog .chip { width:100%; margin-top:7px }
+@media (orientation:landscape) and (max-height:570px) {
+  .app { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto minmax(0,1fr) }
+  header { grid-column:1/-1 }
+  footer { align-content:center }
+  .card { width:min(100%,520px); padding:8px }
+  #setup h2 { margin-bottom:4px }
+  form { grid-template-columns:1fr 1fr; gap:4px 8px }
+  form .primary { grid-column:1/-1 }
+  .choice { min-height:27px }
+}
+@media (prefers-reduced-motion:reduce) { .count.pop { animation:none } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top">
+      <h1 class="brand">光路 <small>GRID DUEL</small></h1>
+      <div class="actions">
+        <a class="chip home-link" href="../../index.html#games" aria-label="Pockemeのゲーム一覧に戻る">← 一覧</a>
+        <button id="sound" class="chip" type="button" aria-pressed="true">サウンド ON</button>
+        <button id="help" class="chip" type="button" aria-label="遊び方">遊び方 ？</button>
+      </div>
+    </div>
+    <div class="scores">
+      <span>今回<strong id="sessionScore">0勝 0敗 0分</strong></span>
+      <span>通算<strong id="totalScore">0勝 0敗 0分</strong></span>
+      <button id="reset" class="chip" type="button" aria-label="今回と通算の戦績をリセット">リセット</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="arena">
+      <canvas id="board" aria-label="36列56行の対戦盤面"></canvas>
+      <div id="count" class="count" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <section id="setupLayer" class="scrim">
+      <div id="setup" class="card">
+        <h2>対戦設定</h2>
+        <form id="settings">
+          <fieldset><legend>スピード</legend><div class="choices">
+            <label class="choice"><input type="radio" name="speed" value="slow">遅い</label>
+            <label class="choice"><input type="radio" name="speed" value="normal" checked>普通</label>
+            <label class="choice"><input type="radio" name="speed" value="fast">速い</label>
+          </div></fieldset>
+          <fieldset><legend>AIの強さ</legend><div class="choices">
+            <label class="choice"><input type="radio" name="level" value="easy">弱い</label>
+            <label class="choice"><input type="radio" name="level" value="normal" checked>普通</label>
+            <label class="choice"><input type="radio" name="level" value="hard">強い</label>
+          </div></fieldset>
+          <fieldset><legend>ステージ</legend><div class="choices">
+            <label class="choice"><input type="radio" name="stage" value="plain" checked>ノーマル</label>
+            <label class="choice"><input type="radio" name="stage" value="blocks">ブロック配置</label>
+            <label class="choice"><input type="radio" name="stage" value="maze">ランダム迷路風</label>
+          </div></fieldset>
+          <fieldset><legend>カラー（自分 / AI）</legend><div id="themes" class="choices"></div></fieldset>
+          <button class="primary" type="submit">対戦スタート</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="resultLayer" class="scrim" hidden>
+      <div id="result" class="card">
+        <h2 id="resultTitle" tabindex="-1"></h2>
+        <p id="resultText"></p>
+        <div class="result-actions">
+          <button id="again" class="primary" type="button">もう一戦</button>
+          <button id="back" class="chip" type="button">設定に戻る</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="legend">
+      <span><i style="--dot:var(--p)"></i>プレイヤー</span>
+      <span><i style="--dot:var(--a)"></i>AI</span>
+    </div>
+    <div class="pad" role="group" aria-label="方向操作">
+      <button type="button" data-dir="0" aria-label="上">↑</button>
+      <button type="button" data-dir="3" aria-label="左">←</button>
+      <button type="button" data-dir="2" aria-label="下">↓</button>
+      <button type="button" data-dir="1" aria-label="右">→</button>
+    </div>
+  </footer>
+</div>
+<canvas id="confetti" aria-hidden="true" hidden></canvas>
+
+<dialog id="helpDialog">
+  <h2>遊び方</h2>
+  <p>自分の通った跡や壁を使って、<strong>AIの進む道を封じ込めて動けなくすれば勝ち</strong>です！逆に自分が閉じ込められたり、壁や軌跡・ブロックにぶつかると負けになります。</p>
+  <p>マス目を縦・横の4方向に進み続けます（斜め移動や真後ろへのUターンはできません）。自分とAIは毎ターン同時に1マス進み、通ったマスに軌跡を残します。両者が同じマスに進んだ場合や、同じターンに衝突した場合は引き分けです。</p>
+  <p>スマホは画面スワイプまたは下の十字ボタン、PCは矢印キー / WASDキーで方向を変えます。カウントダウン中から方向を入力できます。</p>
+  <p><b>ノーマル</b>は障害物なし。<b>ブロック配置</b>は点対称の固定障害物。<b>ランダム迷路風</b>は試合ごとに壁の位置が変わります。</p>
+  <p>AIは強さに応じて、空きマスの広さや数手先の進路を考えて動きます。対戦中にこの画面を開くと一時停止します。</p>
+  <form method="dialog"><button class="chip" autofocus>閉じる</button></form>
+</dialog>
+
+<dialog id="resetDialog">
+  <h2>戦績をリセットしますか？</h2>
+  <p>今回と通算の勝敗・引き分けをすべて0に戻します。</p>
+  <form method="dialog">
+    <button class="chip" value="cancel" autofocus>キャンセル</button>
+    <button class="chip" value="reset">リセット</button>
+  </form>
+</dialog>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const W = 36, H = 56, SIZE = W * H;
+const UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3;
+const EMPTY = 0, PLAYER = 1, AI = 2, WALL = 3;
+const index = (x, y) => y * W + x;
+const opposite = direction => (direction + 2) % 4;
+const neighbors = new Int16Array(SIZE * 4);
+for (let y = 0; y < H; y++) {
+  for (let x = 0; x < W; x++) {
+    const offset = index(x, y) * 4;
+    neighbors[offset + UP] = y ? index(x, y - 1) : -1;
+    neighbors[offset + RIGHT] = x < W - 1 ? index(x + 1, y) : -1;
+    neighbors[offset + DOWN] = y < H - 1 ? index(x, y + 1) : -1;
+    neighbors[offset + LEFT] = x ? index(x - 1, y) : -1;
+  }
+}
+const palettes = [
+  ["シアン / ピンク", "#40edff", "#ff5ca8"],
+  ["緑 / オレンジ", "#6bff91", "#ff9c48"],
+  ["黄 / 紫", "#ffe665", "#b68bff"],
+  ["青 / 赤", "#65a8ff", "#ff5265"]
+];
+const intervals = { slow:210, normal:145, fast:95 };
+const grid = new Uint8Array(SIZE);
+const board = $("board"), view = board.getContext("2d");
+const confetti = $("confetti"), confettiView = confetti.getContext("2d");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const padButtons = [...document.querySelectorAll(".pad button")];
+const settings = $("settings");
+
+let colors = palettes[0].slice(1);
+let options = { speed:"normal", level:"normal", stage:"plain" };
+let player, rival, turns = [];
+let phase = "setup", countdown = 3, deadline = 0, goUntil = 0;
+let pausedAt = null, timer = 0, cssWidth = 0, cssHeight = 0;
+let particles = [], particleFrame = 0;
+
+function readStorage(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function writeStorage(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Keep playing in memory. */ }
+}
+const scoreKey = "kouro.score.v1", muteKey = "kouro.mute.v1";
+let session = [0, 0, 0];
+let total = [0, 0, 0];
+try {
+  const saved = JSON.parse(readStorage(scoreKey));
+  if (Array.isArray(saved) && saved.length === 3) {
+    total = saved.map(value => Number.isSafeInteger(value) && value >= 0 ? value : 0);
+  }
+} catch { /* Start with a clean score. */ }
+function showScores() {
+  const format = ([wins, losses, draws]) => `${wins}勝 ${losses}敗 ${draws}分`;
+  $("sessionScore").textContent = format(session);
+  $("totalScore").textContent = format(total);
+}
+showScores();
+
+palettes.forEach(([name, first, second], number) => {
+  const label = document.createElement("label");
+  label.className = "choice";
+  const radio = document.createElement("input");
+  Object.assign(radio, { type:"radio", name:"theme", value:String(number), checked:number === 0 });
+  radio.setAttribute("aria-label", name);
+  const swatch = document.createElement("span");
+  swatch.className = "swatch";
+  swatch.setAttribute("aria-hidden", "true");
+  for (const color of [first, second]) {
+    const dot = document.createElement("i");
+    dot.style.setProperty("--dot", color);
+    swatch.append(dot);
+  }
+  const caption = document.createElement("span");
+  caption.className = "theme-name";
+  caption.textContent = name.split(" / ").join(" / ");
+  caption.setAttribute("aria-hidden", "true");
+  label.append(radio, swatch, caption);
+  $("themes").append(label);
+});
+
+function applyTheme() {
+  colors = palettes[Number(new FormData(settings).get("theme"))].slice(1);
+  document.documentElement.style.setProperty("--p", colors[0]);
+  document.documentElement.style.setProperty("--a", colors[1]);
+}
+
+function makeBoard(stage) {
+  grid.fill(EMPTY);
+  player = { cell:index(12, 26), dir:RIGHT };
+  rival = { cell:index(23, 29), dir:LEFT };
+  const safe = (x, y) => x >= 7 && x <= 28 && y >= 20 && y <= 35;
+  function put(x, y) {
+    if (x > 0 && x < W - 1 && y > 0 && y < H - 1 && !safe(x, y)) {
+      grid[index(x, y)] = WALL;
+    }
+  }
+  if (stage === "blocks") {
+    for (const [x, y, width, height] of [
+      [5, 7, 8, 2], [21, 10, 2, 8], [26, 16, 6, 2], [4, 19, 2, 8], [11, 16, 5, 2]
+    ]) {
+      for (let dy = 0; dy < height; dy++) {
+        for (let dx = 0; dx < width; dx++) {
+          put(x + dx, y + dy);
+          put(W - 1 - x - dx, H - 1 - y - dy);
+        }
+      }
+    }
+  }
+  if (stage === "maze") {
+    for (let segment = 0; segment < 42; segment++) {
+      const x = 2 + Math.floor(Math.random() * (W - 4));
+      const y = 2 + Math.floor(Math.random() * (H - 4));
+      const horizontal = Math.random() < .5;
+      const length = 3 + Math.floor(Math.random() * 8);
+      const gap = 1 + Math.floor(Math.random() * (length - 2));
+      for (let n = 0; n < length; n++) {
+        if (n !== gap) put(x + (horizontal ? n : 0), y + (horizontal ? 0 : n));
+      }
+    }
+  }
+  grid[player.cell] = PLAYER;
+  grid[rival.cell] = AI;
+}
+
+function resizeBoard() {
+  const main = $("main");
+  const height = Math.max(1, Math.min(main.clientHeight, main.clientWidth * H / W));
+  const width = height * W / H;
+  const scale = Math.min(devicePixelRatio || 1, 3);
+  cssWidth = width;
+  cssHeight = height;
+  board.style.width = `${width}px`;
+  board.style.height = `${height}px`;
+  board.width = Math.max(1, Math.round(width * scale));
+  board.height = Math.max(1, Math.round(height * scale));
+  paint();
+}
+
+function paint() {
+  if (!player || !cssWidth) return;
+  const cellWidth = board.width / W, cellHeight = board.height / H;
+  view.setTransform(1, 0, 0, 1, 0, 0);
+  view.fillStyle = "#0a111e";
+  view.fillRect(0, 0, board.width, board.height);
+  view.strokeStyle = "#1b2940";
+  view.lineWidth = 1;
+  view.beginPath();
+  for (let x = 1; x < W; x++) {
+    view.moveTo(x * cellWidth, 0);
+    view.lineTo(x * cellWidth, board.height);
+  }
+  for (let y = 1; y < H; y++) {
+    view.moveTo(0, y * cellHeight);
+    view.lineTo(board.width, y * cellHeight);
+  }
+  view.stroke();
+  for (let cell = 0; cell < SIZE; cell++) {
+    const kind = grid[cell];
+    if (!kind) continue;
+    view.fillStyle = kind === WALL ? "#566682" : colors[kind - 1];
+    view.globalAlpha = kind === WALL ? .82 : .62;
+    view.fillRect((cell % W + .08) * cellWidth, (Math.floor(cell / W) + .08) * cellHeight,
+      cellWidth * .84, cellHeight * .84);
+  }
+  view.globalAlpha = 1;
+  for (const [rider, color] of [[player, colors[0]], [rival, colors[1]]]) {
+    const x = (rider.cell % W + .5) * cellWidth;
+    const y = (Math.floor(rider.cell / W) + .5) * cellHeight;
+    view.shadowBlur = cellWidth * 2;
+    view.shadowColor = color;
+    view.fillStyle = color;
+    view.fillRect(x - cellWidth * .57, y - cellHeight * .57, cellWidth * 1.14, cellHeight * 1.14);
+    view.shadowBlur = 0;
+    view.fillStyle = "#fff";
+    view.fillRect(x - cellWidth * .23, y - cellHeight * .23, cellWidth * .46, cellHeight * .46);
+  }
+}
+
+const floodQueue = new Int16Array(SIZE);
+const easyVisited = new Uint8Array(SIZE);
+const aiDistances = new Int16Array(SIZE), playerDistances = new Int16Array(SIZE);
+
+function flood(start, distances, limit = SIZE) {
+  distances.fill(0);
+  distances[start] = 1;
+  floodQueue[0] = start;
+  let read = 0, write = 1;
+  while (read < write && write < limit) {
+    const cell = floodQueue[read++];
+    for (let dir = 0; dir < 4; dir++) {
+      const next = neighbors[cell * 4 + dir];
+      if (next < 0 || grid[next] !== EMPTY || distances[next]) continue;
+      distances[next] = distances[cell] + 1;
+      floodQueue[write++] = next;
+      if (write === limit) break;
+    }
+  }
+  return write;
+}
+
+function nextCell(cell, dir) {
+  const next = neighbors[cell * 4 + dir];
+  return next >= 0 && grid[next] === EMPTY ? next : -1;
+}
+
+function legalDirections(cell, facing) {
+  const directions = [];
+  for (const dir of [facing, (facing + 1) % 4, (facing + 3) % 4]) {
+    if (nextCell(cell, dir) >= 0) directions.push(dir);
+  }
+  return directions;
+}
+
+function exits(cell) {
+  let count = 0;
+  for (let dir = 0; dir < 4; dir++) if (nextCell(cell, dir) >= 0) count++;
+  return count;
+}
+
+function evaluate(aiCell, playerCell) {
+  const aiSpace = flood(aiCell, aiDistances);
+  const playerSpace = flood(playerCell, playerDistances);
+  let territory = 0;
+  for (let cell = 0; cell < SIZE; cell++) {
+    const a = aiDistances[cell], p = playerDistances[cell];
+    if (a && (!p || a < p)) territory++;
+    else if (p && (!a || p < a)) territory--;
+  }
+  return territory * 2 + (aiSpace - playerSpace) * 3
+    + (exits(aiCell) - exits(playerCell)) * 10;
+}
+
+function simulate(aiCell, aiDir, playerCell, playerDir, depth, alpha, beta) {
+  if (aiCell < 0 || playerCell < 0 || aiCell === playerCell) {
+    if (aiCell === playerCell) return 0;
+    return playerCell < 0 ? 100000 + depth : -100000 - depth;
+  }
+  grid[aiCell] = AI;
+  grid[playerCell] = PLAYER;
+  let value;
+  if (depth === 0) {
+    value = evaluate(aiCell, playerCell);
+  } else {
+    const aiMoves = legalDirections(aiCell, aiDir);
+    const playerMoves = legalDirections(playerCell, playerDir);
+    if (!aiMoves.length || !playerMoves.length) {
+      value = aiMoves.length === playerMoves.length ? 0
+        : aiMoves.length ? 100000 + depth : -100000 - depth;
+    } else {
+      value = -Infinity;
+      for (const a of aiMoves) {
+        let worst = beta;
+        for (const p of playerMoves) {
+          worst = Math.min(worst, simulate(nextCell(aiCell, a), a,
+            nextCell(playerCell, p), p, depth - 1, alpha, worst));
+          if (worst <= alpha) break;
+        }
+        value = Math.max(value, worst);
+        alpha = Math.max(alpha, value);
+        if (alpha >= beta) break;
+      }
+    }
+  }
+  grid[aiCell] = EMPTY;
+  grid[playerCell] = EMPTY;
+  return value;
+}
+
+function chooseDirection() {
+  const moves = legalDirections(rival.cell, rival.dir);
+  if (!moves.length) return rival.dir;
+  if (options.level === "easy" && Math.random() < .30) {
+    return moves[Math.floor(Math.random() * moves.length)];
+  }
+  const counters = legalDirections(player.cell, player.dir);
+  let best = moves[0], high = -Infinity;
+  for (const direction of moves) {
+    const target = nextCell(rival.cell, direction);
+    let score;
+    if (options.level === "hard") {
+      score = counters.length ? Infinity : 100003;
+      for (const counter of counters) {
+        score = Math.min(score, simulate(target, direction, nextCell(player.cell, counter),
+          counter, 2, high, score));
+        if (score <= high) break;
+      }
+    } else {
+      const easy = options.level === "easy";
+      const space = easy ? flood(target, easyVisited, 35) : flood(target, aiDistances);
+      const mobility = exits(target);
+      const conflict = counters.some(dir => nextCell(player.cell, dir) === target);
+      score = space + mobility * (easy ? 2 : 5) - (mobility === 0 ? 70 : 0)
+        - (conflict ? (easy ? 4 : 28) : 0) + (direction === rival.dir ? .15 : 0);
+      if (easy) score += Math.random() * 9;
+    }
+    if (score > high) {
+      high = score;
+      best = direction;
+    }
+  }
+  return best;
+}
+
+let audio = null, master = null, musicGain = null, musicTimer = 0;
+let muted = readStorage(muteKey) === "1";
+
+function soundLabel() {
+  $("sound").textContent = muted ? "サウンド MUTE" : "サウンド ON";
+  $("sound").setAttribute("aria-pressed", String(!muted));
+}
+soundLabel();
+
+function unlockAudio() {
+  if (muted) return;
+  if (!audio) {
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioClass) return;
+    try {
+      audio = new AudioClass();
+      master = audio.createGain();
+      master.gain.value = .65;
+      master.connect(audio.destination);
+    } catch { return; }
+  }
+  if (audio.state === "suspended") audio.resume().catch(() => {});
+}
+
+function tone(frequency, duration, volume, type = "square", when, endFrequency, output) {
+  if (!audio || muted) return;
+  const start = Math.max(audio.currentTime, when ?? audio.currentTime);
+  const osc = audio.createOscillator(), envelope = audio.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, start);
+  if (endFrequency) osc.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+  envelope.gain.setValueAtTime(.0001, start);
+  envelope.gain.exponentialRampToValueAtTime(volume, start + Math.min(.008, duration / 3));
+  envelope.gain.exponentialRampToValueAtTime(.0001, start + duration);
+  osc.connect(envelope);
+  envelope.connect(output || master);
+  osc.start(start);
+  osc.stop(start + duration + .015);
+}
+
+function stopMusic() {
+  clearInterval(musicTimer);
+  musicTimer = 0;
+  if (musicGain) {
+    musicGain.disconnect();
+    musicGain = null;
+  }
+}
+const notes = [72, 76, 79, 76, 74, 77, 81, 77, 71, 74, 79, 74, 69, 72, 76, 67];
+const bass = [48, 50, 47, 45];
+const hz = note => 440 * 2 ** ((note - 69) / 12);
+
+function startMusic() {
+  stopMusic();
+  if (!audio || muted || phase !== "play" || pausedAt !== null) return;
+  musicGain = audio.createGain();
+  musicGain.connect(master);
+  const musicStep = { slow:.19, normal:.15, fast:.118 }[options.speed];
+  let cursor = audio.currentTime + .045, note = 0;
+  function schedule() {
+    if (cursor < audio.currentTime) cursor = audio.currentTime + .025;
+    while (cursor < audio.currentTime + .12) {
+      tone(hz(notes[note % 16]), musicStep * .68, .035, "square", cursor, undefined, musicGain);
+      if (note % 2 === 0) {
+        tone(hz(bass[Math.floor(note / 4) % 4]), musicStep * 1.3, .065, "triangle",
+          cursor, undefined, musicGain);
+      }
+      cursor += musicStep;
+      note++;
+    }
+  }
+  schedule();
+  musicTimer = setInterval(schedule, 35);
+}
+
+function resultSound(outcome) {
+  if (!audio || muted) return;
+  const now = audio.currentTime;
+  if (outcome === 0) {
+    const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * .24), audio.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) {
+      samples[i] = (Math.random() * 2 - 1) * Math.exp(-8 * i / samples.length);
+    }
+    const burst = audio.createBufferSource(), gain = audio.createGain();
+    burst.buffer = buffer;
+    gain.gain.value = .32;
+    burst.connect(gain);
+    gain.connect(master);
+    burst.start(now);
+    [72, 76, 79, 84, 88].forEach((note, i) =>
+      tone(hz(note), i === 4 ? .42 : .16, .12, "triangle", now + .06 + i * .09));
+  } else if (outcome === 1) {
+    for (let i = 0; i < 9; i++) {
+      const pitch = 380 * .84 ** i;
+      tone(pitch, .105, .15 * .75 ** i, "triangle", now + i * .075, pitch * .75);
+    }
+  } else {
+    tone(350, .16, .095, "triangle", now);
+    tone(350, .24, .075, "triangle", now + .17);
+  }
+}
+
+$("sound").addEventListener("click", () => {
+  muted = !muted;
+  writeStorage(muteKey, muted ? "1" : "0");
+  soundLabel();
+  if (muted) {
+    stopMusic();
+    if (master) master.gain.value = 0;
+  } else {
+    unlockAudio();
+    if (master) master.gain.value = .65;
+    startMusic();
+  }
+});
+
+function stopConfetti() {
+  cancelAnimationFrame(particleFrame);
+  particles = [];
+  confetti.hidden = true;
+}
+
+function celebrate() {
+  stopConfetti();
+  const width = window.innerWidth, height = window.innerHeight;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  confetti.width = Math.round(width * ratio);
+  confetti.height = Math.round(height * ratio);
+  confettiView.setTransform(ratio, 0, 0, ratio, 0, 0);
+  confetti.hidden = false;
+  const palette = [...colors, "#fff", "#ffe06b", "#b494ff"];
+  const still = reducedMotion.matches;
+  particles = Array.from({ length:still ? 55 : 250 }, (_, i) => {
+    const left = i % 2 === 0;
+    const angle = (left ? -1 : 1) * (.27 + Math.random() * .91) - Math.PI / 2;
+    const speed = height * (.45 + Math.random() * .98);
+    return {
+      x:still ? Math.random() * width : width * (left ? .69 : .31),
+      y:still ? Math.random() * height : height * (.58 + Math.random() * .28),
+      vx:Math.cos(angle) * speed, vy:Math.sin(angle) * speed,
+      size:4 + Math.random() * 7, rotation:Math.random() * Math.PI,
+      spin:(Math.random() - .5) * 12, color:palette[i % palette.length],
+      life:1.65 + Math.random() * 1.35
+    };
+  });
+  const start = performance.now();
+  let last = start;
+  function frame(now) {
+    const elapsed = (now - start) / 1000;
+    const delta = Math.min(.035, (now - last) / 1000);
+    last = now;
+    confettiView.clearRect(0, 0, width, height);
+    for (const particle of particles) {
+      if (elapsed >= particle.life) continue;
+      if (!still) {
+        particle.x += particle.vx * delta;
+        particle.y += particle.vy * delta;
+        particle.vy += height * .95 * delta;
+        particle.rotation += particle.spin * delta;
+      }
+      confettiView.save();
+      confettiView.translate(particle.x, particle.y);
+      confettiView.rotate(particle.rotation);
+      confettiView.globalAlpha = Math.min(1, (particle.life - elapsed) * 2.5);
+      confettiView.fillStyle = particle.color;
+      confettiView.fillRect(-particle.size / 2, -2, particle.size, 4);
+      confettiView.restore();
+    }
+    if (elapsed < 3) particleFrame = requestAnimationFrame(frame);
+    else stopConfetti();
+  }
+  particleFrame = requestAnimationFrame(frame);
+}
+
+function updatePad() {
+  const active = phase === "play" || phase === "countdown";
+  for (const button of padButtons) button.disabled = !active;
+}
+function showCount(text) {
+  const count = $("count");
+  count.hidden = false;
+  count.classList.remove("pop");
+  count.textContent = text;
+  void count.offsetWidth;
+  count.classList.add("pop");
+}
+function countdownSound() {
+  tone(countdown ? 245 : 825, countdown ? .125 : .24, .16, "triangle");
+}
+function scheduleTick() {
+  clearTimeout(timer);
+  if (pausedAt !== null || (phase !== "countdown" && phase !== "play")) return;
+  const next = goUntil ? Math.min(goUntil, deadline) : deadline;
+  timer = setTimeout(runClock, Math.max(0, next - performance.now()));
+}
+function runClock() {
+  if (pausedAt !== null) return;
+  const now = performance.now();
+  if (goUntil && now >= goUntil) {
+    $("count").hidden = true;
+    goUntil = 0;
+  }
+  if (now >= deadline) {
+    if (phase === "countdown") {
+      countdown--;
+      showCount(countdown ? String(countdown) : "GO!");
+      countdownSound();
+      if (countdown === 0) {
+        phase = "play";
+        goUntil = now + 380;
+        startMusic();
+        step();
+        deadline = performance.now() + intervals[options.speed];
+      } else {
+        deadline = now + 1000;
+      }
+    } else if (phase === "play") {
+      const next = deadline + intervals[options.speed];
+      step();
+      deadline = Math.max(next, performance.now() + 18);
+    }
+  }
+  scheduleTick();
+}
+
+function step() {
+  const playerDir = turns.shift() ?? player.dir;
+  const aiDir = chooseDirection();
+  const p = nextCell(player.cell, playerDir);
+  const a = nextCell(rival.cell, aiDir);
+  if (playerDir !== player.dir) tone(710, .047, .09, "triangle", undefined, 400);
+  if (aiDir !== rival.dir) tone(545, .042, .064, "triangle", undefined, 310);
+  if (p === a) {
+    finish(2);
+    return;
+  }
+  if (p >= 0) {
+    player = { cell:p, dir:playerDir };
+    grid[p] = PLAYER;
+  }
+  if (a >= 0) {
+    rival = { cell:a, dir:aiDir };
+    grid[a] = AI;
+  }
+  paint();
+  if (p < 0) finish(1);
+  else if (a < 0) finish(0);
+}
+
+function finish(outcome) {
+  phase = "result";
+  goUntil = 0;
+  $("count").hidden = true;
+  stopMusic();
+  resultSound(outcome);
+  session[outcome]++;
+  total[outcome]++;
+  writeStorage(scoreKey, JSON.stringify(total));
+  showScores();
+  updatePad();
+  $("result").classList.toggle("win", outcome === 0);
+  $("resultLayer").classList.toggle("loss", outcome === 1);
+  $("resultTitle").textContent = ["YOU WIN!", "YOU LOSE...", "DRAW"][outcome];
+  $("resultText").textContent = ["AIが進路を失いました。", "プレイヤーが衝突しました。", "両者が同じターンに衝突しました。"][outcome];
+  $("resultLayer").hidden = false;
+  $("resultTitle").focus({ preventScroll:true });
+  if (outcome === 0) celebrate();
+}
+
+function start() {
+  unlockAudio();
+  stopMusic();
+  stopConfetti();
+  $("setupLayer").hidden = true;
+  $("resultLayer").hidden = true;
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  makeBoard(options.stage);
+  turns = [];
+  countdown = 3;
+  goUntil = 0;
+  pausedAt = null;
+  phase = "countdown";
+  updatePad();
+  paint();
+  showCount("3");
+  countdownSound();
+  deadline = performance.now() + 1000;
+  syncPause();
+  scheduleTick();
+}
+
+settings.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(settings);
+  options = { speed:data.get("speed"), level:data.get("level"), stage:data.get("stage") };
+  applyTheme();
+  start();
+});
+settings.addEventListener("change", event => {
+  if (event.target.name === "theme") applyTheme();
+  if (event.target.name === "stage") makeBoard(event.target.value);
+  paint();
+});
+$("again").addEventListener("click", start);
+$("back").addEventListener("click", () => {
+  stopConfetti();
+  phase = "setup";
+  $("resultLayer").hidden = true;
+  $("setupLayer").hidden = false;
+  makeBoard(options.stage);
+  paint();
+  settings.querySelector("button").focus({ preventScroll:true });
+});
+
+function syncPause() {
+  if (phase !== "play" && phase !== "countdown") return;
+  const shouldPause = document.hidden || $("helpDialog").open || $("resetDialog").open;
+  if (shouldPause && pausedAt === null) {
+    pausedAt = performance.now();
+    clearTimeout(timer);
+    stopMusic();
+  } else if (!shouldPause && pausedAt !== null) {
+    const duration = performance.now() - pausedAt;
+    deadline += duration;
+    if (goUntil) goUntil += duration;
+    pausedAt = null;
+    startMusic();
+    scheduleTick();
+  }
+}
+document.addEventListener("visibilitychange", syncPause);
+$("help").addEventListener("click", () => {
+  $("helpDialog").showModal();
+  syncPause();
+});
+$("helpDialog").addEventListener("close", syncPause);
+$("reset").addEventListener("click", () => {
+  $("resetDialog").returnValue = "";
+  $("resetDialog").showModal();
+  syncPause();
+});
+$("resetDialog").addEventListener("close", () => {
+  if ($("resetDialog").returnValue === "reset") {
+    session = [0, 0, 0];
+    total = [0, 0, 0];
+    writeStorage(scoreKey, JSON.stringify(total));
+    showScores();
+  }
+  syncPause();
+});
+
+function queueTurn(dir) {
+  if ((phase !== "play" && phase !== "countdown") || pausedAt !== null) return;
+  const previous = turns.at(-1) ?? player.dir;
+  if (dir === previous || dir === opposite(previous) || turns.length >= 2) return;
+  turns.push(dir);
+}
+const keyDirections = new Map([
+  ["arrowup", UP], ["w", UP], ["arrowright", RIGHT], ["d", RIGHT],
+  ["arrowdown", DOWN], ["s", DOWN], ["arrowleft", LEFT], ["a", LEFT]
+]);
+window.addEventListener("keydown", event => {
+  if ((phase !== "play" && phase !== "countdown") || pausedAt !== null ||
+      event.altKey || event.ctrlKey || event.metaKey) return;
+  const dir = keyDirections.get(event.key.toLowerCase());
+  if (dir === undefined) return;
+  event.preventDefault();
+  if (!event.repeat) {
+    queueTurn(dir);
+    const button = padButtons.find(item => Number(item.dataset.dir) === dir);
+    button.classList.add("pressed");
+    setTimeout(() => button.classList.remove("pressed"), 100);
+  }
+});
+for (const button of padButtons) {
+  button.addEventListener("pointerdown", event => {
+    if (event.button === 0) queueTurn(Number(button.dataset.dir));
+  });
+  button.addEventListener("click", event => {
+    if (event.detail === 0) queueTurn(Number(button.dataset.dir));
+  });
+}
+
+let swipe = null;
+board.addEventListener("pointerdown", event => {
+  if (swipe || !event.isPrimary || event.button !== 0 || pausedAt !== null ||
+      (phase !== "play" && phase !== "countdown")) return;
+  swipe = { id:event.pointerId, x:event.clientX, y:event.clientY };
+  board.setPointerCapture(event.pointerId);
+});
+function readSwipe(event) {
+  if (!swipe || swipe.id !== event.pointerId) return;
+  const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return;
+  queueTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? RIGHT : LEFT) : (dy > 0 ? DOWN : UP));
+  swipe.x = event.clientX;
+  swipe.y = event.clientY;
+}
+board.addEventListener("pointermove", readSwipe);
+board.addEventListener("pointerup", event => {
+  readSwipe(event);
+  if (swipe?.id === event.pointerId) swipe = null;
+});
+for (const eventName of ["pointercancel", "lostpointercapture"]) {
+  board.addEventListener(eventName, event => {
+    if (swipe?.id === event.pointerId) swipe = null;
+  });
+}
+
+makeBoard("plain");
+updatePad();
+resizeBoard();
+new ResizeObserver(resizeBoard).observe($("main"));
+window.addEventListener("resize", resizeBoard);
+</script>
+</body>
+</html>

@@ -52,6 +52,7 @@
 .portal-stack { --accent: #7dd3fc; --cover-light: #275565; --cover-dark: #16263c; }
 .portal-merge { --accent: #f9a8d4; --cover-light: #674083; --cover-dark: #27203d; }
 .portal-cat { --accent: #fcd34d; --cover-light: #654935; --cover-dark: #24243b; }
+.portal-grid-duel { --accent: #40edff; --cover-light: #403057; --cover-dark: #142638; }
 .portal-cover {
   position: relative;
   isolation: isolate;
