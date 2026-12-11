@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-P9M9CX44');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#131011">
+  <title>絶叫！うんちブリブリ</title>
+  <style>
+    * { box-sizing: border-box; touch-action: none; user-select: none; -webkit-user-select: none; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+    body { background: #131011; color: #fff2cb; font: 700 15px system-ui, sans-serif; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #fff2cb; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    main { width: min(100%, 680px); height: 100vh; height: 100dvh; margin: auto; display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto; background: #21191b;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
+      padding: 8px clamp(8px, 3vw, 20px); border-bottom: 1px solid #533941; }
+    .scores, .settings, .speeds { display: flex; align-items: center; gap: 5px; }
+    .scores { gap: 14px; }
+    .readout { display: grid; color: #dbc2b2; font-size: 10px; white-space: nowrap; }
+    .readout strong { color: #ffdb80; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    header button, footer button { border: 1px solid #634750; background: #33242a; border-radius: 8px; padding: 5px 7px; }
+    header button { font-size: 12px; min-height: 34px; }
+    header button[aria-pressed="true"], footer button:active { background: #ffd477; color: #291921; border-color: #ffd477; }
+    #mute { min-width: 36px; }
+    .stage { position: relative; min-height: 0; overflow: hidden; background: #21151c; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px 14px; background: #180e17a8; }
+    .card { text-align: center; width: min(100%, 450px); padding: clamp(8px, 3.4dvh, 32px) 12px;
+      border: 1px solid #a96055; border-radius: 18px; background: #241820f5; box-shadow: 0 14px 48px #100a10b0; }
+    h1, h2 { margin: 0; line-height: .98; font-weight: 1000; font-size: clamp(30px, 8.5vw, 56px); color: #ffde85; }
+    h1 span { display: block; color: #ff957d; text-shadow: 0 3px #813c48; }
+    .card p { margin: clamp(5px, 1.4dvh, 16px) 0; font-size: clamp(11px, 3.2vw, 14px); line-height: 1.45; color: #f2d7c4; }
+    .action { border: 0; border-radius: 9px; background: #ffda81; color: #271922; padding: 8px 28px; font-weight: 900; }
+    footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 7px 10px; }
+    footer button { min-height: 38px; }
+    @media (max-height: 440px) {
+      h1, h2 { font-size: clamp(23px, 8.2dvh, 38px); }
+      .card { padding: 6px 12px; }
+      header, footer { padding-block: 4px; }
+      footer button { min-height: 30px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P9M9CX44"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main>
+  <header>
+    <div class="scores">
+      <div class="readout">スコア<strong id="score">0</strong></div>
+      <div class="readout">ハイスコア<strong id="best">0</strong></div>
+    </div>
+    <div class="settings">
+      <div class="speeds" role="group" aria-label="スピード選択">
+        <button type="button" data-speed="slow" aria-pressed="false">遅い</button>
+        <button type="button" data-speed="normal" aria-pressed="true">普通</button>
+        <button type="button" data-speed="fast" aria-pressed="false">速い</button>
+      </div>
+      <button type="button" id="mute" aria-label="ミュート" aria-pressed="false">🔊</button>
+    </div>
+  </header>
+  <section class="stage" aria-label="ゲーム画面">
+    <canvas id="field" aria-label="落ちてくるウンチをよけるゲーム"></canvas>
+    <div id="intro" class="overlay">
+      <div class="card">
+        <h1><span>絶叫！</span>うんちブリブリ</h1>
+        <p>左右に揺れながら落ちてくるウンチをよけろ！<br>下のボタンを長押し、または ← → / A D で移動。</p>
+        <button type="button" id="start" class="action">スタート</button>
+      </div>
+    </div>
+    <div id="ending" class="overlay" hidden>
+      <div class="card">
+        <h2>ゲームオーバー</h2>
+        <p id="result"></p>
+        <p>左右ボタン、← → / A D で落下物をよけよう。</p>
+        <button type="button" id="retry" class="action">リトライ</button>
+      </div>
+    </div>
+  </section>
+  <footer aria-label="移動操作">
+    <button type="button" data-dir="-1">◀ 左</button>
+    <button type="button" data-dir="1">右 ▶</button>
+  </footer>
+</main>
+<script>
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const canvas = byId('field');
+  const ctx = canvas.getContext('2d');
+  const speedButtons = document.querySelectorAll('[data-speed]');
+  const speeds = { slow: .72, normal: 1, fast: 1.34 };
+  const keys = new Set();
+  const pointers = new Map();
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const random = (min, max) => min + Math.random() * (max - min);
+  const storageKey = 'unchi-buriburi-high-score';
+  let width = 0, height = 0, unit = 1, floor = 0;
+  let state = 'intro', selected = 'normal', mode = 'normal', muted = false;
+  let best = 0, score = 0, elapsed = 0, dodged = 0, nextDrop = 0, fallTime = 0;
+  let playerX = .5, facing = 1, stride = 0, moving = false, drops = [];
+  try { best = Math.max(0, Number(localStorage.getItem(storageKey)) || 0); } catch {}
+  byId('best').textContent = best;
+
+  function track(event, params) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event, ...params });
+    } catch {}
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', event, params);
+    } catch {}
+  }
+
+  let audio, master, noise, music, nextNote, noteIndex;
+  const notes = [48, 49, 46, 47, 42, 43, 45, 44, 48, 47, 43, 44, 41, 42, 47, 46];
+
+  function unlockAudio() {
+    try {
+      if (!audio) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        audio = new Audio();
+        master = audio.createGain();
+        master.gain.value = muted ? 0 : .65;
+        master.connect(audio.destination);
+        noise = audio.createBuffer(1, Math.round(audio.sampleRate * .24), audio.sampleRate);
+        const samples = noise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = random(-1, 1);
+      }
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+    } catch {}
+  }
+
+  function tone(bus, at, length, from, to, volume, type, vibrato = 0) {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(from, at);
+    osc.frequency.exponentialRampToValueAtTime(to, at + length);
+    gain.gain.setValueAtTime(.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + .018);
+    gain.gain.exponentialRampToValueAtTime(.0001, at + length);
+    osc.connect(gain).connect(bus);
+    if (vibrato) {
+      const lfo = audio.createOscillator();
+      const depth = audio.createGain();
+      lfo.frequency.value = 23;
+      depth.gain.value = vibrato;
+      lfo.connect(depth).connect(osc.frequency);
+      lfo.start(at);
+      lfo.stop(at + length);
+    }
+    osc.start(at);
+    osc.stop(at + length);
+  }
+
+  function dropSound() {
+    if (!noise || audio.state !== 'running' || muted) return;
+    const at = audio.currentTime;
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+    source.buffer = noise;
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(620, at);
+    filter.frequency.exponentialRampToValueAtTime(105, at + .19);
+    gain.gain.setValueAtTime(.22, at);
+    gain.gain.exponentialRampToValueAtTime(.0001, at + .20);
+    source.connect(filter).connect(gain).connect(master);
+    source.start(at);
+    tone(master, at, .22, 147, 39, .105, 'triangle', 18);
+  }
+
+  function startMusic() {
+    if (!master || music) return;
+    const bus = audio.createGain();
+    bus.gain.value = .65;
+    bus.connect(master);
+    const drones = [43.65, 46.25, 65.41].map((hz, index) => {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = index === 0 ? 'triangle' : 'sine';
+      osc.frequency.value = hz;
+      gain.gain.value = index === 0 ? .12 : .045;
+      osc.connect(gain).connect(bus);
+      osc.start();
+      return osc;
+    });
+    music = { bus, drones };
+    nextNote = audio.currentTime;
+    noteIndex = 0;
+  }
+
+  function tickMusic() {
+    if (!audio || audio.state !== 'running') return;
+    startMusic();
+    if (!music) return;
+    const now = audio.currentTime;
+    if (nextNote < now - .2) nextNote = now;
+    while (nextNote < now + .12) {
+      const hz = 440 * 2 ** ((notes[noteIndex % notes.length] - 69) / 12);
+      const interval = noteIndex % 4 === 3 ? .55 : .32;
+      tone(music.bus, Math.max(now, nextNote), interval + .075, hz, hz * .992, .10, 'triangle');
+      nextNote += interval;
+      noteIndex++;
+    }
+  }
+
+  function stopMusic() {
+    if (!music) return;
+    music.bus.disconnect();
+    for (const osc of music.drones) osc.stop();
+    music = null;
+  }
+
+  function resize() {
+    const { width: w, height: h } = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = w;
+    height = h;
+    unit = clamp(Math.min(w / 390, h / 430), .5, 1.35);
+    floor = height - 26 * unit;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+
+  for (const button of speedButtons) {
+    button.addEventListener('click', () => {
+      unlockAudio();
+      if (state === 'playing' || state === 'falling') return;
+      selected = button.dataset.speed;
+      for (const option of speedButtons) option.setAttribute('aria-pressed', option === button);
+    });
+  }
+  byId('mute').addEventListener('click', () => {
+    muted = !muted;
+    unlockAudio();
+    if (master) master.gain.setValueAtTime(muted ? 0 : .65, audio.currentTime);
+    byId('mute').textContent = muted ? '🔇' : '🔊';
+    byId('mute').setAttribute('aria-pressed', muted);
+  });
+
+  const keyDirections = new Map([['ArrowLeft', -1], ['KeyA', -1], ['ArrowRight', 1], ['KeyD', 1]]);
+  window.addEventListener('keydown', event => {
+    if (!keyDirections.has(event.code)) return;
+    event.preventDefault();
+    if (state === 'playing') keys.add(event.code);
+  });
+  window.addEventListener('keyup', event => keys.delete(event.code));
+  for (const button of document.querySelectorAll('[data-dir]')) {
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      unlockAudio();
+      if (state !== 'playing') return;
+      button.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, Number(button.dataset.dir));
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      button.addEventListener(type, event => pointers.delete(event.pointerId));
+    }
+  }
+  function clearInput() {
+    keys.clear();
+    pointers.clear();
+  }
+  window.addEventListener('blur', clearInput);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearInput();
+      stopMusic();
+    }
+  });
+
+  function start(retry) {
+    unlockAudio();
+    clearInput();
+    mode = selected;
+    state = 'playing';
+    elapsed = dodged = score = fallTime = stride = 0;
+    nextDrop = .25;
+    playerX = .5;
+    facing = 1;
+    moving = false;
+    drops = [];
+    byId('score').textContent = 0;
+    byId('intro').hidden = byId('ending').hidden = true;
+    for (const option of speedButtons) option.disabled = true;
+    if (retry) track('game_restart', { speed_mode: mode });
+    track('game_start', { speed_mode: mode });
+  }
+  byId('start').addEventListener('click', () => start(false));
+  byId('retry').addEventListener('click', () => start(true));
+
+  function spawn() {
+    const drop = {
+      center: random(.22, .78), amplitude: random(.08, .23), rate: random(2.1, 5.8),
+      phase: random(0, 2 * Math.PI), radius: random(17, 25), velocity: random(.26, .38),
+      age: 0, progress: 0, x: 0, y: 0
+    };
+    position(drop);
+    drops.push(drop);
+    dropSound();
+  }
+
+  function position(drop) {
+    const r = drop.radius * unit;
+    const wave = Math.sin(drop.age * drop.rate + drop.phase) * .77
+      + Math.sin(drop.age * drop.rate * 1.87 - drop.phase) * .23;
+    drop.x = clamp((drop.center + wave * drop.amplitude) * width, r, width - r);
+    drop.y = -r + drop.progress * (height + 2 * r);
+  }
+
+  function hits(drop) {
+    const x = playerX * width;
+    const r = drop.radius * unit;
+    // Two small body circles keep the limbs and hair outside the collision area.
+    return Math.hypot(drop.x - x, (drop.y + r * .12 - (floor - 43 * unit)) * 1.18) < r * .70 + 9 * unit
+      || Math.hypot(drop.x - x, (drop.y + r * .12 - (floor - 24 * unit)) * 1.18) < r * .70 + 8 * unit;
+  }
+
+  function crash() {
+    state = 'falling';
+    fallTime = 0;
+    moving = false;
+    clearInput();
+    stopMusic();
+    if (master && audio.state === 'running' && !muted) {
+      const at = audio.currentTime;
+      tone(master, at, .62, 1550, 145, .21, 'sawtooth', 78);
+      tone(master, at, .53, 1100, 110, .12, 'triangle', 58);
+    }
+    if (score > best) {
+      best = score;
+      byId('best').textContent = best;
+      try { localStorage.setItem(storageKey, String(best)); } catch {}
+    }
+    track('game_over', { score, high_score: best, speed_mode: mode });
+  }
+
+  function update(dt) {
+    if (state === 'falling') {
+      fallTime += dt;
+      if (fallTime >= .88) {
+        state = 'over';
+        byId('result').textContent = `スコア ${score} ／ ${dodged} 個回避 ／ ${elapsed.toFixed(1)} 秒`;
+        byId('ending').hidden = false;
+        for (const option of speedButtons) option.disabled = false;
+        byId('retry').focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (state !== 'playing' || !width || !height) return;
+    tickMusic();
+    elapsed += dt;
+    const directions = [...pointers.values(), ...Array.from(keys, key => keyDirections.get(key))];
+    const direction = Number(directions.includes(1)) - Number(directions.includes(-1));
+    const margin = 19 * unit / width;
+    const oldX = playerX;
+    playerX = clamp(playerX + direction * Math.max(width * .61, 225 * unit) * dt / width, margin, 1 - margin);
+    moving = playerX !== oldX;
+    if (direction) facing = direction;
+    if (moving) stride += dt * 22;
+    nextDrop -= dt;
+    if (nextDrop <= 0) {
+      spawn();
+      nextDrop = Math.max(.32, 1.12 - elapsed * .013) * random(.76, 1.25) / Math.sqrt(speeds[mode]);
+    }
+    let contact = false;
+    for (const drop of drops) {
+      drop.age += dt * speeds[mode];
+      drop.progress += dt * speeds[mode] * drop.velocity * (1 + Math.min(elapsed, 90) * .004);
+      position(drop);
+      contact ||= hits(drop);
+    }
+    drops = drops.filter(drop => {
+      if (drop.y - drop.radius * unit <= height) return true;
+      dodged++;
+      return false;
+    });
+    const newScore = Math.floor(elapsed * 5) + dodged * 10;
+    if (score !== newScore) {
+      score = newScore;
+      byId('score').textContent = score;
+    }
+    if (contact) crash();
+  }
+
+  function ellipse(x, y, rx, ry, color) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function line(points, color, weight) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = weight;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    ctx.stroke();
+  }
+
+  function drawDrop(drop) {
+    const r = drop.radius * unit;
+    ctx.save();
+    ctx.translate(drop.x, drop.y);
+    ctx.rotate(Math.sin(drop.age * drop.rate + drop.phase) * .24);
+    ctx.scale(r, r);
+    ellipse(0, .48, .98, .49, '#3d2021');
+    ellipse(0, .39, .93, .45, '#a85334');
+    ellipse(-.05, .02, .73, .43, '#c77347');
+    ctx.fillStyle = '#de9256';
+    ctx.beginPath();
+    ctx.moveTo(-.45, -.14);
+    ctx.bezierCurveTo(-.53, -.58, .30, -.53, .12, -.96);
+    ctx.bezierCurveTo(.59, -.88, .64, -.36, .46, -.17);
+    ctx.bezierCurveTo(.20, .05, -.38, .05, -.45, -.14);
+    ctx.fill();
+    for (const eye of [-.28, .28]) {
+      ellipse(eye, .26, .14, .19, '#fff0cd');
+      ellipse(eye + .025, .30, .06, .09, '#281723');
+    }
+    line([[-.13, .58], [0, .63], [.13, .58]], '#4d2730', .07);
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    const falling = state === 'falling' || state === 'over';
+    const turn = falling ? Math.PI / 2 * (1 - (1 - clamp(fallTime / .42, 0, 1)) ** 3) : 0;
+    const swing = moving ? Math.sin(stride) : 0;
+    const x = playerX * width;
+    ellipse(x, floor + 2 * unit, (falling ? 29 : 19) * unit, 4 * unit, '#100a13');
+    ctx.save();
+    ctx.translate(x, floor - (falling ? 8 : 0) * unit);
+    ctx.scale(unit * facing, unit);
+    ctx.rotate(turn + (moving ? .13 : 0));
+    if (!falling) ctx.translate(0, -Math.abs(swing) * 3);
+    for (const side of [-1, 1]) {
+      const step = swing * side;
+      line([[side * 5, -19], [side * 7 + step * 8, -10], [side * 8 + step * 12, -3]], '#6892aa', 6);
+      line([[side * 8 + step * 12, -3], [side * 8 + step * 12 + 5, -3]], '#f3e2cb', 5);
+      line([[side * 7, -33], [side * 12 - step * 6, -28], [side * 15 - step * 10, -34]], '#ffc097', 5);
+    }
+    ellipse(0, -28, 10, 13, '#40c5ba');
+    ellipse(0, -46, 13, 12, '#ffc097');
+    line([[-10, -49], [-9, -57], [-4, -54], [0, -59], [5, -55]], '#542c32', 4);
+    ellipse(3, -48, 2.8, 4.2, '#fff4e1');
+    ellipse(9, -48, 2.5, 3.8, '#fff4e1');
+    ellipse(4, -48, 1.25, 2.1, '#291925');
+    ellipse(10, -48, 1.1, 1.9, '#291925');
+    ellipse(6, -41, 3.4, falling || moving ? 3.6 : 2, '#502737');
+    ctx.restore();
+    if (state === 'falling') {
+      ctx.save();
+      ctx.translate(clamp(x, 55 * unit, width - 55 * unit), floor - (62 + fallTime * 28) * unit);
+      ctx.rotate(-.12);
+      ctx.font = `1000 ${30 * unit}px system-ui`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 5 * unit;
+      ctx.strokeStyle = '#601c35';
+      ctx.strokeText('ギャー！', 0, 0);
+      ctx.fillStyle = '#ffe497';
+      ctx.fillText('ギャー！', 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function draw() {
+    if (!width || !height) return;
+    const backdrop = ctx.createLinearGradient(0, 0, 0, height);
+    backdrop.addColorStop(0, '#38202d');
+    backdrop.addColorStop(1, '#1b151f');
+    ctx.fillStyle = backdrop;
+    ctx.fillRect(0, 0, width, height);
+    const tile = 58 * unit;
+    for (let y = 0; y < floor; y += tile) {
+      line([[0, y], [width, y]], '#e9a68c14', 1);
+      const offset = Math.round(y / tile) % 2 ? tile / 2 : 0;
+      for (let x = offset; x < width; x += tile) {
+        line([[x, y], [x, Math.min(y + tile, floor)]], '#e9a68c14', 1);
+      }
+    }
+    ctx.fillStyle = '#452a33';
+    ctx.fillRect(0, floor, width, Math.max(0, height - floor));
+    line([[0, floor], [width, floor]], '#ab6b59', 2);
+    for (const drop of drops) drawDrop(drop);
+    drawPlayer();
+  }
+
+  let lastFrame = performance.now();
+  function frame(now) {
+    const dt = clamp((now - lastFrame) / 1000, 0, .035);
+    lastFrame = now;
+    if (!document.hidden) {
+      update(dt);
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
