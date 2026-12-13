@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=GTM-TFZP5XR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-TFZP5XR5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫マージパズル</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#422b27;background:#fbefe3;--ink:#422b27;--paper:#fffbf5;--line:#e9ceba;--berry:#843e47}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#ffdfd1,transparent 55%),radial-gradient(ellipse at 90% 65%,#f3e6bf,transparent 55%)}
+main{width:min(940px,100%);margin:auto;padding:24px clamp(12px,4vw,36px) 40px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:clamp(1.35rem,5vw,2.6rem);letter-spacing:.03em;margin:0}h2{font-size:1rem;margin:0 0 8px}
+button,label{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;padding:9px 12px;font-weight:700}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,canvas:focus-visible,:has(>input:focus-visible){outline:3px solid var(--berry);outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,490px) minmax(0,250px);gap:16px;justify-content:center;align-items:start}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin-bottom:10px}.tile,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.tile small{display:block;font-size:.75rem;font-weight:750;color:#704a43}.tile strong{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.next{display:flex;align-items:center;gap:4px}.next span{display:block;font-size:.72rem;font-weight:700}.next canvas{flex:none}
+.board{position:relative;border:7px solid #956245;border-radius:20px;overflow:hidden;background:#f9dfbb;box-shadow:0 6px 0 #714935,0 14px 22px #744a3920}
+#game{width:100%;display:block;touch-action:none;cursor:crosshair}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#482e2d78;padding:14px;text-align:center}
+.overlay[hidden]{display:none}.overlay .panel{padding:22px;box-shadow:0 10px 40px #422b2750}.overlay h2{font-size:1.5rem}
+aside{display:grid;gap:10px}.controls{display:grid;gap:10px}.controls button,.overlay button{background:var(--berry);color:white;border-color:var(--berry)}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:750;margin-bottom:5px}.speeds{display:flex;gap:5px;flex-wrap:wrap}.speeds label{display:flex;align-items:center;gap:3px;padding:5px;border-radius:8px;background:#f7eadc;font-size:.86rem;cursor:pointer}.speeds label:has(input:checked){background:#eec9c5}input{accent-color:var(--berry)}
+p{margin:8px 0;font-size:.875rem;line-height:1.55}.hint{margin:14px 2px 0;color:#69443b}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}li{display:flex;align-items:center;gap:7px;font-size:.82rem}li canvas{flex:none}li b{min-width:1.2em;color:#704a43;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.layout{grid-template-columns:minmax(0,490px)}ol{grid-template-columns:1fr 1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+</head>
+<body>
+<main>
+<header><h1>猫マージパズル</h1><button type="button" id="mute" aria-pressed="false">🔊 ON</button></header>
+<div class="layout">
+<section aria-label="ゲーム">
+<div class="stats">
+<div class="tile"><small>スコア</small><strong id="score">0</strong></div>
+<div class="tile"><small>ハイスコア</small><strong id="best">0</strong></div>
+<div class="tile next"><canvas id="nextIcon" width="48" height="44" aria-hidden="true"></canvas><div><small>NEXT</small><span id="nextName"></span></div></div>
+</div>
+<div class="board">
+<canvas id="game" width="440" height="540" tabindex="0" aria-label="猫を落とす箱" aria-describedby="hint"></canvas>
+<div class="overlay" id="overlay" hidden><div class="panel"><h2 id="result"></h2><p id="resultDetail"></p><button type="button" id="restart">もう一度遊ぶ</button></div></div>
+</div>
+<p class="hint" id="hint">マウス・← →・タッチで位置を調整。クリック・スペース・指を離す操作でドロップ。</p>
+</section>
+<aside>
+<section class="panel controls" aria-label="ゲーム設定">
+<fieldset><legend>スピード</legend><div class="speeds"><label><input type="radio" name="speed" value="1" checked>ふつう（1.0x）</label><label><input type="radio" name="speed" value="1.5">はやい（1.5x）</label></div></fieldset>
+<button type="button" id="shuffle">シャッフル（またたび風） 残り2回</button>
+</section>
+<section class="panel"><h2>進化の順番</h2><ol id="levels"></ol></section>
+<section class="panel"><h2>毛玉と黒猫ボム</h2><p>10ドロップ・500点の節目に毛玉が降ります。近くで合体させると消せます。</p><p>黒猫ボムは着地や衝突の1.5秒後に、近くの猫と毛玉を消します。</p></section>
+</aside>
+</div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cats = [
+  ["子猫の肉球",13,"#f7c1ae","#ca6c77"],
+  ["マンチカン",19,"#f3bc80","#a85f43"],
+  ["アメリカンショートヘア",25,"#bcbccc","#75768f"],
+  ["スコティッシュフォールド",32,"#f6d297","#b67d58"],
+  ["ロシアンブルー",39,"#929dbd","#65718d"],
+  ["三毛猫",47,"#fff2dc","#d88757"],
+  ["シャム猫",55,"#f6dfbd","#8d6259"],
+  ["ベンガル",64,"#e7a35d","#915136"],
+  ["ノルウェージャンフォレストキャット",74,"#e5d9b8","#947e6b"],
+  ["メインクーン",85,"#d89979","#9d6655"],
+  ["ライオン猫",98,"#ffcf76","#c17b3f"]
+];
+const BOMB = -1, YARN = -2;
+const W = 440, H = 540, LINE = 105, SPAWN = 44, STEP = 1000 / 120;
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const random = (min, max) => min + Math.random() * (max - min);
+function load(key, fallback) {
+  try { return localStorage.getItem("neko-merge." + key) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key,value) {
+  try { localStorage.setItem("neko-merge." + key, value); } catch {}
+}
+const canvas = $("game"), ctx = canvas.getContext("2d");
+const dpr = Math.min(window.devicePixelRatio || 1, 3);
+canvas.width = W * dpr;
+canvas.height = H * dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+function ellipse(g,x,y,rx,ry,color,angle=0) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
+  g.fill();
+}
+function path(g,points,color,width) {
+  g.beginPath();
+  g.moveTo(...points[0]);
+  points.slice(1).forEach(point => g.lineTo(...point));
+  if (width) { g.strokeStyle=color; g.lineWidth=width; g.stroke(); }
+  else { g.closePath(); g.fillStyle=color; g.fill(); }
+}
+function paw(g,color) {
+  ellipse(g,0,.23,.48,.36,color);
+  for (let i=0;i<4;i++) {
+    ellipse(g,(i-1.5)*.31,Math.abs(i-1.5)*.17-.49,.145,.21,color,(i-1.5)*.23);
+  }
+}
+function drawPiece(g,kind,x,y,r,angle=0) {
+  g.save();
+  g.translate(x,y);
+  g.rotate(angle);
+  g.scale(r,r);
+  g.lineCap=g.lineJoin="round";
+  if (kind===YARN) {
+    ellipse(g,0,0,.98,.98,"#78628c");
+    g.save();
+    g.beginPath(); g.arc(0,0,.94,0,Math.PI*2); g.clip();
+    for (let i=-6;i<=6;i++) {
+      const n=i*.23;
+      g.beginPath(); g.moveTo(-1.3,n-.4);
+      g.quadraticCurveTo(-.2,n+.55,1.25,n-.5);
+      g.lineWidth=.095; g.strokeStyle=i%2?"#ad91bb":"#ccacda"; g.stroke();
+    }
+    g.rotate(-.89);
+    for (let i=-3;i<=2;i++) path(g,[[i*.13,-.15],[i*.13+.12,1.3]],"#816392",.075);
+    g.restore(); g.restore(); return;
+  }
+  const [, ,color,mark] = cats[kind] || ["",0,"#44374e","#776485"];
+  if (kind===0) {
+    ellipse(g,0,0,1,1,mark); ellipse(g,0,-.04,.93,.91,color);
+    paw(g,mark); g.restore(); return;
+  }
+  if (kind===10 || kind===8 || kind===9) {
+    const lobes=kind===10?14:10;
+    for(let i=0;i<lobes;i++) {
+      const a=i*Math.PI*2/lobes;
+      ellipse(g,Math.cos(a)*.73,Math.sin(a)*.73,.26,.26,mark);
+    }
+  }
+  for (const side of [-1,1]) {
+    if (kind===3) {
+      ellipse(g,side*.57,-.64,.265,.21,mark,side*.65);
+    } else {
+      path(g,[[side*.28,-.52],[side*.63,-.99],[side*.83,-.92],[side*.88,-.37]],mark);
+      path(g,[[side*.47,-.55],[side*.68,-.83],[side*.77,-.53]],"#eba9a7");
+    }
+  }
+  ellipse(g,0,.08,kind>=8?.84:.97,.86,mark);
+  ellipse(g,0,.04,kind>=8?.79:.92,.82,color);
+  if ([1,2,8,9].includes(kind)) {
+    for (const s of [-1,0,1]) {
+      path(g,[[s*.24-.075,-.735],[s*.24+.075,-.735],[s*.19,-.41]],mark);
+    }
+  }
+  if(kind===4) ellipse(g,-.32,-.47,.28,.1,"#b8c3dc",-.4);
+  if(kind===5) {
+    ellipse(g,-.48,-.39,.31,.34,mark,-.4);
+    ellipse(g,.55,-.32,.29,.28,"#6c514b",.4);
+  }
+  if(kind===6) ellipse(g,0,.08,.53,.48,mark);
+  if(kind===7) for(const s of [-1,1]) for(let i=0;i<4;i++) {
+    ellipse(g,s*(.36+i%2*.25),-.48+Math.floor(i/2)*.24,.081,.059,mark,s*.42);
+  }
+  ellipse(g,0,.38,.39,.24,kind===BOMB?"#65516f":"#fff1df");
+  for (const s of [-1,1]) {
+    ellipse(g,s*.29,.065,.087,.129,kind===BOMB?"#ffe084":"#332735");
+    ellipse(g,s*.29-.018,.025,.024,.033,"#fff8ec");
+    ellipse(g,s*.56,.255,.12,.063,"#eb9f98");
+    path(g,[[s*.53,.33],[s*.79,.27]],kind===BOMB?"#d6bedb":"#684a4b",.024);
+    path(g,[[s*.53,.41],[s*.78,.45]],kind===BOMB?"#d6bedb":"#684a4b",.024);
+  }
+  path(g,[[-.085,.235],[.085,.235],[0,.325]],"#a75768");
+  path(g,[[-.15,.37],[-.075,.413],[0,.332],[.075,.413],[.15,.37]],"#54383f",.028);
+  if (kind===BOMB) {
+    path(g,[[0,-.66],[.07,-.91],[.21,-1.04]],"#ffe084",.09);
+    ellipse(g,.23,-1.05,.09,.09,"#f49a62");
+  }
+  g.restore();
+}
+
+cats.forEach(([name],kind) => {
+  const li=document.createElement("li");
+  const icon=document.createElement("canvas");
+  icon.width=icon.height=24;
+  icon.setAttribute("aria-hidden","true");
+  drawPiece(icon.getContext("2d"),kind,12,12,10.5);
+  const number=document.createElement("b");
+  number.textContent=kind+1;
+  const label=document.createElement("span");
+  label.textContent=name;
+  li.append(icon,number,label);
+  $("levels").append(li);
+});
+
+let audio, master, muted=load("mute","0")==="1";
+function updateMute() {
+  $("mute").textContent=muted?"🔇 MUTE":"🔊 ON";
+  $("mute").setAttribute("aria-pressed",String(muted));
+  if(master) master.gain.setValueAtTime(muted?0:.38,audio.currentTime);
+}
+function unlockAudio() {
+  const AudioContextClass=window.AudioContext || window.webkitAudioContext;
+  if(muted || !AudioContextClass) return;
+  try {
+    if(!audio) {
+      audio=new AudioContextClass();
+      master=audio.createGain();
+      master.connect(audio.destination);
+      updateMute();
+    }
+    if(audio.state==="suspended") audio.resume().catch(()=>{});
+  } catch {}
+}
+$("mute").addEventListener("click",()=>{
+  muted=!muted;
+  save("mute",muted?"1":"0");
+  updateMute();
+  unlockAudio();
+});
+updateMute();
+
+function tone(curve,duration,volume,type="sine",delay=0) {
+  if (!master || muted) return;
+  const t=audio.currentTime+delay;
+  const osc=audio.createOscillator(), amp=audio.createGain();
+  osc.type=type;
+  osc.frequency.setValueCurveAtTime(Float32Array.from(curve),t,duration);
+  amp.gain.setValueAtTime(.001,t);
+  amp.gain.exponentialRampToValueAtTime(volume,t+.025);
+  amp.gain.exponentialRampToValueAtTime(.001,t+duration);
+  osc.connect(amp).connect(master);
+  osc.start(t); osc.stop(t+duration+.01);
+}
+function meow(level) {
+  if(!master || muted) return;
+  const t=audio.currentTime, length=.26+level*.047, pitch=690-level*36;
+  const small=level<4, medium=level>=4 && level<8;
+  const contour=small?[.84,1.34,1.15,.75,.60]:medium?[.68,1.11,1.25,.91,.72]:[.78,1.16,.98,.83,.56];
+  const voice=audio.createOscillator(), fm=audio.createOscillator(), depth=audio.createGain();
+  const mouth=audio.createBiquadFilter(), formant=audio.createBiquadFilter(), amp=audio.createGain();
+  voice.type="sawtooth";
+  voice.frequency.setValueCurveAtTime(Float32Array.from(contour,n=>n*pitch),t,length);
+  fm.frequency.value=small?25:20;
+  depth.gain.setValueAtTime(pitch*.074,t);
+  depth.gain.exponentialRampToValueAtTime(5,t+length);
+  fm.connect(depth).connect(voice.frequency);
+  mouth.type="lowpass"; mouth.Q.value=2;
+  mouth.frequency.setValueCurveAtTime(new Float32Array([900,2800,2000,1050,580]),t,length);
+  formant.type="peaking"; formant.frequency.value=medium?1150:850;
+  formant.Q.value=1.4; formant.gain.value=8;
+  amp.gain.setValueAtTime(.001,t);
+  amp.gain.exponentialRampToValueAtTime(.17,t+length*.22);
+  amp.gain.exponentialRampToValueAtTime(.075,t+length*.72);
+  amp.gain.exponentialRampToValueAtTime(.001,t+length);
+  voice.connect(mouth).connect(formant).connect(amp).connect(master);
+  fm.start(t); voice.start(t);
+  voice.stop(t+length+.01); fm.stop(t+length+.01);
+}
+function explosionSound() {
+  if(!master || muted) return;
+  tone([145,63,39],.4,.31,"triangle");
+  const t=audio.currentTime,duration=.34;
+  const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*duration),audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=random(-1,1);
+  const noise=audio.createBufferSource(), filter=audio.createBiquadFilter(), amp=audio.createGain();
+  noise.buffer=buffer;filter.type="lowpass";
+  filter.frequency.exponentialRampToValueAtTime(340,t+duration);
+  filter.frequency.setValueAtTime(2800,t);
+  amp.gain.setValueAtTime(.22,t);
+  amp.gain.exponentialRampToValueAtTime(.001,t+duration);
+  noise.connect(filter).connect(amp).connect(master);noise.start(t);
+}
+
+if (!window.Matter) {
+  $("overlay").hidden=false;
+  $("result").textContent="物理エンジンを読み込めませんでした";
+  $("resultDetail").textContent="インターネット接続を確認してから再読み込みしてください。";
+  $("restart").textContent="再読み込み";
+  $("restart").onclick=()=>location.reload();
+} else {
+  startGame();
+}
+
+function startGame() {
+  const {Engine,Bodies,Body,Composite,Events}=Matter;
+  const engine=Engine.create({positionIterations:8,velocityIterations:7});
+  const walls=[
+    Bodies.rectangle(-24,H/2,48,H*2,{isStatic:true}),
+    Bodies.rectangle(W+24,H/2,48,H*2,{isStatic:true}),
+    Bodies.rectangle(W/2,H+24,W+96,48,{isStatic:true})
+  ];
+  Composite.add(engine.world,walls);
+
+  const items=new Set(), contacts=[], particles=[], notices=[], flashes=[];
+  const arrows=new Set();
+  let score=0,best=Number(load("best",0))||0, drops=0, milestone=500, shuffles=2;
+  let current,next,aim=W/2, gameTime=0, dropAt=0, yarnAt=Infinity, yarnQueue=0;
+  let stopped=false, pointer=null, activeTime=0;
+
+  const radius=kind=>cats[kind]?.[1] ?? (kind===BOMB?23:24);
+  const roll=()=>Math.random()<.1?BOMB:Math.floor(random(0,5));
+  function setAim(x) { aim=clamp(x,radius(current)+2,W-radius(current)-2); }
+  function updateNext() {
+    $("nextName").textContent=cats[next]?.[0] ?? "黒猫ボム";
+    const icon=$("nextIcon"), g=icon.getContext("2d");
+    g.clearRect(0,0,icon.width,icon.height);
+    drawPiece(g,next,24,23,17);
+  }
+  function updateScore() {
+    $("score").textContent=score.toLocaleString("ja-JP");
+    $("best").textContent=best.toLocaleString("ja-JP");
+  }
+  function queueYarn() {
+    if(!yarnQueue) yarnAt=gameTime+720;
+    yarnQueue++;
+  }
+  function addScore(points) {
+    score+=points;
+    if(score>best) { best=score; save("best",best); }
+    while(score>=milestone) { milestone+=500; queueYarn(); }
+    updateScore();
+  }
+  function spawn(kind,x,y,grace=400) {
+    const r=radius(kind);
+    const body=Bodies.circle(clamp(x,r,W-r),y,r,{
+      restitution:.15,friction:.16,frictionStatic:.35,frictionAir:.009,
+      slop:.035,label:cats[kind]?.[0] ?? (kind===BOMB?"黒猫ボム":"毛玉")
+    });
+    body.piece={kind,r,eligibleAt:gameTime+grace,overflowAt:null,fuse:Infinity};
+    items.add(body);
+    Composite.add(engine.world,body);
+    return body;
+  }
+  function remove(body) {
+    items.delete(body);
+    Composite.remove(engine.world,body);
+  }
+  function drop() {
+    if(stopped || gameTime<dropAt) return;
+    unlockAudio();
+    spawn(current,aim,SPAWN);
+    dropAt=gameTime+495;
+    if(++drops%10===0) queueYarn();
+    current=next; next=roll();
+    setAim(aim);
+    updateNext();
+    tone([360,210,140],.11,.14,"triangle");
+  }
+  function effect(x,y,r,color,label) {
+    flashes.push({x,y,r,color,at:gameTime});
+    if(label) notices.push({x:clamp(x,66,W-66),y:clamp(y-12,76,H-30),label,at:gameTime});
+    for(let i=0;i<18;i++) {
+      const angle=random(0,Math.PI*2), speed=random(25,115);
+      particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-40,
+        size:random(3,8),angle,color,at:gameTime});
+    }
+  }
+  function within(body,x,y,r) {
+    return Math.hypot(body.position.x-x,body.position.y-y)<=r+body.piece.r;
+  }
+  function merge(a,b) {
+    if(!items.has(a) || !items.has(b)) return;
+    const level=a.piece.kind+1;
+    const x=(a.position.x+b.position.x)/2, y=(a.position.y+b.position.y)/2;
+    const vx=(a.velocity.x+b.velocity.x)*.46,vy=(a.velocity.y+b.velocity.y)*.46;
+    const r=radius(Math.min(level,10))+27;
+    remove(a); remove(b);
+    let points=level===cats.length?1000:level*(level+1)*5;
+    if(level<cats.length) {
+      const result=spawn(level,x,y,160);
+      Body.setVelocity(result,{x:vx,y:vy});
+    }
+    for(const item of items) {
+      if(item.piece.kind===YARN && within(item,x,y,r)) { remove(item); points+=35; }
+    }
+    addScore(points);
+    effect(x,y,r,"#c06470",level<4?"ミャー！":level<8?"ニャオン♪":"ミャーん");
+    meow(level);
+  }
+  function explode(bomb) {
+    const {x,y}=bomb.position;
+    remove(bomb);
+    let count=0;
+    for(const item of items) {
+      if(item.piece.kind!==BOMB && within(item,x,y,95)) { remove(item); count++; }
+    }
+    addScore(count*40);
+    effect(x,y,95,"#ba6947",count?"+"+(count*40):"ボン！");
+    explosionSound();
+  }
+  Events.on(engine,"collisionStart",event=>{
+    for(const {bodyA,bodyB} of event.pairs) {
+      for(const body of [bodyA,bodyB]) {
+        if(body.piece?.kind===BOMB && body.piece.fuse===Infinity) body.piece.fuse=activeTime+1500;
+      }
+      if(bodyA.piece?.kind>=0 && bodyA.piece.kind===bodyB.piece?.kind) {
+        contacts.push([bodyA,bodyB]);
+      }
+    }
+  });
+
+  function updateShuffle() {
+    $("shuffle").disabled=stopped || shuffles===0;
+    $("shuffle").textContent="シャッフル（またたび風） 残り"+shuffles+"回";
+  }
+  $("shuffle").addEventListener("click",()=>{
+    if(stopped || !shuffles || ![...items].some(body=>body.piece.kind>=0)) return;
+    unlockAudio();
+    shuffles--; updateShuffle();
+    for(const body of items) {
+      if(body.piece.kind<0) continue;
+      Body.setVelocity(body,{x:random(-5,5),y:random(-12,-7)});
+      Body.setAngularVelocity(body,random(-.14,.14));
+    }
+    effect(W/2,H*.62,125,"#8372a7","またたび風");
+    [330,440,555,660].forEach((n,i)=>tone([n,n*1.19,n*.91],.2,.10,"triangle",i*.055));
+  });
+
+  for(const input of document.querySelectorAll('[name="speed"]')) {
+    input.addEventListener("change",()=>{
+      if(input.checked) engine.timing.timeScale=Number(input.value);
+    });
+    if(input.checked) engine.timing.timeScale=Number(input.value);
+  }
+  function reset(focus=false) {
+    for(const body of items) remove(body);
+    Engine.clear(engine);
+    contacts.length=particles.length=notices.length=flashes.length=0;
+    arrows.clear(); pointer=null;
+    score=drops=gameTime=activeTime=dropAt=yarnQueue=0;
+    yarnAt=Infinity; milestone=500; shuffles=2;
+    stopped=false; current=roll(); next=roll(); setAim(W/2);
+    $("overlay").hidden=true;
+    updateNext(); updateScore(); updateShuffle();
+    if(focus) canvas.focus({preventScroll:true});
+  }
+  function finish() {
+    stopped=true; arrows.clear();
+    $("result").textContent="ゲームオーバー";
+    $("resultDetail").textContent="スコア "+score.toLocaleString("ja-JP");
+    $("overlay").hidden=false;
+    updateShuffle();
+    $("restart").focus({preventScroll:true});
+  }
+  $("restart").addEventListener("click",()=>{ unlockAudio(); reset(true); });
+  function pointAt(event) {
+    const {left,width}=canvas.getBoundingClientRect();
+    setAim((event.clientX-left)*W/width);
+  }
+  canvas.addEventListener("pointermove",event=>{
+    if(event.pointerType==="mouse" || pointer===event.pointerId) pointAt(event);
+  });
+  canvas.addEventListener("pointerdown",event=>{
+    if(stopped || pointer!==null || event.button!==0) return;
+    event.preventDefault();
+    canvas.focus({preventScroll:true});
+    unlockAudio(); pointAt(event);
+    pointer=event.pointerId;
+    canvas.setPointerCapture(pointer);
+  });
+  canvas.addEventListener("pointerup",event=>{
+    if(pointer!==event.pointerId) return;
+    pointer=null;
+    pointAt(event);
+    drop();
+  });
+  for(const type of ["pointercancel","lostpointercapture"]) {
+    canvas.addEventListener(type,event=>{ if(pointer===event.pointerId) pointer=null; });
+  }
+  window.addEventListener("keydown",event=>{
+    if(stopped || event.altKey || event.ctrlKey || event.metaKey ||
+       event.target.closest?.("button,input,select,textarea,[contenteditable]")) return;
+    if(event.key==="ArrowLeft" || event.key==="ArrowRight") {
+      event.preventDefault();
+      arrows.add(event.key);
+    } else if(event.code==="Space") {
+      event.preventDefault();
+      if(!event.repeat) drop();
+    }
+  });
+  window.addEventListener("keyup",event=>arrows.delete(event.key));
+  window.addEventListener("blur",()=>arrows.clear());
+
+  function step() {
+    activeTime+=STEP;
+    gameTime+=STEP*engine.timing.timeScale;
+    setAim(aim+2.65*(Number(arrows.has("ArrowRight"))-Number(arrows.has("ArrowLeft"))));
+    if(yarnQueue && gameTime>=yarnAt) {
+      spawn(YARN,random(28,W-28),27);
+      yarnQueue--; yarnAt=yarnQueue?gameTime+720:Infinity;
+    }
+    Engine.update(engine,STEP);
+    for(const [a,b] of contacts) merge(a,b);
+    contacts.length=0;
+    for(const body of items) {
+      const p=body.piece;
+      if(activeTime>=p.fuse) { explode(body); continue; }
+      if(gameTime<p.eligibleAt || body.position.y-p.r>=LINE) {
+        p.overflowAt=null;
+      } else {
+        p.overflowAt ??=activeTime;
+      }
+    }
+    for(const body of items) {
+      const {overflowAt}=body.piece;
+      if(overflowAt!==null && activeTime-overflowAt>=2000) { finish(); break; }
+    }
+  }
+  function draw() {
+    const bg=ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,"#ffe9ca"); bg.addColorStop(1,"#ecc299");
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="#fdf2de"; ctx.fillRect(0,0,W,LINE);
+    for(let i=0;i<10;i++) {
+      ctx.beginPath();ctx.moveTo(0,128+i*44);
+      ctx.bezierCurveTo(W*.31,113+i*44,W*.67,157+i*44,W,123+i*44);
+      ctx.lineWidth=1+i%2;ctx.strokeStyle="#87563f16";ctx.stroke();
+    }
+    ctx.save();
+    ctx.setLineDash([5,6]); ctx.strokeStyle="#bb4957"; ctx.lineWidth=1.7;
+    path(ctx,[[0,LINE],[W,LINE]],"#bb4957",1.7);
+    ctx.restore();
+    ctx.font="600 11px system-ui";
+    ctx.fillStyle="#873947";ctx.fillText("デッドライン",9,LINE-7);
+    if(!stopped) {
+      ctx.save();
+      ctx.globalAlpha=gameTime < dropAt ? .35 : 1;
+      ctx.setLineDash([4,7]);
+      path(ctx,[[aim,SPAWN+radius(current)],[aim,H]],"#98645288",1.25);
+      ctx.setLineDash([]);
+      drawPiece(ctx,current,aim,SPAWN,radius(current));
+      ctx.restore();
+    }
+    let warning=0;
+    for(const body of items) {
+      const p=body.piece;
+      drawPiece(ctx,p.kind,body.position.x,body.position.y,p.r,body.angle);
+      if(p.overflowAt!==null) warning=Math.max(warning,(activeTime-p.overflowAt)/2000);
+      if(p.fuse!==Infinity) {
+        ctx.strokeStyle="#fff0a2";ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.arc(body.position.x,body.position.y,p.r+3,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(1-(p.fuse-activeTime)/1500,0,1));
+        ctx.stroke();
+      }
+    }
+    if(warning>0) {
+      ctx.fillStyle="#bb4957";ctx.fillRect(0,LINE-2,W*clamp(warning,0,1),4);
+    }
+    for(let i=flashes.length-1;i>=0;i--) {
+      const f=flashes[i],progress=(gameTime-f.at)/430;
+      if(progress>=1) { flashes.splice(i,1); continue; }
+      ctx.save();ctx.globalAlpha=1-progress;
+      ctx.strokeStyle=f.color;ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(f.x,f.y,8+f.r*progress,0,Math.PI*2);ctx.stroke();ctx.restore();
+    }
+    for(let i=particles.length-1;i>=0;i--) {
+      const p=particles[i],time=(gameTime-p.at)/1000;
+      if(time>=.75) { particles.splice(i,1); continue; }
+      ctx.save();ctx.globalAlpha=1-time/.75;
+      ctx.translate(p.x+p.vx*time,p.y+p.vy*time+65*time*time);
+      ctx.rotate(p.angle+time);ctx.scale(p.size,p.size);
+      if(i%2) paw(ctx,p.color);
+      else path(ctx,[[0,-1],[.26,-.28],[1,0],[.26,.28],[0,1],[-.26,.28],[-1,0],[-.26,-.28]],"#fff8d9");
+      ctx.restore();
+    }
+    for(let i=notices.length-1;i>=0;i--) {
+      const n=notices[i],progress=(gameTime-n.at)/950;
+      if(progress>=1) { notices.splice(i,1); continue; }
+      ctx.save();ctx.globalAlpha=Math.min(1,(1-progress)*3);
+      ctx.font="800 16px system-ui";ctx.textAlign="center";ctx.lineJoin="round";ctx.lineWidth=5;
+      const y=n.y-33*progress;
+      ctx.strokeStyle="#fff7e6";ctx.strokeText(n.label,n.x,y);
+      ctx.fillStyle="#813b48";ctx.fillText(n.label,n.x,y);ctx.restore();
+    }
+  }
+
+  let previousTime=null,accumulator=0;
+  function frame(now) {
+    const elapsed=previousTime===null?0:Math.min(80,now-previousTime);
+    previousTime=now;
+    if(!stopped && !document.hidden) {
+      accumulator+=elapsed;
+      while(accumulator>=STEP && !stopped) { step(); accumulator-=STEP; }
+    } else accumulator=0;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange",()=>{ previousTime=null; accumulator=0; arrows.clear(); });
+  reset();
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
+

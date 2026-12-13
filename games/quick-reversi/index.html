@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=GTM-TFZP5XR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-TFZP5XR5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Reversi（リバーシ）</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:dark;font:16px system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top,var(--glow),var(--bg) 72%);
+--bg:#101a16;--glow:#263e33;--ink:#f4f6ec;--muted:#c2d0c6;--panel:#1c2d26;--line:#536f60;--board:#246047;--grid:#143c2d;--accent:#d7ec9f;--on:#182512;
+--black:radial-gradient(circle at 32% 24%,#596365,#151a19 59%,#070908);--white:radial-gradient(circle at 32% 24%,#fff,#e9ecdf 65%,#a9b6a8)}
+body[data-theme=neon]{--bg:#0d0a16;--glow:#2a1740;--ink:#fff1ff;--muted:#e3c7ec;--panel:#21182e;--line:#694a79;--board:#211830;--grid:#493055;--accent:#8df8fa;--on:#101b29;
+--black:radial-gradient(circle at 33% 28%,#d4ffff,#2de9ef 38%,#087782 74%,#1bf3ff);--white:radial-gradient(circle at 33% 28%,#ffe1ff,#fb72df 38%,#952077 74%,#ff6be1);--black-glow:0 0 8px #2de9efa0;--white-glow:0 0 8px #fb72dfa0}
+body[data-theme=wood]{color-scheme:light;--bg:#ead2b1;--glow:#fff0d8;--ink:#402619;--muted:#63412d;--panel:#fff0d7;--line:#b28c68;--board:repeating-linear-gradient(7deg,#d9b483 0 4px,#d5ae7b 7px 9px,#e9c898 13px 22px);--grid:#9b704b;--accent:#673d29;--on:#fff2de;
+--black:radial-gradient(circle at 33% 28%,#956849,#503022 60%,#2f1c15);--white:radial-gradient(circle at 33% 28%,#fff8e9,#f2dfb6 65%,#bd986f)}
+button,select{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.app{height:100vh;height:100dvh;max-width:600px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(4px,1.4dvh,14px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header-controls{display:flex;gap:6px;flex:none}
+#sound{white-space:nowrap;padding-inline:8px;font-size:clamp(12px,3.5vw,14px)}
+@media(max-width:460px){h1 small{display:none}}
+h1{font:700 clamp(25px,5dvh,46px)/1 Georgia,serif;margin:0;letter-spacing:-.035em}
+h1 small{font:600 13px system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.control,select{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.control:disabled{opacity:.58}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
+.score.active{border-color:var(--accent)}
+.score strong{margin-left:auto;font-size:23px;font-variant-numeric:tabular-nums}
+.sample{width:18px;aspect-ratio:1;border-radius:50%;flex:none}
+.stage{display:grid;place-items:center;container-type:size;min-height:0}
+.board{width:min(100cqw,100cqh,540px);aspect-ratio:1;display:grid;grid-template:repeat(var(--size),1fr)/repeat(var(--size),1fr);padding:4px;border-radius:13px;background:var(--grid);box-shadow:0 10px 22px #0003;gap:1px}
+.cell{position:relative;min-width:0;min-height:0;border:0;padding:0;display:grid;place-items:center;background:var(--board);border-radius:2px}
+.cell:focus-visible{z-index:2;outline-offset:-2px}
+.stone{position:relative;display:grid;place-items:center;width:78%;aspect-ratio:1;border-radius:50%;box-shadow:var(--glow-stone,0 2px 4px #0008)}
+.black{background:var(--black);--glow-stone:var(--black-glow)}
+.white{background:var(--white);--glow-stone:var(--white-glow)}
+.guide,.marker{aspect-ratio:1;border-radius:50%}
+.guide{width:19%;background:var(--accent);opacity:.55}
+.marker{width:23%;background:#ffd15e;box-shadow:0 0 0 1px #38270a}
+.stone.flip{animation:flip 320ms var(--delay) both;transform-style:preserve-3d}
+.flip::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--previous);transform:rotateY(180deg);backface-visibility:hidden}
+.flip::before{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;backface-visibility:hidden}
+.stone.flip{background:none;box-shadow:none}
+.flip::before{background:var(--next);box-shadow:var(--glow-stone,0 2px 4px #0008)}
+.flip::after{box-shadow:0 2px 4px #0008}
+@keyframes flip{
+  0%{transform:perspective(150px) rotateY(180deg) scale(1)}
+  15%{transform:perspective(150px) translateY(-2px) rotateY(163deg) scale(1.06)}
+  53%{transform:perspective(150px) translateY(-4px) rotateY(62deg) scale(1.15)}
+  78%{transform:perspective(150px) translateY(-1px) rotateY(7deg) scale(1.06)}
+  100%{transform:perspective(150px) rotateY(0) scale(1)}
+}
+.stone.placed{animation:place 160ms ease-out}
+@keyframes place{0%{transform:scale(1.13)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+.board.impact{animation:shake 74ms ease-out}
+@keyframes shake{
+  0%,100%{transform:translate(0,0)}
+  18%{transform:translate(var(--impact),calc(-.6 * var(--impact)))}
+  43%{transform:translate(calc(-1 * var(--impact)),var(--impact))}
+  69%{transform:translate(calc(.5 * var(--impact)),calc(-1 * var(--impact)))}
+}
+footer{text-align:center;min-height:42px;display:grid;align-content:center}
+#turn{font-weight:750}
+#notice{color:var(--muted);font-size:13px;min-height:17px}
+dialog{border:1px solid var(--line);border-radius:20px;padding:clamp(10px,3dvh,24px);background:var(--panel);color:var(--ink);width:min(400px,calc(100% - 28px));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);margin:auto;box-shadow:0 16px 64px #0007}
+dialog::backdrop{background:#06090bc9}
+dialog h2{font-size:clamp(20px,4dvh,28px);margin:0 0 10px}
+form{display:grid;gap:clamp(4px,1.1dvh,10px)}
+label{display:grid;gap:3px;font-size:14px;color:var(--muted)}
+select{width:100%;min-width:0;color:var(--ink);font-size:14px}
+.actions{display:flex;gap:8px;margin-top:4px}
+.actions button{flex:1}
+.primary{background:var(--accent);color:var(--on);border-color:transparent;font-weight:750}
+#result,#toss{text-align:center}
+#result button{width:100%}
+.coin{width:58px;aspect-ratio:1;margin:10px auto;border-radius:50%;border:2px solid var(--line)}
+.coin.spinning{animation:toss .225s linear 4}
+@keyframes toss{0%,100%{transform:rotateY(0);background:var(--black)}50%{transform:rotateY(180deg);background:var(--white)}}
+@media(max-height:420px){select,.actions button{min-height:34px}dialog h2{margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){.stone.placed,.coin.spinning{animation:none}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><h1>Reversi <small>リバーシ</small></h1><div class="header-controls"><button id="sound" class="control" type="button">🔊 通常（コンッ）</button><button id="menu" class="control" type="button">設定</button></div></header>
+<section class="scoreboard" aria-label="石の数">
+<div class="score" id="yourCard"><span class="sample black" id="yourStone" aria-hidden="true"></span>あなた<strong id="yourScore">2</strong></div>
+<div class="score" id="aiCard"><span class="sample white" id="aiStone" aria-hidden="true"></span>AI<strong id="aiScore">2</strong></div>
+</section>
+<div class="stage"><div id="board" class="board" role="group" aria-label="盤面"></div></div>
+<footer aria-live="polite" aria-atomic="true"><div id="turn">対局設定</div><div id="notice"></div></footer>
+</main>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<h2 id="settingsTitle">対局設定</h2>
+<form id="config">
+<label>盤面サイズ<select id="size"><option value="6">6×6（スピード対戦・約1〜2分）</option><option value="8">8×8（スタンダード）</option></select></label>
+<label>AIの強さ<select id="level"><option value="easy">初級（ランダム）</option><option value="medium" selected>中級（角を優先）</option><option value="hard">上級（3〜4手先読み）</option></select></label>
+<label>手番<select id="order"><option value="black">先攻（黒）</option><option value="white">後攻（白）</option><option value="random">ランダム</option></select></label>
+<label>テーマ<select id="theme"><option value="classic">クラシック</option><option value="neon">ダーク・ネオン</option><option value="wood">カフェ・ウッド</option></select></label>
+<div class="actions"><button type="button" class="control" id="resume" hidden>対局に戻る</button><button class="control primary" id="start">対局開始</button></div>
+</form>
+</dialog>
+<dialog id="toss" aria-labelledby="tossTitle"><h2 id="tossTitle">コイントス</h2><div class="coin black" aria-hidden="true"></div><div id="tossText" role="status"></div></dialog>
+<dialog id="result" aria-labelledby="resultTitle"><h2 id="resultTitle"></h2><p id="resultScore"></p><button id="again" class="control primary">もう一度遊ぶ</button></dialog>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const board = get('board'), settings = get('settings'), toss = get('toss'), result = get('result');
+const sound = get('sound');
+const soundModes = ['🔊 通常（コンッ）', '👾 レトロ（ピコッ）', '🔇 ミュート（無音）'];
+const scale = [0, 2, 4, 5, 7, 9, 11];
+let soundMode = 0, audio, volume, activeStrike;
+const flipInterval = 80;
+const directions = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const weights = {
+  6: [
+    120,-24,16,16,-24,120,
+    -24,-50,-4,-4,-50,-24,
+    16,-4,5,5,-4,16,
+    16,-4,5,5,-4,16,
+    -24,-50,-4,-4,-50,-24,
+    120,-24,16,16,-24,120
+  ],
+  8: [
+    120,-24,18,8,8,18,-24,120,
+    -24,-50,-5,-4,-4,-5,-50,-24,
+    18,-5,8,3,3,8,-5,18,
+    8,-4,3,2,2,3,-4,8,
+    8,-4,3,2,2,3,-4,8,
+    18,-5,8,3,3,8,-5,18,
+    -24,-50,-5,-4,-4,-5,-50,-24,
+    120,-24,18,8,8,18,-24,120
+  ]
+};
+let size = 6, level = 'medium', order = 'black';
+let cells, buttons, player = 1, turn = 1, stage = 'setup';
+let lastAI = -1, timer, pending, notice = '', legal = new Map();
+
+function initialBoard(n) {
+  const position = Array(n * n).fill(0);
+  const low = n / 2 - 1, high = low + 1;
+  position[low * n + low] = position[high * n + high] = -1;
+  position[low * n + high] = position[high * n + low] = 1;
+  return position;
+}
+function moves(position, side, n) {
+  const options = [];
+  for (let index = 0; index < position.length; index++) {
+    if (position[index]) continue;
+    const row = Math.floor(index / n), col = index % n;
+    const flips = [];
+    for (const [dr, dc] of directions) {
+      let r = row + dr, c = col + dc;
+      const line = [];
+      while (r >= 0 && r < n && c >= 0 && c < n) {
+        const value = position[r * n + c];
+        if (value !== -side) {
+          if (value === side) flips.push(...line);
+          break;
+        }
+        line.push(r * n + c);
+        r += dr;
+        c += dc;
+      }
+    }
+    if (flips.length) options.push({index, flips});
+  }
+  return options;
+}
+function play(position, move, side) {
+  const next = position.slice();
+  next[move.index] = side;
+  for (const index of move.flips) next[index] = side;
+  return next;
+}
+function search(position, side, ai, n, depth, alpha, beta) {
+  const options = moves(position, side, n);
+  const opponent = !options.length || !depth ? moves(position, -side, n) : [];
+  const difference = position.reduce((sum, stone) => sum + stone * ai, 0);
+  if (!options.length && !opponent.length) return Math.sign(difference) * 10000 + difference;
+  if (!depth) {
+    const placement = position.reduce((sum, stone, index) => sum + stone * ai * weights[n][index], 0);
+    return placement + 7 * side * ai * (options.length - opponent.length) + difference;
+  }
+  if (!options.length) return search(position, -side, ai, n, depth, alpha, beta);
+  const maximizing = side === ai;
+  let best = maximizing ? -Infinity : Infinity;
+  options.sort((a, b) => weights[n][b.index] - weights[n][a.index]);
+  for (const option of options) {
+    const score = search(play(position, option, side), -side, ai, n, depth - 1, alpha, beta);
+    if (maximizing) {
+      best = Math.max(best, score);
+      alpha = Math.max(alpha, best);
+    } else {
+      best = Math.min(best, score);
+      beta = Math.min(beta, best);
+    }
+    if (alpha >= beta) break;
+  }
+  return best;
+}
+function choose(position, options, side, n, difficulty) {
+  if (difficulty === 'easy') return options[Math.floor(Math.random() * options.length)];
+  const ranked = options.slice().sort((a, b) => weights[n][b.index] - weights[n][a.index]);
+  if (difficulty === 'medium') return ranked[0];
+  const depth = n === 6 || options.length <= 8 ? 4 : 3;
+  let best = ranked[0], value = -Infinity;
+  for (const option of ranked) {
+    const score = search(play(position, option, side), -side, side, n, depth - 1, value, Infinity);
+    if (score > value) {
+      best = option;
+      value = score;
+    }
+  }
+  return best;
+}
+const color = side => side === 1 ? 'black' : 'white';
+const colorName = side => side === 1 ? '黒' : '白';
+const count = side => cells.filter(stone => stone === side).length;
+
+function buildBoard() {
+  board.style.setProperty('--size', size);
+  buttons = cells.map((_, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cell';
+    button.addEventListener('click', () => {
+      if (stage === 'playing' && !settings.open && turn === player && legal.has(index)) {
+        unlockAudio();
+        commit(legal.get(index));
+      }
+    });
+    return button;
+  });
+  board.replaceChildren(...buttons);
+}
+function render() {
+  buttons.forEach((button, index) => {
+    const stone = cells[index];
+    const available = stage === 'playing' && turn === player && legal.has(index);
+    const description = stone ? colorName(stone) : available ? '置けます' : '空き';
+    button.setAttribute('aria-label', (Math.floor(index / size) + 1) + '行 ' + (index % size + 1) + '列 ' + description + (index === lastAI ? '、AIの直前の手' : ''));
+    button.disabled = !available;
+    const child = button.firstElementChild;
+    if (stone) {
+      const stoneClass = color(stone);
+      const disk = child?.classList.contains(stoneClass) ? child : document.createElement('span');
+      if (disk !== child) {
+        disk.className = 'stone ' + stoneClass;
+        button.replaceChildren(disk);
+      }
+      if (index === lastAI && !disk.firstElementChild) {
+        const mark = document.createElement('span');
+        mark.className = 'marker';
+        disk.append(mark);
+      } else if (index !== lastAI) disk.firstElementChild?.remove();
+    } else if (available) {
+      if (!child) {
+        const dot = document.createElement('span');
+        dot.className = 'guide';
+        button.append(dot);
+      }
+    } else child?.remove();
+  });
+  get('menu').disabled = stage === 'flipping';
+  get('yourStone').className = 'sample ' + color(player);
+  get('aiStone').className = 'sample ' + color(-player);
+  get('yourScore').textContent = count(player);
+  get('aiScore').textContent = count(-player);
+  get('yourCard').classList.toggle('active', stage === 'playing' && turn === player);
+  get('aiCard').classList.toggle('active', stage === 'playing' && turn === -player);
+  get('turn').textContent = {
+    setup:'対局設定', toss:'コイントス', over:'対局終了',
+    flipping:'石を反転中', playing:turn === player ? 'あなたの番' : 'AI思考中'
+  }[stage];
+  get('notice').textContent = notice;
+}
+function schedule(action, delay) {
+  clearTimeout(timer);
+  pending = {action, delay};
+  resumeTimer();
+}
+function resumeTimer() {
+  if (!pending || settings.open) return;
+  timer = setTimeout(() => {
+    const {action} = pending;
+    pending = null;
+    action();
+  }, pending.delay);
+}
+function advance() {
+  let options = moves(cells, turn, size);
+  if (!options.length) {
+    options = moves(cells, -turn, size);
+    if (!options.length) {
+      stage = 'over';
+      legal.clear();
+      render();
+      schedule(showResult, 350);
+      return;
+    }
+    notice = turn === player ? 'あなたは置けるマスがないためパス' : 'AIは置けるマスがないためパス';
+    turn = -turn;
+  }
+  legal = new Map(options.map(move => [move.index, move]));
+  render();
+  if (turn !== player) schedule(() => commit(choose(cells, options, turn, size, level)), notice ? 950 : 400);
+}
+function unlockAudio() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (soundMode === 2 || !Audio) return;
+  try {
+    if (!audio) {
+      const context = new Audio();
+      const output = context.createGain();
+      output.connect(context.destination);
+      audio = context;
+      volume = output;
+    }
+    if (audio.state !== 'running') void audio.resume().catch(() => {});
+  } catch {
+    // Audio may be unavailable in the current browser context.
+  }
+}
+function playImpactSound(placement, flipStep) {
+  if (soundMode === 2 || audio?.state !== 'running') return;
+  const now = audio.currentTime;
+  const strike = audio.createOscillator();
+  const envelope = audio.createGain();
+  const retro = soundMode === 1;
+  const duration = retro ? .047 : .04;
+  strike.type = retro ? 'square' : 'triangle';
+  if (retro) {
+    const semitones = scale[flipStep % scale.length] + 12 * Math.floor(flipStep / scale.length);
+    const pitch = placement ? 392 : 523.25 * 2 ** (semitones / 12);
+    strike.frequency.setValueAtTime(pitch, now);
+  } else {
+    strike.frequency.setValueAtTime(placement ? 380 : 330, now);
+    strike.frequency.exponentialRampToValueAtTime(120, now + .03);
+  }
+  envelope.gain.setValueAtTime(.0001, now);
+  envelope.gain.linearRampToValueAtTime(retro ? .055 : placement ? .18 : .14, now + .002);
+  envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
+  strike.connect(envelope);
+  envelope.connect(volume);
+  // Keep impacts monophonic even if the browser delivers several landings together.
+  activeStrike?.stop(now);
+  activeStrike = strike;
+  strike.onended = () => {
+    if (activeStrike === strike) activeStrike = null;
+    strike.disconnect();
+    envelope.disconnect();
+  };
+  strike.start(now);
+  strike.stop(now + duration);
+}
+function impact(strength, placement = false, flipStep = 0) {
+  board.classList.remove('impact');
+  board.style.setProperty('--impact', strength + 'px');
+  // Flush the removed animation so consecutive impacts restart it.
+  void board.offsetWidth;
+  board.classList.add('impact');
+  playImpactSound(placement, flipStep);
+  if (typeof navigator.vibrate === 'function') {
+    try {
+      navigator.vibrate(15);
+    } catch {
+      // The browser may restrict haptics in the current context.
+    }
+  }
+}
+async function commit(move) {
+  const aiMove = turn !== player;
+  const distance = index =>
+    (Math.floor(index / size) - Math.floor(move.index / size)) ** 2 +
+    (index % size - move.index % size) ** 2;
+  const flipped = move.flips.slice().sort((a, b) => distance(a) - distance(b) || a - b);
+  cells = play(cells, move, turn);
+  if (aiMove) lastAI = move.index;
+  if (!aiMove || !notice.startsWith('あなたは')) notice = '';
+
+  stage = 'flipping';
+  render();
+  const placed = buttons[move.index].firstElementChild;
+  placed.classList.add('placed');
+  const strength = flipped.length >= 5 ? 6 : flipped.length >= 3 ? 5 : 4;
+  impact(4, true);
+
+  const disks = flipped.map((index, step) => {
+    const disk = buttons[index].firstElementChild;
+    disk.style.setProperty('--previous', 'var(--' + color(-turn) + ')');
+    disk.style.setProperty('--next', 'var(--' + color(turn) + ')');
+    disk.style.setProperty('--delay', (40 + step * flipInterval) + 'ms');
+    disk.classList.add('flip');
+    return disk;
+  });
+  // Wait for the actual CSS animations, including their staggered delays.
+  await Promise.all(disks.map(async (disk, step) => {
+    const animation = disk.getAnimations().find(item => item.animationName === 'flip');
+    try {
+      if (animation) {
+        await animation.finished;
+        impact(strength, false, step);
+      }
+    } catch {
+      // A canceled animation also releases the turn lock.
+    } finally {
+      disk.classList.remove('flip');
+    }
+  }));
+  placed.classList.remove('placed');
+  turn = -turn;
+  stage = 'playing';
+  advance();
+}
+function showResult() {
+  const yours = count(player), theirs = count(-player);
+  get('resultTitle').textContent = yours === theirs ? '引き分け' : yours > theirs ? 'あなたの勝ち！' : 'あなたの負け';
+  get('resultScore').textContent = 'あなた ' + yours + ' − ' + theirs + ' AI';
+  result.showModal();
+}
+function startGame() {
+  clearTimeout(timer);
+  pending = null;
+  if (settings.open) settings.close();
+  if (result.open) result.close();
+  board.classList.remove('impact');
+  turn = 1;
+  player = order === 'white' ? -1 : 1;
+  notice = '';
+  lastAI = -1;
+  legal.clear();
+  cells = initialBoard(size);
+  buildBoard();
+  if (order !== 'random') {
+    stage = 'playing';
+    advance();
+    return;
+  }
+  stage = 'toss';
+  render();
+  const coin = toss.querySelector('.coin');
+  coin.className = 'coin black spinning';
+  get('tossText').textContent = '先攻・後攻を決めています';
+  toss.showModal();
+  schedule(() => {
+    player = Math.random() < .5 ? 1 : -1;
+    coin.className = 'coin ' + color(player);
+    get('tossText').textContent = player === 1 ? 'あなたは先攻（黒）' : 'あなたは後攻（白）';
+    render();
+    schedule(() => {
+      toss.close();
+      stage = 'playing';
+      advance();
+    }, 650);
+  }, 900);
+}
+function openSettings() {
+  if (stage === 'flipping') return;
+  clearTimeout(timer);
+  get('size').value = String(size);
+  get('level').value = level;
+  get('order').value = order;
+  get('resume').hidden = stage === 'setup';
+  get('start').textContent = stage === 'setup' ? '対局開始' : '新しく対局';
+  settings.showModal();
+}
+get('theme').addEventListener('change', event => {
+  document.body.dataset.theme = event.target.value;
+});
+get('config').addEventListener('submit', event => {
+  event.preventDefault();
+  unlockAudio();
+  size = Number(get('size').value);
+  level = get('level').value;
+  order = get('order').value;
+  startGame();
+});
+get('menu').addEventListener('click', openSettings);
+get('resume').addEventListener('click', () => settings.close());
+settings.addEventListener('close', () => {
+  clearTimeout(timer);
+  resumeTimer();
+});
+settings.addEventListener('cancel', event => { if (stage === 'setup') event.preventDefault(); });
+toss.addEventListener('cancel', event => event.preventDefault());
+result.addEventListener('cancel', event => event.preventDefault());
+get('again').addEventListener('click', () => {
+  unlockAudio();
+  startGame();
+});
+sound.addEventListener('click', () => {
+  soundMode = (soundMode + 1) % soundModes.length;
+  sound.textContent = soundModes[soundMode];
+  if (volume) volume.gain.value = soundMode === 2 ? 0 : 1;
+  if (soundMode === 2) activeStrike?.stop();
+  else unlockAudio();
+});
+cells = initialBoard(size);
+buildBoard();
+render();
+openSettings();
+</script>
+</body>
+</html>

@@ -2,11 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pockeme.com/</loc></url>
   <url><loc>https://pockeme.com/games/reversi</loc></url>
+  <url><loc>https://pockeme.com/games/quick-reversi/</loc></url>
   <url><loc>https://pockeme.com/games/yoiyami</loc></url>
-  <url><loc>https://pockeme.com/games/fruit-drop</loc></url>
-  <url><loc>https://pockeme.com/games/stack-shift</loc></url>
-  <url><loc>https://pockeme.com/games/merge-puzzle</loc></url>
-  <url><loc>https://pockeme.com/games/cat-merge</loc></url>
+  <url><loc>https://pockeme.com/games/yoiyami-dungeon/</loc></url>
+  <url><loc>https://pockeme.com/games/fruit-drop-guide</loc></url>
+  <url><loc>https://pockeme.com/games/fruit-drop/</loc></url>
+  <url><loc>https://pockeme.com/games/stack-shift-guide</loc></url>
+  <url><loc>https://pockeme.com/games/stack-shift/</loc></url>
+  <url><loc>https://pockeme.com/games/merge-puzzle-guide</loc></url>
+  <url><loc>https://pockeme.com/games/merge-puzzle/</loc></url>
+  <url><loc>https://pockeme.com/games/cat-merge-guide</loc></url>
+  <url><loc>https://pockeme.com/games/cat-merge/</loc></url>
   <url><loc>https://pockeme.com/blog/</loc></url>
   <url><loc>https://pockeme.com/blog/post-1</loc></url>
   <url><loc>https://pockeme.com/blog/post-2</loc></url>

@@ -1,0 +1,682 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=GTM-TFZP5XR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-TFZP5XR5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131c1b">
+<title>ひとつ上へ | マージパズル</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    background: #131c1b;
+    color: #f4f1e8;
+    --muted: #becbc3;
+    --accent: #e5f4aa;
+    --panel: #222f2c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+  main {
+    width: min(100% - 32px, 30rem);
+    width: min(100% - 32px, 30rem, max(15rem, 100dvh - 13rem));
+    padding: 16px 0;
+  }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.45rem, 5.6vw, 2.65rem); letter-spacing: -.06em; line-height: 1.15; }
+  .scores { display: flex; gap: 6px; margin: 0; text-align: center; }
+  .scores div { min-width: 3.4rem; padding: 5px 8px; background: var(--panel); border-radius: 9px; }
+  dt { font-size: .68rem; color: var(--muted); }
+  dd { margin: 0; font-size: 1.05rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .toolbar { margin: 12px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .controls { color: var(--muted); font-size: .78rem; }
+  .controls { text-align: center; margin-top: 9px; }
+  button, select {
+    border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: .8rem;
+    font-weight: 750; color: #172019; background: var(--accent); cursor: pointer; white-space: nowrap;
+  }
+  select, .secondary { background: #354741; color: #f4f1e8; }
+  button:hover { background: #f0fbc9; }
+  .secondary:hover { background: #435751; }
+  button:disabled, button:disabled:hover { background: var(--panel); color: #899b93; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .board {
+    --size: 4;
+    position: relative; aspect-ratio: 1; padding: 6px; border-radius: 16px;
+    background: #263531; touch-action: none; user-select: none;
+    container-type: inline-size;
+  }
+  .cells, .tiles { position: absolute; inset: 6px; }
+  .cells { display: grid; grid-template: repeat(var(--size), 1fr) / repeat(var(--size), 1fr); }
+  .cell, .tile { padding: clamp(2px, calc(4cqi / var(--size)), 5px); }
+  .cell::before { content: ""; display: block; height: 100%; border-radius: 9px; background: #354741; }
+  .tile {
+    position: absolute; top: 0; left: 0; width: calc(100% / var(--size)); height: calc(100% / var(--size));
+    transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+  }
+  .tile-face {
+    height: 100%; display: grid; place-items: center; border-radius: 9px;
+    background: var(--fill, #75284b); color: var(--ink, #fff9ec);
+    font-size: calc(36cqi / var(--size)); font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .tile-face[data-digits="4"] { font-size: calc(29.6cqi / var(--size)); }
+  .tile-face[data-digits="5"] { font-size: calc(24cqi / var(--size)); }
+  .tile-face[data-digits="6"] { font-size: calc(20cqi / var(--size)); }
+  .tile-face[data-value="2"] { --fill: #e3e6ce; --ink: #29342c; }
+  .tile-face[data-value="4"] { --fill: #efdda8; --ink: #382e20; }
+  .tile-face[data-value="8"] { --fill: #f5bf7c; --ink: #40291b; }
+  .tile-face[data-value="16"] { --fill: #f4a76c; --ink: #402419; }
+  .tile-face[data-value="32"] { --fill: #ef8a63; --ink: #3e211b; }
+  .tile-face[data-value="64"] { --fill: #e36d52; --ink: #2b1513; }
+  .tile-face[data-value="128"] { --fill: #f6c04e; --ink: #352510; }
+  .tile-face[data-value="256"] { --fill: #f7aa38; --ink: #35210c; }
+  .tile-face[data-value="512"] { --fill: #f39230; --ink: #321b0b; }
+  .tile-face[data-value="1024"] { --fill: #d26230; --ink: #23140c; }
+  .tile-face[data-value="2048"] { --fill: #b73c42; }
+  .tile-face[data-value="4096"] { --fill: #9f3054; }
+  .born { animation: appear 150ms ease-out both; }
+  .merged { animation: pulse 185ms ease-out both; }
+  @keyframes appear { from { transform: scale(.45); opacity: .25; } to { transform: scale(1); opacity: 1; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.14); } }
+  dialog {
+    position: absolute; inset: 0; width: min(85%, 19rem); height: fit-content;
+    margin: auto; padding: 20px; border: 1px solid #58685c; border-radius: 14px;
+    background: #1e2b28; color: #f4f1e8; text-align: center;
+    box-shadow: 0 0 0 100vmax #131c1bc4;
+  }
+  .board { overflow: clip; }
+  dialog p { margin: 8px 0 14px; font-size: .85rem; color: var(--muted); }
+  dialog button + button { margin-left: 5px; background: #d5e1d9; }
+  #result { width: min(92%, 23rem); padding: clamp(10px, 4cqi, 20px); }
+  #result-title { font-size: clamp(1rem, 6cqi, 1.55rem); }
+  #result button { display: block; margin: 6px auto 0; }
+  #result button[hidden] { display: none; }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  dialog:modal { position: fixed; width: min(100% - 32px, 25rem); max-height: calc(100dvh - 32px); box-shadow: none; }
+  dialog::backdrop { background: #131c1bcb; }
+  #help { text-align: left; }
+  #help li { margin-bottom: .65em; color: var(--muted); font-size: .9rem; }
+  #help ul { padding-left: 1.3em; }
+  @media (prefers-reduced-motion: reduce) {
+    .born, .merged { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main aria-labelledby="title">
+  <header>
+    <h1 id="title">ひとつ上へ</h1>
+    <dl class="scores" aria-label="スコア">
+      <div><dt>スコア</dt><dd id="score">0</dd></div>
+      <div><dt>ベスト</dt><dd id="best">0</dd></div>
+    </dl>
+  </header>
+  <div class="toolbar" role="group" aria-label="ゲーム操作">
+    <button id="goal" class="secondary" type="button">ゴール：2048</button>
+    <select id="size" aria-label="盤面サイズ">
+      <option value="3">3×3</option>
+      <option value="4" selected>4×4</option>
+      <option value="5">5×5</option>
+      <option value="6">6×6</option>
+    </select>
+    <button id="new-game" type="button">ニューゲーム</button>
+    <button id="undo" class="secondary" type="button" disabled>1手戻る</button>
+    <button id="sound" class="secondary" type="button">効果音 ON</button>
+    <button id="open-help" class="secondary" type="button">遊び方（？）</button>
+  </div>
+  <div class="board" id="board" role="region" aria-label="4行4列のゲーム盤" aria-describedby="controls" tabindex="0">
+    <div class="cells" aria-hidden="true"></div>
+    <div class="tiles" role="group" aria-label="タイル"></div>
+    <dialog id="result" aria-labelledby="result-title" aria-describedby="result-text">
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <button id="continue" type="button">そのまま記録を伸ばす</button>
+      <button id="replay" type="button">もう一度遊ぶ</button>
+    </dialog>
+  </div>
+  <p class="controls" id="controls">矢印キー・WASD・スワイプで移動</p>
+</main>
+<canvas id="confetti" aria-hidden="true" hidden></canvas>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">遊び方</h2>
+  <ul>
+    <li>矢印キー、WASD、または盤面のスワイプで、すべてのタイルを同じ方向に動かします。</li>
+    <li>同じ数字がぶつかると合体して2倍になり、その数字がスコアに加わります。合体でできたタイルは次の手から合体できます。</li>
+    <li>「1手戻る」で直前の移動前の盤面とスコアに戻せます。次にタイルを動かすと、また1手戻せるようになります。</li>
+    <li>ゴールは2048と4096から選べます。選んだ数字のタイルを作るとクリアです。「そのまま記録を伸ばす」で続けられます。</li>
+  </ul>
+  <form method="dialog"><button>閉じる</button></form>
+</dialog>
+<dialog id="settings-confirm" aria-labelledby="settings-title" aria-describedby="settings-message">
+  <h2 id="settings-title"></h2>
+  <p id="settings-message"></p>
+  <form method="dialog">
+    <button value="cancel" autofocus>キャンセル</button>
+    <button value="change">変更する</button>
+  </form>
+</dialog>
+<script>
+'use strict';
+
+const DEFAULT_SIZE = 4;
+const DEFAULT_GOAL = 2048;
+const HIGH_GOAL = 4096;
+const directions = {
+  left:  (line, step) => [line, step],
+  right: (line, step, size) => [line, size - 1 - step],
+  up:    (line, step) => [step, line],
+  down:  (line, step, size) => [size - 1 - step, line]
+};
+
+// 盤面ロジック。タイルの識別子は描画側が移動元を追跡するために使う。
+function emptyBoard(size) {
+  return Array.from({ length: size }, () => Array(size).fill(null));
+}
+
+function spawn(grid, makeTile, random = Math.random) {
+  const empty = [];
+  grid.forEach((row, y) => row.forEach((tile, x) => {
+    if (!tile) empty.push([y, x]);
+  }));
+  if (!empty.length) return null;
+  const [y, x] = empty[Math.floor(random() * empty.length)];
+  const tile = makeTile(random() < 0.9 ? 2 : 4);
+  grid[y][x] = tile;
+  return tile.id;
+}
+
+function slide(grid, direction, makeTile) {
+  const size = grid.length;
+  const next = emptyBoard(size);
+  const locate = directions[direction];
+  const motions = [];
+  const merged = new Set();
+  let points = 0;
+
+  for (let line = 0; line < size; line++) {
+    // 移動方向の先頭から詰める。合体に使った元タイルは同じ手で再利用しない。
+    const occupied = [];
+    for (let step = 0; step < size; step++) {
+      const [y, x] = locate(line, step, size);
+      if (grid[y][x]) occupied.push({ tile: grid[y][x], y, x });
+    }
+
+    let destination = 0;
+    for (let i = 0; i < occupied.length; i++) {
+      const first = occupied[i];
+      const second = occupied[i + 1];
+      const [y, x] = locate(line, destination++, size);
+      let tile = first.tile;
+      motions.push({ id: tile.id, fromY: first.y, fromX: first.x, y, x });
+      if (second?.tile.value === tile.value) {
+        tile = makeTile(tile.value * 2);
+        motions.push({ id: second.tile.id, fromY: second.y, fromX: second.x, y, x });
+        merged.add(tile.id);
+        points += tile.value;
+        i++;
+      }
+      next[y][x] = tile;
+    }
+  }
+  const changed = points > 0 || motions.some(move => move.y !== move.fromY || move.x !== move.fromX);
+  return { next, motions, merged, points, changed };
+}
+
+function hasMoves(grid) {
+  return grid.some((row, y) => row.some((tile, x) =>
+    !tile || row[x + 1]?.value === tile.value || grid[y + 1]?.[x]?.value === tile.value
+  ));
+}
+
+// 描画。外側の要素を移動させ、内側の要素で生成・合体を強調する。
+const board = document.querySelector('#board');
+const cells = board.querySelector('.cells');
+const tiles = board.querySelector('.tiles');
+const result = document.querySelector('#result');
+const continueButton = document.querySelector('#continue');
+const replay = document.querySelector('#replay');
+const scoreText = document.querySelector('#score');
+const bestText = document.querySelector('#best');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const elements = new Map();
+
+function renderCells(size) {
+  board.style.setProperty('--size', size);
+  board.setAttribute('aria-label', `${size}行${size}列のゲーム盤`);
+  cells.replaceChildren();
+  for (let i = 0; i < size * size; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cells.append(cell);
+  }
+}
+
+function position(element, y, x) {
+  element.style.setProperty('--y', y);
+  element.style.setProperty('--x', x);
+}
+
+function render(grid, born = new Set(), merged = new Set()) {
+  const active = new Set();
+  grid.forEach((row, y) => row.forEach((tile, x) => {
+    if (!tile) return;
+    active.add(tile.id);
+    let element = elements.get(tile.id);
+    if (!element) {
+      element = document.createElement('div');
+      element.className = 'tile';
+      const face = document.createElement('div');
+      face.className = 'tile-face';
+      face.textContent = tile.value;
+      face.dataset.value = tile.value;
+      face.dataset.digits = Math.min(6, String(tile.value).length);
+      if (born.has(tile.id)) face.classList.add('born');
+      if (merged.has(tile.id)) face.classList.add('merged');
+      element.append(face);
+      elements.set(tile.id, element);
+      tiles.append(element);
+    }
+    element.setAttribute('role', 'img');
+    element.setAttribute('aria-label', `${y + 1}行${x + 1}列、${tile.value}`);
+    position(element, y, x);
+  }));
+  for (const [id, element] of elements) {
+    if (active.has(id)) continue;
+    element.remove();
+    elements.delete(id);
+  }
+}
+
+function animateSlide(motions) {
+  if (reducedMotion.matches || typeof Element.prototype.animate !== 'function') return Promise.resolve();
+  const animations = [];
+  for (const { id, fromY, fromX, y, x } of motions) {
+    if (fromY === y && fromX === x) continue;
+    const element = elements.get(id);
+    position(element, y, x);
+    const from = `translate(${fromX * 100}%, ${fromY * 100}%)`;
+    const to = `translate(${x * 100}%, ${y * 100}%)`;
+    const animation = element.animate([{ transform: from }, { transform: to }], {
+      duration: 115, easing: 'cubic-bezier(.2,.7,.3,1)'
+    });
+    animations.push(animation.finished);
+  }
+  return Promise.allSettled(animations);
+}
+
+// 効果音。最初のユーザー操作で音声を開始し、短い音を合成する。
+function createSound() {
+  let context;
+  let output;
+  let resuming;
+  let enabled = true;
+
+  function prepare() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!enabled || !Audio) return;
+    try {
+      if (!context) {
+        context = new Audio();
+        output = context.createGain();
+        output.connect(context.destination);
+      }
+      if (context.state === 'suspended' && !resuming) {
+        resuming = context.resume().catch(() => {}).finally(() => { resuming = null; });
+      }
+    } catch { /* 音声を利用できない環境でもゲームを進める。 */ }
+  }
+
+  function play(kind, value = 0) {
+    if (!enabled) return;
+    if (context?.state !== 'running') {
+      if (resuming) resuming.then(() => {
+        if (context.state === 'running') play(kind, value);
+      });
+      return;
+    }
+    const cues = {
+      move: [[290, 0, .055, .028]],
+      merge: [[330 + 23 * Math.log2(value || 2), 0, .14, .09]],
+      win: [
+        [523.25, 0, .18, .075], [523.25, .23, .09, .068], [523.25, .35, .12, .07],
+        [783.99, .51, .65, .07], [659.25, .51, .64, .048], [523.25, .51, .65, .048],
+        [261.63, .51, .59, .03]
+      ],
+      loss: [[330, 0, .15, .07], [262, .11, .16, .07], [196, .23, .24, .07]]
+    };
+    for (const [frequency, delay, duration, volume] of cues[kind]) {
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      const start = context.currentTime + delay;
+      oscillator.type = kind === 'merge' ? 'triangle' : 'sine';
+      // のこぎり波の高域を抑え、金管楽器の立ち上がりに近い音色を作る。
+      let filter;
+      if (kind === 'win') {
+        oscillator.type = 'sawtooth';
+        filter = context.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.value = .75;
+        filter.frequency.setValueAtTime(850, start);
+        filter.frequency.exponentialRampToValueAtTime(2800, start + .035);
+        filter.frequency.exponentialRampToValueAtTime(1050, start + duration);
+        oscillator.connect(filter);
+      }
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(.001, start);
+      envelope.gain.exponentialRampToValueAtTime(volume, start + .012);
+      envelope.gain.exponentialRampToValueAtTime(.001, start + duration);
+      (filter || oscillator).connect(envelope);
+      envelope.connect(output);
+      oscillator.onended = () => { oscillator.disconnect(); filter?.disconnect(); envelope.disconnect(); };
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+    }
+  }
+
+  function toggle() {
+    enabled = !enabled;
+    if (output) output.gain.value = enabled ? 1 : 0;
+    if (enabled) prepare();
+    return enabled;
+  }
+  return { prepare, play, toggle };
+}
+
+// 紙吹雪。左右の発射口から飛ばし、時間差分で重力・空気抵抗・回転を更新する。
+function createConfetti(canvas) {
+  const context = canvas.getContext('2d');
+  const colors = ['#fff19b', '#ff896d', '#aaf4cf', '#ff83b1', '#95caff', '#fff4df'];
+  let frame = 0;
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    canvas.hidden = true;
+  }
+
+  function launch() {
+    stop();
+    if (!context || reducedMotion.matches) return;
+    canvas.hidden = false;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const particles = [];
+    for (const side of [1, -1]) {
+      for (let index = 0; index < 100; index++) {
+        particles.push({
+          x: side === 1 ? 2 : width - 2, y: height,
+          vx: side * width * (.13 + Math.random() * .73),
+          vy: -height * (1.03 + Math.random() * .9),
+          tilt: Math.random() * Math.PI * 2, spin: (Math.random() - .5) * 13,
+          size: 4 + Math.random() * 8, phase: Math.random() * 10,
+          color: colors[index % colors.length]
+        });
+      }
+    }
+    const gravity = height * 1.2;
+    const started = performance.now();
+    let last = started;
+    function draw(now) {
+      const age = (now - started) / 1000;
+      if (age >= 3.2 || reducedMotion.matches) return stop();
+      const dt = Math.min(.035, (now - last) / 1000);
+      last = now;
+      context.clearRect(0, 0, width, height);
+      context.globalAlpha = Math.min(1, (3.2 - age) / .65);
+      for (const piece of particles) {
+        piece.vx *= Math.exp(-.85 * dt);
+        piece.vy += gravity * dt;
+        piece.x += (piece.vx + 32 * Math.sin(age * 5 + piece.phase)) * dt;
+        piece.y += piece.vy * dt;
+        piece.tilt += piece.spin * dt;
+        context.save();
+        context.translate(piece.x, piece.y);
+        context.rotate(piece.tilt);
+        context.fillStyle = piece.color;
+        const flutter = .22 + .78 * Math.abs(Math.cos(age * 8 + piece.phase));
+        context.fillRect(-piece.size / 2, -2, piece.size, 5 * flutter);
+        context.restore();
+      }
+      frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  return { launch, stop };
+}
+
+// ゲーム進行と履歴。移動前の配列は書き換わらないため、そのまま1手分保持する。
+const sound = createSound();
+const confetti = createConfetti(document.querySelector('#confetti'));
+const sizeSelect = document.querySelector('#size');
+const goalButton = document.querySelector('#goal');
+const settingsConfirm = document.querySelector('#settings-confirm');
+const undoButton = document.querySelector('#undo');
+const help = document.querySelector('#help');
+const soundButton = document.querySelector('#sound');
+let size = DEFAULT_SIZE;
+let goal = DEFAULT_GOAL;
+let pendingSettings = null;
+let best = 0;
+let history = null;
+let grid, score, cleared, busy;
+let tileId = 0;
+let session = 0;
+let queued = null;
+let swipe = null;
+const makeTile = value => ({ id: ++tileId, value });
+// 既存のサイズ別記録は、従来のゴール2048の記録として引き継ぐ。
+const bestKey = () => goal === HIGH_GOAL ? `hito-tsu-ue.best.${size}.${goal}`
+  : size === DEFAULT_SIZE ? 'hito-tsu-ue.best' : `hito-tsu-ue.best.${size}`;
+const inputBlocked = () => result.open || help.open || settingsConfirm.open;
+
+function renderScores() {
+  scoreText.textContent = score;
+  bestText.textContent = best;
+}
+
+function renderUndo() {
+  undoButton.disabled = busy || !history;
+}
+
+function start() {
+  session++;
+  grid = emptyBoard(size);
+  score = 0;
+  history = null;
+  cleared = false;
+  busy = false;
+  queued = null;
+  swipe = null;
+  confetti.stop();
+  result.close();
+  sizeSelect.value = String(size);
+  goalButton.textContent = `ゴール：${goal}`;
+  best = 0;
+  try { best = Number(localStorage.getItem(bestKey())) || 0; } catch { /* 保存不可でもプレイできる。 */ }
+  renderCells(size);
+  board.focus({ preventScroll: true });
+  renderScores();
+  renderUndo();
+  render(grid, new Set([spawn(grid, makeTile), spawn(grid, makeTile)]));
+}
+
+function undo() {
+  if (busy || !history || help.open || settingsConfirm.open) return;
+  ({ grid, score, cleared } = history);
+  history = null;
+  confetti.stop();
+  result.close();
+  render(grid);
+  renderScores();
+  renderUndo();
+  board.focus({ preventScroll: true });
+}
+
+function showResult(won) {
+  document.querySelector('#result-title').textContent = won ? `${goal}達成！おめでとう！` : 'ゲームオーバー';
+  document.querySelector('#result-text').textContent = `最終スコア ${score.toLocaleString('ja-JP')}`;
+  continueButton.hidden = !won;
+  result.show();
+  if (won) confetti.launch();
+  sound.play(won ? 'win' : 'loss');
+  if (!help.open && !settingsConfirm.open) (won ? continueButton : replay).focus({ preventScroll: true });
+}
+
+async function move(direction) {
+  if (inputBlocked()) return;
+  sound.prepare();
+  if (busy) {
+    queued = direction;
+    return;
+  }
+  const turn = slide(grid, direction, makeTile);
+  if (!turn.changed) return;
+  busy = true;
+  renderUndo();
+  const currentSession = session;
+  await animateSlide(turn.motions);
+  if (currentSession !== session) return;
+
+  history = { grid, score, cleared };
+  grid = turn.next;
+  score += turn.points;
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem(bestKey(), String(best)); } catch { /* メモリー上のベストは更新する。 */ }
+  }
+  renderScores();
+  render(grid, new Set([spawn(grid, makeTile)]), turn.merged);
+
+  busy = false;
+  renderUndo();
+  const nextDirection = queued;
+  queued = null;
+  if (!cleared && grid.some(row => row.some(tile => tile?.value === goal))) {
+    cleared = true;
+    showResult(true);
+  } else if (!hasMoves(grid)) {
+    showResult(false);
+  } else {
+    if (turn.merged.size) {
+      const largest = Math.max(...grid.flat().filter(tile => tile && turn.merged.has(tile.id)).map(tile => tile.value));
+      sound.play('merge', largest);
+    } else {
+      sound.play('move');
+    }
+    if (nextDirection) move(nextDirection);
+  }
+}
+
+const keys = new Map([
+  ['arrowleft', 'left'], ['a', 'left'], ['arrowright', 'right'], ['d', 'right'],
+  ['arrowup', 'up'], ['w', 'up'], ['arrowdown', 'down'], ['s', 'down']
+]);
+document.addEventListener('keydown', event => {
+  const direction = keys.get(event.key.toLowerCase());
+  if (!direction || event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+      event.target === sizeSelect || inputBlocked()) return;
+  event.preventDefault();
+  move(direction);
+});
+
+// 盤面内で始まった指の動きから、距離が長い軸を移動方向として採用する。
+board.addEventListener('pointerdown', event => {
+  if (inputBlocked() || !event.isPrimary || event.button !== 0 || event.pointerType === 'mouse') return;
+  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  board.setPointerCapture(event.pointerId);
+});
+board.addEventListener('pointerup', event => {
+  if (swipe?.id !== event.pointerId) return;
+  const dx = event.clientX - swipe.x;
+  const dy = event.clientY - swipe.y;
+  swipe = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 'left' : 'right');
+  else move(dy < 0 ? 'up' : 'down');
+});
+for (const type of ['pointercancel', 'lostpointercapture']) {
+  board.addEventListener(type, event => {
+    if (swipe?.id === event.pointerId) swipe = null;
+  });
+}
+
+document.querySelector('#new-game').addEventListener('click', start);
+replay.addEventListener('click', start);
+undoButton.addEventListener('click', undo);
+soundButton.addEventListener('click', () => {
+  soundButton.textContent = sound.toggle() ? '効果音 ON' : '効果音 OFF';
+});
+document.querySelector('#open-help').addEventListener('click', () => {
+  queued = null;
+  swipe = null;
+  help.showModal();
+});
+help.addEventListener('click', event => {
+  if (event.target !== help) return;
+  const { left, right, top, bottom } = help.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+    help.close();
+  }
+});
+
+// サイズとゴールは確認を確定してから適用する。
+function confirmSettings(next, title, message) {
+  pendingSettings = next;
+  queued = null;
+  swipe = null;
+  settingsConfirm.returnValue = 'cancel';
+  document.querySelector('#settings-title').textContent = title;
+  document.querySelector('#settings-message').textContent = message;
+  settingsConfirm.showModal();
+}
+
+sizeSelect.addEventListener('change', () => {
+  const requested = Number(sizeSelect.value);
+  if (requested === size) return;
+  sizeSelect.value = String(size);
+  confirmSettings({ size: requested, goal }, '盤面サイズを変更',
+    `${requested}×${requested}に変更すると、いまのゲームをリセットします。`);
+});
+
+goalButton.addEventListener('click', () => {
+  const requested = goal === DEFAULT_GOAL ? HIGH_GOAL : DEFAULT_GOAL;
+  if (!busy && !history && grid.flat().filter(Boolean).length === 2 && score === 0) {
+    goal = requested;
+    start();
+    return;
+  }
+  confirmSettings({ size, goal: requested }, 'ゴールを変更',
+    `ゴールを${requested}に変更すると、いまのゲームをリセットします。`);
+});
+
+settingsConfirm.addEventListener('close', () => {
+  const next = pendingSettings;
+  pendingSettings = null;
+  if (settingsConfirm.returnValue !== 'change' || !next) return;
+  ({ size, goal } = next);
+  start();
+});
+continueButton.addEventListener('click', () => {
+  confetti.stop();
+  result.close();
+  if (hasMoves(grid)) board.focus({ preventScroll: true });
+  else showResult(false);
+});
+start();
+</script>
+</body>
+</html>

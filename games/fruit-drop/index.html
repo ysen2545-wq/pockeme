@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=GTM-TFZP5XR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-TFZP5XR5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171923">
+<title>果実ドロップ</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #fff6e2; background: #171923; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100dvh; overflow: hidden; }
+  body { background: radial-gradient(ellipse at top, #373044, transparent 65%); }
+  main {
+    position: relative;
+    height: 100%;
+    margin-inline: auto;
+    padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(56px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    display: grid;
+    grid-template: "scores actions" auto "controls controls" auto "play play" minmax(0, 1fr)
+      / minmax(0, 1fr) auto;
+    gap: clamp(3px, 1dvh, 8px) 4px;
+    max-width: 460px;
+  }
+  h1 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .scores, .actions { display: flex; align-items: stretch; gap: 4px; }
+  .scores { grid-area: scores; }
+  .actions { grid-area: actions; }
+  .action-buttons { display: flex; gap: 4px; }
+  #sound { min-width: 28px; padding-inline: 3px; }
+  #sound[aria-pressed="false"] { background: #54475d; color: #fff6e2; }
+  .sidebar { display: contents; }
+  button {
+    position: relative; z-index: 20;
+    font: inherit; font-size: clamp(.7rem, 3.4vw, .9rem); white-space: nowrap;
+    color: #211927; background: #ffd28b; border: 0; border-radius: 8px; padding: 4px 6px; cursor: pointer;
+  }
+  button:focus-visible, canvas:focus-visible { outline: 2px solid #fff6e2; outline-offset: 2px; }
+  .stat, .next {
+    display: flex; justify-content: center; padding: 2px 4px;
+    border: 1px solid #54475d; border-radius: 8px; background: #262234;
+  }
+  .stat { flex-direction: column; }
+  .stat span, .next span, footer { color: #ded0e6; font-size: clamp(.6875rem, 3.1vw, .875rem); }
+  .stat span, .stat strong, .next span, footer span { white-space: nowrap; }
+  .stat strong { font-size: clamp(.875rem, 3.8vw, 1.15rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .next { align-items: center; gap: 2px; }
+  #next { display: block; width: clamp(19px, 7vw, 32px); height: auto; }
+  .play { grid-area: play; container-type: size; display: grid; place-items: center; min-width: 0; min-height: 0; }
+  .board { position: relative; width: min(440px, 100cqw, calc(100cqh * .6875)); }
+  #stage { display: block; width: 100%; height: auto; aspect-ratio: 440 / 640; border-radius: 14px; touch-action: none; cursor: crosshair; }
+  .overlay { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; padding: 8px; background: #14111bdf; border-radius: 14px; }
+  .overlay[hidden] { display: none; }
+  h2, p { margin: 0; }
+  footer { grid-area: controls; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; line-height: 1.15; }
+  @media (min-width: 769px) and (pointer: fine) {
+    main {
+      max-width: 780px;
+      grid-template-areas: "scores play sidebar";
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: minmax(128px, 1fr) minmax(0, 440px) minmax(128px, 1fr);
+      column-gap: clamp(8px, 2vw, 16px);
+    }
+    .scores, .sidebar { align-self: center; width: min(100%, 148px); }
+    .scores { display: grid; gap: 6px; justify-self: end; }
+    .sidebar {
+      grid-area: sidebar; justify-self: start;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .actions { display: flex; flex-direction: column; gap: 16px; }
+    #restart { flex: 1; }
+    .stat, .next { padding: 4px 7px; }
+    .next { justify-content: space-between; }
+    footer { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; }
+    footer span { white-space: normal; }
+  }
+  @media (pointer: coarse), (max-width: 768px) {
+    .keyboard-help { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>果実ドロップ</h1>
+  <section class="scores" aria-label="スコア">
+    <div class="stat"><span>スコア</span><strong id="score">0</strong></div>
+    <div class="stat"><span>ハイスコア</span><strong id="best">0</strong></div>
+  </section>
+  <div class="sidebar">
+    <div class="actions">
+      <div class="next"><span>NEXT</span><canvas id="next" width="72" height="72" role="img" aria-label="次の果実"></canvas></div>
+      <div class="action-buttons">
+        <button id="restart" type="button">リスタート</button>
+        <button id="sound" type="button" aria-label="サウンド" aria-pressed="true" title="音 ON">🔊</button>
+      </div>
+    </div>
+    <footer id="controls"><span>クリック・タップで落下</span><span class="keyboard-help">← → で移動 / Space で落下</span></footer>
+  </div>
+  <div class="play">
+    <div class="board">
+      <canvas id="stage" width="440" height="640" tabindex="0" aria-label="果実を落とすエリア" aria-describedby="controls"></canvas>
+      <section class="overlay" id="overlay" hidden>
+        <h2 id="message">ゲームオーバー</h2>
+        <p id="result"></p>
+        <button id="again" type="button">もう一度遊ぶ</button>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const stage = document.getElementById('stage');
+  const nextCanvas = document.getElementById('next');
+  const scoreText = document.getElementById('score');
+  const bestText = document.getElementById('best');
+  const overlay = document.getElementById('overlay');
+  const result = document.getElementById('result');
+  const restart = document.getElementById('restart');
+  const again = document.getElementById('again');
+  if (!window.Matter) {
+    document.getElementById('message').textContent = 'ゲームを読み込めませんでした';
+    result.textContent = 'インターネット接続を確認して、ページを再読み込みしてください。';
+    overlay.hidden = false;
+    restart.addEventListener('click', event => {
+      event.stopPropagation();
+      location.reload();
+    });
+    again.hidden = true;
+    return;
+  }
+
+  function createAudio(button) {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    const melody = [
+      72, 76, 79, 76, 74, 77, 81, 77,
+      76, 79, 83, 79, 74, 77, 79, 77,
+      72, 76, 81, 76, 72, 77, 81, 77,
+      74, 77, 79, 77, 76, 74, 72, null,
+    ];
+    const frequency = note => 440 * 2 ** ((note - 69) / 12);
+    let context, master, music, resumeRequest, timer;
+    let enabled = true, playing = false, beat = 0, nextNote = 0;
+    let lastMerge = -Infinity, chain = 0;
+
+    function tone(output, when, note, duration, peak, type = 'sine', endNote = note) {
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency(note), when);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency(endNote), when + duration);
+      envelope.gain.setValueAtTime(0.0001, when);
+      envelope.gain.exponentialRampToValueAtTime(peak, when + 0.012);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+      oscillator.connect(envelope);
+      envelope.connect(output);
+      oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+      oscillator.start(when);
+      oscillator.stop(when + duration);
+    }
+
+    function scheduleMusic() {
+      if (context.state !== 'running') return;
+      const now = context.currentTime;
+      if (nextNote < now) nextNote = now + 0.025;
+      while (nextNote < now + 0.12) {
+        const note = melody[beat];
+        if (note !== null) {
+          tone(music, nextNote, note, 0.22, 0.032, 'triangle');
+          if (beat % 4 === 0) tone(music, nextNote, note - 12, 0.25, 0.022);
+        }
+        beat = (beat + 1) % melody.length;
+        nextNote += 0.25;
+      }
+    }
+
+    function syncMusic() {
+      if (!context) return;
+      const audible = enabled && playing && context.state === 'running';
+      music.gain.setTargetAtTime(audible ? 1 : 0, context.currentTime, 0.018);
+      if (audible && timer === undefined) {
+        scheduleMusic();
+        timer = window.setInterval(scheduleMusic, 45);
+      } else if (!audible && timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    }
+
+    function unlock() {
+      if (!enabled || !Audio || resumeRequest) return;
+      try {
+        if (!context) {
+          context = new Audio();
+          master = context.createGain();
+          music = context.createGain();
+          music.gain.value = 0;
+          music.connect(master);
+          master.connect(context.destination);
+          context.addEventListener('statechange', syncMusic);
+        }
+        if (context.state === 'running') {
+          syncMusic();
+          return;
+        }
+        resumeRequest = context.resume().then(syncMusic).catch(() => {}).finally(() => {
+          resumeRequest = undefined;
+        });
+      } catch {}
+    }
+
+    function playEffect(effect) {
+      const play = () => {
+        if (enabled && context?.state === 'running') effect(context.currentTime + 0.005);
+      };
+      if (context?.state === 'running') play();
+      else if (enabled && resumeRequest) resumeRequest.then(play);
+    }
+
+    for (const event of ['pointerup', 'click', 'keydown']) {
+      document.addEventListener(event, gesture => {
+        if (!button.contains(gesture.target)) unlock();
+      }, true);
+    }
+    button.disabled = !Audio;
+    if (!Audio) button.title = 'このブラウザでは音声を再生できません';
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      enabled = !enabled;
+      button.setAttribute('aria-pressed', String(enabled));
+      button.title = enabled ? '音 ON' : '音 OFF';
+      button.textContent = enabled ? '🔊' : '🔇';
+      if (context) master.gain.setValueAtTime(enabled ? 1 : 0, context.currentTime);
+      if (enabled) unlock();
+      syncMusic();
+    });
+
+    return {
+      start() {
+        playing = true;
+        beat = 0;
+        chain = 0;
+        lastMerge = -Infinity;
+        syncMusic();
+      },
+      drop() {
+        playEffect(at => tone(master, at, 76, 0.14, 0.22, 'sine', 62));
+      },
+      merge(level, time) {
+        chain = time - lastMerge <= 850 ? Math.min(chain + 1, 5) : 0;
+        lastMerge = time;
+        const note = 63 + level + chain * 2;
+        playEffect(at => {
+          tone(master, at, note, 0.16, 0.19, 'triangle');
+          tone(master, at + 0.035, note + 4, 0.18, 0.11);
+          tone(master, at + 0.075, note + 7, 0.21, 0.14, 'triangle');
+        });
+      },
+      gameOver() {
+        playing = false;
+        syncMusic();
+        playEffect(at => {
+          for (const [note, offset, duration] of [[74, 0, 0.20], [71, 0.23, 0.10], [69, 0.35, 0.10], [65, 0.48, 0.34]]) {
+            tone(master, at + offset, note, duration, 0.2, 'triangle');
+          }
+        });
+      },
+    };
+  }
+
+  const audio = createAudio(document.getElementById('sound'));
+  const { Engine, Bodies, Body, Composite, Events } = Matter;
+  const levels = [
+    ['さくらんぼ', '🍒', 13, '#ff778e', 0],
+    ['ブルーベリー', '🫐', 17, '#9c9fff', 2],
+    ['いちご', '🍓', 22, '#ff6278', 5],
+    ['ぶどう', '🍇', 28, '#b989f1', 9],
+    ['みかん', '🍊', 35, '#ffaa62', 14],
+    ['りんご', '🍎', 43, '#ff7d72', 20],
+    ['なし', '🍐', 51, '#d2e979', 27],
+    ['もも', '🍑', 60, '#ffacba', 35],
+    ['パイナップル', '🍍', 71, '#ffda79', 44],
+    ['メロン', '🍈', 83, '#b2e89d', 54],
+    ['すいか', '🍉', 97, '#61d4ab', 65],
+  ];
+  const width = 440, height = 640;
+  const left = 30, right = 410, lip = 98, floor = 612;
+  const dropY = 52, dangerY = 126;
+  const cooldown = 650, overflowDelay = 2000, maxBonus = 150;
+  const step = 1000 / 60;
+  const engine = Engine.create({ positionIterations: 10, velocityIterations: 8 });
+  const ctx = stage.getContext('2d');
+  const preview = nextCanvas.getContext('2d');
+  const fruits = new Set();
+  const merges = [];
+  const effects = [];
+  const storageKey = 'fruit-drop.best.v1';
+  let score, current, next, aim, lastDrop, gameOver, activePointer;
+  let hasStarted, maxLevel;
+  let best = 0;
+  try { best = Math.max(0, Number(localStorage.getItem(storageKey)) || 0); } catch {}
+
+  const drawLevel = () => Math.floor(Math.random() * 5);
+  const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+  const safeX = (x, radius) => clamp(x, left + radius, right - radius);
+  const elapsed = () => engine.timing.timestamp;
+
+  function trackGameEvent(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', eventName, params);
+    } catch {
+      // Analytics must never interrupt play.
+    }
+  }
+
+  function addFruit(level, x, y, velocity) {
+    const radius = levels[level][2];
+    const fruit = Bodies.circle(safeX(x, radius), Math.min(y, floor - radius), radius, {
+      restitution: 0.08, friction: 0.28, frictionAir: 0.013,
+    });
+    fruit.level = level;
+    fruit.isMerged = false;
+    fruit.aboveSince = null;
+    if (velocity) Body.setVelocity(fruit, velocity);
+    fruits.add(fruit);
+    Composite.add(engine.world, fruit);
+    maxLevel = Math.max(maxLevel, level + 1);
+  }
+
+  Events.on(engine, 'collisionStart', ({ pairs }) => {
+    for (const { bodyA: a, bodyB: b } of pairs) {
+      if (!fruits.has(a) || !fruits.has(b) || a.level !== b.level || a.isMerged || b.isMerged) continue;
+      a.isMerged = true;
+      b.isMerged = true;
+      merges.push([a, b]);
+    }
+  });
+
+  function applyMerges() {
+    for (const [a, b] of merges) {
+      const x = (a.position.x + b.position.x) / 2;
+      const y = (a.position.y + b.position.y) / 2;
+      const velocity = { x: (a.velocity.x + b.velocity.x) / 2, y: (a.velocity.y + b.velocity.y) / 2 };
+      for (const fruit of [a, b]) {
+        fruits.delete(fruit);
+        Composite.remove(engine.world, fruit);
+      }
+      const newLevel = a.level + 1;
+      const level = levels[newLevel];
+      if (level) addFruit(newLevel, x, y, velocity);
+      const points = level ? level[4] : maxBonus;
+      score += points;
+      audio.merge(Math.min(newLevel + 1, levels.length), elapsed());
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem(storageKey, String(best)); } catch {}
+      }
+      effects.push({ x, y, points, color: level ? level[3] : '#ffe295', start: elapsed() });
+    }
+    if (merges.length) updateScores();
+    merges.length = 0;
+  }
+
+  function updateScores() {
+    scoreText.textContent = score;
+    bestText.textContent = best;
+  }
+
+  function paintFruit(context, level, x, y, radius, angle = 0) {
+    const [, emoji, , color] = levels[level];
+    context.save();
+    context.translate(x, y);
+    context.rotate(angle);
+    context.beginPath();
+    context.arc(0, 0, radius, 0, Math.PI * 2);
+    context.fillStyle = color;
+    context.fill();
+    context.strokeStyle = '#292035';
+    context.lineWidth = Math.max(1.5, radius * 0.045);
+    context.stroke();
+    context.beginPath();
+    context.arc(0, 0, radius * 0.83, 3.65, 4.9);
+    context.strokeStyle = '#fff9';
+    context.lineWidth = Math.max(1, radius * 0.06);
+    context.stroke();
+    context.font = `${radius * 1.12}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(emoji, 0, radius * 0.07);
+    context.restore();
+  }
+
+  function showNext() {
+    preview.clearRect(0, 0, 72, 72);
+    paintFruit(preview, next, 36, 36, 30);
+    nextCanvas.setAttribute('aria-label', `次の果実は${levels[next][0]}`);
+  }
+
+  function reset() {
+    Composite.clear(engine.world, false);
+    Engine.clear(engine);
+    fruits.clear();
+    merges.length = 0;
+    effects.length = 0;
+    const wallOptions = { isStatic: true, restitution: 0, friction: 0.2 };
+    const wallTop = -120;
+    const wallHeight = floor + 24 - wallTop;
+    const wallCenter = wallTop + wallHeight / 2;
+    Composite.add(engine.world, [
+      Bodies.rectangle(left - 12, wallCenter, 24, wallHeight, wallOptions),
+      Bodies.rectangle(right + 12, wallCenter, 24, wallHeight, wallOptions),
+      Bodies.rectangle(width / 2, floor + 12, right - left + 48, 24, wallOptions),
+    ]);
+    score = 0;
+    hasStarted = false;
+    maxLevel = 0;
+    gameOver = false;
+    activePointer = null;
+    lastDrop = -Infinity;
+    aim = width / 2;
+    current = drawLevel();
+    next = drawLevel();
+    overlay.hidden = true;
+    audio.start();
+    showNext();
+    updateScores();
+  }
+
+  function drop() {
+    if (gameOver || elapsed() - lastDrop < cooldown) return;
+    addFruit(current, aim, dropY);
+    audio.drop();
+    lastDrop = elapsed();
+    current = next;
+    next = drawLevel();
+    showNext();
+    if (!hasStarted) {
+      hasStarted = true;
+      trackGameEvent('game_start');
+    }
+  }
+
+  function checkOverflow() {
+    for (const fruit of fruits) {
+      const radius = levels[fruit.level][2];
+      if (fruit.position.y - radius >= dangerY) {
+        fruit.aboveSince = null;
+        continue;
+      }
+      fruit.aboveSince ??= elapsed();
+      if (elapsed() - fruit.aboveSince < overflowDelay) continue;
+      gameOver = true;
+      audio.gameOver();
+      result.textContent = `スコア ${score}`;
+      overlay.hidden = false;
+      again.focus();
+      trackGameEvent('game_over', { score, high_score: best, max_level: maxLevel });
+      break;
+    }
+  }
+
+  function render() {
+    const rect = stage.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 3);
+    const pixels = Math.max(1, Math.round(rect.width * scale));
+    if (stage.width !== pixels) {
+      stage.width = pixels;
+      stage.height = Math.round(pixels * height / width);
+    }
+    ctx.setTransform(stage.width / width, 0, 0, stage.height / height, 0, 0);
+    ctx.fillStyle = '#201d2c';
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#2b263a';
+    ctx.fillRect(left, lip, right - left, floor - lip);
+    ctx.strokeStyle = '#886da0';
+    ctx.lineWidth = 8;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(left - 4, lip);
+    ctx.lineTo(left - 4, floor + 4);
+    ctx.lineTo(right + 4, floor + 4);
+    ctx.lineTo(right + 4, lip);
+    ctx.stroke();
+    ctx.strokeStyle = '#ff7688';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 7]);
+    ctx.beginPath();
+    ctx.moveTo(left + 5, dangerY);
+    ctx.lineTo(right - 5, dangerY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ffacb7';
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    ctx.fillText('LIMIT', left + 8, dangerY - 9);
+
+    if (!gameOver) {
+      const radius = levels[current][2];
+      const x = safeX(aim, radius);
+      ctx.globalAlpha = elapsed() - lastDrop < cooldown ? 0.35 : 0.85;
+      ctx.strokeStyle = '#fff0b780';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 7]);
+      ctx.beginPath();
+      ctx.moveTo(x, dropY + radius);
+      ctx.lineTo(x, floor);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      paintFruit(ctx, current, x, dropY, radius);
+      ctx.globalAlpha = 1;
+    }
+    for (const fruit of fruits) {
+      paintFruit(ctx, fruit.level, fruit.position.x, fruit.position.y, levels[fruit.level][2], fruit.angle);
+    }
+    for (let i = effects.length - 1; i >= 0; i--) {
+      const effect = effects[i];
+      const progress = (elapsed() - effect.start) / 600;
+      if (progress >= 1) {
+        effects.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = 1 - progress;
+      ctx.fillStyle = effect.color;
+      for (let j = 0; j < 8; j++) {
+        const angle = j * Math.PI / 4;
+        const distance = 12 + progress * 50;
+        ctx.beginPath();
+        ctx.arc(effect.x + Math.cos(angle) * distance, effect.y + Math.sin(angle) * distance, 4 * (1 - progress), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#fff5d0';
+      ctx.font = 'bold 21px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`+${effect.points}`, effect.x, effect.y - 14 - progress * 50);
+      ctx.restore();
+    }
+  }
+
+  function updateAim(event) {
+    const rect = stage.getBoundingClientRect();
+    aim = clamp((event.clientX - rect.left) * width / rect.width, left, right);
+  }
+
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerId === activePointer || (event.pointerType === 'mouse' && activePointer === null)) updateAim(event);
+  });
+  stage.addEventListener('pointerdown', event => {
+    if (gameOver || event.button !== 0 || activePointer !== null) return;
+    activePointer = event.pointerId;
+    stage.setPointerCapture(event.pointerId);
+    updateAim(event);
+  });
+  stage.addEventListener('pointerup', event => {
+    if (event.pointerId !== activePointer) return;
+    activePointer = null;
+    updateAim(event);
+    drop();
+  });
+  for (const name of ['pointercancel', 'lostpointercapture']) {
+    stage.addEventListener(name, event => {
+      if (event.pointerId === activePointer) activePointer = null;
+    });
+  }
+  stage.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      aim = clamp(aim + (event.key === 'ArrowLeft' ? -12 : 12), left, right);
+    } else if (event.code === 'Space' || event.key === 'Enter') {
+      event.preventDefault();
+      if (!event.repeat) drop();
+    }
+  });
+  for (const button of [restart, again]) {
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      trackGameEvent('game_restart', { score });
+      reset();
+      stage.focus();
+    });
+  }
+
+  let previous = performance.now();
+  let accumulator = 0;
+  function frame(now) {
+    accumulator += clamp(now - previous, 0, step * 4);
+    previous = now;
+    while (!gameOver && accumulator >= step) {
+      Engine.update(engine, step);
+      applyMerges();
+      checkOverflow();
+      accumulator -= step;
+    }
+    if (gameOver) accumulator = 0;
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  reset();
+  render();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

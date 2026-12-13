@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=GTM-TFZP5XR5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-TFZP5XR5');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#151319">
+<title>宵闇の迷宮</title>
+<style>
+:root{color-scheme:dark;--gold:#d7b476;--muted:#bdad99;--line:#6c5439;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{height:100vh;height:100dvh;display:grid;place-items:start center;color:#f5e7ce;background:radial-gradient(ellipse at 50% 4%,#593827 0,transparent 49%),repeating-linear-gradient(0deg,transparent 0 39px,#0003 40px 42px),repeating-linear-gradient(90deg,#191820 0 74px,#111117 75px 78px)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffe2a1;outline-offset:2px}
+[hidden]{display:none!important}
+.shell{
+  --usable-height:min(100dvh,var(--visible-height,100dvh));
+  --top-space:max(8px,env(safe-area-inset-top,0px));
+  --bottom-space:calc(env(safe-area-inset-bottom,0px) + 16px);
+  position:relative;width:min(100%,430px);
+  height:100dvh;max-height:100dvh;max-height:var(--usable-height);
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(7px,1.6dvh,16px);
+  padding:var(--top-space) max(14px,env(safe-area-inset-right,0px)) var(--bottom-space) max(14px,env(safe-area-inset-left,0px));
+}
+header{text-align:center;position:relative;padding:0 46px}
+h1,h2,.mode strong,.name{font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+h1{margin:0;color:#f1d49d;font-size:clamp(23px,5vw,33px);letter-spacing:.08em;text-shadow:0 2px 16px #cf833d80}
+.eyebrow{color:var(--gold);font-size:9px;letter-spacing:.25em;margin:0 0 3px}
+#mute{position:absolute;right:0;top:0;width:42px;height:42px;border-radius:7px}
+.panel,#mute,.action{border:1px solid var(--line);background:linear-gradient(140deg,#372923,#201d23 75%);box-shadow:inset 0 0 0 2px #0003,0 8px 20px #0004}
+.panel{border-radius:10px}
+#game{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4dvh,13px)}
+.hud{width:100%;padding:9px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px}
+.metric{display:flex;justify-content:space-between;align-items:center;gap:5px;min-width:0}
+.metric span:first-child{color:var(--muted)}
+.metric strong{color:#f3d5a4;font-variant-numeric:tabular-nums}
+.health{grid-column:1/-1}
+.track{height:7px;margin-top:4px;border-radius:8px;background:#120e16;overflow:hidden}
+#fill{height:100%;background:linear-gradient(90deg,#8f292d,#e67560);transition:width .18s}
+.board{--gap:6px;width:100%;min-width:0;aspect-ratio:1;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:var(--gap);padding:6px;border:1px solid #765b3e;border-radius:10px;background:#100f16;box-shadow:0 12px 35px #0008;position:relative;isolation:isolate;touch-action:none;container-type:inline-size}
+.card{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;border:1px solid #524538;border-radius:7px;background:radial-gradient(ellipse at 50% 20%,var(--tint,#353139),#1a1720 80%);box-shadow:inset 0 0 0 2px #0003;padding:2px 2px 12%;overflow:hidden;touch-action:none}
+.card.reachable{border-color:#d6ae66;box-shadow:inset 0 0 9px #e0a34d32,0 0 7px #d49a5240}
+.card.reachable:active{filter:brightness(1.35)}
+.card[aria-disabled=true]{cursor:default}
+.card.enemy{--tint:#4a2932;--badge:#ffb4ac;--badge-bg:#571f2b}
+.card.weapon{--tint:#293c50;--badge:#b8deff;--badge-bg:#1c3c57}
+.card.heal{--tint:#2e4438;--badge:#bce8c5;--badge-bg:#204331}
+.card.coin{--tint:#493c29;--badge:#ffe0a0;--badge-bg:#59421d}
+.card.hero{--tint:#69502e;border-color:#e4bf7f}
+.icon{font-size:clamp(17px,13cqi,57px);line-height:1.12;filter:drop-shadow(0 3px 3px #0008)}
+.name{font-size:clamp(8px,3.6cqi,15px);color:#f2e3cf;white-space:nowrap}
+.badge{position:absolute;bottom:3px;right:4px;padding:0 4px;border-radius:4px;border:1px solid currentColor;color:var(--badge);background:var(--badge-bg);font-size:clamp(9px,3.5cqi,15px);font-weight:700}
+.hint{text-align:center;color:var(--muted);font-size:11px;margin:0}
+.legend span:nth-child(1){color:#ffb4ac}.legend span:nth-child(2){color:#b8deff}.legend span:nth-child(3){color:#bce8c5}.legend span:nth-child(4){color:#ffe0a0}
+
+.menu{padding:clamp(9px,2dvh,20px);display:grid;gap:clamp(5px,1.2dvh,11px)}
+.menu h2,.menu p{margin:0;text-align:center}
+.menu h2{font-size:clamp(17px,4dvh,24px);color:#f3d5a4}
+.mode,.action{border-radius:7px;padding:clamp(5px,1.4dvh,12px);width:100%}
+.mode{display:grid;grid-template-columns:1fr auto;gap:2px 7px;text-align:left}
+.mode strong{color:#ffe0a4;font-size:clamp(13px,3.8vw,17px)}
+.mode small{font-size:11px;color:var(--muted)}
+.mode .best{justify-self:end;color:#f2cb85}
+.mode:hover,.action:hover,#mute:hover{border-color:var(--gold)}
+.primary{background:linear-gradient(135deg,#694a28,#3a2a24);border-color:#b08753}
+#resultBests{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;font-size:12px;color:var(--muted)}
+#resultBests strong{display:block;color:#f3d5a4}
+.runner,.float{position:absolute;pointer-events:none;display:grid;place-items:center;z-index:2}
+.runner{inset:0 auto auto 0;font-size:clamp(17px,13cqi,57px);animation:slide .17s ease-out both}
+.card.arriving .icon{animation:appear .17s steps(1,end)}
+.float{font-weight:900;font-size:22px;text-shadow:0 2px 4px #000;animation:rise .68s ease-out both}
+.float.enemy{color:#ff9a94}.float.heal{color:#b9ffc1}.float.coin{color:#ffda89}.float.weapon{color:#a3dbff}
+.bruise{animation:shake .29s ease-out}
+.bruise::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#f532384d;pointer-events:none;z-index:3;animation:fade .29s forwards}
+@keyframes slide{from{transform:translate(var(--from-x),var(--from-y))}to{transform:translate(var(--to-x),var(--to-y))}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes rise{0%{opacity:0;transform:translateY(5px)}20%{opacity:1}100%{opacity:0;transform:translateY(-35px)}}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+@keyframes fade{to{opacity:0}}
+@media(max-height:540px){
+  .shell{gap:5px}
+  #game{gap:5px}
+  .eyebrow{display:none}
+  .hud{padding:5px 9px;gap:3px 9px}
+  .menu{gap:4px}
+  .mode,.action{padding:5px}
+}
+.guide-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.guide-buttons .action{min-height:36px;padding:4px;color:var(--gold);font-size:clamp(10px,3.2vw,12px)}
+.guide-dialog{overscroll-behavior:contain;touch-action:pan-y}
+.guide-dialog .menu h2{font-size:clamp(16px,4.5vw,21px)}
+.guide-dialog .menu p{text-align:left}
+.guide-dialog h3{margin:0 0 4px;color:var(--gold);font-size:13px}
+.guide-dialog ol{margin:0;padding-inline-start:1.45em;font-size:13px;line-height:1.55}
+.guide-dialog li + li{margin-top:4px}
+.guide-dialog .guide-note{color:var(--muted);font-size:12px}
+
+.card.gem{--tint:#44325d;--badge:#edcaff;--badge-bg:#482764}
+.float.gem,.legend .gem-label{color:#edcaff}
+.card.gem .icon{animation:gem-sway 4.6s ease-in-out infinite;position:relative;overflow:hidden}
+.card.gem .icon::after{content:"";position:absolute;inset:-8%;background:linear-gradient(110deg,transparent 30%,#fff9 48%,transparent 64%);mix-blend-mode:screen;clip-path:ellipse(44% 43% at 50% 50%);animation:shimmer 4.6s ease-in-out infinite}
+.card.coin .icon{animation:coin-float 2.7s ease-in-out infinite}
+.card.enemy .icon{animation:breathe 3.1s ease-in-out infinite}
+.card.ogre .icon{animation:ogre-rage 1.8s ease-in-out infinite}
+.card.dragon .icon{animation:dragon-sway 3.5s ease-in-out infinite}
+.speech{position:absolute;z-index:4;pointer-events:none;max-width:100%;white-space:nowrap;padding:4px 8px;border:1px solid #aa785b;border-radius:6px;background:#2a1822;color:#ffe2d3;font-size:clamp(9px,3.6cqi,13px);font-weight:700;animation:cry-rise 1.05s ease-out both}
+.speech::after{content:"";position:absolute;top:100%;left:calc(50% - 4px);border:4px solid transparent;border-top-color:#aa785b}
+#resultBests .action{font-size:11px;padding:6px 3px;min-height:40px}
+@keyframes gem-sway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg);filter:drop-shadow(0 0 6px #bd7bff)}}
+@keyframes shimmer{0%,58%{transform:translateX(-105%)}82%,100%{transform:translateX(105%)}}
+@keyframes coin-float{0%,100%{transform:translateY(1px);filter:drop-shadow(0 1px 3px #edb54e60)}50%{transform:translateY(-3px);filter:drop-shadow(0 0 8px #ffca5dc0)}}
+@keyframes breathe{50%{transform:translateY(-2px) scale(1.03,.94)}}
+@keyframes ogre-rage{0%,100%{transform:translateX(0)}38%,58%{transform:translateX(-2px) rotate(-3deg);filter:drop-shadow(0 0 8px #f44c35)}48%,68%{transform:translateX(2px) rotate(3deg)}}
+@keyframes dragon-sway{0%,100%{transform:rotate(-7deg) skewX(-5deg)}50%{transform:rotate(7deg) skewX(5deg) scale(1.06,.94)}}
+@keyframes cry-rise{0%{opacity:0;transform:translateY(5px) scale(.94)}15%,55%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@media(prefers-reduced-motion:reduce){.card .icon,.card .icon::after{animation:none!important}.speech{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.toolbar,.help-tabs{display:flex;gap:6px;width:100%}
+.toolbar button,.help-tabs button{font-size:12px;min-height:40px;padding:4px}
+.rank{margin:3px 0 0;font-size:11px;color:#eac993}
+dialog.panel{width:min(calc(100% - 28px),400px);max-height:calc(var(--usable-height) - var(--top-space) - var(--bottom-space));overflow:auto;color:inherit;padding:0}
+dialog::backdrop{background:#090811c9}
+dialog p,#helpText{font-size:13px;line-height:1.55}
+#helpText p{text-align:left;margin:0 0 7px}
+.help-tabs [aria-pressed=true]{background:#604528;border-color:var(--gold)}
+
+.shell[data-screen="game"]{width:min(100%,530px);padding-left:max(5px,env(safe-area-inset-left,0px));padding-right:max(5px,env(safe-area-inset-right,0px))}
+.shell[data-screen="game"] header{display:contents}
+.shell[data-screen="game"] header > :not(#mute){display:none}
+.shell[data-screen="game"] #mute{top:3px;right:3px;z-index:5;box-shadow:none;width:42px;height:42px}
+.shell[data-screen="game"] #game{--rail:clamp(28px,8vw,34px);--gap:4px;--ui-height:127px;gap:6px;position:relative}
+#game .hud{padding:5px 51px 5px 8px;gap:3px 8px;font-size:clamp(10px,3vw,12px);line-height:1.2}
+#game .hud .track{height:4px;margin-top:2px}
+#game .hud .metric{white-space:nowrap}
+#game .hud strong{overflow:hidden;text-overflow:ellipsis}
+.arena{
+  width:min(100%,calc(var(--usable-height) - var(--top-space) - var(--bottom-space) - var(--ui-height) + var(--rail) * 2 + var(--gap) * 2));
+  display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);gap:var(--gap);align-items:stretch
+}
+.rail{min-height:0;min-width:0;overflow:hidden;contain:size}
+.vertical{writing-mode:vertical-rl;text-orientation:upright}
+.legend{display:flex;align-items:center;justify-content:space-evenly;gap:2px;padding:3px 0;font-size:clamp(9px,2.9vw,12px);line-height:1}
+.legend span{white-space:nowrap}
+.right-rail{display:grid;grid-template-rows:1fr 1fr;text-align:start}
+.right-rail > div{min-height:0;display:grid;place-items:center;padding:4px 1px}
+.right-rail > div + div{border-top:1px solid var(--line)}
+#sideRank,#event{max-height:100%;max-width:100%;overflow:hidden;margin:0;font-size:clamp(9px,2.8vw,12px);line-height:1.14;overflow-wrap:anywhere}
+#sideRank{color:#eac993;font-weight:700;letter-spacing:.06em}
+#event{color:#f4d9a8}
+#event > span{display:inline}
+#event .compact{text-combine-upright:all}
+.event-in{animation:event-in .24s ease-out both}
+@keyframes event-in{from{opacity:0}to{opacity:1}}
+@media(max-height:440px){
+  .shell[data-screen="game"] #game{--ui-height:110px;gap:4px}
+  .toolbar button{min-height:34px}
+  .legend,#sideRank,#event{font-size:9px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+<p class="eyebrow" lang="en">THE DUSK LABYRINTH</p>
+<h1>宵闇の迷宮</h1><p id="rank" class="rank"></p>
+<button id="mute" type="button" aria-label="BGMと効果音を消音" aria-pressed="false">🔊</button>
+</header>
+<section id="select" class="panel menu" aria-labelledby="selectTitle">
+<h2 id="selectTitle" tabindex="-1">難易度を選択</h2>
+<button id="resume" class="action primary" type="button" hidden>探索を再開</button><div id="modes" style="display:grid;gap:6px"></div>
+<button class="action help" type="button">遊び方</button><p class="hint">地下100階を目指せ</p>
+<div class="guide-buttons">
+<button id="fullscreenGuide" class="action" type="button" aria-haspopup="dialog" aria-controls="fullscreenDialog">全画面にする方法</button>
+<button id="updateGuide" class="action" type="button" aria-haspopup="dialog" aria-controls="updateDialog">時々更新してください</button>
+</div>
+</section>
+<section id="game" hidden aria-label="迷宮探索">
+<div class="panel hud">
+<div class="metric"><span>難易度</span><strong id="difficulty"></strong></div>
+<div class="metric"><span>階層</span><strong id="depth"></strong></div>
+<div class="health">
+<div class="metric"><span>生命力</span><strong id="hp"></strong></div>
+<div class="track" id="healthBar" role="progressbar" aria-label="生命力" aria-valuemin="0"><div id="fill"></div></div>
+</div>
+<div class="metric" style="grid-column:1/-1"><span>装備・耐久</span><strong id="gear"></strong></div>
+<div class="metric"><span>スコア</span><strong id="score"></strong></div>
+<div class="metric"><span>最高記録</span><strong id="best"></strong></div>
+</div>
+<div class="arena">
+<aside class="panel rail legend vertical" aria-label="カードの凡例"><span>◆敵</span><span>◆武器</span><span>◆回復</span><span>◆金貨</span><span class="gem-label">◆魔晶石</span></aside>
+<div id="board" class="board" aria-label="3×3の迷宮"></div>
+<aside class="panel rail right-rail" aria-label="勇者の称号と探索ログ">
+<div><p id="sideRank" class="vertical"></p></div>
+<div><p id="event" class="vertical" role="status"></p></div>
+</aside>
+</div>
+<div class="toolbar">
+<button class="action help" type="button">遊び方</button>
+<button id="quit" class="action" type="button">途中でやめる</button>
+</div>
+</section>
+<section id="over" class="panel menu" hidden aria-labelledby="overTitle">
+<h2 id="overTitle" tabindex="-1">探索の終わり</h2>
+<p id="result"></p>
+<p id="promotion" class="rank" hidden></p><div id="resultBests" aria-label="難易度を選択・難易度別の最高記録"></div>
+<button id="retry" class="action primary" type="button">同じ難易度でリトライ</button>
+<button id="back" class="action" type="button">難易度選択に戻る</button>
+</section>
+<dialog id="quitDialog" class="panel" aria-labelledby="quitTitle">
+<div class="menu">
+<h2 id="quitTitle">探索を中断しますか？</h2>
+<p>保存した探索はホームから再開できます。保存せずに戻ると、この探索を破棄します。</p>
+<button id="saveQuit" class="action primary" type="button">保存してホームへ</button>
+<button id="discardQuit" class="action" type="button">保存せずホームへ</button>
+<form method="dialog"><button class="action" autofocus>探索を続ける</button></form>
+</div>
+</dialog>
+<dialog id="helpDialog" class="panel" aria-labelledby="helpTitle">
+<div class="menu">
+<h2 id="helpTitle">遊び方</h2>
+<div id="helpTabs" class="help-tabs" role="group" aria-label="難易度"></div>
+<div id="helpText" aria-live="polite"></div>
+<form method="dialog"><button class="action">閉じる</button></form>
+</div>
+</dialog>
+<dialog id="fullscreenDialog" class="panel guide-dialog" aria-labelledby="fullscreenTitle">
+<div class="menu">
+<h2 id="fullscreenTitle">全画面で遊ぶ方法（ホーム画面に追加）</h2>
+<p>ブラウザのアドレスバーを消して、アプリのように全画面で遊ぶことができます。</p>
+<section aria-labelledby="fullscreenIphone">
+<h3 id="fullscreenIphone">【iPhone（Safari）の場合】</h3>
+<ol>
+<li>画面下の「共有ボタン（四角から上矢印が出たマーク）」をタップ</li>
+<li>メニュー内の「ホーム画面に追加」をタップ</li>
+<li>右上の「追加」をタップして完了</li>
+</ol>
+</section>
+<section aria-labelledby="fullscreenAndroid">
+<h3 id="fullscreenAndroid">【Android（Chrome）の場合】</h3>
+<ol>
+<li>画面右上のメニューボタン（縦に3つの点「⋮」）をタップ</li>
+<li>「ホーム画面に追加」（または「アプリをインストール」）をタップ</li>
+<li>「追加」をタップして完了</li>
+</ol>
+</section>
+<p class="guide-note">※LINEなどのアプリ内ブラウザでは追加できないため、Chromeで開き直してください。</p>
+<form method="dialog"><button class="action">閉じる（×）</button></form>
+</div>
+</dialog>
+<dialog id="updateDialog" class="panel guide-dialog" aria-labelledby="updateTitle">
+<div class="menu">
+<h2 id="updateTitle">最新版に更新する方法</h2>
+<p>ホーム画面からアプリとして開いている場合、古いデータのままになることがあります。時々、以下の手順でアプリを完全に終了してから開き直してください。</p>
+<section aria-labelledby="updateIphone">
+<h3 id="updateIphone">【iPhoneの場合】</h3>
+<ol>
+<li>画面の一番下から中央へスワイプして止める（ホームボタンがある機種はボタンを素早く2回押す）</li>
+<li>このアプリの画面を上に向かってスワイプして消す</li>
+<li>ホーム画面に戻り、もう一度アイコンをタップして開く</li>
+</ol>
+</section>
+<section aria-labelledby="updateAndroid">
+<h3 id="updateAndroid">【Androidの場合】</h3>
+<ol>
+<li>画面下の「履歴ボタン（■や|||）」を押す（または画面下から中央へスワイプして止める）</li>
+<li>このアプリの画面を上に向かってスワイプして消す</li>
+<li>ホーム画面に戻り、もう一度アイコンをタップして開く</li>
+</ol>
+</section>
+<form method="dialog"><button class="action">閉じる（×）</button></form>
+</div>
+</dialog>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const board = $('board');
+const visibleViewport = window.visualViewport;
+if (visibleViewport) {
+  const updateVisibleHeight = () => {
+    if (visibleViewport.scale === 1 && visibleViewport.height > 0) {
+      document.documentElement.style.setProperty('--visible-height',visibleViewport.height+'px');
+    }
+  };
+  visibleViewport.addEventListener('resize',updateVisibleHeight);
+  updateVisibleHeight();
+}
+$('fullscreenGuide').addEventListener('click',() => $('fullscreenDialog').showModal());
+$('updateGuide').addEventListener('click',() => $('updateDialog').showModal());
+const modes = {
+  easy: {label:'初級編', title:'見習い冒険者', hp:15, weights:[35,25,24,13,3], step:12, base:3, multiplier:1},
+  normal: {label:'中級編', title:'熟練の戦士', hp:10, weights:[48,20,16,13,3], step:8, base:4, multiplier:1},
+  hard: {label:'上級編', title:'深淵の挑戦者', hp:8, weights:[57,18,13,9,3], step:5, base:6, multiplier:1.5}
+};
+const kinds = ['enemy','weapon','heal','coin','gem'];
+const items = {
+  enemy:[['🦇','大コウモリ'],['👾','ゴブリン'],['🐺','黒狼'],['💀','骸骨騎士'],['👹','鬼の番人'],['🐉','古竜']],
+  weapon:[['⚔️','鉄の剣'],['🪓','戦斧'],['🔱','深海の槍']],
+  heal:[['🧪','回復薬'],['🍖','燻製肉']],
+  coin:[['💰','金貨袋'],['🪙','古代金貨']],
+  gem:[['💎','魔晶石'],['🔮','深淵の魔晶石']]
+};
+const lastWords = [
+  ['キィィッ！','翼が…！'],
+  ['うぎゃー！','ぐふっ…'],
+  ['アオォーン…','グルル…ッ'],
+  ['カランコロン…','無念…'],
+  ['おのれ人間めー！','ぐおおおっ！'],
+  ['グオオォォォ…！','我が鱗が…']
+];
+const hero = '🧙‍♂️';
+const storageKey = 'dusk-labyrinth-v1';
+const count = (value, min=0, max=Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= min && value <= max;
+const format = value => value.toLocaleString('ja-JP');
+let bests = {easy:0, normal:0, hard:0};
+const goal = 100;
+let run = null;
+let rank = 1;
+let paused = false;
+let muted = false;
+let audio;
+let music;
+let musicBuffer;
+let musicGain;
+let master;
+let noise;
+let message = '';
+let gesture = null;
+let shakeTimer;
+let ignoreClickUntil = 0;
+
+function validCard(card) {
+  return card && Object.hasOwn(items, card.kind) && count(card.index,0,items[card.kind].length-1) &&
+    count(card.value,1,40);
+}
+function validRun(data) {
+  if (!data || !Object.hasOwn(modes,data.mode)) return false;
+  return count(data.hp,0,modes[data.mode].hp) && count(data.turn,0) && count(data.points,0) &&
+    typeof data.finished === 'boolean' && (data.won === undefined || typeof data.won === 'boolean') &&
+    (!data.won || (data.hp > 0 && data.turn >= goal-1)) && data.finished === (data.hp === 0 || data.won === true) && count(data.pos,0,8) &&
+    (data.gear === null || (validCard(data.gear) && data.gear.kind === 'weapon')) &&
+    Array.isArray(data.cards) && data.cards.length === 9 &&
+    data.cards.every((card,index) => index === data.pos ? card === null : validCard(card));
+}
+function load() {
+  try {
+    const data = JSON.parse(localStorage.getItem(storageKey));
+    if (!data || data.version !== 1) return;
+    for (const key of Object.keys(modes)) {
+      const best = data.bests?.[key];
+      if (count(best / modes[key].multiplier)) bests[key] = best;
+    }
+    muted = data.muted === true;
+    if (count(data.rank,1)) rank = data.rank;
+    if (validRun(data.run)) {
+      run = data.run;
+      if (!data.gemCards) {
+        run.cards = run.cards.map(card => card?.kind === 'coin' && card.index === 1
+          ? {...card,kind:'gem',index:0} : card);
+      }
+      bests[run.mode] = Math.max(bests[run.mode], total());
+      paused = data.paused === true && !run.finished;
+      if (!run.finished && run.turn >= goal-1) {
+        completeRun();
+        save();
+      }
+      message = '探索を再開しました';
+    }
+  } catch {
+    // Storage can be unavailable or contain malformed JSON.
+  }
+}
+function save() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify({version:1,bests,muted,run,rank,paused,gemCards:true}));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function neighbors(pos) {
+  const row = Math.floor(pos/3);
+  const col = pos%3;
+  return [row > 0 ? pos-3 : -1,col < 2 ? pos+1 : -1,row < 2 ? pos+3 : -1,col > 0 ? pos-1 : -1].filter(index => index >= 0);
+}
+function randomInt(min,max) {
+  return min + Math.floor(Math.random()*(max-min+1));
+}
+function cardFor(safe=false) {
+  const mode = modes[run.mode];
+  const growth = Math.floor(run.turn/mode.step);
+  const weights = mode.weights.map((weight,index) => safe && index === 0 ? 0 : weight);
+  let pick = randomInt(1,weights.reduce((sum,value) => sum+value,0));
+  const kind = kinds[weights.findIndex(weight => (pick -= weight) <= 0)];
+  if (kind === 'enemy') {
+    const value = randomInt(Math.max(1,mode.base-2+Math.min(growth,32)),Math.min(40,mode.base+Math.min(growth,34)));
+    const index = value >= 5 ? randomInt(4,5) : value-1;
+    return {kind,index,value};
+  }
+  if (kind === 'weapon') {
+    const index = randomInt(0,2);
+    return {kind,index,value:3+index+Math.min(Math.floor(growth*0.75),26)};
+  }
+  if (kind === 'heal') return {kind,index:randomInt(0,1),value:randomInt(3,run.mode === 'easy' ? 6 : 5)};
+  const index = randomInt(0,1);
+  return {kind,index,value:kind === 'gem' ? 12+6*index : 3+2*index};
+}
+function isLethal(card) {
+  return card?.kind === 'enemy' && card.value >= run.hp+(run.gear?.value ?? 0);
+}
+function completeRun() {
+  run.won = true;
+  run.finished = true;
+  paused = false;
+  rank = Math.min(rank+1,Number.MAX_SAFE_INTEGER);
+}
+function start(mode) {
+  if (paused && !window.confirm('保存中の探索を破棄して、新しい探索を始めますか？')) return;
+  paused = false;
+  stopMusic();
+  run = {mode,hp:modes[mode].hp,turn:0,points:0,pos:4,gear:null,cards:Array(9).fill(null),finished:false};
+  unlockAudio();
+  run.cards = run.cards.map((_,index) => index === run.pos ? null : cardFor());
+  const adjacent = neighbors(run.pos);
+  if (adjacent.every(index => run.cards[index].kind === 'enemy')) {
+    run.cards[adjacent[randomInt(0,adjacent.length-1)]] = cardFor(true);
+  }
+  board.replaceChildren();
+  message = '迷宮に足を踏み入れた';
+  save();
+  show('game');
+  board.querySelector('.reachable')?.focus({preventScroll:true});
+}
+function total() {
+  return run.points * modes[run.mode].multiplier;
+}
+function details(card) {
+  return items[card.kind][card.index];
+}
+function show(screen) {
+  board.closest('main').dataset.screen = screen;
+  $('rank').textContent = '勇者の階級 '+format(rank);
+  for (const name of ['select','game','over']) $(name).hidden = name !== screen;
+  const mute = $('mute');
+  if (screen === 'game') {
+    $('game').prepend(mute);
+    render();
+  } else {
+    board.closest('main').querySelector('header').append(mute);
+  }
+  if (screen === 'select') {
+    $('resume').hidden = !paused;
+    if (paused) $('resume').textContent = '探索を再開 · '+modes[run.mode].label+' 地下 '+(run.turn+1)+' 階';
+    $('modes').replaceChildren(...Object.entries(modes).map(([key,mode]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mode action';
+      const summary = {easy:'回復と武器が豊富',normal:'装備と回復のやりくり',hard:'強敵が出現・スコア ×1.5'}[key];
+      button.innerHTML = '<strong>'+mode.label+'　'+mode.title+'</strong><small class="best">最高 '+format(bests[key])+
+        '</small><small>HP '+mode.hp+' · '+summary+'</small>';
+      button.addEventListener('click',() => start(key));
+      return button;
+    }));
+  }
+  if (screen === 'over') {
+    $('overTitle').textContent = run.won ? '地下100階 踏破！' : '探索の終わり';
+    $('promotion').hidden = !run.won;
+    $('promotion').textContent = '昇級！ 勇者の階級 '+format(rank);
+    $('retry').textContent = run.won ? '同じ難易度でもう一度' : '同じ難易度でリトライ';
+    $('result').textContent = modes[run.mode].label+' · 地下 '+Math.min(run.turn+1,goal)+' 階 · スコア '+format(total());
+    $('resultBests').replaceChildren(...Object.entries(modes).map(([key,mode]) => {
+      const stat = document.createElement('button');
+      stat.type = 'button';
+      stat.className = 'action';
+      stat.innerHTML = mode.label+'<strong>最高 '+format(bests[key])+'</strong>';
+      stat.addEventListener('click',() => start(key));
+      return stat;
+    }));
+    $('overTitle').focus({preventScroll:true});
+  }
+}
+function heroTitle() {
+  const depth = run.turn+1;
+  const score = total();
+  if (run.won || rank >= 5) return '深淵の覇者';
+  if (depth >= 75 || score >= 450 || rank >= 3) return '深淵の探究者';
+  if (depth >= 45 || score >= 240 || rank >= 2) return '迷宮の守護者';
+  if (depth >= 20 || score >= 100) return '熟練の戦士';
+  return '見習い冒険者';
+}
+function renderLog() {
+  const line = document.createElement('span');
+  line.className = 'event-in';
+  for (const part of message.split(/([A-Za-z]{1,2}|[+−-]?\d{1,3})/g)) {
+    if (/^(?:[A-Za-z]{1,2}|[+−-]?\d{1,3})$/.test(part)) {
+      const compact = document.createElement('span');
+      compact.className = 'compact';
+      compact.textContent = part;
+      line.append(compact);
+    } else {
+      line.append(part);
+    }
+  }
+  $('event').replaceChildren(line);
+}
+function render() {
+  const mode = modes[run.mode];
+  $('difficulty').textContent = mode.label;
+  $('depth').textContent = 'B'+(run.turn+1)+'F';
+  $('hp').textContent = run.hp+' / '+mode.hp;
+  $('healthBar').setAttribute('aria-valuenow',run.hp);
+  $('healthBar').setAttribute('aria-valuemax',mode.hp);
+  $('fill').style.width = 100*run.hp/mode.hp+'%';
+  $('gear').textContent = run.gear ? details(run.gear).join(' ')+' / '+run.gear.value : 'なし';
+  $('score').textContent = format(total());
+  $('best').textContent = format(bests[run.mode]);
+  $('sideRank').textContent = heroTitle();
+  renderLog();
+  const adjacent = neighbors(run.pos);
+  run.cards.forEach((card,index) => {
+    const current = board.children[index];
+    const signature = card ? card.kind+':'+card.index+':'+card.value : 'hero';
+    const reachable = adjacent.includes(index) && !run.finished;
+    if (current?.dataset.signature === signature) {
+      current.classList.toggle('reachable',reachable);
+      current.tabIndex = reachable ? 0 : -1;
+      current.setAttribute('aria-disabled',!reachable);
+      return;
+    }
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.dataset.signature = signature;
+    const beast = card?.kind === 'enemy' ? ({4:' ogre',5:' dragon'}[card.index] ?? '') : '';
+    tile.className = 'card '+(card?.kind ?? 'hero')+beast+(reachable ? ' reachable' : '');
+    tile.dataset.tile = index;
+    tile.tabIndex = reachable ? 0 : -1;
+    tile.setAttribute('aria-disabled',!reachable);
+    const [icon,name] = card ? details(card) : [hero,'勇者'];
+    const unit = {enemy:'攻撃力',weapon:'耐久',heal:'回復量',coin:'価値',gem:'価値'};
+    tile.setAttribute('aria-label',card ? name+'、'+unit[card.kind]+' '+card.value : name);
+    tile.innerHTML = '<span class="icon" aria-hidden="true">'+icon+'</span><span class="name">'+name+'</span>'+
+      (card ? '<span class="badge" aria-hidden="true">'+card.value+'</span>' : '');
+    if (current) current.replaceWith(tile);
+    else board.append(tile);
+  });
+}
+function useCard(card) {
+  const [icon,name] = details(card);
+  const value = card.value;
+  const pointPop = points => '+'+format(points*modes[run.mode].multiplier);
+  if (card.kind === 'enemy') {
+    const blocked = Math.min(value,run.gear?.value ?? 0);
+    if (run.gear) {
+      run.gear.value -= blocked;
+      if (!run.gear.value) run.gear = null;
+    }
+    const damage = Math.min(run.hp,value-blocked);
+    run.hp -= damage;
+    sound('sword');
+    if (!run.hp) {
+      message = name+'の一撃で力尽きた';
+      return {pop:'−'+damage,tone:'enemy',damage};
+    }
+    run.points += value;
+    message = name+'を撃破'+(blocked ? '・'+blocked+'相殺' : '')+(damage ? '・HP −'+damage : '');
+    sound('groan',.065);
+    const cries = lastWords[card.index];
+    return {pop:damage ? '−'+damage : pointPop(value),tone:damage ? 'enemy' : 'coin',
+      damage,cry:cries[randomInt(0,cries.length-1)]};
+  }
+  if (card.kind === 'weapon' && value > (run.gear?.value ?? 0)) {
+    run.gear = {...card};
+    message = icon+' '+name+'を装備';
+    sound('sword');
+    return {pop:'+'+value,tone:'weapon'};
+  }
+  if (card.kind === 'heal') {
+    const heal = Math.min(value,modes[run.mode].hp-run.hp);
+    if (heal) {
+      run.hp += heal;
+      message = name+'で HP +'+heal;
+      sound('heal');
+      return {pop:'+'+heal,tone:'heal'};
+    }
+  }
+  const points = (card.kind === 'coin' || card.kind === 'gem') ? value : card.kind === 'heal' ? 1 : Math.ceil(value/2);
+  run.points += points;
+  message = name+(card.kind === 'heal' ? '・HP満タンボーナス' : card.kind === 'weapon' ? 'を換金' : 'を獲得');
+  const tone = card.kind === 'gem' ? 'gem' : 'coin';
+  sound(tone);
+  return {pop:pointPop(points),tone};
+}
+function move(target, restoreFocus=false) {
+  if ($('game').hidden || dialogOpen() || !run || run.finished || !neighbors(run.pos).includes(target)) return;
+  unlockAudio();
+  sound('step');
+  const previous = run.pos;
+  const effect = useCard(run.cards[target]);
+  run.turn++;
+  run.pos = target;
+  run.cards[target] = null;
+  run.finished = run.hp === 0;
+  if (run.finished) {
+    stopMusic();
+    sound('gameOver');
+  }
+  const alternatives = neighbors(target).filter(index => index !== previous);
+  run.cards[previous] = cardFor(alternatives.every(index => isLethal(run.cards[index])));
+  bests[run.mode] = Math.max(bests[run.mode],total());
+  if (!run.finished && run.turn >= goal-1) {
+    completeRun();
+    message = '地下100階に到達！';
+    sound('level',.14);
+  } else if (!run.finished && run.turn%5 === 0) {
+    message += ' · 深度進行';
+    sound('level',.14);
+  }
+  save();
+  render();
+  animate(previous,target,effect);
+  if (run.finished) {
+    const endedRun = run;
+    setTimeout(() => { if (run === endedRun) show('over'); },effect.cry ? 1050 : 360);
+  } else if (restoreFocus) {
+    board.querySelector('.reachable')?.focus({preventScroll:true});
+  }
+}
+function animate(previous,target,effect) {
+  const oldTile = board.children[previous];
+  const newTile = board.children[target];
+  const runner = document.createElement('span');
+  runner.className = 'runner';
+  runner.setAttribute('aria-hidden','true');
+  runner.textContent = hero;
+  runner.style.width = newTile.offsetWidth+'px';
+  runner.style.height = newTile.offsetHeight+'px';
+  for (const [prefix,tile] of [['from',oldTile],['to',newTile]]) {
+    runner.style.setProperty('--'+prefix+'-x',tile.offsetLeft+'px');
+    runner.style.setProperty('--'+prefix+'-y',tile.offsetTop+'px');
+  }
+  newTile.classList.add('arriving');
+  const pop = document.createElement('span');
+  pop.className = 'float '+effect.tone;
+  pop.setAttribute('aria-hidden','true');
+  pop.textContent = effect.pop;
+  pop.style.left = newTile.offsetLeft+'px';
+  pop.style.top = newTile.offsetTop+'px';
+  pop.style.width = newTile.offsetWidth+'px';
+  board.append(runner,pop);
+  setTimeout(() => runner.remove(),180);
+  setTimeout(() => pop.remove(),700);
+  if (effect.cry) {
+    const speech = document.createElement('span');
+    speech.className = 'speech';
+    speech.setAttribute('aria-hidden','true');
+    speech.textContent = effect.cry;
+    board.append(speech);
+    const center = newTile.offsetLeft+(newTile.offsetWidth-speech.offsetWidth)/2;
+    speech.style.left = Math.max(2,Math.min(center,board.clientWidth-speech.offsetWidth-2))+'px';
+    speech.style.top = (newTile.offsetTop+8)+'px';
+    setTimeout(() => speech.remove(),1050);
+  }
+  if (effect.damage) {
+    board.classList.remove('bruise');
+    void board.offsetWidth;
+    board.classList.add('bruise');
+    clearTimeout(shakeTimer);
+    shakeTimer = setTimeout(() => board.classList.remove('bruise'),290);
+  }
+}
+function createAdventureMusic(context) {
+  const sampleRate = 24000;
+  const eighth = 30/144;
+  // Each phrase is a bar of eighth-note slots. Tuples are slot, MIDI pitch, and duration in slots.
+  const phrases = [
+    [[0,72,.8],[1,76,.8],[2,79,1.6],[4,81,.8],[5,79,.8],[6,76,1.5]],
+    [[0,74,.8],[1,77,.8],[2,81,1.4],[4,84,.7],[5,81,.7],[6,79,1.5]],
+    [[0,76,.8],[1,79,.8],[2,84,1.6],[4,83,.8],[5,81,.8],[6,79,1.5]],
+    [[0,77,1.2],[2,74,.8],[3,77,.8],[4,79,1.4],[6,74,.7],[7,71,.7]],
+    [[0,72,.7],[1,76,.7],[2,79,.8],[3,76,.7],[4,81,1.5],[6,84,1.4]],
+    [[0,81,.7],[1,77,.7],[2,76,1.3],[4,77,.7],[5,74,.7],[6,69,1.4]],
+    [[0,74,.7],[1,77,.7],[2,81,.8],[3,77,.7],[4,79,.8],[5,74,.8],[6,71,1.4]],
+    [[0,72,1.2],[2,76,.8],[3,79,.8],[4,84,2.6]]
+  ];
+  const harmony = [
+    [60,64,67],[65,69,72],[64,67,72],[67,71,74],
+    [60,64,67],[65,69,72],[62,65,69],[60,64,67]
+  ];
+  const buffer = context.createBuffer(1,Math.round(sampleRate*eighth*8*phrases.length),sampleRate);
+  const samples = buffer.getChannelData(0);
+  function note(slot,pitch,length,volume,triangle) {
+    const start = Math.round(slot*eighth*sampleRate);
+    const duration = length*eighth;
+    const count = Math.min(Math.floor(duration*sampleRate),samples.length-start);
+    const angularFrequency = 2*Math.PI*440*2**((pitch-69)/12);
+    for (let i=0;i<count;i++) {
+      const time = i/sampleRate;
+      const attack = Math.sin(Math.PI/2*Math.min(1,time/.018))**2;
+      const release = Math.sin(Math.PI/2*Math.min(1,(duration-time)/.055))**2;
+      const phase = angularFrequency*time;
+      const fundamental = Math.sin(phase);
+      // Limit the triangular lead to low harmonics for a softer speaker-friendly tone.
+      const wave = triangle ? (fundamental-Math.sin(3*phase)/9+Math.sin(5*phase)/25)*.88 : fundamental;
+      samples[start+i] += volume*wave*attack*release*Math.exp(-2*time);
+    }
+  }
+  phrases.forEach((phrase,bar) => {
+    const offset = bar*8;
+    for (const [slot,pitch,length] of phrase) note(offset+slot,pitch,length,.25,true);
+    const [root,third,fifth] = harmony[bar];
+    note(offset,root,.8,.12,false);
+    note(offset+2,third,.65,.075,false);
+    note(offset+3,fifth,.65,.065,false);
+    note(offset+4,bar === 6 ? 67 : root,.8,.12,false);
+    note(offset+6,fifth,.7,.075,false);
+    if (bar < phrases.length-1) note(offset+7,third,.58,.065,false);
+  });
+  return buffer;
+}
+function initAudio(context) {
+  master = context.createGain();
+  master.gain.value = .7;
+  master.connect(context.destination);
+  music = null;
+  musicBuffer = createAdventureMusic(context);
+  musicGain = context.createGain();
+  musicGain.gain.value = .30;
+  musicGain.connect(master);
+  noise = context.createBuffer(1,Math.ceil(context.sampleRate*.22),context.sampleRate);
+  const samples = noise.getChannelData(0);
+  for (let i=0;i<samples.length;i++) samples[i] = 2*Math.random()-1;
+}
+function startMusic() {
+  if (music || run?.hp === 0) return;
+  music = audio.createBufferSource();
+  music.buffer = musicBuffer;
+  music.loop = true;
+  music.connect(musicGain);
+  music.start();
+}
+function stopMusic() {
+  if (!music) return;
+  if (audio.state !== 'closed') music.stop();
+  music.disconnect();
+  music = null;
+}
+function unlockAudio() {
+  if (muted) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!audio || audio.state === 'closed') {
+      audio = new Audio();
+      initAudio(audio);
+    }
+    master.gain.value = .7;
+    startMusic();
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+  } catch {
+    // Keep gameplay available when audio cannot be started.
+  }
+}
+const motifs = {
+  gameOver:[[659.25,640,.11,'triangle',.13],[587.33,565,.11,'triangle',.12,.12],
+    [523.25,500,.14,'triangle',.11,.24],[466.16,311.13,.53,'sine',.15,.39]],
+  sword:[[540,115,.11,'triangle',.09],[850,280,.06,'sine',.05,.02]],
+  groan:[[165,43,.35,'sawtooth',.045],[91,38,.39,'triangle',.09,.02]],
+  heal:[[392,392,.18,'sine',.09],[523,523,.2,'sine',.075,.09],[659,659,.24,'sine',.065,.17]],
+  coin:[[784,784,.12,'sine',.1],[1175,1175,.18,'triangle',.06,.07]],
+  gem:[[659,659,.24,'sine',.09],[988,988,.25,'sine',.09,.06],[1319,1319,.29,'triangle',.07,.12],[1976,1976,.36,'sine',.04,.18]],
+  level:[[262,262,.22,'triangle',.06],[392,392,.22,'triangle',.06,.1],[523,523,.35,'sine',.09,.2]]
+};
+function playNoise(startAt,cutoff,duration,volume,type) {
+  const source = audio.createBufferSource();
+  source.buffer = noise;
+  const filter = audio.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.value = cutoff;
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(.001,startAt);
+  gain.gain.linearRampToValueAtTime(volume,startAt+.012);
+  gain.gain.exponentialRampToValueAtTime(.001,startAt+duration);
+  source.connect(filter).connect(gain).connect(master);
+  source.start(startAt);
+  source.stop(startAt+duration);
+}
+function sound(name,delay=0) {
+  if (muted || !master || !noise || audio.state === 'closed') return;
+  const time = audio.currentTime+delay;
+  if (name === 'step') {
+    playNoise(time,330,.09,.22,'lowpass');
+    playNoise(time+.083,245,.085,.15,'lowpass');
+    return;
+  }
+  if (name === 'sword') playNoise(time,1150,.09,.15,'bandpass');
+  for (const [frequency,end,duration,wave,volume,offset=0] of motifs[name]) {
+    const startAt = time+offset;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = wave;
+    oscillator.frequency.setValueAtTime(frequency,startAt);
+    oscillator.frequency.exponentialRampToValueAtTime(end,startAt+duration);
+    gain.gain.setValueAtTime(.001,startAt);
+    gain.gain.linearRampToValueAtTime(volume,startAt+.012);
+    const endAt = startAt+duration;
+    if (name === 'gameOver') {
+      gain.gain.exponentialRampToValueAtTime(.001,endAt-.012);
+      gain.gain.linearRampToValueAtTime(0,endAt);
+    } else {
+      gain.gain.exponentialRampToValueAtTime(.001,endAt);
+    }
+    oscillator.connect(gain).connect(master);
+    oscillator.start(startAt);
+    oscillator.stop(startAt+duration);
+  }
+}
+function updateMute() {
+  $('mute').textContent = muted ? '🔇' : '🔊';
+  $('mute').setAttribute('aria-pressed',muted);
+  $('mute').title = muted ? 'BGM・効果音 オフ' : 'BGM・効果音 オン';
+}
+function moveDirection(x,y) {
+  if (!run) return;
+  const col = run.pos%3+x;
+  const row = Math.floor(run.pos/3)+y;
+  if (col >= 0 && col < 3 && row >= 0 && row < 3) move(row*3+col);
+}
+$('mute').addEventListener('click',() => {
+  muted = !muted;
+  if (muted && master) master.gain.value = 0;
+  unlockAudio();
+  updateMute();
+  save();
+});
+document.addEventListener('click',event => {
+  if (!event.target.closest('#mute') && (!audio || audio.state !== 'running')) unlockAudio();
+});
+const helpNotes = {
+  easy:'HP 15。武器と回復薬が比較的多く出ます。武器を拾ってから敵と戦い、HPが減ったら回復薬へ。',
+  normal:'HP 10。敵が増え、回復薬が減ります。敵の攻撃力と武器の残り耐久を見比べ、次に取れるカードも確認しましょう。',
+  hard:'HP 8。序盤から鬼の番人や古竜が現れ、敵の成長も速めです。武器や回復薬を確保しましょう。獲得スコアは1.5倍です。'
+};
+function showHelp(mode) {
+  for (const tab of $('helpTabs').children) tab.setAttribute('aria-pressed',tab.dataset.mode === mode);
+  $('helpText').innerHTML = '<p>'+helpNotes[mode]+'</p>'+
+    '<p>金枠のマスへタップ・スワイプ・矢印キーで移動。進むたびに階層が1つ進み、元のマスに新しいカードが出ます。</p>'+
+    '<p>敵の攻撃は武器の耐久を消費して相殺し、残りはHPから引かれます。強い武器は装備、同じか弱い武器は換金。回復薬はHPを戻し、金貨はスコアになります。レアな魔晶石は高得点です。</p>'+
+    '<p>HPが0になると敗北。HPを残して地下100階に着くとクリアし、勇者の階級が1つ上がります。</p>';
+}
+for (const [key,mode] of Object.entries(modes)) {
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.className = 'action';
+  tab.textContent = mode.label;
+  tab.dataset.mode = key;
+  tab.addEventListener('click',() => showHelp(key));
+  $('helpTabs').append(tab);
+}
+for (const button of document.querySelectorAll('.help')) {
+  button.addEventListener('click',() => {
+    showHelp(run?.mode ?? 'easy');
+    $('helpDialog').showModal();
+  });
+}
+function dialogOpen() {
+  return $('quitDialog').open || $('helpDialog').open || $('fullscreenDialog').open || $('updateDialog').open;
+}
+function returnHome() {
+  $('quitDialog').close();
+  show('select');
+  (paused ? $('resume') : $('selectTitle')).focus({preventScroll:true});
+}
+$('quit').addEventListener('click',() => {
+  if (run && !run.finished) $('quitDialog').showModal();
+});
+$('saveQuit').addEventListener('click',() => {
+  paused = true;
+  if (save()) returnHome();
+  else {
+    paused = false;
+    window.alert('このブラウザでは探索を保存できませんでした。');
+  }
+});
+$('discardQuit').addEventListener('click',() => {
+  run = null;
+  save();
+  returnHome();
+});
+$('resume').addEventListener('click',() => {
+  if (!paused || !run || run.finished) return;
+  paused = false;
+  message = '探索を再開しました';
+  save();
+  show('game');
+  board.querySelector('.reachable')?.focus({preventScroll:true});
+});
+$('retry').addEventListener('click',() => start(run.mode));
+$('back').addEventListener('click',() => {
+  run = null;
+  save();
+  show('select');
+  $('selectTitle').focus({preventScroll:true});
+});
+board.addEventListener('click',event => {
+  const tile = event.target.closest('[data-tile]');
+  if (tile && (event.detail === 0 || performance.now() >= ignoreClickUntil)) move(Number(tile.dataset.tile),event.detail === 0);
+});
+board.addEventListener('pointerdown',event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  ignoreClickUntil = 0;
+  gesture = {id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+window.addEventListener('pointercancel',event => {
+  if (gesture?.id === event.pointerId) gesture = null;
+});
+window.addEventListener('pointerup',event => {
+  if (gesture?.id !== event.pointerId) return;
+  const dx = event.clientX-gesture.x;
+  const dy = event.clientY-gesture.y;
+  gesture = null;
+  if (Math.max(Math.abs(dx),Math.abs(dy)) < 25) return;
+  ignoreClickUntil = performance.now()+350;
+  if (Math.abs(dx) > Math.abs(dy)) moveDirection(Math.sign(dx),0);
+  else moveDirection(0,Math.sign(dy));
+});
+document.addEventListener('keydown',event => {
+  const direction = {ArrowUp:[0,-1],ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0]}[event.key];
+  if ($('game').hidden || dialogOpen() || !Array.isArray(direction)) return;
+  event.preventDefault();
+  if (!event.repeat) moveDirection(...direction);
+});
+load();
+updateMute();
+show(run && !paused ? (run.finished ? 'over' : 'game') : 'select');
+</script>
+</body>
+</html>
