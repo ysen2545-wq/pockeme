@@ -144,3 +144,6 @@ button { font: inherit; }
   .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 59rem) { .games-grid, .posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.news-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.news-list time { display: block; margin-bottom: .35rem; color: var(--deep); font-size: .875rem; font-weight: 750; font-variant-numeric: tabular-nums; }

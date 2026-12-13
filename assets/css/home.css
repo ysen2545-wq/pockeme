@@ -147,3 +147,8 @@
   .portal-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .portal-card:hover { transform: translateY(-4px); border-color: var(--home-edge); box-shadow: 0 .8rem 1.65rem #080c15a0; }
 }
+
+.latest-news { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-top: 1rem; padding: .75rem 1rem; border: 1px solid var(--home-edge); border-radius: .85rem; background: var(--home-panel); }
+.latest-news h2 { color: var(--deep); font-size: .875rem; }
+.latest-news a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; color: var(--ink); font-weight: 750; }
+.latest-news time { color: var(--text); font-size: .875rem; font-variant-numeric: tabular-nums; }
