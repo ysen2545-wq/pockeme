@@ -132,6 +132,18 @@
   font-weight: 700;
 }
 .home .portal-guide:hover { color: #fff; background: #26334a; }
+.home .portal-review {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 2.75rem;
+  padding-inline: .5rem;
+  color: var(--accent);
+  font-size: .82rem;
+  font-weight: 750;
+}
+.home .portal-review:hover { color: #fff; }
 
 @media (min-width: 40rem) {
   .portal-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }

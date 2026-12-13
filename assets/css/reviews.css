@@ -1,0 +1,25 @@
+.review-note { font-size: .85rem; }
+.review-index { margin-bottom: 1.5rem; }
+.review-index ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 .75rem; margin: 0; padding: 0; list-style: none; }
+.review-index a { display: flex; align-items: center; min-height: 2.75rem; font-size: .9rem; }
+.review-list { gap: 1.5rem; }
+.review-game-head { padding: clamp(1rem, 3vw, 1.5rem); background: #edf9f2; }
+.review-game h2 { font-size: clamp(1.2rem, 3.5vw, 1.55rem); }
+.review-game { scroll-margin-top: .5rem; }
+.review-game-head .actions { margin-top: .65rem; }
+.review-rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; }
+.review-stars { color: #795514; letter-spacing: .06em; }
+.review-game-head p { margin-top: .45rem; }
+.review-game-head .tag { background: var(--paper); color: var(--deep); }
+.review-answers { grid-template-columns: minmax(0, 1fr); padding: clamp(1rem, 3vw, 1.5rem); }
+.review-answers h3 { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; font-size: .95rem; }
+.review-answers section:last-child .tag { background: #fff3e3; color: #70481e; }
+.review-answers ul { display: grid; gap: .6rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+.review-answers li { padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .75rem; background: #f3faf6; color: var(--text); overflow-wrap: anywhere; }
+.review-answers section:last-child li { border-color: #eddfce; background: #fffbf5; }
+.review-answers li p { font-size: 1rem; line-height: 1.75; }
+.review-answers li .review-profile { display: flex; align-items: baseline; gap: .4rem; margin-bottom: .3rem; color: var(--ink); font-size: .82rem; font-weight: 750; }
+.review-summary { margin-top: 1.5rem; }
+@media (min-width: 46rem) {
+  .review-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
