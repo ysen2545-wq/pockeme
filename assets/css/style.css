@@ -91,6 +91,23 @@ button { font: inherit; }
 .article-copy section + section { margin-top: 2rem; }
 .article-copy h2 { font-size: clamp(1.2rem, 3.1vw, 1.55rem); padding-left: .7rem; border-left: .24rem solid #8bd0b4; }
 .article-copy p { margin-top: .8rem; line-height: 1.95; color: var(--text); }
+.column-promo { margin-top: .75rem; font-size: .88rem; font-weight: 750; }
+.nav a[href="/column/short-game-effects/"] > span { margin-inline-start: .25em; }
+.column-title-detail { display: block; margin-top: .35rem; font-size: .68em; letter-spacing: 0; }
+.column-cards { margin-top: .9rem; }
+.column-cards .post { gap: .45rem; }
+.column-cards .post h3 span { color: var(--deep); margin-inline-end: .2em; }
+.column-cards .post p { margin: 0; }
+.column-copy sup { line-height: 0; }
+.column-copy .column-cta { margin-bottom: 0; }
+.column-copy .column-cta h2 { border: 0; padding: 0; }
+.column-references { color: var(--text); font-size: .85rem; }
+.column-copy .column-references h2 { font-size: 1rem; }
+.column-references ol { margin: .6rem 0 0; padding-inline-start: 1.5rem; }
+.column-references li + li { margin-top: .35rem; }
+@media (min-width: 46rem) {
+  .column-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .end-note { padding: 1.1rem; margin: 2rem 0 3rem; border: 1px solid var(--line); border-radius: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .contact-form {
   display: grid;
