@@ -86,9 +86,19 @@ aside{display:grid;gap:12px;align-content:start}
 .share-link:focus-visible,.tactical-footer a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #win-share{margin-top:8px}
 #stage{position:relative}
-#setup{position:absolute;z-index:4;left:50%;top:clamp(44px,12vw,135px);transform:translateX(-50%);width:min(640px,calc(100% - 28px));margin:0;background:#061410f5;box-shadow:0 16px 70px #000b}
-#stage.menu #battle{opacity:.66}
+#setup{position:absolute;z-index:4;left:50%;top:clamp(148px,18vw,190px);transform:translateX(-50%);width:min(640px,calc(100% - 28px));margin:0;background:#061410f5;box-shadow:0 16px 70px #000b}
+#stage.menu .axes,#stage.menu aside{opacity:.66}
 #demo-back{margin-top:10px}
+.tutorial-guide{border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:10px}
+.tutorial-guide h2{color:var(--green)}
+.tutorial-guide p{margin-top:6px;min-height:3em}
+.tutorial-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cell:disabled{opacity:1}
+.tutorial-cursor{width:21px;height:25px;z-index:3;background:#d4f6e3;clip-path:polygon(0 0,100% 69%,63% 70%,81% 95%,59% 100%,42% 76%,16% 97%);animation:cursor-click .65s both}
+.tutorial-click{width:calc(74% / var(--n));aspect-ratio:1;translate:-50% -50%;border:2px solid var(--cyan);border-radius:50%;animation:burst .65s both}
+.hp i.hit-drain{animation:hp-drain .65s .14s both}
+@keyframes hp-drain{from{width:var(--before-hit)}}
+@keyframes cursor-click{0%{translate:12px 10px}45%{translate:0 0;scale:.83}100%{translate:0 0}}
 dialog{width:min(640px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--ink);padding:24px;border:1px solid var(--green);background:#061410}
 dialog::backdrop{background:#010805dc}
 .manual-head,.diagram{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -117,7 +127,7 @@ dialog::backdrop{background:#010805dc}
 .effect.blast{background:radial-gradient(circle,#fff 0%,#ff9a46 22%,#ff452144 58%,transparent 72%);animation-duration:.9s}
 @keyframes trace{0%{opacity:0;scale:.1 1}45%{opacity:1}100%{opacity:0;scale:1 1}}
 @keyframes burst{0%{opacity:0;scale:.35}24%{opacity:1}100%{opacity:0;scale:1.65}}
-@media(prefers-reduced-motion:reduce){.effect{animation:none;opacity:.65}}
+@media(prefers-reduced-motion:reduce){.effect,.hp i.hit-drain{animation:none}.effect{opacity:.65}}
 @media(max-width:760px){#battle{grid-template-columns:minmax(0,1fr)}#log{height:190px}}
 </style>
 </head>
@@ -127,6 +137,7 @@ dialog::backdrop{background:#010805dc}
 <div class="metrics" id="score"></div>
 <nav aria-label="作戦コントロール">
 <button id="manual-open" type="button">作戦マニュアル / HOW TO PLAY</button>
+<button id="spectate" type="button">デモ観戦（遊び方実演）</button>
 <button id="abort" disabled>撤退 / ABORT</button>
 <button id="retry" disabled>再出撃 / RETRY</button>
 <button id="reset">戦績消去 / RESET SCORE</button>
@@ -150,11 +161,18 @@ dialog::backdrop{background:#010805dc}
 </select></label>
 </div>
 <button class="primary">出撃 / DEPLOY</button>
-<button id="spectate" type="button">デモ観戦</button>
 </form>
 </section>
 <section id="battle" hidden>
 <div class="panel">
+<section id="tutorial-guide" class="tutorial-guide" aria-labelledby="tutorial-heading" hidden>
+<h2 id="tutorial-heading">戦術ガイド</h2>
+<p id="tutorial-caption" role="status"></p>
+<div id="tutorial-actions" class="tutorial-actions" hidden>
+<button id="tutorial-replay" type="button">もう一度デモを見る</button>
+<button id="tutorial-deploy" class="primary" type="button">実際に出撃する</button>
+</div>
+</section>
 <div class="scope-head"><span id="plot-label">TACTICAL PLOT</span><span>RADAR: ACTIVE</span></div>
 <div class="axes"><div id="columns" aria-hidden="true"></div><div id="rows" aria-hidden="true"></div>
 <div class="scope"><div id="grid" aria-label="戦術盤面"></div><div id="effects" aria-hidden="true"></div><div class="sweep" aria-hidden="true"></div></div></div>
@@ -215,7 +233,7 @@ const orthogonal = [[1,0],[-1,0],[0,1],[0,-1]];
 const diagonal = [[1,1],[1,-1],[-1,1],[-1,-1]];
 const audioType = window.AudioContext || window.webkitAudioContext;
 let size,level,fleet,turn,active,selected,timer,done;
-let demo=true, stalled=0, demoRound=0;
+let demo=true,tutorialStep=0,tutorialAudio=false,tutorialHit;
 let context,volume,muted=false;
 let score = {player:0,ai:0,total:0};
 const difficultyNames={1:"訓練生",2:"艦長",3:"提督"};
@@ -273,9 +291,9 @@ function initAudio(){
   if(context.state==="suspended") context.resume().catch(()=>{});
 }
 function sound(effect){
-  if(demo || muted || !context) return;
+  if((demo && !tutorialAudio) || muted || !context) return;
   const now=context.currentTime;
-  const patterns={select:[[860,620,0,.07]],move:[[120,290,0,.17]],attack:[[120,43,0,.24]],
+  const patterns={select:[[860,620,0,.07]],move:[[120,290,0,.17]],attack:[[120,43,0,.24]],blast:[[85,29,0,.44]],
     detect:[[660,1040,0,.09],[660,1040,.13,.09]],
     win:[[440,440,0,.13],[554,554,.14,.13],[660,880,.28,.24]],
     lose:[[440,440,0,.14],[330,330,.15,.14],[220,110,.3,.24]]};
@@ -290,8 +308,8 @@ function sound(effect){
     osc.start(at);
     osc.stop(at+length);
   }
-  if(effect==="attack"){
-    const length=Math.ceil(context.sampleRate*.26),buffer=context.createBuffer(1,length,context.sampleRate);
+  if(effect==="attack" || effect==="blast"){
+    const length=Math.ceil(context.sampleRate*(effect==="blast"?.48:.26)),buffer=context.createBuffer(1,length,context.sampleRate);
     const samples=buffer.getChannelData(0);
     for(let i=0;i<length;i++) samples[i]=(Math.random()*2-1)*(1-i/length)**2;
     const noise=context.createBufferSource();
@@ -417,31 +435,66 @@ function chooseAI(){
   }
   return best;
 }
-function chooseDemo(){
-  const opponent=active==="ai"?"player":"ai";
-  const known=fleet.filter(u=>visible(fleet,u,active) || u.contactBy===active);
-  const flagships=known.filter(u=>u.side===opponent && u.kind==="BB");
-  const sign=active==="ai"?1:-1;
-  let best=null,bestRating=-Infinity;
-  for(const {move,rating,bonus} of ranked(known,active,Infinity)){
-    const mover=known.find(u=>u.id===move.id);
-    const target=known.find(u=>u.id===move.target);
-    const approach=Math.min(...flagships.map(u=>range(u,mover)))-
-      Math.min(...flagships.map(u=>range(u,move)));
-    const urgency=stalled>10?4:1;
-    const attack=target?25+move.damage+(target.kind==="BB"?24:0):0;
-    const value=sign*rating+bonus+attack+approach*8*urgency+Math.random()*18*urgency;
-    if(value>bestRating){bestRating=value;best=move;}
+const tutorialCaptions=[
+  "① 自軍の兵器をクリックすると、移動できる範囲（青枠）が表示されます。",
+  "② 攻撃が届く位置（青枠）を選んで移動します。",
+  "③ 射程内の敵（赤枠）をクリックして攻撃！命中すると相手の能力（耐久力）が下がります。",
+  "④ 逆に攻撃されると自軍の攻撃能力・耐久力が下がり、0になると撃破されます。旗艦を失うか全滅すると負けです。",
+  "⑤ 青軍が再び砲撃。射程に収めた敵旗艦を狙い続けます。",
+  "⑤ 赤軍が再度反撃。旗艦の残りHPを確かめましょう。",
+  "⑤ 最後の砲撃が命中し、敵旗艦を撃破しました。",
+  "実演完了。敵の旗艦をすべて撃破した青軍の勝利です。"
+];
+function tutorialPower(unit){
+  const type=types[unit.kind];
+  return Math.ceil(type.damage*(.5+.5*unit.hp/type.hp));
+}
+function advanceTutorial(){
+  const step=tutorialStep++;
+  const blue=fleet.find(u=>u.side==="player"),red=fleet.find(u=>u.side==="ai");
+  tutorialHit=undefined;
+  $("tutorial-caption").textContent=tutorialCaptions[step];
+  if(step===0){
+    selected=blue.id;
+    effect("tutorial-cursor",blue);
+    effect("tutorial-click",blue);
+    log("青軍旗艦を選択");
+    sound("select");
+  }else if(step===1){
+    const move=actions(fleet,"player",blue.id).find(m=>m.x===blue.x && m.y===5);
+    effect("tutorial-cursor",move);
+    effect("tutorial-click",move);
+    resolveMove(move);
+    log("赤軍は待機。青軍に手番が戻りました。");
+    turn++;
+  }else if(step<tutorialCaptions.length-1){
+    const actor=step%2===0?blue:red,target=actor===blue?red:blue;
+    active=actor.side;
+    const move=actions(fleet,active,actor.id).find(m=>m.target===target.id);
+    const damage=tutorialPower(actor);
+    tutorialHit={id:target.id,hp:target.hp};
+    effect("tutorial-cursor",target);
+    effect("tutorial-click",target);
+    resolveMove({...move,damage});
+    if(actor===red) sound("detect");
+    turn++;
+  }else{
+    done=outcome(fleet);
+    log("青軍勝利 / 遊び方実演完了");
+    sound("win");
   }
-  return best;
+  render();
+  schedule();
 }
 function schedule(){
   clearTimeout(timer);
   if($("manual").open) return;
-  if(demo && done){
-    timer=setTimeout(start,2800);
-  }else if(demo || (active==="ai" && !done)){
-    timer=setTimeout(()=>play(demo?chooseDemo():chooseAI()),demo?580:500);
+  if(demo){
+    if(done){
+      if(!tutorialAudio) timer=setTimeout(start,6500);
+    }else timer=setTimeout(advanceTutorial,2800);
+  }else if(active==="ai" && !done){
+    timer=setTimeout(()=>play(chooseAI()),500);
   }
 }
 function effect(kind,cell,from){
@@ -485,8 +538,9 @@ function render(){
       cell.classList.toggle("enemy",contact.side==="ai");
       cell.classList.toggle("selected",selected===contact.id);
       const heading=contact.side==="ai" && (contact.kind==="FA" || contact.kind==="UAV")?' class="heading-south"':"";
+      const drain=tutorialHit?.id===contact.id?' class="hit-drain" style="--before-hit:'+100*tutorialHit.hp/t.hp+'%;width:': ' style="width:';
       cell.innerHTML='<svg'+heading+' viewBox="0 0 48 28" fill="currentColor" aria-hidden="true">'+shapes[contact.kind]+
-        '</svg><span class="hp" aria-hidden="true"><i style="width:'+100*contact.hp/t.hp+'%"></i></span>';
+        '</svg><span class="hp" aria-hidden="true"><i'+drain+100*contact.hp/t.hp+'%"></i></span>';
       label+=" "+(contact.side==="ai"?"敵":"味方")+t.name+" HP "+contact.hp+"/"+t.hp;
     }
     if(move){
@@ -510,22 +564,22 @@ function render(){
       specs.append(row);
     }
     const summary=document.createElement("p"),traits=document.createElement("p");
-    summary.textContent=t.name+" · "+choice.kind+" · HP "+choice.hp+"/"+t.hp;
+    summary.textContent=t.name+" · "+choice.kind+" · HP "+choice.hp+"/"+t.hp+(demo?" · 攻撃能力 "+tutorialPower(choice):"");
     traits.textContent=t.traits+(t.weak?" ／ 苦手 "+types[t.weak].name:"");
     $("unit").replaceChildren(summary,specs,traits);
   }else{
-    $("unit").textContent=demo?"青軍AIと赤軍AIの模擬戦。観戦画面では潜水艦も表示します。":
+    $("unit").textContent=demo?"青軍旗艦の操作と赤軍の反撃を実演します。":
       "味方ユニットを選択してください。1ターンにつき移動か攻撃を1回行えます。";
   }
-  $("phase").textContent=demo?(done?(done==="draw"?"模擬戦引き分け":sideName(done)+"勝利")+" / 次戦準備中":
-    "DEMO "+String(demoRound).padStart(2,"0")+" / TURN "+String(turn).padStart(2,"0")+" / "+sideName(active)+"AI"):
+  $("phase").textContent=demo?(done?"実演完了 / 青軍勝利":"TUTORIAL / STEP "+Math.min(tutorialStep,5)+" / 5"):
     done?(done==="player"?"作戦勝利 / VICTORY":"作戦敗北 / DEFEAT"):
     active==="ai"?"AI ANALYZING...":"TURN "+String(turn).padStart(2,"0")+" / 味方の手番";
   $("pass").hidden=demo;
   $("pass").disabled=demo || !!done || active!=="player";
+  $("tutorial-actions").hidden=!demo || !done;
   updateShare();
 }
-function play(move){
+function resolveMove(move){
   const actor=move && fleet.find(u=>u.id===move.id);
   const target=move && fleet.find(u=>u.id===move.target);
   const showActor=actor && (demo || visible(fleet,actor,"player") || actor.contactBy==="player");
@@ -539,7 +593,7 @@ function play(move){
       " → "+sideName(target.side)+hit+" (-"+move.damage+" HP)");
     if(showActor) effect("trace",target,actor);
     effect(target.hp<=move.damage?"blast":"impact",target);
-    sound("attack");
+    sound(demo && target.hp<=move.damage?"blast":"attack");
     if(target.kind==="BB" && target.side==="player") log("[ALERT] 旗艦被弾");
     if(target.hp<=move.damage){
       log(hit+"を撃破");
@@ -561,13 +615,12 @@ function play(move){
       sound("detect");
     }
   }
+}
+function play(move){
+  resolveMove(move);
   selected=undefined;
   done=outcome(fleet);
-  if(demo){
-    stalled=target?0:stalled+1;
-    if(!done && (stalled>=40 || turn>=100)) done="draw";
-    if(done) log(done==="draw"?"模擬戦引き分け":sideName(done)+"が模擬戦に勝利");
-  }else if(done){
+  if(done){
     score[done]++;
     if(done==="player"){
       score.total+=100*level+10*(formations[size].length-fleet.filter(u=>u.side==="ai").length);
@@ -587,17 +640,22 @@ function play(move){
 }
 function start(){
   clearTimeout(timer);
-  stalled=0;
-  if(demo) demoRound++;
+  tutorialStep=0;
+  tutorialHit=undefined;
   turn=1;
   active="player";
   done=selected=undefined;
-  fleet=["player","ai"].flatMap((side,s)=>formations[size].map(([kind,x,y],i)=>({
+  fleet=demo?[
+    {id:0,side:"player",kind:"BB",x:4,y:6,hp:120},
+    {id:20,side:"ai",kind:"BB",x:4,y:2,hp:72}
+  ]:["player","ai"].flatMap((side,s)=>formations[size].map(([kind,x,y],i)=>({
     id:s*20+i,side,kind,x,y:s?y:size-1-y,hp:types[kind].hp
   })));
   $("battle").hidden=false;
   $("abort").disabled=$("retry").disabled=demo;
-  $("plot-label").textContent=demo?"SIMULATION / AI vs AI":"TACTICAL PLOT";
+  $("plot-label").textContent=demo?"TRAINING / 戦術実演":"TACTICAL PLOT";
+  $("tutorial-guide").hidden=!demo;
+  $("spectate").hidden=!demo;
   $("effects").replaceChildren();
   $("battle").style.setProperty("--n",size);
   $("bounds").textContent="A1 / "+coordinate(size-1,size-1);
@@ -618,8 +676,13 @@ function start(){
     $("grid").append(cell);
   }
   $("log").replaceChildren();
-  log(demo?"模擬戦開始 "+size+"×"+size:"作戦開始 "+size+"×"+size+" / AI LV "+level);
-  if(!demo) trackGame("game_start");
+  if(demo){
+    log("遊び方実演開始");
+    advanceTutorial();
+    return;
+  }
+  trackGame("game_start");
+  log("作戦開始 "+size+"×"+size+" / AI LV "+level);
   render();
   schedule();
 }
@@ -630,20 +693,34 @@ function showMenu(show){
 }
 function enterDemo(){
   demo=true;
-  size=+$("size").value;
+  tutorialAudio=false;
+  size=9;
   if(volume) volume.gain.value=0;
   showMenu(true);
   start();
 }
-$("form").addEventListener("submit",event=>{
-  event.preventDefault();
+function deploy(){
   initAudio();
   demo=false;
+  tutorialAudio=false;
   if(volume) volume.gain.value=muted?0:.27;
   size=+$("size").value;
   level=+$("level").value;
   showMenu(false);
   start();
+  $("pass").focus();
+}
+function watchTutorial(){
+  tutorialAudio=true;
+  initAudio();
+  if(volume) volume.gain.value=muted?0:.27;
+  showMenu(false);
+  start();
+  $("demo-back").focus();
+}
+$("form").addEventListener("submit",event=>{
+  event.preventDefault();
+  deploy();
 });
 $("grid").addEventListener("click",event=>{
   const cell=event.target.closest(".cell");
@@ -666,9 +743,10 @@ $("abort").onclick=()=>{
   enterDemo();
   $("size").focus();
 };
-$("spectate").onclick=()=>{showMenu(false);$("demo-back").focus();};
-$("demo-back").onclick=()=>{showMenu(true);$("spectate").focus();};
-$("size").onchange=()=>{if(demo) enterDemo();};
+$("spectate").onclick=watchTutorial;
+$("tutorial-replay").onclick=watchTutorial;
+$("tutorial-deploy").onclick=deploy;
+$("demo-back").onclick=()=>{enterDemo();$("spectate").focus();};
 $("manual-open").onclick=()=>{
   $("manual").showModal();
   clearTimeout(timer);
@@ -698,8 +776,8 @@ $("reset").onclick=()=>{
 };
 $("sound").onclick=()=>{
   muted=!muted;
-  if(!muted && !demo) initAudio();
-  if(volume) volume.gain.value=muted || demo?0:.27;
+  if(!muted && (!demo || tutorialAudio)) initAudio();
+  if(volume) volume.gain.value=muted || (demo && !tutorialAudio)?0:.27;
   $("sound").textContent=muted?"SOUND OFF":"SOUND ON";
   $("sound").setAttribute("aria-pressed",String(!muted));
 };
