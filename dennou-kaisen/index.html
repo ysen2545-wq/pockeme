@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電脳海戦 - CYBER NAVAL WARFARE</title>
+<meta name="description" content="電脳海戦は、レーダー盤面で艦隊を指揮する無料のターン制ブラウザゲーム。戦艦・戦闘機・潜水艦・ドローンを操り、3段階のAIに挑めます。">
+<meta property="og:title" content="電脳海戦 - CYBER NAVAL WARFARE">
+<meta property="og:description" content="艦隊を指揮し、敵旗艦を撃破せよ。3つの海域と3段階のAIで遊べるターン制ブラウザゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<!-- ここにGoogleアナリティクスの測定IDを入力 -->
+<script>
+(() => {
+  const measurementId = "G-XXXXXXXXXX";
+  if (measurementId === "G-XXXXXXXXXX") return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag(){ window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId);
+  const loader = document.createElement("script");
+  loader.async = true;
+  loader.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+  document.head.append(loader);
+})();
+</script>
+<style>
+:root{color-scheme:dark;--ink:#d4f6e3;--dim:#8bb8a2;--green:#00ff66;--cyan:#00e5ff;--red:#ff5549;--line:#23553d;background:#030a08;color:var(--ink);font:15px/1.45 "Courier New",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#0a251a,#030a08 65%);min-height:100vh}
+main{max-width:1120px;margin:auto;padding:clamp(12px,3vw,32px)}
+header,nav,.metrics,.options,.scope-head,.scope-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+header,.scope-head,.scope-foot{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+.masthead{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(14px,3vw,32px) 0 18px}
+.masthead h1{color:var(--green);font-size:clamp(32px,6vw,64px);line-height:1.12;letter-spacing:.14em;text-shadow:0 0 20px #00ff6666}
+.masthead .subtitle{display:block;margin-top:7px;color:#9cf6bd;letter-spacing:.2em;font-size:clamp(11px,2vw,16px)}
+.masthead .system{position:absolute;right:0;top:0;font-size:11px}
+@media(max-width:600px){.masthead .system{position:static;margin-top:10px}}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:.11em}
+h2{font-size:15px;letter-spacing:.08em}
+small,.muted{color:var(--dim)}
+.metrics{padding:12px 0;color:var(--cyan)}
+button,select{font:inherit;color:inherit;background:#0a2118;border:1px solid #397454;border-radius:2px;padding:8px 12px}
+button:not(:disabled){cursor:pointer}
+button:hover:not(:disabled),button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button:disabled{opacity:.55}
+.primary{background:var(--green);color:#032010;font-weight:bold}
+.panel{border:1px solid var(--line);background:#061410;padding:14px;min-width:0}
+#setup{max-width:640px;margin:24px auto}
+.options{margin:20px 0}
+label{display:grid;gap:5px}
+#battle{display:grid;grid-template-columns:minmax(0,680px) minmax(230px,1fr);gap:14px;margin-top:16px}
+[hidden]{display:none!important}
+.scope-head,.scope-foot{font-size:12px;color:var(--green)}
+.scope-foot{margin-top:8px}
+.axes{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:22px auto}
+#columns,#rows{display:grid;color:var(--dim);font-size:12px;text-align:center;align-items:center}
+#columns{grid-column:2;grid-template-columns:repeat(var(--n),1fr)}
+#rows{grid-row:2;grid-template-rows:repeat(var(--n),1fr)}
+.scope{grid-column:2;grid-row:2;position:relative;overflow:hidden;border:1px solid #398259;background:repeating-radial-gradient(circle at center,transparent 0 13%,#00ff661d 13.1% 13.35%,transparent 13.5% 15%),#051710}
+#grid{display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));aspect-ratio:1}
+.cell{position:relative;display:grid;place-items:center;min-width:0;padding:0;border:0;border-radius:0;box-shadow:inset -1px -1px #00ff6633;background:#00ff6604;color:var(--cyan)}
+.cell.enemy{color:var(--red)}
+.cell.selected,.cell.move{box-shadow:inset 0 0 0 2px var(--cyan);background:#00e5ff24}
+.cell.attack{box-shadow:inset 0 0 0 2px var(--red);background:#ff3b3034}
+.cell.attack::after{content:"";position:absolute;inset:12%;border:1px dashed var(--red);border-radius:50%;pointer-events:none}
+.cell svg{width:77%;height:67%;filter:drop-shadow(0 0 4px currentColor)}
+.cell svg.heading-south{transform:rotate(180deg)}
+.hp{position:absolute;bottom:9%;width:72%;height:3px;background:#406055}
+.hp i{display:block;height:100%;background:currentColor}
+.sweep{position:absolute;inset:-23%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0deg 307deg,#00ff6600 308deg,#00ff6630 359deg,#00ff6690 360deg);animation:sweep 8s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}}
+aside{display:grid;gap:12px;align-content:start}
+#unit,#log,#phase{margin-top:8px}
+#log{height:270px;overflow:auto;overflow-wrap:anywhere;font-size:13px;color:#a6e4bd;border-top:1px solid var(--line);padding-top:8px}
+#phase{color:var(--green);min-height:1.5em}
+.tactical-footer{margin-top:20px;padding:12px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;color:var(--dim);font-size:12px}
+.tactical-footer small{margin-inline-start:auto}
+.share-link,.tactical-footer a{color:var(--cyan);text-underline-offset:3px}
+.share-link[href]{display:inline-block;padding:7px 10px;border:1px solid var(--line);background:#0a2118}
+.share-link[aria-disabled="true"]{color:var(--dim)}
+.share-link:focus-visible,.tactical-footer a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#win-share{margin-top:8px}
+#stage{position:relative}
+#setup{position:absolute;z-index:4;left:50%;top:clamp(44px,12vw,135px);transform:translateX(-50%);width:min(640px,calc(100% - 28px));margin:0;background:#061410f5;box-shadow:0 16px 70px #000b}
+#stage.menu #battle{opacity:.66}
+#demo-back{margin-top:10px}
+dialog{width:min(640px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--ink);padding:24px;border:1px solid var(--green);background:#061410}
+dialog::backdrop{background:#010805dc}
+.manual-head,.diagram{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.manual-head{justify-content:space-between}
+.manual-section{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.manual-section p{margin-top:7px}
+.table-scroll{overflow-x:auto;margin-top:10px}
+.spec-table{width:100%;min-width:510px;border-collapse:collapse;text-align:left;font-size:13px}
+.spec-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.spec-table th,.spec-table td{padding:7px 8px;border:1px solid var(--line);vertical-align:top}
+.spec-table thead th{background:#0a2118;color:var(--green)}
+.spec-table tbody th{color:var(--cyan)}
+.unit-specs{margin:8px 0}
+.unit-specs div{margin-top:4px}
+.unit-specs dt{color:var(--dim)}
+.unit-specs dd{margin:0}
+.diagram{margin-top:12px}
+.diagram svg{width:32px;height:24px;color:var(--cyan)}
+.sample{border:1px solid currentColor;padding:4px 7px;color:var(--cyan)}
+.sample.hit{color:var(--red)}
+.effect{position:absolute;z-index:2;pointer-events:none}
+.effect.trace{height:2px;background:#ffb16a;box-shadow:0 0 9px #ff7550;transform-origin:left;animation:trace .33s both}
+.effect.move-pulse,.effect.impact,.effect.blast{width:calc(100% / var(--n));aspect-ratio:1;translate:-50% -50%;border-radius:50%;animation:burst .6s .12s both}
+.effect.move-pulse{border:2px solid var(--cyan);animation-delay:0s}
+.effect.impact{background:radial-gradient(circle,#fff 0%,#ffc472 19%,#ff5d3670 51%,transparent 72%)}
+.effect.blast{background:radial-gradient(circle,#fff 0%,#ff9a46 22%,#ff452144 58%,transparent 72%);animation-duration:.9s}
+@keyframes trace{0%{opacity:0;scale:.1 1}45%{opacity:1}100%{opacity:0;scale:1 1}}
+@keyframes burst{0%{opacity:0;scale:.35}24%{opacity:1}100%{opacity:0;scale:1.65}}
+@media(prefers-reduced-motion:reduce){.effect{animation:none;opacity:.65}}
+@media(max-width:760px){#battle{grid-template-columns:minmax(0,1fr)}#log{height:190px}}
+</style>
+</head>
+<body>
+<main>
+<header class="masthead"><div><h1>電脳海戦</h1><span class="subtitle">CYBER NAVAL WARFARE</span></div><small class="system">SYS: ONLINE</small></header>
+<div class="metrics" id="score"></div>
+<nav aria-label="作戦コントロール">
+<button id="manual-open" type="button">作戦マニュアル / HOW TO PLAY</button>
+<button id="abort" disabled>撤退 / ABORT</button>
+<button id="retry" disabled>再出撃 / RETRY</button>
+<button id="reset">戦績消去 / RESET SCORE</button>
+<button id="sound" aria-pressed="true">SOUND ON</button>
+</nav>
+<button id="demo-back" type="button" hidden>出撃設定に戻る</button>
+<div id="stage" class="menu">
+<section id="setup" class="panel">
+<h2>出撃設定</h2>
+<form id="form">
+<div class="options">
+<label>作戦海域<select id="size">
+<option value="7">小型 7×7 / 6機</option>
+<option value="9" selected>標準 9×9 / 9機</option>
+<option value="11">大型 11×11 / 13機</option>
+</select></label>
+<label>敵指揮官<select id="level">
+<option value="1">LV 1 訓練生</option>
+<option value="2" selected>LV 2 艦長</option>
+<option value="3">LV 3 提督</option>
+</select></label>
+</div>
+<button class="primary">出撃 / DEPLOY</button>
+<button id="spectate" type="button">デモ観戦</button>
+</form>
+</section>
+<section id="battle" hidden>
+<div class="panel">
+<div class="scope-head"><span id="plot-label">TACTICAL PLOT</span><span>RADAR: ACTIVE</span></div>
+<div class="axes"><div id="columns" aria-hidden="true"></div><div id="rows" aria-hidden="true"></div>
+<div class="scope"><div id="grid" aria-label="戦術盤面"></div><div id="effects" aria-hidden="true"></div><div class="sweep" aria-hidden="true"></div></div></div>
+<div class="scope-foot"><span id="bounds"></span><span>CYAN / 味方　RED / 敵</span></div>
+<p id="phase" role="status"></p><button id="pass" type="button">手番終了 / PASS</button>
+<a id="win-share" class="share-link" target="_blank" rel="noopener noreferrer" hidden>Xで勝利をシェア</a>
+</div>
+<aside>
+<section class="panel"><h2>ユニット情報</h2><div id="unit"></div></section>
+<section class="panel"><h2>COMBAT LOG</h2><div id="log" role="log" tabindex="0"></div></section>
+</aside>
+</section>
+</div>
+<footer class="tactical-footer">
+<a href="../">← Pockeme トップへ戻る</a>
+<a id="footer-share" class="share-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">Xで戦果をシェア</a>
+<small>© 2026 電脳海戦 PROJECT</small>
+</footer>
+<dialog id="manual" aria-labelledby="manual-title">
+<div class="manual-head"><div><small>CIC / 操作要領</small><h2 id="manual-title">作戦マニュアル / HOW TO PLAY</h2></div><form method="dialog"><button autofocus>閉じる</button></form></div>
+<section class="manual-section"><h2>作戦目的</h2><p>敵旗艦（戦艦）をすべて撃破するか、敵部隊を全滅させれば勝利です。</p></section>
+<section class="manual-section"><h2>基本操作</h2><p>味方ユニットを選び、青枠の空きマスへ移動するか、赤枠の敵を攻撃します。移動も攻撃もしないときは「手番終了」を押します。</p><div class="diagram"><span class="sample">青枠　移動</span><span class="sample hit">赤枠　攻撃</span></div></section>
+<section class="manual-section"><h2>兵器の三すくみ</h2><div class="diagram" id="manual-counter"></div><p>矢印の先にいる兵器にはダメージが1.5倍になります。</p></section>
+<section class="manual-section"><h2>ステルスと索敵</h2><div class="diagram" id="manual-scan"></div><p>潜水艦は敵から周囲1マス以内に接近されると発見されます。戦闘機とドローンは斜めを含め、周囲2マスまで潜水艦を探知します。</p></section>
+<section class="manual-section"><h2>兵器スペック一覧</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="兵器スペック一覧">
+<table class="spec-table"><caption>各兵器の移動範囲・攻撃射程・特性</caption>
+<thead><tr><th scope="col">兵器</th><th scope="col">移動範囲</th><th scope="col">攻撃射程</th><th scope="col">相性・特殊能力</th></tr></thead>
+<tbody id="manual-specs"></tbody></table></div></section>
+</dialog>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const types = {
+  BB:{name:"戦艦（旗艦）",hp:120,damage:32,move:2,min:2,max:3,bonus:"FA",weak:"SS",
+    movement:"前後左右 1〜2マス",attackRange:"前後左右 2〜3マス先（隣1マスは攻撃不可）",traits:"戦闘機に強い"},
+  SS:{name:"潜水艦",hp:70,damage:30,move:2,min:1,max:1,bonus:"BB",weak:"FA",
+    movement:"全方向 1〜2マス",attackRange:"全方向 1マス先（隣接のみ）",traits:"戦艦に強い・ステルス潜伏"},
+  FA:{name:"戦闘機",hp:60,damage:28,move:4,min:1,max:2,bonus:"SS",weak:"BB",
+    movement:"全方向 3〜4マスの高速移動（1〜2マスも可）",attackRange:"全方向 1〜2マス先",traits:"潜水艦に強い・周囲2マス探知"},
+  UAV:{name:"ドローン",hp:35,damage:14,move:1,min:1,max:1,
+    movement:"前後左右 1マス",attackRange:"前後左右 1マス先（隣接のみ）",traits:"周囲2マスの広域探知"}
+};
+const shapes = {
+  BB:'<path d="M3 16 8 11h9V7h12v4h11l5 5-7 6H10z"/><path d="M21 7V3m7 12h10M9 15h9" fill="none" stroke="currentColor" stroke-width="2"/>',
+  SS:'<path d="M2 16 7 12h12V8h10v4h12l5 4-5 4H9z"/><path d="M24 8V4h5M8 12V8M8 20v4" fill="none" stroke="currentColor" stroke-width="2"/>',
+  FA:'<path d="M24 1 28 10 43 19v4l-15-5v5l5 4H15l5-4v-5L5 23v-4l15-9z"/>',
+  UAV:'<path d="M24 5 43 16 24 23 5 16z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m24 9 7 7-7 4-7-4zM3 11h9v2H3zm33 0h9v2h-9z"/>'
+};
+const formations = {
+  7:[["BB",3,0],["SS",1,1],["SS",5,1],["FA",0,0],["FA",6,0],["UAV",3,1]],
+  9:[["BB",4,0],["SS",1,1],["SS",7,1],["FA",0,0],["FA",8,0],["FA",4,2],["UAV",2,0],["UAV",6,0],["UAV",4,1]],
+  11:[["BB",3,0],["BB",7,0],["SS",1,1],["SS",5,1],["SS",9,1],["FA",0,0],["FA",5,0],["FA",10,0],["FA",5,2],["UAV",2,1],["UAV",4,2],["UAV",6,2],["UAV",8,1]]
+};
+const worth = {BB:160,SS:75,FA:80,UAV:38};
+const orthogonal = [[1,0],[-1,0],[0,1],[0,-1]];
+const diagonal = [[1,1],[1,-1],[-1,1],[-1,-1]];
+const audioType = window.AudioContext || window.webkitAudioContext;
+let size,level,fleet,turn,active,selected,timer,done;
+let demo=true, stalled=0, demoRound=0;
+let context,volume,muted=false;
+let score = {player:0,ai:0,total:0};
+const difficultyNames={1:"訓練生",2:"艦長",3:"提督"};
+let lastWinLevel=null;
+try {
+  const saved=JSON.parse(localStorage.getItem("deep-sea-cic-score"));
+  if(saved && Object.keys(score).every(key=>Number.isSafeInteger(saved[key]) && saved[key]>=0)){
+    score={player:saved.player,ai:saved.ai,total:saved.total};
+    if(score.player && Number.isInteger(saved.lastWinLevel) && difficultyNames[saved.lastWinLevel]){
+      lastWinLevel=saved.lastWinLevel;
+    }
+  }
+} catch {}
+function victoryShareUrl(difficulty){
+  const url=new URL("https://x.com/intent/tweet");
+  url.searchParams.set("text","『電脳海戦』でAI（難易度："+difficultyNames[difficulty]+"）に勝利しました！ #電脳海戦 #Webゲーム");
+  url.searchParams.set("url","https://pockeme.com");
+  return url.href;
+}
+function updateShare(){
+  const victory=!demo && done==="player";
+  const winLink=$("win-share"),footerLink=$("footer-share");
+  winLink.hidden=!victory;
+  if(victory) winLink.href=victoryShareUrl(level);
+  if(lastWinLevel){
+    footerLink.href=victoryShareUrl(lastWinLevel);
+    footerLink.removeAttribute("aria-disabled");
+    footerLink.title="直近の勝利をXでシェア";
+  }else{
+    footerLink.removeAttribute("href");
+    footerLink.setAttribute("aria-disabled","true");
+    footerLink.title="AIとの対戦で勝利するとシェアできます";
+  }
+}
+function trackGame(event){
+  if(typeof window.gtag!=="function") return;
+  try { window.gtag("event",event,{board_size:size,difficulty:level}); } catch {}
+}
+function showScore(){
+  $("score").textContent="プレイヤー勝利 "+score.player+" / AI勝利 "+score.ai+" / 累計戦果 "+score.total;
+}
+function saveScore(){
+  showScore();
+  try { localStorage.setItem("deep-sea-cic-score",JSON.stringify({...score,lastWinLevel})); } catch {}
+  updateShare();
+}
+function initAudio(){
+  if(muted || !audioType) return;
+  if(!context){
+    context=new audioType();
+    volume=context.createGain();
+    volume.gain.value=.27;
+    volume.connect(context.destination);
+  }
+  if(context.state==="suspended") context.resume().catch(()=>{});
+}
+function sound(effect){
+  if(demo || muted || !context) return;
+  const now=context.currentTime;
+  const patterns={select:[[860,620,0,.07]],move:[[120,290,0,.17]],attack:[[120,43,0,.24]],
+    detect:[[660,1040,0,.09],[660,1040,.13,.09]],
+    win:[[440,440,0,.13],[554,554,.14,.13],[660,880,.28,.24]],
+    lose:[[440,440,0,.14],[330,330,.15,.14],[220,110,.3,.24]]};
+  for(const [from,to,delay,length] of patterns[effect]){
+    const at=now+delay,osc=context.createOscillator(),gain=context.createGain();
+    osc.type=effect==="move"?"triangle":"sine";
+    osc.frequency.setValueAtTime(from,at);
+    osc.frequency.exponentialRampToValueAtTime(to,at+length);
+    gain.gain.setValueAtTime(.42,at);
+    gain.gain.exponentialRampToValueAtTime(.001,at+length);
+    osc.connect(gain).connect(volume);
+    osc.start(at);
+    osc.stop(at+length);
+  }
+  if(effect==="attack"){
+    const length=Math.ceil(context.sampleRate*.26),buffer=context.createBuffer(1,length,context.sampleRate);
+    const samples=buffer.getChannelData(0);
+    for(let i=0;i<length;i++) samples[i]=(Math.random()*2-1)*(1-i/length)**2;
+    const noise=context.createBufferSource();
+    noise.buffer=buffer;
+    noise.connect(volume);
+    noise.start(now);
+  }
+}
+const coordinate=(x,y)=>String.fromCharCode(65+x)+(y+1);
+const range=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
+const occupant=(board,x,y)=>board.find(u=>u.x===x && u.y===y);
+function visible(board,unit,side){
+  if(unit.side===side || unit.kind!=="SS") return true;
+  return board.some(observer=>observer.side===side &&
+    range(observer,unit)<=(observer.kind==="FA" || observer.kind==="UAV"?2:1));
+}
+function actions(board,side,only){
+  const moves=[];
+  for(const u of board){
+    if(u.side!==side || (only!==undefined && u.id!==only)) continue;
+    const t=types[u.kind],wide=u.kind==="SS" || u.kind==="FA";
+    for(const [dx,dy] of wide?[...orthogonal,...diagonal]:orthogonal){
+      for(let step=1;step<=Math.max(t.move,t.max);step++){
+        const x=u.x+dx*step,y=u.y+dy*step;
+        if(x<0 || y<0 || x>=size || y>=size) break;
+        const other=occupant(board,x,y);
+        if(other && (visible(board,other,side) || other.contactBy===side)){
+          if(other.side!==side && step>=t.min && step<=t.max){
+            const damage=t.bonus===other.kind?Math.round(t.damage*1.5):t.damage;
+            moves.push({id:u.id,x,y,target:other.id,damage});
+          }
+          break;
+        }
+        if(step<=t.move) moves.push({id:u.id,x,y});
+      }
+    }
+  }
+  return moves;
+}
+function apply(board,move){
+  if(!move) return board;
+  if(move.target!==undefined){
+    return board.map(u=>u.id===move.target?{...u,hp:u.hp-move.damage}:u).filter(u=>u.hp>0);
+  }
+  const mover=board.find(u=>u.id===move.id);
+  const dx=Math.sign(move.x-mover.x),dy=Math.sign(move.y-mover.y);
+  let x=mover.x,y=mover.y,contact;
+  while(x!==move.x || y!==move.y){
+    contact=occupant(board,x+dx,y+dy);
+    if(contact) break;
+    x+=dx;
+    y+=dy;
+  }
+  return board.map(u=>u.id===move.id?{...u,x,y}:u.id===contact?.id?{...u,contactBy:mover.side}:u);
+}
+function outcome(board){
+  if(!board.some(u=>u.side==="ai" && u.kind==="BB")) return "player";
+  if(!board.some(u=>u.side==="player" && u.kind==="BB")) return "ai";
+  return null;
+}
+function threats(board,side){
+  const danger=new Map();
+  for(const move of actions(board,side)){
+    if(move.target!==undefined) danger.set(move.target,Math.max(danger.get(move.target)||0,move.damage));
+  }
+  return danger;
+}
+function evaluate(board){
+  const victor=outcome(board);
+  if(victor) return victor==="ai"?100000:-100000;
+  const toPlayer=threats(board,"ai"),toAI=threats(board,"player");
+  let rating=0;
+  for(const u of board){
+    const sign=u.side==="ai"?1:-1, enemies=board.filter(v=>v.side!==u.side);
+    const danger=(u.side==="ai"?toAI:toPlayer).get(u.id)||0;
+    const nearest=Math.min(...enemies.map(v=>range(u,v)));
+    const attack=types[u.kind];
+    const favored=enemies.filter(v=>v.kind===attack.bonus);
+    let value=worth[u.kind]*(.6+.4*u.hp/attack.hp);
+    value-=danger*(u.kind==="BB"?1.35:.45);
+    if(danger>=u.hp) value-=worth[u.kind]*.65;
+    if(u.kind!=="BB") value+=(size-nearest)*1.3;
+    if(favored.length) value+=(size-Math.min(...favored.map(v=>range(u,v))))*1.1;
+    if(u.kind==="SS" && !visible(board,u,u.side==="ai"?"player":"ai")) value+=8;
+    rating+=sign*value;
+  }
+  return rating;
+}
+function ranked(board,side,limit){
+  const sign=side==="ai"?1:-1;
+  return actions(board,side).map(move=>{
+    const next=apply(board,move);
+    const target=board.find(u=>u.id===move.target);
+    const bonus=target && types[board.find(u=>u.id===move.id).kind].bonus===target.kind?7:0;
+    return {move,next,rating:evaluate(next),bonus};
+  }).sort((a,b)=>sign*(b.rating-a.rating)+b.bonus-a.bonus).slice(0,limit);
+}
+function minimax(board,side,depth,alpha,beta){
+  if(!depth || outcome(board)) return evaluate(board);
+  const maximizing=side==="ai",other=maximizing?"player":"ai";
+  let value=maximizing?-Infinity:Infinity;
+  const choices=ranked(board,side,6);
+  if(!choices.length) return minimax(board,other,depth-1,alpha,beta);
+  for(const {next,rating} of choices){
+    const result=depth===1?rating:minimax(next,other,depth-1,alpha,beta);
+    if(maximizing){value=Math.max(value,result);alpha=Math.max(alpha,value);}
+    else{value=Math.min(value,result);beta=Math.min(beta,value);}
+    if(alpha>=beta) break;
+  }
+  return value;
+}
+function chooseAI(){
+  const known=fleet.filter(u=>visible(fleet,u,"ai") || u.contactBy==="ai");
+  const legal=actions(known,"ai");
+  if(!legal.length) return null;
+  if(level===1) return legal[Math.floor(Math.random()*legal.length)];
+  const rankedMoves=ranked(known,"ai",level===2?1:10);
+  if(level===2) return rankedMoves[0].move;
+  let best=rankedMoves[0].move,alpha=-Infinity;
+  for(const {move,next} of rankedMoves){
+    const value=minimax(next,"player",size===11?1:2,alpha,Infinity);
+    if(value>alpha){alpha=value;best=move;}
+  }
+  return best;
+}
+function chooseDemo(){
+  const opponent=active==="ai"?"player":"ai";
+  const known=fleet.filter(u=>visible(fleet,u,active) || u.contactBy===active);
+  const flagships=known.filter(u=>u.side===opponent && u.kind==="BB");
+  const sign=active==="ai"?1:-1;
+  let best=null,bestRating=-Infinity;
+  for(const {move,rating,bonus} of ranked(known,active,Infinity)){
+    const mover=known.find(u=>u.id===move.id);
+    const target=known.find(u=>u.id===move.target);
+    const approach=Math.min(...flagships.map(u=>range(u,mover)))-
+      Math.min(...flagships.map(u=>range(u,move)));
+    const urgency=stalled>10?4:1;
+    const attack=target?25+move.damage+(target.kind==="BB"?24:0):0;
+    const value=sign*rating+bonus+attack+approach*8*urgency+Math.random()*18*urgency;
+    if(value>bestRating){bestRating=value;best=move;}
+  }
+  return best;
+}
+function schedule(){
+  clearTimeout(timer);
+  if($("manual").open) return;
+  if(demo && done){
+    timer=setTimeout(start,2800);
+  }else if(demo || (active==="ai" && !done)){
+    timer=setTimeout(()=>play(demo?chooseDemo():chooseAI()),demo?580:500);
+  }
+}
+function effect(kind,cell,from){
+  const mark=document.createElement("i");
+  mark.className="effect "+kind;
+  const origin=from||cell;
+  mark.style.left=100*(origin.x+.5)/size+"%";
+  mark.style.top=100*(origin.y+.5)/size+"%";
+  if(from){
+    const dx=cell.x-from.x,dy=cell.y-from.y;
+    mark.style.width=100*Math.hypot(dx,dy)/size+"%";
+    mark.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
+  }
+  $("effects").append(mark);
+  setTimeout(()=>mark.remove(),1100);
+}
+function sideName(side){
+  return side==="player"?(demo?"青軍":"味方"):(demo?"赤軍":"敵");
+}
+function log(message){
+  const line=document.createElement("div");
+  line.textContent="[TURN "+String(turn).padStart(2,"0")+"] "+message;
+  $("log").append(line);
+  $("log").scrollTop=$("log").scrollHeight;
+}
+function render(){
+  const board=$("grid");
+  const choice=fleet.find(u=>u.id===selected);
+  const moves=choice?actions(fleet,"player",choice.id):[];
+  const targets=new Map(moves.map(move=>[coordinate(move.x,move.y),move]));
+  for(const cell of board.children){
+    const x=+cell.dataset.x,y=+cell.dataset.y,key=coordinate(x,y);
+    const u=occupant(fleet,x,y);
+    const contact=u && (demo || visible(fleet,u,"player") || u.contactBy==="player")?u:null;
+    const move=targets.get(key);
+    cell.className="cell";
+    cell.replaceChildren();
+    let label=key;
+    if(contact){
+      const t=types[contact.kind];
+      cell.classList.toggle("enemy",contact.side==="ai");
+      cell.classList.toggle("selected",selected===contact.id);
+      const heading=contact.side==="ai" && (contact.kind==="FA" || contact.kind==="UAV")?' class="heading-south"':"";
+      cell.innerHTML='<svg'+heading+' viewBox="0 0 48 28" fill="currentColor" aria-hidden="true">'+shapes[contact.kind]+
+        '</svg><span class="hp" aria-hidden="true"><i style="width:'+100*contact.hp/t.hp+'%"></i></span>';
+      label+=" "+(contact.side==="ai"?"敵":"味方")+t.name+" HP "+contact.hp+"/"+t.hp;
+    }
+    if(move){
+      const attack=move.target!==undefined;
+      cell.classList.add(attack?"attack":"move");
+      label+=attack?" 攻撃可能":" 移動可能";
+    }
+    cell.setAttribute("aria-label",label);
+    cell.title=label;
+    cell.disabled=demo;
+  }
+  const t=choice&&types[choice.kind];
+  if(choice){
+    const specs=document.createElement("dl");
+    specs.className="unit-specs";
+    for(const [label,value] of [["移動範囲",t.movement],["攻撃射程",t.attackRange]]){
+      const row=document.createElement("div"),term=document.createElement("dt"),description=document.createElement("dd");
+      term.textContent=label;
+      description.textContent=value;
+      row.append(term,description);
+      specs.append(row);
+    }
+    const summary=document.createElement("p"),traits=document.createElement("p");
+    summary.textContent=t.name+" · "+choice.kind+" · HP "+choice.hp+"/"+t.hp;
+    traits.textContent=t.traits+(t.weak?" ／ 苦手 "+types[t.weak].name:"");
+    $("unit").replaceChildren(summary,specs,traits);
+  }else{
+    $("unit").textContent=demo?"青軍AIと赤軍AIの模擬戦。観戦画面では潜水艦も表示します。":
+      "味方ユニットを選択してください。1ターンにつき移動か攻撃を1回行えます。";
+  }
+  $("phase").textContent=demo?(done?(done==="draw"?"模擬戦引き分け":sideName(done)+"勝利")+" / 次戦準備中":
+    "DEMO "+String(demoRound).padStart(2,"0")+" / TURN "+String(turn).padStart(2,"0")+" / "+sideName(active)+"AI"):
+    done?(done==="player"?"作戦勝利 / VICTORY":"作戦敗北 / DEFEAT"):
+    active==="ai"?"AI ANALYZING...":"TURN "+String(turn).padStart(2,"0")+" / 味方の手番";
+  $("pass").hidden=demo;
+  $("pass").disabled=demo || !!done || active!=="player";
+  updateShare();
+}
+function play(move){
+  const actor=move && fleet.find(u=>u.id===move.id);
+  const target=move && fleet.find(u=>u.id===move.target);
+  const showActor=actor && (demo || visible(fleet,actor,"player") || actor.contactBy==="player");
+  const before=new Set(fleet.filter(u=>u.side==="ai" && u.kind==="SS" &&
+    (visible(fleet,u,"player") || u.contactBy==="player")).map(u=>u.id));
+  const next=apply(fleet,move);
+  fleet=next.map(u=>u.contactBy===active && fleet.includes(u)?{...u,contactBy:undefined}:u);
+  if(target){
+    const hit=types[target.kind].name;
+    log((showActor?sideName(actor.side)+types[actor.kind].name:"未確認接触")+
+      " → "+sideName(target.side)+hit+" (-"+move.damage+" HP)");
+    if(showActor) effect("trace",target,actor);
+    effect(target.hp<=move.damage?"blast":"impact",target);
+    sound("attack");
+    if(target.kind==="BB" && target.side==="player") log("[ALERT] 旗艦被弾");
+    if(target.hp<=move.damage){
+      log(hit+"を撃破");
+    }
+  }else if(actor){
+    const arrived=fleet.find(u=>u.id===actor.id);
+    if(showActor || visible(fleet,arrived,"player")){
+      log(sideName(actor.side)+types[actor.kind].name+" → "+coordinate(arrived.x,arrived.y));
+      effect("move-pulse",arrived);
+      if(arrived.x!==move.x || arrived.y!==move.y) log("航路上の接触を検知。移動停止。");
+      sound("move");
+    }
+  }else log(sideName(active)+"は手番を終了");
+  for(const u of fleet){
+    if(u.side==="ai" && u.kind==="SS" && !before.has(u.id) &&
+       (visible(fleet,u,"player") || u.contactBy==="player")){
+      const observer=fleet.find(v=>v.side==="player" && range(u,v)<=(v.kind==="FA" || v.kind==="UAV"?2:1));
+      log("[ALERT] "+(observer?sideName(observer.side)+types[observer.kind].name+"が":"航路上で")+sideName(u.side)+"潜水艦を探知 "+coordinate(u.x,u.y));
+      sound("detect");
+    }
+  }
+  selected=undefined;
+  done=outcome(fleet);
+  if(demo){
+    stalled=target?0:stalled+1;
+    if(!done && (stalled>=40 || turn>=100)) done="draw";
+    if(done) log(done==="draw"?"模擬戦引き分け":sideName(done)+"が模擬戦に勝利");
+  }else if(done){
+    score[done]++;
+    if(done==="player"){
+      score.total+=100*level+10*(formations[size].length-fleet.filter(u=>u.side==="ai").length);
+      lastWinLevel=level;
+      trackGame("game_win");
+    }
+    saveScore();
+    log(done==="player"?"作戦勝利":"作戦敗北");
+    sound(done==="player"?"win":"lose");
+  }
+  if(!done){
+    if(active==="ai") turn++;
+    active=active==="ai"?"player":"ai";
+  }
+  render();
+  schedule();
+}
+function start(){
+  clearTimeout(timer);
+  stalled=0;
+  if(demo) demoRound++;
+  turn=1;
+  active="player";
+  done=selected=undefined;
+  fleet=["player","ai"].flatMap((side,s)=>formations[size].map(([kind,x,y],i)=>({
+    id:s*20+i,side,kind,x,y:s?y:size-1-y,hp:types[kind].hp
+  })));
+  $("battle").hidden=false;
+  $("abort").disabled=$("retry").disabled=demo;
+  $("plot-label").textContent=demo?"SIMULATION / AI vs AI":"TACTICAL PLOT";
+  $("effects").replaceChildren();
+  $("battle").style.setProperty("--n",size);
+  $("bounds").textContent="A1 / "+coordinate(size-1,size-1);
+  $("columns").replaceChildren();
+  $("rows").replaceChildren();
+  $("grid").replaceChildren();
+  for(let i=0;i<size;i++){
+    const column=document.createElement("span"),row=document.createElement("span");
+    column.textContent=String.fromCharCode(65+i);
+    row.textContent=i+1;
+    $("columns").append(column);
+    $("rows").append(row);
+  }
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+    const cell=document.createElement("button");
+    cell.dataset.x=x;
+    cell.dataset.y=y;
+    $("grid").append(cell);
+  }
+  $("log").replaceChildren();
+  log(demo?"模擬戦開始 "+size+"×"+size:"作戦開始 "+size+"×"+size+" / AI LV "+level);
+  if(!demo) trackGame("game_start");
+  render();
+  schedule();
+}
+function showMenu(show){
+  $("setup").hidden=!show;
+  $("demo-back").hidden=show || !demo;
+  $("stage").classList.toggle("menu",show);
+}
+function enterDemo(){
+  demo=true;
+  size=+$("size").value;
+  if(volume) volume.gain.value=0;
+  showMenu(true);
+  start();
+}
+$("form").addEventListener("submit",event=>{
+  event.preventDefault();
+  initAudio();
+  demo=false;
+  if(volume) volume.gain.value=muted?0:.27;
+  size=+$("size").value;
+  level=+$("level").value;
+  showMenu(false);
+  start();
+});
+$("grid").addEventListener("click",event=>{
+  const cell=event.target.closest(".cell");
+  if(demo || !cell || active!=="player" || done) return;
+  initAudio();
+  const x=+cell.dataset.x,y=+cell.dataset.y,u=occupant(fleet,x,y);
+  if(u?.side==="player"){
+    selected=selected===u.id?undefined:u.id;
+    sound("select");
+    render();
+    return;
+  }
+  if(selected!==undefined){
+    const move=actions(fleet,"player",selected).find(m=>m.x===x && m.y===y);
+    if(move) play(move);
+  }
+});
+$("retry").onclick=()=>{initAudio();start();};
+$("abort").onclick=()=>{
+  enterDemo();
+  $("size").focus();
+};
+$("spectate").onclick=()=>{showMenu(false);$("demo-back").focus();};
+$("demo-back").onclick=()=>{showMenu(true);$("spectate").focus();};
+$("size").onchange=()=>{if(demo) enterDemo();};
+$("manual-open").onclick=()=>{
+  $("manual").showModal();
+  clearTimeout(timer);
+};
+$("manual").addEventListener("close",schedule);
+const icon=kind=>'<svg viewBox="0 0 48 28" fill="currentColor" aria-hidden="true">'+shapes[kind]+'</svg>';
+$("manual-counter").innerHTML=icon("BB")+" 戦艦 → "+icon("FA")+" 戦闘機 → "+icon("SS")+" 潜水艦 → "+icon("BB")+" 戦艦";
+$("manual-scan").innerHTML=icon("FA")+" 戦闘機 ＋ "+icon("UAV")+" ドローン → "+icon("SS")+" 潜水艦";
+for(const kind of ["BB","FA","SS","UAV"]){
+  const t=types[kind],row=document.createElement("tr"),name=document.createElement("th");
+  name.scope="row";
+  name.textContent=t.name;
+  row.append(name);
+  for(const value of [t.movement,t.attackRange,t.traits]){
+    const cell=document.createElement("td");
+    cell.textContent=value;
+    row.append(cell);
+  }
+  $("manual-specs").append(row);
+}
+$("reset").onclick=()=>{
+  if(confirm("プレイヤー勝利数・AI勝利数・累計戦果をすべて消去しますか？")){
+    score={player:0,ai:0,total:0};
+    lastWinLevel=null;
+    saveScore();
+  }
+};
+$("sound").onclick=()=>{
+  muted=!muted;
+  if(!muted && !demo) initAudio();
+  if(volume) volume.gain.value=muted || demo?0:.27;
+  $("sound").textContent=muted?"SOUND OFF":"SOUND ON";
+  $("sound").setAttribute("aria-pressed",String(!muted));
+};
+$("pass").onclick=()=>{
+  if(!demo && active==="player" && !done){initAudio();play(null);}
+};
+showScore();
+enterDemo();
+</script>
+</body>
+</html>
