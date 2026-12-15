@@ -200,6 +200,44 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
  .guide h2{margin-bottom:7px}
  .guide #closeBtn{margin-top:7px}
 }
+.desk-panel{display:none}
+@media(min-width:1024px){
+ body{
+  display:grid;grid-template-columns:280px minmax(0,500px) 280px;
+  justify-content:center;align-items:center;
+  column-gap:clamp(12px,calc((100vw - 1060px)/4),28px);padding-inline:12px
+ }
+ main{grid-area:1/2;width:100%;max-width:500px}
+ .desk-panel{
+  display:flex;flex-direction:column;gap:12px;height:min(572px,calc(100dvh - 32px));
+  padding:20px 17px;border:1px solid #ddd8bf;border-radius:20px;
+  background:#f7f4e7;box-shadow:0 12px 30px #10271e42,inset 0 0 0 5px #efecdc
+ }
+ #deskGuide{grid-area:1/1}
+ #deskDex{grid-area:1/3}
+ .desk-panel h2{display:flex;align-items:center;gap:8px;font-size:18px;margin:0;letter-spacing:.02em}
+ .desk-panel h2 svg{color:#647f4b}
+ .desk-panel ol{display:grid;grid-template-rows:repeat(4,1fr);margin:0;padding:0;list-style:none;flex:1;border-block:1px solid #c9cbb9}
+ #deskGuide li{grid-template-columns:32px 1fr;gap:9px;padding:5px 0}
+ #deskGuide li b{font-size:14px}
+ #deskGuide li p{font-size:13px;line-height:1.5}
+ .dex-summary{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#556548}
+ #dexCount{font:bold 18px Georgia,serif;font-variant-numeric:tabular-nums}
+ #dexEntries li{display:flex;align-items:center;gap:10px}
+ #dexEntries li+li{border-top:1px dashed #d5cfb8}
+ #dexEntries small{display:block;color:#856432;margin-bottom:4px}
+ #dexEntries .portrait{width:clamp(52px,10dvh,82px);aspect-ratio:1;border-radius:50%;background:#e7ebd5;display:grid;place-items:center}
+ .portrait svg{width:92%;height:92%}
+ #dexEntries .unknown{color:#778075}
+ #dexEntries .unknown .portrait{background:#eae7da}
+ .unknown .portrait svg{filter:brightness(0);opacity:.36}
+ #dexEntries li>svg{margin-left:auto;color:#858871}
+}
+@media(min-width:1024px) and (max-height:550px){
+ .desk-panel{padding:12px;gap:6px;height:calc(100dvh - 12px)}
+ #deskGuide li{padding:2px 0;gap:6px;grid-template-columns:28px 1fr}
+ #deskGuide li p{font-size:12px;line-height:1.35;margin-top:1px}
+}
 </style>
 </head>
 <body>
@@ -207,6 +245,7 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<aside class="desk-panel guide" id="deskGuide" aria-label="Achichi 観察ガイド"></aside>
 <main>
 <header><h1><span data-mark="sprout"></span>Achichi</h1><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
 <button id="help" aria-label="遊び方ガイド" title="遊び方ガイド" aria-haspopup="dialog">?</button>
@@ -227,6 +266,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer><b class="caption">エサと道具</b><span id="tip">タップで与える ・ 1日2食</span></footer>
 <div id="dock"></div>
 </main>
+<aside class="desk-panel" id="deskDex" aria-label="生物図鑑">
+ <h2><span data-mark="book"></span>生物図鑑</h2>
+ <div class="dex-summary">達成状況 <strong id="dexCount" aria-live="polite"></strong></div>
+ <ol id="dexEntries"></ol>
+</aside>
 <dialog id="modal" aria-labelledby="modalTitle"><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
 <template id="egg">
 <svg viewBox="0 0 240 240" role="img" aria-label="透明な膜の中で丸まる謎の胚">
@@ -570,7 +614,27 @@ function mark(name){
 document.querySelectorAll('[data-mark]').forEach(el=>el.innerHTML=mark(el.dataset.mark))
 const buttons=[...document.querySelectorAll('nav button')].slice(0,3)
 let lastScene='',lastSubject='',lastCount=-1
+const desktop=window.matchMedia('(min-width:1024px)')
+let displayedDex=null
+function renderPanels(){
+ if(!desktop.matches)return
+ const guide=$('deskGuide')
+ if(!guide.childElementCount)guide.innerHTML='<h2>'+mark('sprout')+'Achichi 観察ガイド</h2>'+guideList()
+ const unlocked=s.dex.join(',')
+ if(displayedDex===unlocked)return
+ displayedDex=unlocked
+ $('dexCount').textContent=s.dex.length+'/4'
+ $('dexEntries').innerHTML=Object.entries(species).map(([k,v],i)=>{
+  const found=s.dex.includes(k),label=found?v[0]:'？？？'
+  return '<li class="'+(found?'found':'unknown')+'"><span class="portrait" aria-hidden="true">'+
+   art(k+'_adult',label,'')+'</span><div><small>No. 0'+(i+1)+' ・ '+(found?'発見済み':'未発見')+
+   '</small><b>'+label+'</b></div>'+(found?'':mark('lock'))+'</li>'
+ }).join('')
+}
+if(desktop.addEventListener)desktop.addEventListener('change',renderPanels)
+else desktop.addListener(renderPanels)
 function render(){
+ renderPanels()
  const v=species[s.kind],bg=env[s.env],stage=adult()?'成体':'幼体'
  const id=s.dead?'gameover_grave':v?s.kind+(adult()?'_adult':'_young'):'embryo'
  if(lastScene!==bg[0]){
@@ -615,7 +679,7 @@ function render(){
 }
 const modal=$('modal')
 const guideKey='embryoDiary.guideRead'
-function openGuide(){
+function guideList(){
  const steps=[
   [mark('sprout'),'謎の胚を育てよう','最初はみんな同じ胚。エサと環境（陸地・水場）の選び方で、4種類の生き物に進化します。'],
   [art('food_berry','野イチゴ'),'1日2回の食事ルール','実時間で約12時間おきに、好みのエサをあげよう。6時間以内の食べ過ぎや、24時間の絶食は危険です。'],
@@ -623,7 +687,10 @@ function openGuide(){
   [art('item_shelter','隠れ家'),'天敵から守ろう','放置中に野鳥やヘビが襲うことも。「枯れ葉・隠れ家」を置くと、1回だけ身を守れます。']
  ]
  const list=steps.map(([icon,title,body],i)=>'<li><span aria-hidden="true">'+icon+'</span><div><b>'+(i+1)+'. '+title+'</b><p>'+body+'</p></div></li>').join('')
- show('Achichi 遊び方','<ol>'+list+'</ol>',false,true)
+ return '<ol>'+list+'</ol>'
+}
+function openGuide(){
+ show('Achichi 遊び方',guideList(),false,true)
 }
 $('help').onclick=openGuide
 function show(title,html,event=false,guide=false){
