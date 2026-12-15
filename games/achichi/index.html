@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;
+f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Achichi - 育てようミステリー胚</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#283e36;color:#253f34;font:14px system-ui,sans-serif;overflow:hidden}
+main{margin:auto;max-width:480px;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:10px;background:#f6f3e7;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+button{cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;font-weight:600;background:#fffcf3;border:1px solid #cccdbb;border-radius:11px;padding:8px;min-height:40px;box-shadow:0 2px 0 #24332610}
+button:active{transform:translateY(2px)}button:disabled{opacity:.55}
+.row,header,nav,footer{display:flex;align-items:center;gap:6px}
+h1,h2,p{margin:0}h1,h2{font: bold 20px serif;letter-spacing:.04em}h1,.grow{flex:1}
+header button{font-size:13px}small,.caption{font-size:11px;letter-spacing:.1em;font-weight:bold}
+#status{border-block:1px solid #c9cbb9;padding:8px 0;display:grid;gap:6px}
+#day{font-size:18px}#clock{font-variant-numeric:tabular-nums;font-size:13px;text-align:center}
+#track{background:#dcded0;height:9px;border-radius:9px;overflow:hidden;margin-right:12px}
+#bar{height:100%;background:#56865c;transition:width .4s}
+#hp{font-weight:bold;font-size:13px}#meals{display:flex;gap:4px}
+figure{margin:0;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;flex:1;min-height:0;color:white;background:radial-gradient(ellipse at 52% 37%,#aec7aa,#507a70 55%,#163b39)}
+figure.land{background:radial-gradient(ellipse at top,#ccce78,#617d40,#203e31)}
+figure.water{background:radial-gradient(ellipse at top,#b3e1cf,#478e95,#163c51)}
+#scene,#scene svg,#dust{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+
+
+#tag{position:absolute;top:14px;left:14px;text-shadow:0 1px 5px #14342a;font-weight:bold;letter-spacing:.08em}
+#subject{position:absolute;inset:12% 5% 20%;display:grid;place-items:center;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-3.6%) scale(1.05)}}
+#subject svg{position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 9px #16352b66);border-radius:16px}
+
+#hideout{position:absolute;right:12px;bottom:76px;background:#fffbdc;border-radius:12px;color:#314833;text-align:center;font-size:10px;padding:4px}
+#memo{position:absolute;bottom:10px;left:10px;right:10px;border-radius:12px;padding:9px 12px;background:#fff9e7f7;color:#354536;font-size:13px;line-height:1.5}
+#memo:before{content:"";position:absolute;top:-7px;left:48%;border:8px solid transparent;border-bottom-color:#fff9e7;border-top:0}
+#memo small{color:#856432;margin-right:8px}
+nav button{flex:1;padding:5px 0;font-size:13px}
+[aria-pressed=true]{background:#dce8ce;border-color:#547752;color:#26492f}
+.primary{background:#285640;color:white;border-color:#285640}
+#inspect{flex:1.55}
+footer{font-size:12px;justify-content:space-between;color:#697461}
+#dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#dock button{padding:5px 0;font-size:clamp(10px,2.85vw,13px);line-height:1.4}
+#dock button:last-child{grid-column:span 2;border-style:dashed}
+.icon{display:block;font-size:30px;height:42px;object-fit:contain;width:100%;border-radius:8px}
+#hideout .icon{height:30px;font-size:21px}
+dialog{background:#fffbed;color:#264534;width:min(90%,410px);border:none;border-radius:20px;padding:22px;max-height:90dvh}
+dialog::backdrop{background:#102b26aa;backdrop-filter:blur(4px)}
+dialog p{line-height:1.8;margin:12px 0;font-size:14px}
+dialog button,#restart{width:100%;margin-top:6px}
+dialog .icon{height:74px;font-size:52px;text-align:center}
+dialog article{padding:10px 0;border-top:1px solid #cccfbc}
+a{color:#416743}
+[hidden]{display:none!important}
+@media(max-height:710px){main{gap:6px;padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom))}.icon{font-size:24px;height:34px}#status{gap:2px;padding:4px 0}#memo{font-size:12px;padding:6px 9px}#dock button{padding:3px 0}}
+@media(max-height:600px){#subject{inset:15% 8% 26%}footer{display:none}}
+@media(max-width:355px){h1{font-size:16px}main{padding-inline:8px}#clock,nav button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#subject{animation:none}}
+
+#scene{z-index:-2}#scene svg{z-index:auto}
+#content>.icon{height:min(32dvh,210px)}
+#content article .icon{height:105px}
+#subject svg{overflow:visible}
+#subject[data-art="gameover_grave"]{animation:none}
+#subject[data-art="frog_young"] svg{animation:swim 4s ease-in-out infinite}
+#subject[data-art="frog_adult"] svg{animation:hop 5.4s infinite;transform-origin:50% 84%}
+#subject[data-art^="rabbit"] svg{animation:bounce 3s infinite;transform-origin:50% 84%}
+#subject[data-art="embryo"] svg{animation:floatEgg 12s ease-in-out infinite}
+#subject g,#scene g{animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+#subject .blink,#scene .rings,#subject .pulse,#subject .nose,#subject .throat{transform-box:fill-box;transform-origin:center}
+#subject .blink{animation-name:wink;animation-duration:5.3s}
+#subject .pulse{animation-name:pulse;animation-duration:1.55s}
+#subject .ear{animation-name:twitch;animation-duration:4s}
+#subject .nose{animation-name:sniff;animation-duration:1.65s}
+#subject .sway{transform-origin:90px 65px;animation-name:scan;animation-duration:2.8s}
+#subject .head{transform-origin:95px 96px;animation-name:scan;animation-duration:5.6s}
+#subject .claw{transform-origin:93px 118px;animation-name:guard;animation-duration:4.6s}
+#subject .fin{transform-origin:115px 130px;animation-name:paddle;animation-duration:1.25s}
+#subject .throat{transform-origin:50% 20%;animation-name:croak;animation-duration:3.6s}
+#subject .tail{transform-origin:147px 144px;animation-name:lash;animation-duration:2.6s}
+#subject .roar{transform-origin:126px 110px;animation-name:roar;animation-duration:6s}
+#subject .jaw{transform-origin:115px 99px;animation-name:jaw;animation-duration:6s}
+@keyframes wink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.09)}}
+@keyframes pulse{0%,38%,100%{transform:scale(1)}10%{transform:scale(1.12)}19%{transform:scale(.99)}28%{transform:scale(1.07)}}
+@keyframes floatEgg{0%,100%{transform:translateX(-3%) rotate(-10deg)}50%{transform:translateX(3%) rotate(10deg)}}
+@keyframes scan{0%,25%,100%{transform:rotate(0)}32%,49%{transform:rotate(-12deg)}58%,80%{transform:rotate(10deg)}}
+@keyframes guard{0%,100%{transform:rotate(-6deg)}45%,65%{transform:rotate(24deg)}}
+@keyframes paddle{0%,100%{transform:rotate(-24deg) scaleX(.91)}50%{transform:rotate(26deg) scaleX(1.03)}}
+@keyframes swim{0%,100%{transform:translateX(9%) rotate(-6deg)}50%{transform:translateX(-9%) rotate(5deg)}}
+@keyframes croak{0%,38%,78%,100%{transform:scale(.91)}20%,58%{transform:scale(1.23,1.28)}}
+@keyframes hop{0%,65%,86%,100%{transform:none}69%,82%{transform:scale(1.1,.84)}75%{transform:translateY(-19%) scale(.94,1.08)}}
+@keyframes bounce{0%,49%,83%,100%{transform:none}57%,74%{transform:translateY(-6%) scale(.98,1.04)}65%{transform:scale(1.04,.95)}}
+@keyframes twitch{0%,52%,73%,100%{transform:none}57%,67%{transform:rotate(-14deg)}62%{transform:rotate(5deg)}}
+@keyframes sniff{0%,45%,100%{transform:none}12%,34%{transform:translateY(-4px) scale(1.2)}23%{transform:translateY(1px)}}
+@keyframes lash{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(23deg)}}
+@keyframes roar{0%,48%,96%,100%{transform:rotate(-6deg)}25%{transform:rotate(6deg)}65%,78%{transform:rotate(17deg)}}
+#subject .mouth{transform-origin:110px 98px;animation-name:openMouth;animation-duration:6s}
+@keyframes openMouth{0%,57%,87%,100%{transform:scaleY(.2)}67%,76%{transform:scaleY(1.05)}}
+@keyframes jaw{0%,57%,87%,100%{transform:none}67%,76%{transform:rotate(-23deg)}}
+#scene .grass{animation-name:wind}
+#scene .rings{animation-name:ripple}
+#scene .bubble{animation-name:rise;animation-timing-function:linear}
+#scene .glint{transform-origin:200px 202px;animation:glint 10s ease-in-out infinite}
+#dust g{animation:drift 12s ease-in-out infinite alternate}
+@keyframes wind{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes ripple{0%{transform:scale(.1);opacity:0}25%{opacity:.9}100%{transform:scale(1.65);opacity:0}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}25%{transform:translate(9px,-58px);opacity:.9}68%{transform:translate(-8px,-158px);opacity:.65}100%{transform:translate(3px,-232px);opacity:0}}
+@keyframes glint{0%,100%{transform:rotate(-14deg);opacity:.28}50%{transform:rotate(18deg);opacity:1}}
+@keyframes drift{from{transform:translate(-10px,18px);opacity:.5}to{transform:translate(15px,-24px);opacity:1}}
+@media(prefers-reduced-motion:reduce){#field *{animation:none!important}}
+/* 画面の端とホームバーを避け、縦方向のスワイプだけを許可する */
+html,body,main,dialog,button{touch-action:manipulation;touch-action:pan-y;overscroll-behavior:none}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{-webkit-text-size-adjust:100%}
+main{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));padding-block:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(16px,5vw,20px);white-space:nowrap;line-height:44px}
+#clock{text-align:right}
+button{min-height:44px}
+#sound{min-width:44px}
+#dock{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#dock button{min-height:66px;padding:5px 2px;font-size:clamp(11px,3vw,13px);line-height:1.25}
+#dock .icon{height:39px;margin-bottom:3px}
+#dock button:last-child{display:flex;align-items:center;justify-content:center;gap:4px}
+#dock button:last-child .icon{width:31%;margin:0}
+#restart{margin:0}
+dialog{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);padding:18px;overflow-y:auto}
+dialog h2{font-size:19px}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.catalog button{margin:0;padding:9px 2px;font-size:13px;display:grid;justify-items:center;align-content:center;min-height:124px}
+.catalog button:disabled{background:#ebe9dd;gap:10px}
+.catalog .icon{height:82px}
+.catalog small,.record small{color:#856432}
+.record{margin:12px 0;background:#f4efdc;border:1px solid #dcd2b5;border-radius:14px;padding:12px;text-align:center}
+.record .icon{height:clamp(85px,19dvh,155px)}
+.record strong{display:block;font: bold 22px serif;margin:5px}
+.fact{border-left:3px solid #b99559;padding-left:12px}
+#copyStatus{font-size:13px;margin:6px 0}
+#shareText{width:100%;font:14px system-ui;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#force,#resetCare,#confirmReset{color:#983e2b}
+#settings{width:44px}
+#settings svg{display:block;margin:auto}
+@media(max-width:390px){
+ header{gap:4px}
+ header h1{font-size:clamp(15px,4.6vw,18px);letter-spacing:0}
+ #book{padding-inline:5px}
+}
+@media(max-width:350px){header h1 span{display:none}}
+@media(max-height:740px){
+ main{gap:6px;padding-block:calc(4px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-bottom))}
+ #dock button{min-height:60px;padding-block:3px}
+ #dock .icon{height:34px}
+ #status{padding:4px 0;gap:3px}
+}
+@media(max-height:650px){
+ footer{display:none}
+ #dock{display:grid;overflow:visible}
+ #dock button{min-height:55px}
+ #dock .icon{height:29px}
+}
+@media(max-width:355px){
+ main{padding-inline:7px}
+ #dock{gap:5px}
+ #dock button{font-size:10px}
+ header{gap:4px}
+}
+#help{min-width:44px;font:bold 20px Georgia,serif;padding:0}
+header button{flex-shrink:0}
+@media(max-width:420px){
+ header{gap:4px}
+ header h1{font-size:clamp(15px,4.6vw,18px);letter-spacing:0}
+ header h1 span,#book span{display:none}
+ #book{width:44px;padding:0}
+}
+@media(max-width:345px){
+ header{gap:2px}
+ header h1{font-size:14px}
+}
+dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double #bcb79a}
+.guide h2{text-align:center;letter-spacing:.02em;font-size:clamp(16px,4.9vw,19px);margin:3px 0 12px}
+.guide ol{list-style:none;margin:0;padding:0;border-block:1px solid #c9cbb9}
+.guide li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:clamp(8px,1.7dvh,14px) 0;align-items:center}
+.guide li+li{border-top:1px dashed #d5cfb8}
+.guide li span{display:grid;place-items:center;background:#e7edda;border-radius:50%;aspect-ratio:1;color:#42613e}
+.guide li svg{width:24px;height:24px}
+.guide li .icon{width:32px;height:32px}
+.guide li b{font-size:15px}
+.guide li p{font-size:13px;margin:3px 0 0;line-height:1.55;color:#495441}
+.guide #closeBtn{margin-top:12px}
+@media(max-height:615px),(max-width:340px){
+ dialog.guide{padding:10px}
+ .guide li{grid-template-columns:32px 1fr;gap:7px;padding:6px 0}
+ .guide li b{font-size:14px}
+ .guide li p{font-size:12px;line-height:1.4}
+ .guide h2{margin-bottom:7px}
+ .guide #closeBtn{margin-top:7px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main>
+<header><h1><span data-mark="sprout"></span>Achichi</h1><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
+<button id="help" aria-label="遊び方ガイド" title="遊び方ガイド" aria-haspopup="dialog">?</button>
+<button id="settings" aria-label="設定" title="設定" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 3 2 .9 2.7-1.4 2 3.4-2.2 2.1v4l2.2 2.1-2 3.4-2.7-1.4-2 .9-.7 3h-4l-.7-3-2-.9-2.7 1.4-2-3.4L4.8 14v-4L2.6 7.9l2-3.4 2.7 1.4 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+</button></header>
+<section id="status">
+<div class="row"><b id="day"></b><span id="clock" class="grow"></span></div>
+<div class="row"><span id="hp"></span><div class="grow" id="track"><div id="bar"></div></div><small>今日の食事</small><div id="meals"></div></div>
+</section>
+<figure id="field">
+<div id="scene"></div><svg id="dust"></svg>
+<div id="subject"></div><div id="tag"></div><div id="hideout" hidden></div>
+<div id="memo" aria-live="polite"></div>
+</figure>
+<nav><button>シャーレ</button><button>陸地</button><button>水場</button><button class="primary" id="inspect"><span data-mark="search"></span> 特徴を調べる</button></nav>
+<button hidden id="restart" class="primary">新しい胚を観察する</button>
+<footer><b class="caption">エサと道具</b><span id="tip">タップで与える ・ 1日2食</span></footer>
+<div id="dock"></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
+<template id="egg">
+<svg viewBox="0 0 240 240" role="img" aria-label="透明な膜の中で丸まる謎の胚">
+<defs>
+<radialGradient id="shell" cx=".45" cy=".4" r=".58">
+<stop stop-color="#fff7be" stop-opacity=".74"/><stop offset=".64" stop-color="#ffdc83" stop-opacity=".4"/><stop offset=".83" stop-color="#fff6b5" stop-opacity=".63"/><stop offset=".94" stop-color="#705432" stop-opacity=".48"/><stop offset="1" stop-color="#fffacf"/></radialGradient>
+<radialGradient id="body" cx=".32" cy=".25" r=".76"><stop stop-color="#fff5d2"/><stop offset=".36" stop-color="#ffcf90"/><stop offset=".82" stop-color="#cd6944"/><stop offset="1" stop-color="#883c29"/></radialGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<circle cx="120" cy="120" r="108" fill="url(#shell)" stroke="#fffad9" stroke-width="2"/>
+<circle cx="120" cy="120" r="101" fill="none" stroke="#ffeaba"/>
+<g class="pulse"><path fill="url(#body)" d="M131 120C109 151 54 129 68 84C83 39 157 44 178 103C202 171 126 209 78 158Q121 175 137 146Q145 132 131 120"/>
+<path d="M104 60C173 46 221 178 103 172" fill="none" stroke="#ffdc9b" stroke-width="7" filter="url(#blur)"/>
+<g stroke="#ffcb89" stroke-width="3" fill="none" opacity=".8"><path d="M141 125l31 -10M144 133l30 -5M143 141l28 1M139 149l25 6M132 155l21 10M123 161l12 11"/></g>
+<circle cx="102" cy="95" r="17" fill="#a45332"/><circle cx="102" cy="95" r="13" fill="#321f1a"/><circle cx="98" cy="90" r="5" fill="#fff6db"/>
+</g><path d="M36 87Q50 39 106 28M151 215Q204 199 216 145" fill="none" stroke="white" opacity=".75" stroke-width="9" filter="url(#blur)"/>
+<g fill="#fff" opacity=".8"><ellipse cx="61" cy="49" rx="23" ry="7" transform="rotate(-39 61 49)"/><circle cx="38" cy="78" r="5"/><circle cx="188" cy="74" r="3"/><circle cx="63" cy="151" r="4"/></g>
+</svg></template>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), H=3600000, key='embryoDiary.v1'
+const species={
+ mantis:['カマキリ',1,[2],[0,5,4],'六本の脚がある。小さな動くものを目で追う。','鎌のような前脚で、近づいた昆虫を素早く捕らえる。','https://www.rhs.org.uk/gardens/pdf/rhs-gardens/praying-mantis-fact-sheet.pdf'],
+ frog:['カエル',2,[3],[5,1],'尾で水をかき、藻をついばむ。皮膚は湿っている。','ヨーロッパアカガエルは池に卵を産む。成体はナメクジなども食べる。','https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog'],
+ rabbit:['ウサギ',1,[0,1],[2,3,5],'柔らかな毛が生え、体が温かい。葉の匂いに鼻を動かす。','アナウサギは草を食べ、地下に広がる巣穴で群れをつくる。','https://www.wildlifetrusts.org/wildlife-explorer/mammals/rabbit'],
+ dino:['ティラノサウルス',1,[5],[0,1,4],'後ろ脚が太く、鋭い歯が並ぶ。肉の匂いに強く反応する。','白亜紀末の大型肉食恐竜。強い顎と歯で獲物の肉を切り裂いた。','https://www.amnh.org/dinosaurs/tyrannosaurus-rex']
+}
+const items=[['food_leaf','タンポポの葉'],['food_berry','野イチゴ・木の実'],['food_bug','アブラムシ・小虫'],['food_waterbug','アカムシ'],['food_waterplant','水草'],['food_meat','生肉'],['item_shelter','枯れ葉・隠れ家']]
+const env=[['case','シャーレ'],['land','陸地'],['water','水場']]
+function fresh(old={}){
+ return {age:0,last:Date.now(),meal:null,count:0,hp:100,env:0,cover:false,score:{mantis:0,frog:0,rabbit:0,dino:0},kind:null,bad:0,dead:'',dex:old.dex||[],days:old.days||{},mute:!!old.mute,events:[],memo:'小さな胚がゆっくり脈打っている。環境を選び、最初のエサを与えよう。'}
+}
+function track(event,fields={}){
+ try{
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({event,...fields})
+ }catch{/* 計測に失敗しても観察を続ける */}
+}
+function startObservation(previous){
+ const state=fresh(previous)
+ track('game_start')
+ return state
+}
+let s,audioCtx
+try{s=JSON.parse(localStorage.getItem(key))}catch{}
+if(!s)s=startObservation()
+s.days??={}
+function save(){recordDays();try{localStorage.setItem(key,JSON.stringify(s))}catch{$('tip').textContent='保存できません'}}
+// 小さなオルゴール。時刻は AudioContext の秒単位で予約する。
+const music=(()=>{
+ let bus,timer,step=0,next=0,pending='',ending=false,hidden=document.hidden
+ const melody=[
+  659,784,880,0,784,659,587,0,523,659,784,0,659,0,0,0,
+  587,659,698,880,784,0,659,0,587,523,494,0,523,0,0,0,
+  784,880,1047,0,988,880,784,0,659,784,880,0,659,0,0,0,
+  698,659,587,0,523,587,659,0,587,494,523,0,0,0,0,0
+ ]
+ const roots=[262,247,220,196,175,196,196,262,262,247,220,165,175,262,196,262]
+ const allowed=()=>!hidden&&!document.hidden&&!s.mute
+ function note(f,t,length,level,wave='sine',end=f){
+  const c=audioCtx,o=c.createOscillator(),gain=c.createGain()
+  o.type=wave
+  o.frequency.setValueAtTime(f,t)
+  if(end!==f)o.frequency.exponentialRampToValueAtTime(end,t+length*.72)
+  gain.gain.setValueAtTime(0,t)
+  gain.gain.linearRampToValueAtTime(level,t+Math.min(.018,length*.1))
+  gain.gain.exponentialRampToValueAtTime(.0001,t+length)
+  gain.gain.linearRampToValueAtTime(0,t+length+.015)
+  o.connect(gain);gain.connect(bus)
+  o.onended=()=>{o.disconnect();gain.disconnect()}
+  o.start(t);o.stop(t+length+.025)
+ }
+ function bell(f,t,length,level){
+  note(f,t,length,level)
+  note(f*2.01,t,length*.38,level*.19)
+  note(f*3,t,length*.22,level*.055)
+ }
+ function schedule(){
+  if(!bus||s.dead||!allowed()||audioCtx.state!=='running')return
+  const now=audioCtx.currentTime
+  if(next<now)next=now+.06
+  while(next<now+.35){
+   if(step%4===0)note(roots[step/4],next,2.1,.019,'triangle')
+   if(melody[step])bell(melody[step],next,1.7,step%4?.018:.024)
+   next+=.5
+   step=(step+1)%melody.length
+  }
+ }
+ function quiet(){
+  clearInterval(timer);timer=null
+  if(!bus)return
+  const old=bus,t=audioCtx.currentTime
+  old.gain.setTargetAtTime(0,t,.009)
+  setTimeout(()=>old.disconnect(),100)
+  bus=null
+ }
+ function refresh(){
+  if(!allowed()||audioCtx?.state!=='running'){quiet();return}
+  if(!bus){
+   bus=audioCtx.createGain()
+   bus.gain.value=.72
+   bus.connect(audioCtx.destination)
+  }
+  if(s.dead){clearInterval(timer);timer=null}
+  else if(!timer){
+   next=audioCtx.currentTime+.55
+   timer=setInterval(schedule,120)
+  }
+  if(pending){const cue=pending;pending='';playCue(cue)}
+ }
+ function playCue(type){
+  const t=audioCtx.currentTime+.012
+  if(type==='feed'){
+   note(355,t,.14,.102,'sine',830)
+   note(610,t+.085,.2,.073,'sine',320)
+  }else if(type==='water'){
+   note(392,t,.24,.082,'sine',784)
+   note(587,t+.13,.31,.064,'sine',1175)
+  }else if(type==='land'){
+   note(330,t,.18,.068,'triangle',294)
+   note(494,t+.11,.25,.071,'triangle',440)
+  }else if(type==='case'){
+   bell(880,t,.44,.056);bell(1319,t+.085,.46,.036)
+  }else if(type==='grow'){
+   const phrase=adult()?[523,659,784,988,1047,1319]:[392,523,659,784,1047]
+   phrase.forEach((f,i)=>bell(f,t+i*.16,1.25,.076))
+  }else if(type==='death'){
+   ;[659,587,494,392,330].forEach((f,i)=>bell(f,t+i*.54,1.85,.06-i*.005))
+  }else{
+   const danger=type==='predator'
+   note(danger?698:440,t,.24,.082,'triangle')
+   note(danger?494:330,t+.21,.43,.078,'triangle')
+  }
+ }
+ function cue(type){
+  if(!allowed())return
+  if(!bus||audioCtx.state!=='running'){
+   if(type!=='warn'||!pending)pending=type
+   refresh()
+  }else playCue(type)
+ }
+ function unlock(){
+  try{
+   if(!audioCtx||audioCtx.state==='closed'){
+    const Context=window.AudioContext||window.webkitAudioContext
+    if(!Context)return
+    audioCtx=new Context()
+    audioCtx.onstatechange=refresh
+    const silent=audioCtx.createBufferSource()
+    silent.buffer=audioCtx.createBuffer(1,1,audioCtx.sampleRate)
+    silent.connect(audioCtx.destination);silent.start()
+   }
+   if(audioCtx.state!=='running')audioCtx.resume().then(refresh).catch(()=>{})
+   refresh()
+  }catch{/* 音声非対応でもゲームを続行 */}
+ }
+ function update(){
+  if(!allowed())pending=''
+  if(!s.dead)ending=false
+  if(s.dead&&!ending&&!s.events.length){
+   ending=true
+   quiet()
+   cue('death')
+  }
+  refresh()
+ }
+ function visibility(off){
+  hidden=off
+  if(off){pending='';quiet()}
+  else if(audioCtx&&!s.mute)unlock()
+ }
+ return {cue,unlock,update,visibility}
+})()
+const tone=music.cue
+for(const event of ['pointerdown','touchend','keydown','click']){
+ document.addEventListener(event,music.unlock,{capture:true,passive:true})
+}
+const adult=()=>s.age>=96*H, elapsed=()=>s.age-(s.meal??0), mismatch=()=>!!s.kind&&s.env!==0&&species[s.kind][1]!==s.env
+function hurt(n,why,cause,alert=true){
+ s.hp=Math.max(0,s.hp-n);if(s.hp&&alert)tone('warn')
+ if(!s.hp&&!s.dead){
+  s.dead=why;s.memo=why+'。観察を終了しました。'
+  track('game_over',{cause,days:Math.floor(s.age/(24*H))})
+ }
+}
+function attack(){
+ const bird=Math.random()<.5,hidden=s.cover
+ s.cover=false
+ if(!hidden)hurt(50,'天敵に捕食された','捕食',false)
+ s.events.push([bird?'野鳥が襲来！':'ヘビが襲来！',hidden?'隠れ家に身を潜めてやり過ごした！ 枯れ葉を使い切った。':s.dead||'身を守れなかった。HP −50',bird?'predator_bird':'predator_snake'])
+}
+function advance(ms){
+ const end=s.age+ms
+ while(!s.dead&&s.age<end){
+ const next=(Math.floor(s.age/(6*H))+1)*6*H,starve=(s.meal??0)+24*H
+ const t=Math.min(end,next,starve,mismatch()?s.age+6*H-s.bad:Infinity)
+ if(mismatch())s.bad+=t-s.age
+ s.age=t
+ if(t===starve){hurt(100,'24時間食べられず餓死した','餓死');break}
+ if(s.bad>=6*H){s.bad=0;let reason=s.env===1?'乾燥':'溺れ';s.memo=reason+'で HP −25。環境を変えよう。';hurt(25,reason+'で力尽きた','環境')}
+ if(s.dead||t!==next)continue
+ if(t%(24*H)===0)s.count=0
+ if(Math.random()<.3)attack()
+ if(s.dead)break
+ if(t===24*H||t===96*H){
+ if(!s.kind)s.kind=Object.keys(species).sort((a,b)=>s.score[b]-s.score[a])[0]
+ if(adult()&&!s.dex.includes(s.kind))s.dex.push(s.kind)
+ track('evolve',{stage:adult()?'adult':'young',species:species[s.kind][0]})
+ s.memo=species[s.kind][0]+(adult()?'が成体になった！ 図鑑に登録しました。':'の幼体が生まれた！ 特徴を調べてみよう。')
+ s.events.push(['成長の記録',s.memo,s.kind+(adult()?'_adult':'_young')])
+ }
+ }
+}
+function feed(i){
+ if(i===6){s.cover=!s.cover;s.memo=s.cover?'枯れ葉を設置。天敵から一度だけ身を守れる。':'隠れ家を取り外した。';return}
+ if(s.meal!==null&&elapsed()<=6*H){s.memo='食べ過ぎで消化不良！ HP −15。6時間を超えてから与えよう。';hurt(15,'消化不良で力尽きた','消化不良');return}
+ tone('feed')
+ s.meal=s.age;s.count++
+ let good=false,bad=false
+ for(const [k,v] of Object.entries(species)){
+ if(s.kind&&s.kind!==k)continue
+ let likes=v[2].includes(i)||(k==='frog'&&i===4&&s.kind&&!adult())
+ if(likes&&s.env===v[1]){s.score[k]+=4;good=true}
+ else if(v[3].includes(i)){s.score[k]--;bad=true}
+ }
+ if(good){s.hp=Math.min(100,s.hp+20);s.memo=i===5?'大量の肉をぺろりと食べた！':'よく食べた！ この環境とエサが合うようだ。'}
+ else if(!s.kind||bad){s.memo='嫌がっている。HP −10。環境やエサを変えてみよう。';hurt(10,'エサが合わず力尽きた','エサの不適合',false);return}
+ else s.memo='少し食べた。もっと好みに合う組み合わせがありそうだ。'
+}
+// 図版の共通パレット。各 SVG の中で固有のグラデーションを定義する。
+let serial=0
+function art(id,label,cls='icon'){
+ if(id==='embryo')return $('egg').innerHTML
+ const uid='plate'+(++serial)+'-'
+ const colors={leaf:['e2ed88','85b847','416b32'],fern:['b5dc88','509266','205047'],gold:['fff3af','efac48','aa5e28'],cream:['fffef0','f9e0b3','cb9463'],fur:['fff0cc','d9a678','986345'],rose:['ffd6c1','ed9175','b95445'],red:['ffb178','db523b','852e30'],blue:['d7ebd9','709aa0','36566a'],dark:['89a18d','436263','1c343f'],stone:['fff6d8','b5b298','726f60']}
+ const paint=c=>colors[c]?'url(#'+uid+c+')':c
+ const defs=Object.entries(colors).map(([k,c])=>'<radialGradient id="'+uid+k+'" cx=".34" cy=".23" r=".85">'+c.map((v,i)=>'<stop offset="'+[0,.58,1][i]+'" stop-color="#'+v+'"/>').join('')+'</radialGradient>').join('')
+ const p=(d,c='none',a='')=>'<path d="'+d+'" fill="'+paint(c)+'" '+a+'/>'
+ const e=(x,y,w,h,c,r=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" transform="rotate('+r+' '+x+' '+y+')" fill="'+paint(c)+'"/>'
+ const g=(t,b,a='')=>'<g transform="'+t+'" '+a+'>'+b+'</g>'
+ const move=(b,k='sway',delay=0,duration=0)=>g('',b,'class="'+k+'" style="animation-delay:-'+delay+'s;'+(duration?'animation-duration:'+duration+'s':'')+'"')
+ const line=(d,c='#60452f',w=2)=>p(d,'none','stroke="'+c+'" stroke-width="'+w+'"')
+ const eye=(x,y,r)=>move(g('translate('+x+' '+y+') scale('+r/10+')',e(0,0,10,11,'#332623')+e(-3,-4,3.6,3.6,'#fffef1')+e(4,5,1.6,1.6,'#eda85e'),'stroke="none"'),'blink')
+ const blush=(x,y)=>g('',e(x,y,9,4,'#e88360'),'opacity=".48" stroke="none"')
+ const leaf=(x,y,r,z,c='leaf')=>g('translate('+x+' '+y+') rotate('+r+') scale('+z+')',p('M0 0Q-43-32 0-86Q38-25 0 0Z',c)+line('M0 0V-71M0-25L-13-40M0-42L12-56','#ffffc3',2))
+ const dots=(arr,c)=>g('',arr.map(([x,y,r])=>e(x,y,r,r,c)).join(''),'stroke="none"')
+ const shadow=e(120,204,85,10,'#273b3340')
+ const young=id.endsWith('_young')
+ let b='',bg=id.startsWith('bg_')
+ if(bg){
+ const water=id==='bg_water',dish=id==='bg_case'
+ const sky=dish?['496e65','adccb0','406966']:water?['547f74','badac3','387589']:['486337','ebdda2','577341']
+ b='<defs><linearGradient id="'+uid+'sky" x2="0" y2="1">'+sky.map((c,i)=>'<stop offset="'+i/2+'" stop-color="#'+c+'"/>').join('')+'</linearGradient></defs><rect width="400" height="480" fill="url(#'+uid+'sky)"/>'
+ if(dish){
+ b+=e(200,222,220,180,'#21494d66')+g('',e(200,208,216,177,'#cafff925')+e(200,202,211,174,'none')+e(200,200,202,164,'none'),'stroke="#effffba6" stroke-width="3"')+move(line('M35 101Q79 48 156 39M269 362Q332 345 366 300','#ffffffb0',6),'glint')
+ }else{
+ for(let i=0;i<14;i++)b+=g('translate('+i*32+' 0) skewX('+(i%5-2)*4+')',p('M0 300L7 0H21L25 293Z','#26483430'))
+ for(let i=0;i<25;i++)b+=e(i*17,water?181+i%4*9:315+i%5*8,49,45,'#3e693952')
+ if(water){
+ b+=p('M0 216Q160 192 400 221V480H0Z','#438b9d80')
+ for(let i=0;i<35;i++)b+=e(i*97%400,223+i*47%230,10+i%6*6,1.4,'#e5fff891')
+ for(let x of [28,349,382])b+=g('translate('+x+' 331)',move(line('M0 0q-9-118 0-180','#536433',4)+e(0,-180,6,28,'fur'),'grass',x%5,6+x%3))
+ for(let i=0;i<7;i++)b+=move(g('',e(35+i*53,245+i*47%112,35,7,'none')+e(35+i*53,245+i*47%112,24,4,'none'),'stroke="#edffff" stroke-width="1.4"'),'rings',i*1.37,4+i%3)
+ for(let i=0;i<16;i++)b+=move(g('translate('+(19+i*71%365)+' 456)',e(0,0,3+i%5,3+i%5,'#e9ffff32')+e(-1,-2,1,1,'white'),'stroke="#e1ffff" stroke-width="1"'),'bubble',i*1.71,5+i%4)
+ b+=e(77,339,56,15,'fern')+e(327,370,70,22,'leaf')
+ }else b+=p('M0 350Q179 287 400 337V480H0Z','fern')
+ for(let flip of [false,true]){
+ let side=''
+ const plant=(i,x,y,...args)=>g('translate('+x+' '+y+')',move(leaf(0,0,...args),'grass',i*.73+(flip?2:0),(water?5:3.8)+(i%5)*.46))
+ for(let i=0;i<13;i++)side+=plant(i,i*23%108,305+i*14,i%2?31:-42,1+i%3*.43,i%3?'fern':'leaf')
+ for(let i=0;i<7;i++)side+=plant(i,i*17,-12,132+i*9,1+i%3*.4,'fern')
+ b+=g(flip?'translate(400 0) scale(-1 1)':'',side,'opacity=".86"')
+ }
+ }
+ }else if(id.startsWith('rabbit')){
+ const ear=(x,y,a)=>g('translate('+x+' '+y+') rotate('+a+') scale('+(young?.68:1)+')',move(e(0,-43,17,54,'fur')+e(0,-45,9,41,'rose'),'ear',a>0?.32:0))
+ b=shadow+e(194,153,23,22,'cream')+e(140,151,62,49,'fur')+e(106,165,33,32,'cream')+e(158,161,35,32,'fur')+e(146,193,37,11,'cream')+e(88,190,15,15,'cream')+e(112,189,14,16,'fur')
+ b+=ear(72,98,-18)+ear(103,99,18)+g('translate(87 122) scale('+(young?1.08:.91)+') translate(-87 -122)',e(87,120,55,46,'fur')+e(79,140,32,21,'cream')+eye(56,119,7)+eye(106,117,8)+blush(47,133)+blush(122,132)+move(p('M71 134Q79 130 85 134L78 141Z','rose'),'nose')+line('M78 141q-4 8-10 3M78 141q4 8 10 3M52 142l-30-4M53 147l-26 6M111 141l30-6M110 146l26 4'))
+ }else if(id==='frog_young'){
+ b=move(p('M108 111C153 45 203 152 230 69Q240 194 111 154Z','blue')+line('M115 130Q205 149 222 101','#d8edd0',4),'fin')+e(90,128,65,55,'dark')+e(85,150,46,26,'cream')+eye(61,117,11)+eye(112,111,12)+blush(48,135)+line('M73 138q9 8 18-1')+dots([[129,100,4],[140,112,3],[117,91,3]],'#c5d084')
+ }else if(id==='frog_adult'){
+ b=shadow+e(59,164,43,27,'leaf',34)+e(181,164,43,27,'leaf',-34)+e(120,148,70,52,'leaf')+move(e(120,159,51,38,'cream'),'throat')
+ for(let x of [0,1])b+=g(x?'translate(240 0) scale(-1 1)':'',p('M65 139Q47 152 76 191L45 200Q48 207 69 200L62 211L81 202L91 211Q97 181 82 151','leaf'))
+ b+=e(120,106,83,47,'leaf')
+ for(let x of [76,164])b+=e(x,76,29,31,'leaf')+e(x,76,21,22,'gold')+eye(x,76,14)+blush(x,116)
+ b+=line('M63 120Q120 152 177 120')+dots([[114,108,2],[126,108,2]],'#5b5936')
+ }else if(id.startsWith('mantis')){
+ b=shadow
+ for(let d of ['M139 145L193 124L221 194H232','M137 147L162 133L179 203H193','M127 144L90 160L66 202H48','M121 141L74 148L36 188H20'])b+=line(d,'#384931',7)+line(d,'#acc65f',4)
+ b+=e(164,144,52,20,'leaf',-12)+p('M137 154Q99 132 91 88L110 84L151 139Z','leaf')
+ if(!young)b+=p('M126 124Q163 104 222 123Q192 154 129 143Z','fern')+line('M135 129L207 124M156 129l19 9M176 127l13-7','#cedd89')
+ for(let x of [0,32])b+=g('translate('+x+' 0)',move(p('M93 118L57 169Q40 167 34 114L49 135L53 128L59 145Z','leaf'),'claw',x?1.2:0))
+ b+=g('translate(90 78) scale('+(young?1.16:.94)+') translate(-90 -78)',move(move(line('M80 66Q69 23 29 21M100 64Q113 23 149 14'))+p('M42 66Q80 41 134 61Q133 89 86 109Q54 93 42 66Z','leaf')+e(52,70,19,22,'gold')+e(122,68,20,23,'gold')+eye(49,72,8)+eye(117,70,8)+line('M78 93q7 4 13-1'),'head'))
+ }else if(id.startsWith('dino')){
+ const skin=young?'gold':'fern'
+ b=shadow+move(p('M145 125Q201 151 232 83Q226 173 145 169Z',skin),'tail')+p('M92 143L80 186Q47 190 52 202H108L127 155Z','fur')+e(128,135,54,44,skin,26)+e(110,141,32,39,'cream',-35)+p('M135 130Q103 151 142 186Q117 188 113 205H169L164 176Q195 122 147 119',skin)+line('M124 204l5-9M138 205l4-8M103 140l-13 15-14-3M90 155l-11 6')
+ b+=g('translate(84 85) scale('+(young?1.1:.97)+') translate(-84 -85)',move(move(p('M32 88L119 95L100 115L44 139Z','#75392f'),'mouth')+move(p('M136 114Q97 147 35 121L28 92Z','cream'),'jaw')+p('M24 82L34 110L43 98L51 113L61 101L70 114L79 97Z','#fffced')+p('M141 112Q133 42 96 40Q73 36 58 53Q7 50 20 92Q39 105 95 92L116 118',skin)+eye(91,69,young?13:9)+e(34,72,4,3,'#503927')+blush(105,89)+dots([[112,56,4],[119,67,3],[125,76,2]],'#ffedaa'),'roar'))
+ if(!young)b+=line('M75 62l28-11','#365636',6)+line('M143 104l4 11M155 111l5 10M167 117l4 11','#284f40',6)
+ }else if(id==='predator_bird'){
+ b=move(p('M111 121Q140 30 231 19L202 51L225 46L195 77L214 75Q179 121 134 141Z','fur'))+p('M94 104L229 167L197 170L204 189L122 159Z','dark')+e(113,134,60,36,'cream',25)+e(67,103,39,35,'fur')+p('M38 93L11 115L41 110Z','gold')+eye(55,98,7)+p('M122 143Q50 121 48 14L78 46L79 23L102 58L108 37Q135 66 149 119Z','blue')+line('M107 167l-15 19-14 1M124 171l-6 21-15 5','#be7536',5)
+ }else if(id==='predator_snake'){
+ b=shadow+e(127,175,88,26,'fern')+e(132,153,63,23,'leaf')
+ const coil='M67 180C236 181 180 71 110 84'
+ b+=line(coil,'#385434',39)+line(coil,'#8fb54e',34)+line(coil,'#ddeb8d',12)+e(87,82,53,33,'leaf')+eye(68,74,9)+line('M40 92q21 11 47 3')+line('M49 97L24 116L9 115M24 116l-7 12','#be5136',4)
+ }else if(id==='gameover_grave'){
+ b=shadow+p('M56 196V92C56 16 184 16 184 92V196Z','stone')+line('M69 180V91C69 33 171 33 171 91V180Z','#fff2cd',3)+leaf(120,139,-35,.51)+leaf(120,139,32,.65)+leaf(57,201,-41,.85)+leaf(182,202,43,.9)
+ for(let i=0;i<6;i++)b+=g('translate(168 175) rotate('+i*60+')',e(0,-14,8,14,'cream'))
+ b+=e(168,175,9,9,'gold')
+ }else if(id==='food_leaf'){
+ b=p('M41 194L27 132L56 145L41 80L87 102L87 42L120 60L209 15L187 102L201 115L143 127L162 157L97 161L112 188Z','leaf')+line('M19 221L184 42M84 151L66 118M107 124L141 113M126 99L116 77','#fff3ac',8)
+ }else if(id==='food_berry'){
+ b=e(165,140,47,54,'fur',26)+e(187,103,48,21,'gold',28)+p('M27 112C28 50 163 49 155 115Q81 298 27 112Z','red')+leaf(91,84,-67,.76,'fern')+leaf(91,84,39,.79)+leaf(91,84,107,.55,'fern')+dots([[56,111,5],[86,103,5],[121,113,5],[76,135,5],[106,139,5],[89,166,5]],'#ffe393')
+ }else if(id==='food_bug'){
+ for(let i of [-1,1])b+=g('translate(120 0) scale('+i+' 1)',line('M28 115L84 74M41 141L95 136M37 162L79 202M16 72L49 24','#453529',8))
+ b+=e(120,78,44,39,'dark')+e(120,146,69,67,'leaf')+eye(98,65,10)+eye(142,65,10)+dots([[90,128,12],[145,126,9],[122,170,11]],'#537238')
+ }else if(id==='food_waterbug'){
+ let d='M43 178C-1 109 123 198 116 99S235 52 180 169Q160 206 123 196'
+ b=line(d,'#873928',29)+line(d,'#f4875c',20)+p(d,'none','stroke="#b64233" stroke-width="22" stroke-dasharray="2 16"')+e(43,178,16,17,'red')
+ }else if(id==='food_waterplant'){
+ b=leaf(120,210,-44,1.64,'fern')+leaf(120,210,6,2.2)+leaf(120,210,48,1.53,'fern')+e(120,206,62,14,'blue')+dots([[51,65,14],[78,30,8],[183,102,11]],'#78b7c0')
+ }else if(id==='food_meat'){
+ b=p('M26 159C7 30 144 12 204 92C266 187 159 166 103 200Q43 224 26 159Z','cream')+p('M41 152C12 81 123 13 189 97Q238 156 140 157Q60 215 41 152Z','red')+e(100,116,30,26,'cream')+e(100,116,13,11,'rose')+line('M129 63Q123 92 161 124','#ffcab0',8)
+ }else if(id==='item_shelter'){
+ b=p('M16 192Q114-72 224 192Z','fur')+p('M79 191Q123 76 165 191Z','#62412d')+leaf(23,178,35,1.95,'gold')+leaf(219,178,-36,1.93,'fur')+leaf(124,82,65,.99,'gold')
+ }
+ if(young)b=g('translate(31 39) scale(.74)',b)
+ return '<svg role="img" aria-label="'+label+'" class="'+cls+'" viewBox="'+(bg?'0 0 400 480':'0 0 240 240')+'" preserveAspectRatio="xMidYMid '+(bg?'slice':'meet')+'" stroke="'+(bg?'none':'#513c29')+'" stroke-width="2.3" stroke-opacity=".68" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+b+'</svg>'
+}
+function mark(name){
+ const shapes={
+ sprout:'M12 22V12Q2 13 2 4Q12 4 12 12Q12 2 22 2Q22 12 12 12',
+ book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
+ sound:'M3 9H7L13 4V20L7 15H3ZM17 8Q21 12 17 16M20 5Q26 12 20 19',
+ mute:'M3 9H7L13 4V20L7 15H3ZM17 10L22 15M22 10L17 15',
+ search:'M15 15L22 22M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10',
+ lock:'M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10'
+ }
+ return '<svg aria-hidden="true" width="18" height="18" style="vertical-align:-.25em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+shapes[name]+'"/></svg>'
+}
+
+document.querySelectorAll('[data-mark]').forEach(el=>el.innerHTML=mark(el.dataset.mark))
+const buttons=[...document.querySelectorAll('nav button')].slice(0,3)
+let lastScene='',lastSubject='',lastCount=-1
+function render(){
+ const v=species[s.kind],bg=env[s.env],stage=adult()?'成体':'幼体'
+ const id=s.dead?'gameover_grave':v?s.kind+(adult()?'_adult':'_young'):'embryo'
+ if(lastScene!==bg[0]){
+ lastScene=bg[0];$('field').className=bg[0]
+ $('scene').innerHTML=art('bg_'+bg[0],bg[1],'')
+
+ }
+ if(lastSubject!==id){
+ lastSubject=id
+ $('tag').textContent=s.dead?'観察終了':v?v[0]+' ・ '+stage:'謎の胚'
+ $('subject').dataset.art=id
+ $('subject').innerHTML=art(id,$('tag').textContent,'specimen')
+ $('subject').style.animationPlayState=s.dead?'paused':'running'
+ }
+ $('hideout').hidden=!s.cover||!!s.dead
+ if($('sound').dataset.state!==String(s.mute)){$('sound').dataset.state=s.mute;$('sound').innerHTML=mark(s.mute?'mute':'sound')
+ $('sound').setAttribute('aria-label','サウンド')
+ $('sound').setAttribute('aria-pressed',String(!s.mute))
+ $('sound').title=s.mute?'音をオンにする':'消音する'}
+ $('day').textContent=Math.floor(s.age/(24*H))+'日目'
+ const hungry=elapsed()>=12*H,seconds=Math.ceil(((hungry?24:12)*H-elapsed())/1000)
+ $('clock').textContent=s.dead?'観察終了':(hungry?'餓死まで ':'空腹まで ')+[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+ $('clock').style.color=hungry?'#ad4025':''
+ $('hp').textContent='HP '+s.hp
+ $('bar').style.width=s.hp+'%';$('bar').style.background=s.hp<40?'#b45338':''
+ if(lastCount!==s.count){
+ lastCount=s.count
+ $('meals').ariaLabel=s.count+'食'
+ $('meals').innerHTML=[0,1].map(i=>'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M10 2v5c0 3 3-3 8 0 7 5 0 16-7 12-4-2-5 0-5 3H2q0-9 6-9c2 0-2-3-2-6V2Z" stroke="#88734b" stroke-width="1.5" fill="'+(s.count>i?'#e9ac47':'#ede7d5')+'"/></svg>').join('')
+ }
+ const note=(hungry&&!s.dead?'空腹です！ ':'')+s.memo
+ if($('memo').dataset.note!==note){$('memo').dataset.note=note;$('memo').textContent=note;let label=document.createElement('small');label.textContent='観察メモ';$('memo').prepend(label)}
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',s.env===i))
+ $('dock').lastElementChild.setAttribute('aria-pressed',s.cover)
+ document.querySelectorAll('nav button,#dock button').forEach(b=>b.disabled=!!s.dead)
+ $('restart').hidden=!s.dead&&!adult()
+ if(!modal.open&&s.events.length){
+ const [title,msg,pic]=s.events[0]
+ tone(pic.startsWith('predator_')?'predator':'grow')
+ show(title,art(pic,title)+'<p>'+msg+'</p>',true)
+ }
+}
+const modal=$('modal')
+const guideKey='embryoDiary.guideRead'
+function openGuide(){
+ const steps=[
+  [mark('sprout'),'謎の胚を育てよう','最初はみんな同じ胚。エサと環境（陸地・水場）の選び方で、4種類の生き物に進化します。'],
+  [art('food_berry','野イチゴ'),'1日2回の食事ルール','実時間で約12時間おきに、好みのエサをあげよう。6時間以内の食べ過ぎや、24時間の絶食は危険です。'],
+  [mark('search'),'特徴を調べて推理','「特徴を調べる」のヒントやエサへの反応から正体を推理し、暮らしやすい環境を整えよう。'],
+  [art('item_shelter','隠れ家'),'天敵から守ろう','放置中に野鳥やヘビが襲うことも。「枯れ葉・隠れ家」を置くと、1回だけ身を守れます。']
+ ]
+ const list=steps.map(([icon,title,body],i)=>'<li><span aria-hidden="true">'+icon+'</span><div><b>'+(i+1)+'. '+title+'</b><p>'+body+'</p></div></li>').join('')
+ show('Achichi 遊び方','<ol>'+list+'</ol>',false,true)
+}
+$('help').onclick=openGuide
+function show(title,html,event=false,guide=false){
+ modal.classList.toggle('guide',guide)
+ $('closeBtn').textContent=guide?'観察をはじめる':'閉じる'
+ modal.dataset.event=event?'1':'0'
+ $('content').innerHTML='<h2 id="modalTitle">'+title+'</h2>'+html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+$('closeBtn').onclick=()=>{
+ if(modal.classList.contains('guide')){
+  try{localStorage.setItem(guideKey,'1')}catch{}
+ }
+ modal.close()
+}
+modal.onclose=()=>{if(modal.dataset.event==='1')s.events.shift();sync()}
+function sync(action){
+ let now=Date.now()
+ advance(Math.max(0,now-s.last));s.last=now
+ if(action&&!s.events.length)action()
+ save();render();music.update()
+}
+function play(fn){sync(()=>{if(!s.dead)fn()})}
+buttons.forEach((b,i)=>b.onclick=()=>play(()=>{
+ if(i!==s.env){s.bad=0;tone(env[i][0])}
+ s.env=i
+ s.memo=mismatch()?'危険！ '+(i===1?'乾燥している。':'溺れそうだ。')+'6時間ごとに HP −25。':env[i][1]+'に移した。'+(!i?'ここでは成長の手がかりを得にくい。':'静かに様子を見よう。')
+}))
+let reaction
+function reactToFood(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ reaction?.cancel()
+ reaction=$('subject').animate([
+  {transform:'none'},
+  {transform:'translateY(3%) scale(1.1,.88)',offset:.16},
+  {transform:'translateY(-13%) scale(1.06,1.12)',offset:.47},
+  {transform:'translateY(2%) scale(1.07,.93)',offset:.8},
+  {transform:'none'}
+ ],{duration:500,easing:'ease-in-out',composite:'add'})
+}
+items.forEach(([id,name],i)=>{
+ let b=document.createElement('button')
+ b.setAttribute('aria-label',name)
+ b.innerHTML=art(id,name)+(['タンポポの葉','野イチゴ・実','アブラムシ'][i]||name)
+ b.onclick=()=>play(()=>{
+   feed(i)
+   if(i!==6&&!s.dead)reactToFood()
+ });$('dock').append(b)
+})
+$('hideout').innerHTML=art(...items[6])+'設置中'
+
+$('sound').onclick=()=>{
+ s.mute=!s.mute
+ music.update()
+ if(!s.mute)tone('case')
+ sync()
+}
+$('inspect').onclick=()=>play(()=>{
+ let v=species[s.kind]
+ show('特徴を調べる','<p>'+(v?v[adult()?5:4]:'透き通った膜の中に小さな影が見える。まだ体温や皮膚の特徴は分からない。陸地と水場で、エサへの反応を比べてみよう。')+'</p><p>経過 '+Math.floor(s.age/H)+'時間 ／ '+(s.meal===null?'まだ食事なし':'食後 '+Math.floor(elapsed()/H)+'時間')+'</p><p>24時間で幼体、96時間で成体に。食事は12時間おきが目安。6時間以内の追加は消化不良、24時間の絶食は餓死につながる。枯れ葉で天敵を一度防げる。</p><small>育成ルールはゲーム独自の設定です。</small>')
+})
+// 旧セーブには個体ごとの日数がない。確認できる記録だけを保存する。
+function recordDays(){
+ if(!s.kind||!s.dex.includes(s.kind)||!adult())return
+ const days=Math.floor(s.age/(24*H))
+ s.days[s.kind]=Math.max(s.days[s.kind]||0,days)
+}
+const facts={
+ mantis:'カマキリは頭を約180度回せる。体を動かさず、近づく獲物を目で追える。',
+ frog:'ヨーロッパアカガエルには緑色や茶色のほか、赤や黄色に近い個体もいる。',
+ rabbit:'アナウサギが草むらで耳をぴんと立てているときは、天敵を警戒していることがある。',
+ dino:'ティラノサウルスは肉をすりつぶさず、塊のまま飲み込んでいたと考えられている。'
+}
+function catalog(){
+ const cards=Object.entries(species).map(([k,v],i)=>{
+  const number='<small>No. 0'+(i+1)+'</small>'
+  return s.dex.includes(k)?'<button data-kind="'+k+'">'+number+art(k+'_adult',v[0])+v[0]+'</button>':
+   '<button disabled>'+number+mark('lock')+'未発見</button>'
+ }).join('')
+ show('生き物図鑑　'+s.dex.length+' / 4','<p>'+(s.dex.length===4?'全4種の観察記録がそろいました！':s.dex.length?'生き物をタップして記録を読みましょう。':'成体まで育てると記録されます。')+'</p><div class="catalog">'+cards+'</div>')
+ $('content').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>detail(b.dataset.kind))
+}
+function detail(k){
+ const v=species[k],days=s.days[k]
+ const duration=days?days+'日':'4日以上'
+ show(v[0]+' の観察記録',
+  '<div class="record">'+art(k+'_adult',v[0])+'<small>育てた日数 ・ 最長記録</small><strong>'+duration+'</strong>'+
+  (days?'':'<small>以前の記録のため、正確な日数は不明です</small>')+'</div>'+
+  '<b>生態メモ</b><p>'+v[5]+'</p><div class="fact"><b>豆知識</b><p>'+facts[k]+'</p></div>'+
+  '<a target="_blank" rel="noopener" href="'+v[6]+'">生態の資料（英語）</a>'+
+  '<button class="primary" id="copyRecord">観察記録をコピー（シェア用）</button>'+
+  '<div role="status" id="copyStatus"></div><button id="backBook">図鑑に戻る</button>')
+ $('backBook').onclick=catalog
+ $('copyRecord').onclick=()=>copyRecord('『Achichi』で【'+v[0]+'】を成体まで育てました！図鑑達成率 '+s.dex.length+'/4')
+}
+async function copyRecord(message){
+ const status=$('copyStatus')
+ status.replaceChildren()
+ try{
+  await navigator.clipboard.writeText(message)
+  status.textContent='観察記録をコピーしました。'
+ }catch{
+  if(!status.isConnected)return
+  const field=document.createElement('textarea')
+  field.id='shareText';field.readOnly=true;field.rows=4;field.value=message
+  status.append(field);field.focus();field.select();field.setSelectionRange(0,message.length)
+  let copied=false
+  try{copied=document.execCommand('copy')}catch{}
+  if(copied)status.textContent='観察記録をコピーしました。'
+  else status.prepend('選択した文章を長押ししてコピーしてください。')
+ }
+}
+$('book').onclick=()=>sync(catalog)
+
+let taps=0,lastTap=-Infinity
+const heading=document.querySelector('h1')
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false})
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})
+document.addEventListener('click',e=>{
+ if(!heading.contains(e.target)||modal.open){taps=0;return}
+ const now=performance.now()
+ taps=now-lastTap<=750?taps+1:1
+ lastTap=now
+ if(taps!==7)return
+ taps=0
+ sync(()=>{
+  show('動作確認','<p>変更は現在の観察記録に保存されます。</p><button id="skip">＋6時間スキップ</button><button id="force">強制リセット</button>')
+  $('skip').disabled=!!s.dead
+  $('skip').onclick=()=>{
+   play(()=>advance(6*H))
+   if(s.dead||s.events.length)modal.close()
+   else $('skip').textContent='＋6時間スキップ（現在 '+Math.floor(s.age/H)+'時間）'
+  }
+  $('force').onclick=confirmRestart
+ })
+})
+
+$('settings').onclick=()=>sync(()=>{
+ show('設定','<p>図鑑、最長育成日数、音の設定は引き継がれます。</p><button id="resetCare">新しい胚からやり直す（育成リセット）</button>')
+ $('resetCare').onclick=confirmRestart
+})
+$('restart').onclick=()=>sync(confirmRestart)
+function confirmRestart(){
+ show('育成リセット','<p>現在の観察を終了して、新しい胚からやり直しますか？<br>※図鑑の記録は残ります</p><button id="confirmReset" disabled>新しい胚からやり直す</button>')
+ $('closeBtn').textContent='キャンセル'
+ $('closeBtn').focus()
+ const confirm=$('confirmReset')
+ // メニューを開いた指の連続タップで確定しないようにする。
+ setTimeout(()=>{confirm.disabled=false},400)
+ confirm.onclick=()=>{
+  if(confirm.disabled||!modal.open)return
+  confirm.disabled=true
+  recordDays()
+  reaction?.cancel()
+  s=startObservation(s)
+  modal.close()
+  sync()
+ }
+}
+$('dust').innerHTML=Array.from({length:5},(_,i)=>'<g style="animation-delay:-'+i*3+'s;animation-duration:'+(7+i*2)+'s">'+Array.from({length:17},()=>'<circle cx="'+Math.random()*100+'%" cy="'+Math.random()*100+'%" r="'+(Math.random()**5*9+.6)+'" fill="#fffee4" opacity="'+(.08+Math.random()*.22)+'"/>').join('')+'</g>').join('')
+let guideRead=false
+try{guideRead=localStorage.getItem(guideKey)==='1'}catch{}
+if(!guideRead)openGuide()
+sync()
+setInterval(()=>sync(),1000)
+addEventListener('pagehide',()=>{music.visibility(true);sync()})
+addEventListener('pageshow',()=>{music.visibility(document.hidden);sync()})
+document.addEventListener('visibilitychange',()=>{music.visibility(document.hidden);sync()})
+</script>
+</body>
+</html>
