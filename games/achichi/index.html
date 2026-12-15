@@ -203,14 +203,33 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
 .desk-panel{display:none}
 @media(min-width:1024px){
  body{
-  display:grid;grid-template-columns:280px minmax(0,500px) 280px;
+  --side:clamp(200px,calc(25vw - 100px),220px);
+  --gap:clamp(12px,calc(25vw - 308px),26px);
+  --board:min(800px,calc(100vw - 16px - 2 * (var(--side) + var(--gap))));
+  display:grid;grid-template-columns:var(--side) var(--board) var(--side);
   justify-content:center;align-items:center;
-  column-gap:clamp(12px,calc((100vw - 1060px)/4),28px);padding-inline:12px
+  column-gap:var(--gap);padding-inline:8px;height:100dvh
  }
- main{grid-area:1/2;width:100%;max-width:500px}
+ main{grid-area:1/2;width:100%;max-width:none;height:min(100dvh,calc(var(--board) * .68 + 390px));border-radius:18px}
+ #field{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
+ #scene,#dust,#subject,#tag,#hideout{grid-area:1/1}
+ #scene{position:relative;min-height:0}
+ #scene svg,#dust{object-fit:contain}
+ #subject{inset:17% 10% 10%}
+ #hideout{bottom:12px}
+ #memo{position:static;grid-area:2/1;border-radius:0;background:#fff9e7;padding:11px 16px}
+ #memo:before{display:none}
+ nav{display:grid;grid-template-columns:repeat(3,1fr) 1.24fr;gap:8px}
+ nav button{font-size:14px}
+ #dock{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,calc(2vw - 18px),10px)}
+ #dock button,#dock button:last-child{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  grid-column:auto;min-height:72px;padding:5px 1px;font-size:clamp(11px,calc(1vw - .5px),13px)
+ }
+ #dock .icon,#dock button:last-child .icon{width:100%;height:40px;margin:0}
  .desk-panel{
   display:flex;flex-direction:column;gap:12px;height:min(572px,calc(100dvh - 32px));
-  padding:20px 17px;border:1px solid #ddd8bf;border-radius:20px;
+  padding:18px 12px;border:1px solid #ddd8bf;border-radius:20px;
   background:#f7f4e7;box-shadow:0 12px 30px #10271e42,inset 0 0 0 5px #efecdc
  }
  #deskGuide{grid-area:1/1}
@@ -218,22 +237,30 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
  .desk-panel h2{display:flex;align-items:center;gap:8px;font-size:18px;margin:0;letter-spacing:.02em}
  .desk-panel h2 svg{color:#647f4b}
  .desk-panel ol{display:grid;grid-template-rows:repeat(4,1fr);margin:0;padding:0;list-style:none;flex:1;border-block:1px solid #c9cbb9}
- #deskGuide li{grid-template-columns:32px 1fr;gap:9px;padding:5px 0}
- #deskGuide li b{font-size:14px}
- #deskGuide li p{font-size:13px;line-height:1.5}
+ #deskGuide li{grid-template-columns:26px 1fr;gap:6px;padding:4px 0;align-content:center}
+ #deskGuide li span{grid-row:1;align-self:center}
+ #deskGuide li div{display:contents}
+ #deskGuide li b{font-size:13px}
+ #deskGuide li p{grid-column:1/-1;font-size:12px;line-height:1.5;margin:0}
+ #deskGuide li svg.icon{width:25px;height:25px}
+ #deskGuide h2{font-size:16px}
  .dex-summary{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#556548}
  #dexCount{font:bold 18px Georgia,serif;font-variant-numeric:tabular-nums}
- #dexEntries li{display:flex;align-items:center;gap:10px}
+ #dexEntries li{display:flex;align-items:center;gap:7px;font-size:13px}
  #dexEntries li+li{border-top:1px dashed #d5cfb8}
  #dexEntries small{display:block;color:#856432;margin-bottom:4px}
- #dexEntries .portrait{width:clamp(52px,10dvh,82px);aspect-ratio:1;border-radius:50%;background:#e7ebd5;display:grid;place-items:center}
+ #dexEntries .portrait{width:clamp(46px,9dvh,60px);aspect-ratio:1;border-radius:50%;background:#e7ebd5;display:grid;place-items:center}
  .portrait svg{width:92%;height:92%}
  #dexEntries .unknown{color:#778075}
  #dexEntries .unknown .portrait{background:#eae7da}
  .unknown .portrait svg{filter:brightness(0);opacity:.36}
  #dexEntries li>svg{margin-left:auto;color:#858871}
 }
-@media(min-width:1024px) and (max-height:550px){
+@media(min-width:1024px) and (max-height:620px){
+ main{gap:5px}
+ #dock button,#dock button:last-child{min-height:54px;padding:2px 1px;gap:2px}
+ #dock .icon,#dock button:last-child .icon{height:28px}
+ #memo{padding:6px 12px}
  .desk-panel{padding:12px;gap:6px;height:calc(100dvh - 12px)}
  #deskGuide li{padding:2px 0;gap:6px;grid-template-columns:28px 1fr}
  #deskGuide li p{font-size:12px;line-height:1.35;margin-top:1px}
@@ -520,7 +547,52 @@ function art(id,label,cls='icon'){
  const shadow=e(120,204,85,10,'#273b3340')
  const young=id.endsWith('_young')
  let b='',bg=id.startsWith('bg_')
- if(bg){
+ const wide=bg&&desktop.matches
+ let viewBox=bg?'0 0 400 480':'0 0 240 240'
+ if(wide){
+ // Match the scene's actual aspect ratio. Only the landscape expands;
+ // the dish, reeds and leaves retain their own proportions.
+ const scene=$('scene')
+ const ratio=(scene.clientWidth||800)/Math.max(1,scene.clientHeight||480)
+ const W=Math.max(640,480*ratio),H=W/ratio
+ viewBox='0 0 '+W+' '+H
+ const water=id==='bg_water',dish=id==='bg_case'
+ const sky=dish?['496e65','adccb0','406966']:water?['547f74','badac3','387589']:['486337','ebdda2','577341']
+ const gradient=uid+'sky'
+ b='<defs><linearGradient id="'+gradient+'" x2="0" y2="1">'+sky.map((c,i)=>'<stop offset="'+i/2+'" stop-color="#'+c+'"/>').join('')+'</linearGradient></defs><rect width="100%" height="100%" fill="url(#'+gradient+')"/>'
+ if(dish){
+  const scale=Math.min(W/480,H/440)
+  const glass=e(200,222,220,180,'#21494d66')+g('',e(200,208,216,177,'#cafff925')+e(200,202,211,174,'none')+e(200,200,202,164,'none'),'stroke="#effffba6" stroke-width="3"')
+  const reflection=move(line('M35 101Q79 48 156 39M269 362Q332 345 366 300','#ffffffb0',6),'glint')
+  b+=g('translate('+W/2+' '+H/2+') scale('+scale+') translate(-200 -210)',glass+reflection)
+ }else{
+  const horizon=H*(water ? .45 : .71)
+  const spacing=Math.max(38,W/80)
+  for(let x=0,i=0;x<W;x+=spacing,i++){
+   b+=g('translate('+x+' 0) skewX('+(i%5-2)*4+')',p('M0 '+horizon+'L7 0H21L25 '+horizon+'Z','#26483430'))
+   b+=e(x,horizon-32+i%4*6,55,48,'#3e693952')
+  }
+  b+=p('M0 '+horizon+'Q'+W*.45+' '+(horizon-50)+' '+W+' '+horizon+'V'+H+'H0Z',water?'#438b9d80':'fern')
+  if(water){
+   for(let i=0;i<64;i++)b+=e(44+i*97%(W-88),horizon+12+i*47%(H-horizon-28),10+i%6*6,1.4,'#e5fff891')
+   for(let i=0;i<9;i++)b+=move(g('',e(70+i*(W-140)/8,horizon+46+i*47%150,35,7,'none')+e(70+i*(W-140)/8,horizon+46+i*47%150,24,4,'none'),'stroke="#edffff" stroke-width="1.4"'),'rings',i*1.37,4+i%3)
+   for(let i=0;i<20;i++)b+=move(g('translate('+(36+i*83%(W-72))+' '+(H-23)+')',e(0,0,3+i%5,3+i%5,'#e9ffff32')+e(-1,-2,1,1,'white'),'stroke="#e1ffff" stroke-width="1"'),'bubble',i*1.71,5+i%4)
+   b+=e(140,H*.72,56,15,'fern')+e(W-146,H*.78,70,22,'leaf')
+  }
+  for(const flip of [false,true]){
+   let side=''
+   if(water)for(const x of [58,100,136])side+=g('translate('+x+' '+H*.72+')',move(line('M0 0q-9-118 0-180','#536433',4)+e(0,-180,6,28,'fur'),'grass',x%5,6+x%3))
+   const plant=(i,x,y,r,z,c)=>g('translate('+x+' '+y+')',move(leaf(0,0,r,z,c),'grass',i*.73+(flip?2:0),(water?5:3.8)+(i%5)*.46))
+   // Outward leaves start farther in so even their wind-swept tips stay inside.
+   for(let i=0;i<13;i++){
+    const outward=i%2===1
+    side+=plant(i,(outward?132:40)+i*23%73,H-104+i*7,outward?-37:30,1+i%3*.37,i%3?'fern':'leaf')
+   }
+   for(let i=0;i<7;i++)side+=plant(i,35+i*19,12+i%3*5,126+i*8,1+i%3*.32,'fern')
+   b+=g(flip?'translate('+W+' 0) scale(-1 1)':'',side,'opacity=".86"')
+  }
+ }
+ }else if(bg){
  const water=id==='bg_water',dish=id==='bg_case'
  const sky=dish?['496e65','adccb0','406966']:water?['547f74','badac3','387589']:['486337','ebdda2','577341']
  b='<defs><linearGradient id="'+uid+'sky" x2="0" y2="1">'+sky.map((c,i)=>'<stop offset="'+i/2+'" stop-color="#'+c+'"/>').join('')+'</linearGradient></defs><rect width="400" height="480" fill="url(#'+uid+'sky)"/>'
@@ -597,7 +669,7 @@ function art(id,label,cls='icon'){
  b=p('M16 192Q114-72 224 192Z','fur')+p('M79 191Q123 76 165 191Z','#62412d')+leaf(23,178,35,1.95,'gold')+leaf(219,178,-36,1.93,'fur')+leaf(124,82,65,.99,'gold')
  }
  if(young)b=g('translate(31 39) scale(.74)',b)
- return '<svg role="img" aria-label="'+label+'" class="'+cls+'" viewBox="'+(bg?'0 0 400 480':'0 0 240 240')+'" preserveAspectRatio="xMidYMid '+(bg?'slice':'meet')+'" stroke="'+(bg?'none':'#513c29')+'" stroke-width="2.3" stroke-opacity=".68" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+b+'</svg>'
+ return '<svg role="img" aria-label="'+label+'" class="'+cls+'" viewBox="'+viewBox+'" preserveAspectRatio="xMidYMid '+(bg&&!wide?'slice':'meet')+'" stroke="'+(bg?'none':'#513c29')+'" stroke-width="2.3" stroke-opacity=".68" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+b+'</svg>'
 }
 function mark(name){
  const shapes={
@@ -631,17 +703,23 @@ function renderPanels(){
    '</small><b>'+label+'</b></div>'+(found?'':mark('lock'))+'</li>'
  }).join('')
 }
-if(desktop.addEventListener)desktop.addEventListener('change',renderPanels)
-else desktop.addListener(renderPanels)
+function renderScene(){
+ const bg=env[s.env]
+ lastScene=bg[0]
+ $('field').className=bg[0]
+ $('scene').innerHTML=art('bg_'+bg[0],bg[1],'')
+}
+function switchLayout(){renderPanels();renderScene()}
+if(desktop.addEventListener)desktop.addEventListener('change',switchLayout)
+else desktop.addListener(switchLayout)
+function resizeLandscape(){if(desktop.matches)renderScene()}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(resizeLandscape).observe($('scene'))
+else window.addEventListener('resize',resizeLandscape)
 function render(){
  renderPanels()
  const v=species[s.kind],bg=env[s.env],stage=adult()?'成体':'幼体'
  const id=s.dead?'gameover_grave':v?s.kind+(adult()?'_adult':'_young'):'embryo'
- if(lastScene!==bg[0]){
- lastScene=bg[0];$('field').className=bg[0]
- $('scene').innerHTML=art('bg_'+bg[0],bg[1],'')
-
- }
+ if(lastScene!==bg[0])renderScene()
  if(lastSubject!==id){
  lastSubject=id
  $('tag').textContent=s.dead?'観察終了':v?v[0]+' ・ '+stage:'謎の胚'
