@@ -168,11 +168,25 @@ dialog p,#helpText{font-size:13px;line-height:1.55}
   .toolbar button{min-height:34px}
   .legend,#sideRank,#event{font-size:9px}
 }
+
+.portal-home {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:34px; padding:0 8px; border-radius:10px;
+  background:#302019; color:#f1d49d; border:1px solid #946c46;
+  font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
+}
+.shell:not([data-screen="game"]){justify-content:safe center;overflow-y:auto}
+.shell:not([data-screen="game"]) > *{flex-shrink:0}
+header{padding-inline:70px}
+.portal-home{position:absolute;left:0;top:0;padding-inline:5px}
+#game .portal-home{left:3px;top:3px;z-index:5;min-height:42px}
+#game .hud{padding-left:72px}
+@media(max-width:360px){header h1{font-size:19px}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
 <p class="eyebrow" lang="en">THE DUSK LABYRINTH</p>
 <h1>宵闇の迷宮</h1><p id="rank" class="rank"></p>
 <button id="mute" type="button" aria-label="BGMと効果音を消音" aria-pressed="false">🔊</button>
@@ -454,11 +468,12 @@ function show(screen) {
   $('rank').textContent = '勇者の階級 '+format(rank);
   for (const name of ['select','game','over']) $(name).hidden = name !== screen;
   const mute = $('mute');
+  const home = document.querySelector('.portal-home');
   if (screen === 'game') {
-    $('game').prepend(mute);
+    $('game').prepend(home,mute);
     render();
   } else {
-    board.closest('main').querySelector('header').append(mute);
+    board.closest('main').querySelector('header').append(home,mute);
   }
   if (screen === 'select') {
     $('resume').hidden = !paused;

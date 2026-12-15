@@ -51,12 +51,20 @@
       header, footer { padding-block: 4px; }
       footer button { min-height: 30px; }
     }
-  </style>
+
+.portal-home {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:34px; padding:0 8px; border-radius:10px;
+  background:#33242a; color:#ffdb80; border:1px solid #634750;
+  font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
+}
+
+</style>
 </head>
 <body>
 <main>
   <header>
-    <div class="scores">
+    <div class="scores"><a class="portal-home" href="../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
       <div class="readout">スコア<strong id="score">0</strong></div>
       <div class="readout">ハイスコア<strong id="best">0</strong></div>
     </div>

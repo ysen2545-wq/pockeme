@@ -26,7 +26,7 @@
     padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
       max(56px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
     display: grid;
-    grid-template: "scores actions" auto "controls controls" auto "play play" minmax(0, 1fr)
+    grid-template: "home home" auto "scores actions" auto "controls controls" auto "play play" minmax(0, 1fr)
       / minmax(0, 1fr) auto;
     gap: clamp(3px, 1dvh, 8px) 4px;
     max-width: 460px;
@@ -86,10 +86,21 @@
   @media (pointer: coarse), (max-width: 768px) {
     .keyboard-help { display: none; }
   }
+
+.portal-home {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:34px; padding:0 8px; border-radius:10px;
+  background:#342b42; color:#ffd28b; border:1px solid #675675;
+  font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
+}
+.portal-home{grid-area:home;justify-self:start}
+@media (min-width:769px) and (pointer:fine){
+  .portal-home{grid-area:scores;align-self:start}
+}
 </style>
 </head>
 <body>
-<main>
+<main><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
   <h1>果実ドロップ</h1>
   <section class="scores" aria-label="スコア">
     <div class="stat"><span>スコア</span><strong id="score">0</strong></div>

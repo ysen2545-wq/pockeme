@@ -265,6 +265,24 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
  #deskGuide li{padding:2px 0;gap:6px;grid-template-columns:28px 1fr}
  #deskGuide li p{font-size:12px;line-height:1.35;margin-top:1px}
 }
+
+.portal-home {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:34px; padding:0 8px; border-radius:10px;
+  background:#e0edd7; color:#284833; border:1px solid #9db799;
+  font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
+}
+@media(max-width:435px){
+  header h1 span,#book span{display:none}
+  header{gap:3px}
+  #book{width:44px;padding:0}
+  .portal-home{padding:0 4px;font-size:11px}
+}
+@media(max-width:345px){
+  header{flex-wrap:wrap}
+  header h1{flex-basis:calc(100% - 72px);line-height:28px}
+}
+dialog .portal-home{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -274,7 +292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <aside class="desk-panel guide" id="deskGuide" aria-label="Achichi 観察ガイド"></aside>
 <main>
-<header><h1><span data-mark="sprout"></span>Achichi</h1><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1><span data-mark="sprout"></span>Achichi</h1><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
 <button id="help" aria-label="遊び方ガイド" title="遊び方ガイド" aria-haspopup="dialog">?</button>
 <button id="settings" aria-label="設定" title="設定" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 3 2 .9 2.7-1.4 2 3.4-2.2 2.1v4l2.2 2.1-2 3.4-2.7-1.4-2 .9-.7 3h-4l-.7-3-2-.9-2.7 1.4-2-3.4L4.8 14v-4L2.6 7.9l2-3.4 2.7 1.4 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg>
@@ -298,7 +316,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="dex-summary">達成状況 <strong id="dexCount" aria-live="polite"></strong></div>
  <ol id="dexEntries"></ol>
 </aside>
-<dialog id="modal" aria-labelledby="modalTitle"><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
 <template id="egg">
 <svg viewBox="0 0 240 240" role="img" aria-label="透明な膜の中で丸まる謎の胚">
 <defs>

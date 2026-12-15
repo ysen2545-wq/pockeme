@@ -32,12 +32,24 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:750;margin-b
 p{margin:8px 0;font-size:.875rem;line-height:1.55}.hint{margin:14px 2px 0;color:#69443b}
 ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}li{display:flex;align-items:center;gap:7px;font-size:.82rem}li canvas{flex:none}li b{min-width:1.2em;color:#704a43;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.layout{grid-template-columns:minmax(0,490px)}ol{grid-template-columns:1fr 1fr}}
+
+.portal-home {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:34px; padding:0 8px; border-radius:10px;
+  background:var(--paper); color:var(--berry); border:1px solid var(--line);
+  font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
+}
+@media(max-width:380px){
+  header{gap:5px}
+  header h1{font-size:clamp(16px,5vw,19px)}
+  #mute{padding-inline:6px;white-space:nowrap}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
 </head>
 <body>
 <main>
-<header><h1>猫マージパズル</h1><button type="button" id="mute" aria-pressed="false">🔊 ON</button></header>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1>猫マージパズル</h1><button type="button" id="mute" aria-pressed="false">🔊 ON</button></header>
 <div class="layout">
 <section aria-label="ゲーム">
 <div class="stats">

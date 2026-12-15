@@ -84,11 +84,23 @@
   dialog dl { text-align: left; color: #c6d1eb; line-height: 1.55; }
   dialog dt { margin-top: 12px; color: #aaffdf; font-weight: 800; }
   dialog dd { margin: 2px 0 0; }
+
+.portal-home {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-height:34px; padding:0 8px; border-radius:10px;
+  background:#202c47; color:#aaffdf; border:1px solid #485b81;
+  font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
+}
+.portal-home{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));min-height:44px}
+.hud{left:calc(max(16px,env(safe-area-inset-left)) + 80px)}
+@media(max-height:580px) and (pointer:fine){
+  .hud{top:70px;left:16px;right:16px}
+}
 </style>
 </head>
 <body>
 <main id="game">
-  <canvas id="canvas" aria-label="ブロックを積み上げるゲーム画面"></canvas>
+  <canvas id="canvas" aria-label="ブロックを積み上げるゲーム画面"></canvas><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
   <div class="hud" id="hud" hidden>
     <div><span class="label">SCORE</span><output id="score">0</output></div>
     <div><span class="label">BEST</span><output id="best">0</output></div>
