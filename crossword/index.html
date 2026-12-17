@@ -40,22 +40,18 @@ a.issue:hover{border-color:var(--deep)}
 .copy h3{font-size:24px}
 .copy h3 small{display:block;font-size:14px;margin:3px 0 8px;color:var(--deep)}
 .play{margin-top:16px;display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 18px;background:#6ee7b7;color:#102538;border-radius:12px;font-weight:bold}
-.soon .cover{background-color:#364158;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:27px 27px}
-.soon .tiles{transform:rotate(7deg);opacity:.66}
-.soon .tiles span{background:#c4cee0}
-.soon .tiles span:empty{background:none}
-.soon h3{font-size:20px;color:#d1d9e6}
+.riddle .cover{background:radial-gradient(#ffffff55 1px,transparent 1.5px) 0 0/15px 15px,linear-gradient(130deg,#F59E0B,#ffe48a)}
+.riddle .new{left:auto;right:14px;background:#10B981;color:#102538}
+.riddle .tiles span:nth-child(5){background:#10B981}
+.riddle .category{color:#6ee7b7;font-weight:700}
+.riddle .copy p+p{margin-top:8px}
+.riddle .play{background:#F59E0B}
+.series .copy p:last-of-type{margin-bottom:auto}
 .guide{margin:40px 0 60px}
 .guide section{display:grid;grid-template-columns:9em auto;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
 .guide h3{font-size:16px;color:var(--deep)}
 @media(max-width:640px){
 .series{grid-template-columns:1fr;gap:14px}
-.soon{flex-direction:row;align-items:center}
-.soon .cover{height:106px;width:112px}
-.soon .tiles{display:none}
-.soon .vol{position:static}
-.soon .copy{padding:12px 16px}
-.soon h3{font-size:17px}
 .guide section{grid-template-columns:1fr;gap:6px}
 .intro p{font-size:14px}
 }
@@ -79,9 +75,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="copy"><h3>かな日和<small>カタカナクロスワード</small></h3><p>全5ステージ・7×7マス</p>
 <span class="play">今すぐ遊ぶ <span aria-hidden="true">→</span></span></div>
 </a>
-<article class="issue soon"><div class="cover"><span class="vol">Vol.2</span>
-<div class="tiles" aria-hidden="true"><span>？</span><span></span><span>？</span><span></span><span>？</span><span></span><span>？</span><span></span><span>？</span></div></div>
-<div class="copy"><h3>近日公開予定</h3><p>準備中</p></div></article>
+<a class="issue riddle" href="./vol2/index.html" aria-label="Vol.2 ひらめきクロス｜なぞなぞパズル（7×7マス・全3ステージ）">
+<div class="cover"><span class="vol">Vol.2</span><span class="vol new">💡 NEW</span>
+<div class="tiles" aria-hidden="true"><span></span><span>ヒ</span><span></span><span>パ</span><span>ン</span><span>ダ</span><span></span><span>ト</span><span></span></div></div>
+<div class="copy"><h3>ひらめきクロス<small>なぞなぞパズル</small></h3>
+<p><span class="category">脳トレ・なぞなぞ</span>　<wbr>7×7マス・全3ステージ</p>
+<p>知識不要！ダジャレや言葉遊び、ひっかけ問題など『やわらかい頭』で解く新感覚なぞなぞクロスワード。スキマ時間の脳トレにぴったり！</p>
+<span class="play">今すぐ遊ぶ <span aria-hidden="true">→</span></span></div>
+</a>
 </div>
 <section class="guide"><h2>基本ルールと遊び方</h2>
 <section><h3>マスを選ぶ</h3><p>白マスをタップしてカギを読み、カタカナを1マスに1文字ずつ入れます。交差するマスをもう一度タップすると、ヨコとタテが切り替わります。</p></section>
