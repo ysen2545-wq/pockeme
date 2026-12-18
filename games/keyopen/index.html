@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>カギを開けろ | pockeme（ポケミー）</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--ice:#53ffde;--gold:#ffbf48;color:#edf6ff;background:#040711;font: bold 14px Arial,"Yu Gothic",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at center,#11243a,transparent 69%);overflow-x:hidden}
+main{margin:auto;width:min(100%,420px);height:100svh;min-height:490px;max-height:940px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(#0c1525,transparent 38%,#080f1d),repeating-linear-gradient(90deg,#599cff08 0 1px,transparent 1px 32px),repeating-linear-gradient(#599cff08 0 1px,transparent 1px 32px);border-inline:1px solid #ffffff08}
+button{font:inherit;color:inherit;cursor:pointer;background:#111d30;border:1px solid #27374d;border-radius:11px;height:42px;padding:0 13px}
+button:active{transform:scale(.97)}
+nav,section,footer,header,aside{width:100%;display:flex;align-items:center}
+nav{gap:8px;color:#c6d4e8;font-size:12px}
+nav button{display:flex;align-items:center;gap:6px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#reset{margin-left:auto}#sound{width:42px;padding:0;justify-content:center;color:var(--ice)}
+header,footer{flex-direction:column;gap:7px}
+h1{margin:0;font:italic 1000 clamp(25px,4svh,35px)/1 Arial;letter-spacing:-1.4px;transform:scaleX(1.12)}
+em{color:var(--ice)}
+small{color:#90a5bf;font-size:11px;letter-spacing:3px}
+section{gap:7px}
+section button{flex:1;padding:0;height:clamp(45px,7svh,60px);font-size:14px;letter-spacing:1px;color:#98abc6}
+section span{display:block;font-size:10px;margin-top:3px}
+[aria-pressed=true]{background:#103335;color:var(--ice);border-color:var(--ice);box-shadow:inset 0 0 18px #53ffde12,0 0 14px #53ffde10}
+aside{justify-content:space-between;font: bold 11px monospace;letter-spacing:1.5px;color:#9bafc8;padding:0 8px}
+strong{font:900 21px Arial;letter-spacing:1px;color:white;vertical-align:middle}
+#best{color:var(--gold)}
+figure{position:relative;margin:0;width:min(111%,47svh,416px);aspect-ratio:1;flex:none}
+canvas{width:100%;height:100%;display:block}
+article{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;gap:2%}
+#lock{width:10%;height:10%;color:var(--ice);filter:drop-shadow(0 0 6px #53ffde77)}
+#loop{transition:transform .3s}
+.win #loop{transform:translate(4px,-4px) rotate(15deg);transform-origin:17px 11px}
+#count{font:900 min(24vw,11svh,96px)/1 Arial;letter-spacing:-.05em;padding-right:.05em;text-shadow:0 0 24px #8accff35}
+#label{font:bold 11px monospace;letter-spacing:3px;color:#95aec9}
+#hint{font-size:13px;color:#becde0;letter-spacing:.4px}
+#action{width:100%;height:clamp(48px,8svh,66px);border:none;background:linear-gradient(110deg,#6fffd7,#31e7df);color:#06212a;font-size:19px;letter-spacing:2px;font-weight:900;box-shadow:0 5px 28px #30ffdf24,inset 0 1px #fff9}
+footer{gap:13px}
+footer small{font:11px monospace;letter-spacing:1px}
+.fail #lock,.fail #label,.fail #hint{color:#ff617b}
+.win #label,.win #hint{color:var(--ice)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none}
+body.fail:after{animation:flash .4s}
+.fail main{animation:shake .28s}
+@keyframes flash{from{background:#ff164566}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(max-height:650px){figure{width:min(106%,43svh)}footer small,header small{display:none}footer{gap:6px}main{padding-block:8px}nav button{height:36px}}
+nav button{padding:0 9px;white-space:nowrap}
+dialog{width:min(368px,92vw);max-height:90svh;padding:24px;color:#eef7ff;background:linear-gradient(145deg,#13263b,#080f1d);border:1px solid #397078;border-radius:20px;box-shadow:0 18px 72px #0009}
+dialog::backdrop{background:#020611dc;backdrop-filter:blur(5px)}
+h2{margin:0;font-size:22px}
+dl{margin:18px 0 22px}
+dt{color:var(--ice);margin:14px 0 4px}
+dt:last-of-type{color:#ff8296}
+dd{margin:0;color:#d0deef;font-weight:500;line-height:1.65}
+#back{width:100%;background:var(--ice);color:#05242b;height:48px}
+@media(max-width:380px){
+ main{padding-inline:12px}nav{gap:4px;font-size:11px}
+ nav button{padding:0 5px;gap:3px}#sound{width:36px}
+ #hint{font-size:12px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main>
+<nav>
+<button id="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>ホーム</button>
+<button id="help" aria-haspopup="dialog" aria-controls="rules">？ 遊び方</button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 5V11H10M4 11A8 8 0 1 1 6 18"/></svg>リセット</button>
+<button id="sound" aria-label="サウンド切替"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button>
+</nav>
+<header><h1>カギを<em>開けろ</em></h1></header>
+<section aria-label="難易度">
+<button>SLOW<span>初級</span></button><button>NORMAL<span>中級</span></button><button>FAST<span>上級</span></button>
+</section>
+<aside><div>LEVEL <strong id="level"></strong></div><div>連続 <strong id="score"></strong></div><div>BEST <strong id="best"></strong></div></aside>
+<figure>
+<canvas width="900" height="900"></canvas>
+<article>
+<svg id="lock" viewBox="-2 -5 30 31"><path id="loop" d="M7 11V7A5 5 0 0 1 17 7V11" stroke-width="2.5"/><rect x="3" y="10" width="18" height="13" rx="3" fill="currentColor"/><path d="M12 15V18" stroke="#092134" stroke-width="3"/></svg>
+<div id="count"></div><div id="label"></div>
+</article>
+</figure>
+<footer><div id="hint" role="status"></div><button id="action"></button><small>TAP / CLICK / SPACE</small></footer>
+</main>
+<dialog id="rules" aria-labelledby="rulesTitle">
+<h2 id="rulesTitle">遊び方</h2>
+<dl>
+<dt>基本操作</dt>
+<dd>回転する「光の針」が、丸い「ターゲット」と重なる瞬間に画面をタップ（PCはクリックまたはSpaceキー）。</dd>
+<dt>逆回転ギミック</dt>
+<dd>成功すると針の回転方向が逆になり、少しずつスピードが上がります。</dd>
+<dt>クリア条件</dt>
+<dd>中央の数字が「0」になるまで連続で成功すると開錠クリア！</dd>
+<dt>失敗条件</dt>
+<dd>ターゲット以外でタップするか、通り過ぎてしまうと失敗です。</dd>
+</dl>
+<button id="back" autofocus>閉じる</button>
+</dialog>
+<script>
+'use strict';
+const HOME_URL = "../../index.html";
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('section button')];
+const tau=2*Math.PI, ice='#53ffde', gold='#ffbf48', red='#ff4768';
+const ctx=document.querySelector('canvas').getContext('2d');
+ctx.translate(450,450);ctx.scale(2,2);
+let mode=1, state, level, left, score, best, angle, goal, dir, last, effect, particles=[];
+const speed=[1.45,2.35,3.55], tolerance=[.194,.151,.123];
+const key=()=> 'vaultShift.streak.'+mode;
+const pad=n=>String(n).padStart(2,'0');
+
+// 最初の操作で音声を有効化。短い減衰音を重ねて金属音を作る
+let audio, master, muted=false;
+function unlock(){
+ try{
+ if(!audio){
+ audio=new (window.AudioContext||window.webkitAudioContext)();
+ master=audio.createGain();master.connect(audio.destination);
+ }
+ if(audio.state==='suspended') audio.resume().catch(()=>{});
+ }catch{}
+}
+function tone(f,end,duration,volume,delay=0,type='sine'){
+ if(!master||muted)return;
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
+ o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+duration);
+ g.gain.setValueAtTime(volume,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ o.connect(g).connect(master);o.start(t);o.stop(t+duration);
+}
+function clickSound(){tone(950,410,.06,.12)}
+function hitSound(){
+ const f=680*Math.pow(2,Math.min(score,32)/30);
+ tone(290,65,.09,.32,0,'triangle');
+ for(const r of [1,2.41,4.13])tone(f*r,f*r*.95,.145,.13/r,.028);
+ tone(4000,410,.045,.075,0,'square');
+ if(left)return;
+ tone(170,38,.46,.55,.06,'triangle');tone(650,90,.15,.17,.19,'sawtooth');
+ [523,659,784,1047].forEach((n,i)=>tone(n,n,.85,.145,.25+i*.066));
+}
+
+// 角度を一周で折り返さず、進行方向の残り角度で通過を検出
+function display(){
+ $('level').textContent=pad(level);$('score').textContent=pad(score);$('best').textContent=pad(best);
+ $('count').textContent=left;
+ document.body.className=state;
+ const [label,hint,action]={
+ ready:['REMAINING','光る点に針が重なったら画面をタップ！','▶ スタート'],
+ play:['REMAINING','重なった瞬間に、画面のどこでもタップ','タップ！'],
+ fail:['GAME OVER','解除失敗　連続 '+score+' 回 ｜ ベスト '+best+' 回','↻ リトライ'],
+ win:['UNLOCKED','開錠成功！　連続 '+score+' 回','次のレベルへ ›']
+ }[state];
+ $('label').textContent=label;$('hint').textContent=hint;$('action').textContent=action;
+}
+function start(ready=false,next=false){
+ if(next) level++;else{level=1;score=0}
+ state=ready?'ready':'play';left=level+4;dir=1;angle=-2.35;
+ goal=ready?-.58:angle+1.7+Math.random()*3;
+ last=performance.now();particles=[];effect=-5000;display();
+}
+function choose(i){
+ mode=i;best=0;try{best=Number(localStorage.getItem(key()))||0}catch{}
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));start(true);
+}
+function fail(){
+ state='fail';display();tone(124,35,.44,.18,0,'sawtooth');tone(360,42,.18,.14,.09,'square');
+}
+function move(t){
+ if(state!=='play'||t<=last)return;
+ angle+=dir*(t-last)*.001*speed[mode]*(1+Math.min(.46,score*.022));last=t;
+ if((goal-angle)*dir < -tolerance[mode])fail();
+}
+function tap(){
+ if(rules.open)return;
+ if(state!=='play'){clickSound();start(false,state==='win');return}
+ const t=performance.now(); move(t);
+ if(state!=='play')return;
+ if(Math.abs(goal-angle)>tolerance[mode])return fail();
+ left--;score++;effect=t;hitSound();
+ if(score>best){best=score;try{localStorage.setItem(key(),best)}catch{}}
+ for(let i=0;i<(left?30:145);i++){
+ const a=left?goal:Math.random()*tau,v=Math.random()*tau,s=45+Math.random()*160;
+ particles.push({x:164*Math.cos(a),y:164*Math.sin(a),vx:s*Math.cos(v),vy:s*Math.sin(v),born:t,life:350+Math.random()*490,color:i%2?ice:gold});
+ }
+ $('count').animate([{transform:'scale(1.22)',color:ice},{}],180);
+ if(!left)state='win';
+ else{dir*=-1;goal=angle+dir*(1.13+Math.random()*3.96)}
+ display();
+}
+// 説明中は描画も止め、再開時に停止時間を判定と演出から除外する
+const rules=$('rules');
+let pausedAt=0;
+$('help').onclick=()=>{
+ unlock();clickSound();
+ pausedAt=performance.now();
+ $('back').textContent=state==='play'?'ゲームに戻る':'閉じる';
+ rules.showModal();
+};
+function resumeGame(){
+ const now=performance.now(),elapsed=now-pausedAt;
+ last=now;effect+=elapsed;
+ for(const p of particles)p.born+=elapsed;
+ rules.close();clickSound();
+}
+$('back').onclick=resumeGame;
+rules.oncancel=e=>{e.preventDefault();resumeGame()};
+document.addEventListener('pointerdown',e=>{
+ if(rules.open||!e.isPrimary||e.button!==0)return;
+ unlock();if(!e.target.closest('nav,section'))tap();
+});
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space')return;
+ if(e.repeat){e.preventDefault();return}
+ if(rules.open)return;
+ e.preventDefault();unlock();tap();
+});
+$('action').onclick=e=>{if(!e.detail){unlock();tap()}};
+tabs.forEach((b,i)=>b.onclick=()=>{unlock();clickSound();choose(i)});
+$('reset').onclick=()=>{unlock();clickSound();start()};
+$('home').onclick=()=>{clickSound();location.href=HOME_URL};
+$('sound').onclick=()=>{
+ unlock();muted=!muted;if(master)master.gain.value=muted?0:1;
+ $('waves').setAttribute('d',muted?'M16 9L22 15M22 9L16 15':'M16 9Q19 12 16 15M19 6Q25 12 19 18');
+ $('sound').setAttribute('aria-label',muted?'音をオン':'音をオフ');clickSound();
+};
+document.addEventListener('visibilitychange',()=>last=performance.now());
+
+// 金庫の目盛り、光跡、ターゲット、火花
+function ring(r,w,c,a=0,b=tau,blur=0){
+ ctx.beginPath();ctx.arc(0,0,r,a,b);ctx.strokeStyle=c;ctx.lineWidth=w;
+ ctx.shadowColor=c;ctx.shadowBlur=blur*2;ctx.stroke();ctx.shadowBlur=0;
+}
+function dot(x,y,r,c,blur=0){
+ ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=blur*2;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.shadowBlur=0;
+}
+function draw(t){
+ if(rules.open){requestAnimationFrame(draw);return}
+ if(!document.hidden)move(t);
+ ctx.clearRect(-225,-225,450,450);
+ const age=t-effect,urgent=state==='play'&&left<=3;
+ const color=state==='fail'?red:urgent?gold:ice;
+ dot(0,0,206,'#0b1626');ring(205,2,'#293e56');ring(199,7,'#14263b');
+ for(let i=0;i<12;i++)ring(199,3,i%3?'#415875':color,i*tau/12-.1,i*tau/12+.1);
+ ring(164,47,'#050c18');ring(187,2,'#32455e');ring(141,2,'#30475d');
+ ring(164,1,'#274056');
+ for(let i=0;i<120;i++){
+ const a=i*tau/120,major=i%5===0;
+ ring(major?178:181,major?12:6,major?'#8aa8c5':'#384f69',a-.005,a+.005);
+ }
+ ctx.globalAlpha=urgent?.64+.36*Math.sin(t/95):1;
+ ring(137,2,color,0,tau,urgent?16:5);
+ ctx.globalAlpha=1;
+ const total=level+4;
+ for(let i=0;i<total;i++){
+ const a=-tau/4+i*tau/total,gap=Math.min(.025,1/total);
+ ring(126,5,i<left?color:'#243447',a+gap,a+tau/total-gap,i<left?5:0);
+ }
+ const grad=ctx.createRadialGradient(0,-36,3,0,0,119);
+ grad.addColorStop(0,'#1b3047');grad.addColorStop(1,'#091220');
+ dot(0,0,118,grad);ring(117,1,'#36485f');
+ if(state!=='win'){
+ for(let i=0;i<46;i++){
+ ctx.globalAlpha=.42*(1-i/46);const a=angle-dir*i*.019;
+ ring(164,29,color,a-.012,a+.012);
+ }
+ ctx.globalAlpha=1;
+ const x=164*Math.cos(goal),y=164*Math.sin(goal),r=[20,17,14][mode];
+ dot(x,y,r+3,gold,13);dot(x,y,r+1,'#38230c');dot(x,y,r-3,gold,9);dot(x-3,y-4,r*.36,'#fff2ac',5);
+ ctx.save();ctx.rotate(angle);
+ ctx.shadowBlur=28;ctx.shadowColor=color;ctx.fillStyle=color;ctx.fillRect(137,-6,54,12);
+ ctx.fillStyle='white';ctx.fillRect(138,-3,52,6);ctx.restore();
+ }
+ if(age>=0&&age<600){
+ ctx.globalAlpha=1-age/600;ring(107+age*.19,3,ice,0,tau,9);ctx.globalAlpha=1;
+ }
+ particles=particles.filter(p=>t-p.born<p.life);
+ for(const p of particles){
+ const d=Math.max(0,t-p.born)/1000;ctx.globalAlpha=1-d*1000/p.life;
+ dot(p.x+p.vx*d,p.y+p.vy*d+105*d*d,2.6,p.color,5);
+ }
+ ctx.globalAlpha=1;requestAnimationFrame(draw);
+}
+choose(1);requestAnimationFrame(draw);
+</script>
+</body>
+</html>
