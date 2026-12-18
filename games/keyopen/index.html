@@ -133,6 +133,48 @@ function unlock(){
  if(audio.state==='suspended') audio.resume().catch(()=>{});
  }catch{}
 }
+// ドラムの代わりに低周波の正弦波で音量をゆっくり揺らす
+let music=null;
+function stopMusic(){
+ if(!music)return;
+ const {bus,sources}=music;
+ music=null;
+ const t=audio.currentTime;
+ bus.gain.cancelScheduledValues(t);
+ bus.gain.setTargetAtTime(0,t,.003);
+ for(const source of sources)source.stop(t+.02);
+ sources[0].onended=()=>bus.disconnect();
+}
+function playMusic(){
+ if(music||!master||muted||state!=='play'||rules.open||document.hidden)return;
+ const t=audio.currentTime, root=146.83*2**((mode-1)/12);
+ const rate=[.32,.38,.44][mode];
+ const bus=audio.createGain(),filter=audio.createBiquadFilter(),sources=[];
+ filter.type='lowpass';filter.frequency.value=540;filter.Q.value=.35;
+ filter.connect(bus).connect(master);
+ // 基準となる解除音のゲイン .13 に対して、各声部をまとめて約25%
+ bus.gain.value=0;
+ bus.gain.setTargetAtTime(.032,t,.24);
+ function oscillator(type,hz,destination){
+  const o=audio.createOscillator();
+  o.type=type;o.frequency.value=hz;o.connect(destination);
+  sources.push(o);o.start(t);
+ }
+ function voice(type,ratio,level,depth,hz){
+  const amp=audio.createGain(),lfo=audio.createGain();
+  amp.gain.value=level;lfo.gain.value=depth;
+  amp.connect(filter);lfo.connect(amp.gain);
+  oscillator(type,root*ratio,amp);
+  oscillator('sine',hz,lfo);
+ }
+ // 開放五度に短三度と九度を薄く重ね、低音だけ少し速く脈動させる
+ voice('triangle',1,.32,.04,rate/8);
+ voice('sine',1.5,.22,.05,rate/12);
+ voice('sine',2**(15/12),.15,.05,rate/16);
+ voice('sine',2**(14/12),.09,.04,rate/24);
+ voice('sine',.5,.18,.13,rate);
+ music={bus,sources};
+}
 function tone(f,end,duration,volume,delay=0,type='sine'){
  if(!master||muted)return;
  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
@@ -165,17 +207,18 @@ function display(){
  $('label').textContent=label;$('hint').textContent=hint;$('action').textContent=action;
 }
 function start(ready=false,next=false){
+ stopMusic();
  if(next) level++;else{level=1;score=0}
  state=ready?'ready':'play';left=level+4;dir=1;angle=-2.35;
  goal=ready?-.58:angle+1.7+Math.random()*3;
- last=performance.now();particles=[];effect=-5000;display();
+ last=performance.now();particles=[];effect=-5000;display();playMusic();
 }
 function choose(i){
  mode=i;best=0;try{best=Number(localStorage.getItem(key()))||0}catch{}
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));start(true);
 }
 function fail(){
- state='fail';display();tone(124,35,.44,.18,0,'sawtooth');tone(360,42,.18,.14,.09,'square');
+ stopMusic();state='fail';display();tone(124,35,.44,.18,0,'sawtooth');tone(360,42,.18,.14,.09,'square');
 }
 function move(t){
  if(state!=='play'||t<=last)return;
@@ -195,7 +238,7 @@ function tap(){
  particles.push({x:164*Math.cos(a),y:164*Math.sin(a),vx:s*Math.cos(v),vy:s*Math.sin(v),born:t,life:350+Math.random()*490,color:i%2?ice:gold});
  }
  $('count').animate([{transform:'scale(1.22)',color:ice},{}],180);
- if(!left)state='win';
+ if(!left){stopMusic();state='win'}
  else{dir*=-1;goal=angle+dir*(1.13+Math.random()*3.96)}
  display();
 }
@@ -206,13 +249,13 @@ $('help').onclick=()=>{
  unlock();clickSound();
  pausedAt=performance.now();
  $('back').textContent=state==='play'?'ゲームに戻る':'閉じる';
- rules.showModal();
+ rules.showModal();stopMusic();
 };
 function resumeGame(){
  const now=performance.now(),elapsed=now-pausedAt;
  last=now;effect+=elapsed;
  for(const p of particles)p.born+=elapsed;
- rules.close();clickSound();
+ rules.close();clickSound();playMusic();
 }
 $('back').onclick=resumeGame;
 rules.oncancel=e=>{e.preventDefault();resumeGame()};
@@ -229,13 +272,19 @@ document.addEventListener('keydown',e=>{
 $('action').onclick=e=>{if(!e.detail){unlock();tap()}};
 tabs.forEach((b,i)=>b.onclick=()=>{unlock();clickSound();choose(i)});
 $('reset').onclick=()=>{unlock();clickSound();start()};
-$('home').onclick=()=>{clickSound();location.href=HOME_URL};
+$('home').onclick=()=>{stopMusic();clickSound();location.href=HOME_URL};
 $('sound').onclick=()=>{
  unlock();muted=!muted;if(master)master.gain.value=muted?0:1;
+ if(muted)stopMusic();else playMusic();
  $('waves').setAttribute('d',muted?'M16 9L22 15M22 9L16 15':'M16 9Q19 12 16 15M19 6Q25 12 19 18');
  $('sound').setAttribute('aria-label',muted?'音をオン':'音をオフ');clickSound();
 };
-document.addEventListener('visibilitychange',()=>last=performance.now());
+document.addEventListener('visibilitychange',()=>{
+ last=performance.now();
+ if(document.hidden)stopMusic();else playMusic();
+});
+window.addEventListener('pagehide',stopMusic);
+window.addEventListener('pageshow',playMusic);
 
 // 金庫の目盛り、光跡、ターゲット、火花
 function ring(r,w,c,a=0,b=tau,blur=0){
