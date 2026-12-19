@@ -32,12 +32,30 @@
   <link rel="stylesheet" href="assets/css/home.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/hero-game-bg.js" defer></script>
+<style>
+.header-inner .nav { margin-left:auto; gap:.2rem .45rem }
+.lang-switch { display:flex; align-items:center; border:1px solid var(--line); border-radius:2rem; padding:3px; color:#a4b4ca; font-size:.78rem; }
+.lang-switch button { border:0; background:transparent; color:#e2eaf5; border-radius:2rem; font:inherit; font-weight:800; min-width:36px; min-height:34px; cursor:pointer }
+.lang-switch button[aria-pressed=true] { background:#6ee7b7; color:#10151e }
+.lang-switch button:focus-visible { outline:2px solid white; outline-offset:2px }
+@media(max-width:1199px){
+  .header-inner .nav { order:1; flex-basis:100%; margin:0 }
+  .lang-switch { margin-left:auto }
+}
+html:lang(en) .hero h1 { font-size:clamp(1.6rem, 6vw, 3.7rem); line-height:1.12 }
+html:lang(en) :is(.hero-copy,.latest-news a,.latest-news span,.portal-content,.portal-content > *, .portal-actions a,.post) {
+  min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal;
+}
+html:lang(en) .portal-actions { grid-template-columns:minmax(0,1fr) }
+html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.4; padding-block:.55rem }
+</style>
 </head>
 <body class="home">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
   <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
   <nav class="nav" aria-label="メインメニュー"><a href="index.html" aria-current="page">トップ</a><a href="index.html#games">ゲーム一覧</a><a href="./crossword/index.html">クロスワード</a><a href="blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="about.html">運営者情報</a></nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="shell hero" aria-labelledby="hero-title">
@@ -276,5 +294,155 @@
   <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
+<script>
+(() => {
+  const key = 'pockeme_lang';
+  const english = new Map(Object.entries({
+    "本文へ移動": "Skip to content",
+    "トップ": "Home",
+    "ゲーム一覧": "Games",
+    "クロスワード": "Crosswords",
+    "開発ブログ": "Dev Blog",
+    "お知らせ": "News",
+    "レビュー": "Reviews",
+    "特集コラム": "Features",
+    "運営者情報": "About",
+    "ひと息ついたら、": "Take a break.",
+    "ポケットゲーム。": "Play a game.",
+    "通勤時間や待ち時間に、サッと遊べるポケットゲーム集。インストール不要のブラウザゲームを、その日の気分で。": "On the train or waiting in line? Pick a game to suit your mood and play right in your browser. No download needed.",
+    "ゲームを選ぶ": "Browse games",
+    "背景を一時停止": "Pause background",
+    "新作『Vol.2 ひらめきクロス｜なぞなぞパズル』を公開しました！やわらかい頭で解く言葉遊びクロスワードです。": "New in Vol. 2: Riddle Crosswords! Think sideways to solve these Japanese word puzzles.",
+    "クロスワード専用ページを公開し、第1弾『Vol.1 かな日和』を追加しました": "Our crossword collection is live, starting with Vol. 1: Kana Days.",
+    "特集コラム『5分のゲーム休憩で、気分はどう変わる？』": "Feature: How does a five-minute gaming break affect your mood?",
+    "パズルやローグライト、陣取り対戦など、公開中の12本。": "Explore 12 games, from puzzles and roguelites to territory battles.",
+    "新作ゲーム『カギを開けろ』を公開しました！": "New game: Unlock the Vault is here!",
+    "カギを開けろ": "Unlock the Vault",
+    "タイミング / 1タップアクション": "Timing / One-tap action",
+    "回る光の針を点の上で止めて錠前を解除！タップするたび逆回転＆加速する、単純なのにハマる1タップ金庫破りアクション。": "Tap when the glowing hand reaches the dot to crack the safe. Each hit reverses the hand and speeds it up!",
+    "クイックリバーシ": "Quick Reversi",
+    "ボードゲーム / 1分決着": "Board game / 1-minute matches",
+    "コマが爽快に返る演出＆野球盤風の盤面！1駅分でサクッと決着がつく6×6モード搭載のスピードリバーシ。": "Watch the discs flip on a baseball-themed board. Try a speedy 6×6 match between train stops.",
+    "今すぐ遊ぶ": "Play now",
+    "ルール・攻略を読む": "Rules & tips",
+    "レビューを見る": "Read reviews",
+    "宵闇の迷宮": "Twilight Labyrinth",
+    "（3×3ローグライト）": "3×3 dungeon crawler",
+    "ローグライトRPG": "Roguelite RPG",
+    "3×3マスのダンジョンを突き進む手軽な本格ローグライト！コミカルな冒険BGMや敵の断末魔演出も搭載。上級クリアを目指そう。": "Fight through tiny 3×3 dungeons to a playful soundtrack. Listen for each monster’s final cry and see if you can beat Hard mode.",
+    "果実ドロップ": "Fruit Drop",
+    "（果実落とし）": "Drop and merge",
+    "落ちもの合体パズル": "Physics puzzle",
+    "同じフルーツをぶつけて大きく進化させる物理演算パズル！爽快な連鎖サウンドとBGM付き。ハイスコアに挑戦しよう。": "Drop matching fruit together to grow bigger fruit. Chain merges for a burst of sound and a new high score.",
+    "stack-shift": "Stack Shift",
+    "（ブロック重ね）": "Block stacking",
+    "ブロック積みパズル": "Timing puzzle",
+    "タイミングよくブロックを重ねて、どこまで高く積み上げられるか挑戦しよう！": "Time each drop to line up the blocks. How high can you build your tower?",
+    "マージパズル": "Merge Puzzle",
+    "数字合体パズル": "Number puzzle",
+    "同じ数字のタイルを合体させて、2048を目指そう！": "Slide matching tiles together to make bigger numbers. Can you reach 2048?",
+    "Cat-marge": "Cat Merge",
+    "（猫マージパズル）": "A cat puzzle",
+    "合体パズル": "Merge puzzle",
+    "同じ猫を合体させて、次の猫を見つけよう！": "Pair up identical cats to discover the next cat in the collection.",
+    "光路 / GRID DUEL": "Grid Duel",
+    "陣取りアクション / AI対戦": "Territory battle / vs. AI",
+    "光の軌跡でAIの進路をふさごう。スピード、AIの強さ、障害物を選んで対戦できます。": "Cut off your rival with a trail of light. Set the speed, AI difficulty and obstacles before you play.",
+    "絶叫！うんちブリブリ": "Poop Panic!",
+    "回避アクション": "Dodging game",
+    "恐怖BGMの中、左右に揺れながら落ちるウンチをよけろ！当たると「ギャー！」と絶叫するスリル満点の回避アクション。": "Dodge the falling poop as it sways from side to side. The spooky music is a warning: one hit and you’ll hear a scream!",
+    "電脳海戦（CYBER NAVAL WARFARE）": "Cyber Naval Warfare",
+    "ターン制戦略 / AI対戦": "Turn-based strategy / vs. AI",
+    "9×9マスのレーダー盤面で戦艦・戦闘機・潜水艦・ドローンを指揮してAIと戦う近代海空戦ボードゲーム！三すくみと索敵の読み合いを楽しめます。": "Command ships, jets, subs and drones on a 9×9 radar grid. Scout the enemy and pick the right unit to counter each threat.",
+    "放置育成 / 生物観察": "Idle game / Creature care",
+    "正体不明の小さな『胚』を育てる放置系・生物観察ゲーム『Achichi』。1日2回のエサやりや環境選びで、4種類の生き物へ進化！": "Raise a mysterious embryo. Feed it twice a day and choose its habitat to see which of four creatures it becomes.",
+    "シリーズ": "Series",
+    "クロスワード集": "Japanese Crosswords",
+    "Vol.2 ひらめきクロス追加！": "New in Vol. 2: Riddle Crosswords!",
+    "定番の「かな日和」全5ステージと、なぞなぞで解く「ひらめきクロス」全3ステージ。どちらも7×7マスで、フリックと連続タップに対応。": "Play five classic Kana Days puzzles or crack three sets of riddles. All use a 7×7 grid with flick and multi-tap input.",
+    "クロスワード集へ": "Browse crosswords",
+    "Pockemeのこだわり": "Why Pockeme?",
+    "ブラウザですぐ起動": "Play in your browser",
+    "スマホやPCからリンクを開くだけ。座ってひと息つけたら、すぐに一局始められます。": "Open a link on your phone or computer and start a round whenever you have a moment.",
+    "対応するデータは自動保存": "Automatic saves",
+    "記録や設定など、保存対象はゲームごとに異なります。再開は、いつもの端末・ブラウザと元のゲームURLから。": "Each game saves different data, such as scores or settings. To pick up where you left off, use the same device, browser and game link.",
+    "無料で、登録不要": "Free to play, no sign-up",
+    "どのゲームも無料で遊べます。気になった作品を一回だけ試すときも、アカウントは不要です。": "Every game is free. Try one for a single round without creating an account.",
+    "記事一覧へ →": "All posts →",
+    "通勤時間や病院の待ち時間にブラウザゲームが最適な理由": "Why browser games work so well on commutes and in waiting rooms",
+    "終わる時間が読めない待ち時間に、気持ちよく始めて切り上げるためのゲームの選び方。": "How to choose a game that’s easy to start and stop when you don’t know how long you’ll be waiting.",
+    "スマホのホーム画面に追加してWebゲームを全画面アプリのように快適に遊ぶ方法": "Play web games like full-screen apps from your home screen",
+    "iPhoneのSafariとAndroidのChromeで、遊び慣れたゲームをホーム画面から開く手順。": "Add a favorite game to your home screen with Safari on iPhone or Chrome on Android.",
+    "Pockeme公開のお知らせと各ゲームの制作コンセプト紹介": "Launching Pockeme: the ideas behind our first games",
+    "最初の6本で試したことと、スキマ時間のためのゲーム作りで大切にしていること。": "What we tried in our first six games and what matters when designing for short breaks.",
+    "プライバシーポリシー": "Privacy Policy",
+    "お問い合わせ": "Contact",
+    "（2048）": "(2048)",
+    "背景を再生": "Resume background",
+    "Pockeme（ポケミー） トップ": "Pockeme home",
+    "メインメニュー": "Main menu",
+    "フッターメニュー": "Footer menu"
+}));
+  const buttons = document.querySelectorAll('.lang-switch button');
+  const title = document.title;
+  const motion = document.querySelector('.hero-motion');
+  const news = document.querySelector('[data-latest-news] span');
+  const texts = [];
+  const labels = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const original = node.data;
+    const phrase = original.trim();
+    if (node.parentElement === motion || node.parentElement === news) continue;
+    if (english.has(phrase)) texts.push([node, original, original.replace(phrase, english.get(phrase))]);
+  }
+  for (const el of document.querySelectorAll('[aria-label]')) {
+    const original = el.getAttribute('aria-label');
+    const card = el.closest('.portal-card');
+    let translated = english.get(original);
+    if (card) {
+      const name = card.querySelector('h3').textContent;
+      const action = el.matches('.portal-guide') ? 'Rules and tips for ' :
+        el.matches('.portal-review') ? 'Read reviews of ' : 'Play ';
+      translated = action + (english.get(name) || name);
+    }
+    if (translated) labels.push([el, original, translated]);
+  }
+
+  // Shared scripts update these two elements after the initial render.
+  const dynamic = new Map([[motion, motion.textContent], [news, news.textContent]]);
+  function updateDynamic() {
+    for (const [el, original] of dynamic) {
+      const translated = english.get(original);
+      if (el.textContent !== original && el.textContent !== translated) dynamic.set(el, el.textContent);
+      const ja = dynamic.get(el);
+      const value = document.documentElement.lang === 'en' ? english.get(ja) || ja : ja;
+      if (el.textContent !== value) el.textContent = value;
+    }
+  }
+  const observer = new MutationObserver(updateDynamic);
+  for (const el of dynamic.keys()) observer.observe(el, {childList:true});
+
+  function render(lang) {
+    document.documentElement.lang = lang;
+    const en = lang === 'en';
+    document.title = en ? 'Free Browser Games for Short Breaks | Pockeme' : title;
+    for (const [node, ja, translation] of texts) node.data = en ? translation : ja;
+    for (const [el, ja, translation] of labels) el.setAttribute('aria-label', en ? translation : ja);
+    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.lang === lang);
+    updateDynamic();
+  }
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const fallback = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
+  render(saved === 'ja' || saved === 'en' ? saved : fallback);
+  for (const button of buttons) button.addEventListener('click', () => {
+    const lang = button.dataset.lang;
+    render(lang);
+    try { localStorage.setItem(key, lang); } catch {}
+  });
+})();
+</script>
 </body>
 </html>
