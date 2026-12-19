@@ -31,12 +31,10 @@ button:disabled{cursor:default}
 button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 .app{height:100vh;height:100dvh;max-width:600px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(4px,1.4dvh,14px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:5px 8px}
 .header-controls{display:flex;gap:6px;flex:none}
 #sound{white-space:nowrap;padding-inline:8px;font-size:clamp(12px,3.5vw,14px)}
-@media(max-width:460px){h1 small{display:none}}
-h1{font:700 clamp(25px,5dvh,46px)/1 Georgia,serif;margin:0;letter-spacing:-.035em}
-h1 small{font:600 13px system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+h1{font:700 clamp(17px,5.4vw,32px)/1 Georgia,serif;margin:0;letter-spacing:-.035em}
 .control,select{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .control:disabled{opacity:.58}
 .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -89,7 +87,7 @@ select{width:100%;min-width:0;color:var(--ink);font-size:14px}
 .actions button{flex:1}
 .primary{background:var(--accent);color:var(--on);border-color:transparent;font-weight:750}
 #result,#toss{text-align:center}
-#result button{width:100%}
+#result #again{width:100%}
 .coin{width:58px;aspect-ratio:1;margin:10px auto;border-radius:50%;border:2px solid var(--line)}
 .coin.spinning{animation:toss .225s linear 4}
 @keyframes toss{0%,100%{transform:rotateY(0);background:var(--black)}50%{transform:rotateY(180deg);background:var(--white)}}
@@ -102,45 +100,117 @@ select{width:100%;min-width:0;color:var(--ink);font-size:14px}
   background:var(--panel); color:var(--ink); border:1px solid var(--line);
   font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
 }
-@media(max-width:470px){
-  header{display:grid;grid-template-columns:auto 1fr;gap:4px 8px}
-  header h1{font-size:22px}
-  .header-controls{grid-column:1/-1;justify-content:end}
-  .portal-home{grid-column:2;grid-row:1;justify-self:end}
-}
-#settings .portal-home{float:right}
 #settings h2{min-height:34px}
+
+header h1{text-align:center}
+.header-controls{grid-column:1/-1;justify-content:flex-end}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lang-switch{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:2rem;color:var(--muted);font:800 12px system-ui}
+.lang-switch button{border:0;background:transparent;border-radius:2rem;min-width:34px;height:32px;padding:0}
+.lang-switch button[aria-pressed=true]{background:#6ee7b7;color:#10151e}
+#result .lang-switch{margin-bottom:12px}
+details{font-size:14px;line-height:1.55;color:var(--muted)}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details p{margin:6px 0}
+label,.actions button{min-width:0}
+.actions button{padding-inline:5px;font-size:14px}
+@media(max-width:360px){
+  dialog{padding:12px}
+  header{gap:4px}
+  .portal-home{padding-inline:4px}
+  select{padding-inline:5px}
+}
+@media(max-height:480px) and (min-width:540px){
+  header{grid-template-columns:auto 1fr auto auto}
+  header h1{font-size:19px}
+  .header-controls{grid-row:1;grid-column:3}
+  header .lang-switch{grid-column:4;grid-row:1}
+  .header-controls button{min-height:34px;font-size:12px}
+}
 </style>
 </head>
 <body>
+<template id="languageTemplate">
+  <div class="lang-switch" role="group" aria-label="言語 / Language">
+    <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+</template>
 <main class="app">
-<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1>Reversi <small>リバーシ</small></h1><div class="header-controls"><button id="sound" class="control" type="button">🔊 通常（コンッ）</button><button id="menu" class="control" type="button">設定</button></div></header>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a><h1 data-en="Quick Reversi">クイックリバーシ</h1>
+<div class="language-slot"></div><div class="header-controls"><button id="sound" class="control" type="button">🔊 通常（コンッ）</button><button id="menu" class="control" type="button" data-en="Settings">設定</button></div></header>
 <section class="scoreboard" aria-label="石の数">
-<div class="score" id="yourCard"><span class="sample black" id="yourStone" aria-hidden="true"></span>あなた<strong id="yourScore">2</strong></div>
+<div class="score" id="yourCard"><span class="sample black" id="yourStone" aria-hidden="true"></span><span data-en="You">あなた</span><strong id="yourScore">2</strong></div>
 <div class="score" id="aiCard"><span class="sample white" id="aiStone" aria-hidden="true"></span>AI<strong id="aiScore">2</strong></div>
 </section>
 <div class="stage"><div id="board" class="board" role="group" aria-label="盤面"></div></div>
-<footer aria-live="polite" aria-atomic="true"><div id="turn">対局設定</div><div id="notice"></div></footer>
+<footer aria-live="polite" aria-atomic="true"><div id="turn" data-en="Game settings">対局設定</div><div id="notice"></div></footer>
 </main>
 <dialog id="settings" aria-labelledby="settingsTitle">
-<a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
-<h2 id="settingsTitle">対局設定</h2>
+<div class="dialog-bar">
+<a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
+<div class="language-slot"></div></div>
+<h2 id="settingsTitle" data-en="Game settings">対局設定</h2>
 <form id="config">
-<label>盤面サイズ<select id="size"><option value="6">6×6（スピード対戦・約1〜2分）</option><option value="8">8×8（スタンダード）</option></select></label>
-<label>AIの強さ<select id="level"><option value="easy">初級（ランダム）</option><option value="medium" selected>中級（角を優先）</option><option value="hard">上級（3〜4手先読み）</option></select></label>
-<label>手番<select id="order"><option value="black">先攻（黒）</option><option value="white">後攻（白）</option><option value="random">ランダム</option></select></label>
-<label>テーマ<select id="theme"><option value="classic">クラシック</option><option value="neon">ダーク・ネオン</option><option value="wood">カフェ・ウッド</option></select></label>
-<div class="actions"><button type="button" class="control" id="resume" hidden>対局に戻る</button><button class="control primary" id="start">対局開始</button></div>
+<label><span data-en="Board size">盤面サイズ</span><select id="size"><option value="6" data-en="6×6 (Quick, 1–2 min)">6×6（スピード対戦・約1〜2分）</option><option value="8" data-en="8×8 (Standard)">8×8（スタンダード）</option></select></label>
+<label><span data-en="AI difficulty">AIの強さ</span><select id="level"><option value="easy" data-en="Easy (Random moves)">初級（ランダム）</option><option value="medium" selected data-en="Medium (Favors corners)">中級（角を優先）</option><option value="hard" data-en="Hard (3–4 moves ahead)">上級（3〜4手先読み）</option></select></label>
+<label><span data-en="Turn order">手番</span><select id="order"><option value="black" data-en="Go first (Black)">先攻（黒）</option><option value="white" data-en="Go second (White)">後攻（白）</option><option value="random" data-en="Random">ランダム</option></select></label>
+<label><span data-en="Theme">テーマ</span><select id="theme"><option value="classic" data-en="Classic">クラシック</option><option value="neon" data-en="Dark Neon">ダーク・ネオン</option><option value="wood" data-en="Café Wood">カフェ・ウッド</option></select></label>
+<details>
+  <summary data-en="How to Play">遊び方</summary>
+  <p data-en="Black goes first. Tap a marked square to trap enemy discs between your discs in a straight line, including diagonals. Trapped discs flip to your color.">黒が先攻です。印のあるマスをタップして、縦・横・斜めに相手の石を挟むと、自分の色に変わります。</p>
+  <p data-en="If you have no legal moves, you pass automatically. When neither side can move, the player with more discs wins.">置けるマスがないときは自動でパスします。両者とも置けなくなったら、石の多い方が勝ちです。</p>
+</details>
+<div class="actions"><button type="button" class="control" id="resume" hidden data-en="Resume">対局に戻る</button><button class="control primary" id="start">対局開始</button></div>
 </form>
 </dialog>
-<dialog id="toss" aria-labelledby="tossTitle"><h2 id="tossTitle">コイントス</h2><div class="coin black" aria-hidden="true"></div><div id="tossText" role="status"></div></dialog>
-<dialog id="result" aria-labelledby="resultTitle"><h2 id="resultTitle"></h2><p id="resultScore"></p><button id="again" class="control primary">もう一度遊ぶ</button></dialog>
+<dialog id="toss" aria-labelledby="tossTitle"><h2 id="tossTitle" data-en="Coin toss">コイントス</h2><div class="coin black" aria-hidden="true"></div><div id="tossText" role="status"></div></dialog>
+<dialog id="result" aria-labelledby="resultTitle"><div class="language-slot"></div><h2 id="resultTitle"></h2><p id="resultScore"></p><button id="again" class="control primary" data-en="Play again">もう一度遊ぶ</button></dialog>
 <script>
 'use strict';
 const get = id => document.getElementById(id);
 const board = get('board'), settings = get('settings'), toss = get('toss'), result = get('result');
 const sound = get('sound');
-const soundModes = ['🔊 通常（コンッ）', '👾 レトロ（ピコッ）', '🔇 ミュート（無音）'];
+const languageKey = 'pockeme_lang';
+let language;
+try { language = localStorage.getItem(languageKey); } catch {}
+if (!['ja','en'].includes(language)) language = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
+const tr = (ja, en) => language === 'en' ? en : ja;
+for (const slot of document.querySelectorAll('.language-slot')) {
+  slot.replaceWith(get('languageTemplate').content.cloneNode(true));
+}
+const localized = document.querySelectorAll('[data-en]');
+for (const el of localized) el.dataset.ja = el.textContent;
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = tr('クイックリバーシ', 'Quick Reversi') + ' | Pockeme';
+  for (const el of localized) el.textContent = el.dataset[language];
+  for (const el of document.querySelectorAll('[data-lang]')) {
+    el.setAttribute('aria-pressed', el.dataset.lang === language);
+  }
+  for (const link of document.querySelectorAll('.portal-home')) {
+    link.setAttribute('aria-label', tr('Pockemeのトップへ戻る', 'Back to Pockeme home'));
+  }
+  document.querySelector('.scoreboard').setAttribute('aria-label', tr('石の数', 'Disc counts'));
+  board.setAttribute('aria-label', tr('盤面', 'Reversi board'));
+  sound.textContent = soundModes[soundMode]();
+  updateStartLabel();
+  render();
+  if (result.open) updateResult();
+}
+for (const button of document.querySelectorAll('[data-lang]')) {
+  button.addEventListener('click', () => {
+    language = button.dataset.lang;
+    try { localStorage.setItem(languageKey, language); } catch {}
+    applyLanguage();
+  });
+}
+const soundModes = [
+  () => tr('🔊 通常（コンッ）', '🔊 Classic'),
+  () => tr('👾 レトロ（ピコッ）', '👾 Retro'),
+  () => tr('🔇 ミュート（無音）', '🔇 Muted')
+];
 const scale = [0, 2, 4, 5, 7, 9, 11];
 let soundMode = 0, audio, volume, activeStrike;
 const flipInterval = 80;
@@ -248,7 +318,7 @@ function choose(position, options, side, n, difficulty) {
   return best;
 }
 const color = side => side === 1 ? 'black' : 'white';
-const colorName = side => side === 1 ? '黒' : '白';
+const colorName = side => side === 1 ? tr('黒','Black') : tr('白','White');
 const count = side => cells.filter(stone => stone === side).length;
 
 function buildBoard() {
@@ -271,8 +341,10 @@ function render() {
   buttons.forEach((button, index) => {
     const stone = cells[index];
     const available = stage === 'playing' && turn === player && legal.has(index);
-    const description = stone ? colorName(stone) : available ? '置けます' : '空き';
-    button.setAttribute('aria-label', (Math.floor(index / size) + 1) + '行 ' + (index % size + 1) + '列 ' + description + (index === lastAI ? '、AIの直前の手' : ''));
+    const description = stone ? colorName(stone) : available ? tr('置けます','Legal move') : tr('空き','Empty');
+    const row = Math.floor(index / size) + 1, col = index % size + 1;
+    const position = tr(row + '行 ' + col + '列 ', 'Row ' + row + ', column ' + col + ', ');
+    button.setAttribute('aria-label', position + description + (index === lastAI ? tr('、AIの直前の手', ', last AI move') : ''));
     button.disabled = !available;
     const child = button.firstElementChild;
     if (stone) {
@@ -303,10 +375,11 @@ function render() {
   get('yourCard').classList.toggle('active', stage === 'playing' && turn === player);
   get('aiCard').classList.toggle('active', stage === 'playing' && turn === -player);
   get('turn').textContent = {
-    setup:'対局設定', toss:'コイントス', over:'対局終了',
-    flipping:'石を反転中', playing:turn === player ? 'あなたの番' : 'AI思考中'
+    setup:tr('対局設定', 'Game settings'), toss:tr('コイントス', 'Coin toss'), over:tr('対局終了', 'Game over'),
+    flipping:tr('石を反転中', 'Flipping discs…'), playing:turn === player ? tr('あなたの番', 'Your turn') : tr('AI思考中', 'AI is thinking…')
   }[stage];
-  get('notice').textContent = notice;
+  get('notice').textContent = notice === 'player' ? tr('あなたは置けるマスがないためパス', 'No legal moves. You pass.') :
+    notice === 'ai' ? tr('AIは置けるマスがないためパス', 'No legal moves. AI passes.') : '';
 }
 function schedule(action, delay) {
   clearTimeout(timer);
@@ -332,7 +405,7 @@ function advance() {
       schedule(showResult, 350);
       return;
     }
-    notice = turn === player ? 'あなたは置けるマスがないためパス' : 'AIは置けるマスがないためパス';
+    notice = turn === player ? 'player' : 'ai';
     turn = -turn;
   }
   legal = new Map(options.map(move => [move.index, move]));
@@ -410,7 +483,7 @@ async function commit(move) {
   const flipped = move.flips.slice().sort((a, b) => distance(a) - distance(b) || a - b);
   cells = play(cells, move, turn);
   if (aiMove) lastAI = move.index;
-  if (!aiMove || !notice.startsWith('あなたは')) notice = '';
+  if (!aiMove || notice !== 'player') notice = '';
 
   stage = 'flipping';
   render();
@@ -446,10 +519,13 @@ async function commit(move) {
   stage = 'playing';
   advance();
 }
-function showResult() {
+function updateResult() {
   const yours = count(player), theirs = count(-player);
-  get('resultTitle').textContent = yours === theirs ? '引き分け' : yours > theirs ? 'あなたの勝ち！' : 'あなたの負け';
-  get('resultScore').textContent = 'あなた ' + yours + ' − ' + theirs + ' AI';
+  get('resultTitle').textContent = yours === theirs ? tr('引き分け', 'Draw') : yours > theirs ? tr('あなたの勝ち！', 'You win!') : tr('あなたの負け', 'You lose');
+  get('resultScore').textContent = tr('あなた ', 'You ') + yours + ' − ' + theirs + ' AI';
+}
+function showResult() {
+  updateResult();
   result.showModal();
 }
 function startGame() {
@@ -474,12 +550,12 @@ function startGame() {
   render();
   const coin = toss.querySelector('.coin');
   coin.className = 'coin black spinning';
-  get('tossText').textContent = '先攻・後攻を決めています';
+  get('tossText').textContent = tr('先攻・後攻を決めています', 'Deciding who goes first…');
   toss.showModal();
   schedule(() => {
     player = Math.random() < .5 ? 1 : -1;
     coin.className = 'coin ' + color(player);
-    get('tossText').textContent = player === 1 ? 'あなたは先攻（黒）' : 'あなたは後攻（白）';
+    get('tossText').textContent = player === 1 ? tr('あなたは先攻（黒）', 'You go first (Black)') : tr('あなたは後攻（白）', 'You go second (White)');
     render();
     schedule(() => {
       toss.close();
@@ -495,8 +571,11 @@ function openSettings() {
   get('level').value = level;
   get('order').value = order;
   get('resume').hidden = stage === 'setup';
-  get('start').textContent = stage === 'setup' ? '対局開始' : '新しく対局';
+  updateStartLabel();
   settings.showModal();
+}
+function updateStartLabel() {
+  get('start').textContent = stage === 'setup' ? tr('対局開始', 'Start game') : tr('新しく対局', 'New game');
 }
 get('theme').addEventListener('change', event => {
   document.body.dataset.theme = event.target.value;
@@ -524,14 +603,14 @@ get('again').addEventListener('click', () => {
 });
 sound.addEventListener('click', () => {
   soundMode = (soundMode + 1) % soundModes.length;
-  sound.textContent = soundModes[soundMode];
+  sound.textContent = soundModes[soundMode]();
   if (volume) volume.gain.value = soundMode === 2 ? 0 : 1;
   if (soundMode === 2) activeStrike?.stop();
   else unlockAudio();
 });
 cells = initialBoard(size);
 buildBoard();
-render();
+applyLanguage();
 openSettings();
 </script>
 </body>
