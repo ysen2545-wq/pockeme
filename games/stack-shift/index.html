@@ -38,9 +38,9 @@
   }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
   .hud {
-    position: absolute; top: max(18px, env(safe-area-inset-top));
+    position: absolute; top: calc(max(16px, env(safe-area-inset-top)) + 54px);
     left: max(20px, env(safe-area-inset-left));
-    right: calc(max(16px, env(safe-area-inset-right)) + 58px);
+    right: max(20px, env(safe-area-inset-right));
     display: flex; justify-content: space-between; pointer-events: none;
   }
   .hud div:last-child { text-align: right; }
@@ -92,15 +92,47 @@
   font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
 }
 .portal-home{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));min-height:44px}
-.hud{left:calc(max(16px,env(safe-area-inset-left)) + 80px)}
-@media(max-height:580px) and (pointer:fine){
-  .hud{top:70px;left:16px;right:16px}
+.lang-switch {
+  display: flex; align-items: center; gap: 1px; padding: 3px;
+  background: #202c47; border: 1px solid #485b81; border-radius: 2rem;
+  font: 800 12px system-ui; color: #b4c0da;
+}
+main > .lang-switch {
+  position: absolute; z-index: 2; top: max(18px, env(safe-area-inset-top));
+  right: calc(max(16px, env(safe-area-inset-right)) + 54px);
+}
+.lang-switch button {
+  min-width: 34px; min-height: 32px; padding: 0; border-radius: 2rem;
+  background: transparent; color: #edf5ff; font: inherit;
+}
+.lang-switch button[aria-pressed="true"] { background: #aaffdf; color: #0a2120; }
+dialog .lang-switch { width: max-content; margin: 0 auto 12px; }
+dialog.card { overflow-y: auto; max-height: calc(100dvh - 32px); }
+.card { min-width: 0; overflow-wrap: anywhere; }
+.levels button { min-width: 0; padding: 4px 2px; font-size: clamp(13px, 3.8vw, 16px); }
+@media (max-height: 650px), (max-width: 360px) {
+  .card { padding: 14px; font-size: 14px; }
+  .card p { margin: 10px 0; }
+  dialog dl { line-height: 1.4; }
+  dialog dt { margin-top: 8px; }
+}
+@media (pointer: fine) and (max-height: 620px) {
+  main { width: min(100vw, 330px); height: 100dvh; aspect-ratio: auto; }
+}
+@media (max-width: 320px) {
+  .portal-home { padding-inline: 4px; }
 }
 </style>
 </head>
 <body>
 <main id="game">
-  <canvas id="canvas" aria-label="ブロックを積み上げるゲーム画面"></canvas><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
+  <canvas id="canvas" aria-label="ブロックを積み上げるゲーム画面"></canvas>
+  <a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
+  <div class="lang-switch" role="group" aria-label="言語 / Language">
+    <button type="button" lang="ja" data-lang="ja" aria-label="日本語">JP</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" lang="en" data-lang="en" aria-label="English">EN</button>
+  </div>
   <div class="hud" id="hud" hidden>
     <div><span class="label">SCORE</span><output id="score">0</output></div>
     <div><span class="label">BEST</span><output id="best">0</output></div>
@@ -108,39 +140,39 @@
   <section class="screen" id="title" aria-labelledby="title-text">
     <div class="card">
       <h1 id="title-text">STACK SHIFT</h1>
-      <p>動くブロックを止めて、ぴったり重ねよう。</p>
+      <p data-en="Stop the moving block and stack it cleanly.">動くブロックを止めて、ぴったり重ねよう。</p>
       <div class="levels" id="levels" role="group" aria-label="難易度">
-        <button type="button" data-level="easy">初級</button>
-        <button type="button" data-level="normal">中級</button>
-        <button type="button" data-level="hard">上級</button>
+        <button type="button" data-level="easy" data-en="Easy">初級</button>
+        <button type="button" data-level="normal" data-en="Normal">中級</button>
+        <button type="button" data-level="hard" data-en="Hard">上級</button>
       </div>
       <p class="record" id="title-best" aria-live="polite"></p>
-      <button id="start" type="button">スタート</button>
-      <button id="help" class="secondary" type="button">？ 遊び方・コツ</button>
+      <button id="start" type="button" data-en="Start">スタート</button>
+      <button id="help" class="secondary" type="button" data-en="? How to Play &amp; Tips">？ 遊び方・コツ</button>
     </div>
   </section>
   <section class="screen" id="result" aria-labelledby="result-text" hidden>
     <div class="card">
-      <h2 id="result-text">ゲームオーバー</h2>
+      <h2 id="result-text" data-en="Game Over">ゲームオーバー</h2>
       <p id="summary"></p>
-      <button id="retry" type="button">リトライ</button>
-      <button id="return" class="secondary" type="button">タイトルへ</button>
+      <button id="retry" type="button" data-en="Retry">リトライ</button>
+      <button id="return" class="secondary" type="button" data-en="Title">タイトルへ</button>
     </div>
   </section>
   <button id="mute" type="button" aria-label="サウンドを消音" aria-pressed="false">
     <span id="speaker" aria-hidden="true">🔊</span>
   </button>
   <dialog id="guide" class="card" aria-labelledby="guide-text">
-    <h2 id="guide-text">遊び方・コツ</h2>
+    <h2 id="guide-text" data-en="How to Play &amp; Tips">遊び方・コツ</h2>
     <dl>
-      <dt>基本操作</dt>
-      <dd>動くブロックが下の段に重なる瞬間に、画面をタップ・クリックするか、スペースキーを押します。</dd>
+      <dt data-en="Basic Controls">基本操作</dt>
+      <dd data-en="Tap, click, or press Space the moment the moving block aligns with the stack below.">動くブロックが下の段に重なる瞬間に、画面をタップ・クリックするか、スペースキーを押します。</dd>
       <dt>Perfect!</dt>
-      <dd>ずれがごく小さいとブロックが削れず、白く光ります。</dd>
-      <dt>連続Perfectで幅を回復</dt>
-      <dd>Perfectを2回以上続けると、削られた幅が少しずつ戻ります。</dd>
+      <dd data-en="If the offset is tiny, the block won't be sliced and will flash white.">ずれがごく小さいとブロックが削れず、白く光ります。</dd>
+      <dt data-en="Combo Recovery">連続Perfectで幅を回復</dt>
+      <dd data-en="Land 2 or more Perfects in a row to gradually restore block width.">Perfectを2回以上続けると、削られた幅が少しずつ戻ります。</dd>
     </dl>
-    <form method="dialog"><button autofocus>閉じる</button></form>
+    <form method="dialog"><button autofocus data-en="Close">閉じる</button></form>
   </dialog>
 </main>
 <script>
@@ -163,9 +195,9 @@ const perfectTolerance = 3;
 const scoreKey = 'stack-shift-best';
 const muteKey = 'stack-shift-muted';
 const levels = {
-  easy: { label: '初級', speed: 106, acceleration: 6, maximum: 310 },
-  normal: { label: '中級', speed: 146, acceleration: 10, maximum: 410 },
-  hard: { label: '上級', speed: 202, acceleration: 15, maximum: 530 }
+  easy: { speed: 106, acceleration: 6, maximum: 310 },
+  normal: { speed: 146, acceleration: 10, maximum: 410 },
+  hard: { speed: 202, acceleration: 15, maximum: 530 }
 };
 const majorScale = [0, 2, 4, 5, 7, 9, 11];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -194,10 +226,58 @@ let mode = 'title';
 let blocks, moving, debris, feedback, score, combo, camera, resultDelay;
 let width, height, scale, originX, baseY, pixelRatio;
 
+const langKey = 'pockeme_lang';
+const savedLanguage = readSetting(langKey);
+let language = ['ja', 'en'].includes(savedLanguage) ? savedLanguage :
+  (/^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en');
+const tr = (ja, en) => language === 'en' ? en : ja;
+const texts = document.querySelectorAll('[data-en]');
+for (const el of texts) el.dataset.ja = el.textContent;
+
+const switcher = document.querySelector('.lang-switch');
+guide.prepend(switcher.cloneNode(true));
+const languageButtons = document.querySelectorAll('[data-lang]');
+
+function updateRecords() {
+  const name = levelButtons.find(button => button.dataset.level === difficulty).textContent;
+  get('title-best').textContent = name + tr('のハイスコア ', ' · High Score ') + records[difficulty];
+  if (mode === 'result') {
+    get('summary').textContent = name + tr(' · スコア ', ' · Score ') + score +
+      tr(' ／ ハイスコア ', ' / High Score ') + records[difficulty];
+  }
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  for (const el of texts) el.textContent = el.dataset[language];
+  for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.lang === language);
+  document.querySelector('.portal-home').setAttribute('aria-label', tr('Pockemeのトップへ戻る', 'Back to Pockeme home'));
+  canvas.setAttribute('aria-label', tr('ブロックを積み上げるゲーム画面', 'Block stacking game'));
+  get('levels').setAttribute('aria-label', tr('難易度', 'Difficulty'));
+  muteButton.setAttribute('aria-label', tr('サウンドを消音', 'Mute sound'));
+  updateMuteButton();
+  updateRecords();
+}
+
+for (const group of document.querySelectorAll('.lang-switch')) {
+  for (const type of ['pointerdown', 'pointerup', 'keydown', 'keyup']) {
+    group.addEventListener(type, event => event.stopPropagation());
+  }
+  group.addEventListener('click', event => {
+    event.stopPropagation();
+    const button = event.target.closest('[data-lang]');
+    if (!button) return;
+    language = button.dataset.lang;
+    saveSetting(langKey, language);
+    applyLanguage();
+    if (event.detail > 0 && !guide.open) button.blur();
+  });
+}
+
 function updateMuteButton() {
   get('speaker').textContent = muted ? '🔇' : '🔊';
   muteButton.setAttribute('aria-pressed', String(muted));
-  muteButton.title = muted ? 'サウンドをオン' : 'サウンドを消音';
+  muteButton.title = muted ? tr('サウンドをオン', 'Unmute sound') : tr('サウンドを消音', 'Mute sound');
 }
 
 function toggleMute(event) {
@@ -372,7 +452,7 @@ function selectDifficulty(level) {
   for (const button of levelButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.level === level));
   }
-  get('title-best').textContent = `${levels[level].label}のハイスコア ${records[level]}`;
+  updateRecords();
 }
 
 function startGame() {
@@ -412,7 +492,7 @@ function place() {
     landed = { ...landed, w, x: clamp(top.x - recovered / 2, edge, worldWidth - edge - w) };
     feedback = {
       ...landed, remaining: .85,
-      text: combo > 1 ? `Perfect! ×${combo}${recovered > 0 ? '  ＋幅回復' : ''}` : 'Perfect!'
+      combo, recovered
     };
   } else {
     combo = 0;
@@ -457,9 +537,9 @@ function update(dt) {
   if (feedback && (feedback.remaining -= dt) <= 0) feedback = null;
   if (mode === 'ending' && (resultDelay -= dt) <= 0) {
     mode = 'result';
-    get('summary').textContent = `${levels[difficulty].label} · スコア ${score} ／ ハイスコア ${records[difficulty]}`;
+    updateRecords();
     result.hidden = false;
-    if (document.activeElement !== muteButton) get('retry').focus({ preventScroll: true });
+    if (document.activeElement !== muteButton && !switcher.contains(document.activeElement)) get('retry').focus({ preventScroll: true });
   }
 }
 
@@ -509,8 +589,11 @@ function drawFeedback() {
   ctx.fillStyle = '#e5fff7';
   ctx.font = `800 ${Math.max(12, 15 * scale)}px system-ui`;
   ctx.textAlign = 'center';
-  const textX = clamp(x + w / 2, width * .24, width * .76);
-  ctx.fillText(feedback.text, textX, y - (reducedMotion ? 30 : 30 + (1 - life) * 22) * scale, width * .84);
+  const bonus = feedback.recovered > 0 ? tr('  ＋幅回復', ' · Width restored') : '';
+  const text = feedback.combo > 1 ? 'Perfect! ×' + feedback.combo + bonus : 'Perfect!';
+  const inset = Math.min(ctx.measureText(text).width, width * .84) / 2 + 4;
+  const textX = clamp(x + w / 2, inset, width - inset);
+  ctx.fillText(text, textX, y - (reducedMotion ? 30 : 30 + (1 - life) * 22) * scale, width * .84);
   ctx.restore();
 }
 
@@ -565,7 +648,7 @@ window.addEventListener('keydown', event => {
 });
 window.addEventListener('resize', resize);
 createIcons();
-updateMuteButton();
+applyLanguage();
 selectDifficulty(difficulty);
 reset();
 resize();
