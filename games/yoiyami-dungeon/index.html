@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#151319">
-<title>宵闇の迷宮</title>
+<title data-en="The Dusk Labyrinth">宵闇の迷宮</title>
 <style>
 :root{color-scheme:dark;--gold:#d7b476;--muted:#bdad99;--line:#6c5439;font-family:system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -182,118 +182,152 @@ header{padding-inline:70px}
 #game .portal-home{left:3px;top:3px;z-index:5;min-height:42px}
 #game .hud{padding-left:72px}
 @media(max-width:360px){header h1{font-size:19px}}
+
+.lang-switch{display:inline-flex;align-items:center;align-self:center;gap:1px;padding:3px;border:1px solid var(--line);border-radius:2rem;background:#201d23;color:#dbcdb9;font:800 12px system-ui}
+.lang-switch button{background:none;border:0;border-radius:2rem;min-width:34px;min-height:32px;padding:0}
+.lang-switch button[aria-pressed=true]{background:#6ee7b7;color:#10151e}
+header .lang-switch{margin-top:7px}
+.toolbar .lang-switch button{min-height:32px}
+dialog .lang-switch{justify-self:center}
+html:lang(en) .eyebrow{display:none}
+html:lang(en) h1{font-size:clamp(19px,5.3vw,26px);letter-spacing:0}
+html:lang(en) .mode small:last-child{grid-column:1/-1}
+html:lang(en) .mode strong{font-family:system-ui;font-size:clamp(12px,3.5vw,15px)}
+html:lang(en) .action{overflow-wrap:anywhere}
+.shell[data-screen="game"]{overflow-y:auto;justify-content:safe center}
+#game{flex:none}
+#game .hud strong{overflow:visible}
+html:lang(en) #game .hud{padding:6px 51px 6px 72px}
+html:lang(en) #game .portal-home{padding-inline:3px}
+html:lang(en) .arena{
+  width:min(100%,max(264px,calc(var(--usable-height) - var(--top-space) - var(--bottom-space) - 228px)));
+  grid-template-columns:minmax(0,1fr)
+}
+html:lang(en) .rail{contain:none;overflow:visible}
+html:lang(en) .vertical{writing-mode:horizontal-tb}
+html:lang(en) .legend{flex-wrap:wrap;padding:6px 2px;font-size:clamp(10px,3vw,12px)}
+html:lang(en) .right-rail{grid-template-rows:auto 1fr;text-align:center;padding:4px 6px}
+html:lang(en) .right-rail>div{padding:3px}
+html:lang(en) :is(#event,#sideRank){overflow:visible;max-height:none;font:12px/1.25 system-ui;letter-spacing:0}
+html:lang(en) #sideRank{font-weight:700}
+html:lang(en) #event{min-height:2.5em;display:grid;align-items:center}
+html:lang(en) .card{padding:1px 2px 7cqi;gap:1cqi}
+html:lang(en) .name{font:600 clamp(9px,3.6cqi,15px)/1.1 system-ui;white-space:normal;text-align:center}
+html:lang(en) .icon{font-size:12cqi;line-height:1.25}
+html:lang(en) .badge{bottom:2px}
+@media(max-width:360px){.toolbar>.action{font-size:11px;padding:2px}}
 </style>
 </head>
 <body>
 <main class="shell">
-<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-label="Back to Pockeme home" data-en="🏠 Home">🏠 ホーム</a>
 <p class="eyebrow" lang="en">THE DUSK LABYRINTH</p>
-<h1>宵闇の迷宮</h1><p id="rank" class="rank"></p>
-<button id="mute" type="button" aria-label="BGMと効果音を消音" aria-pressed="false">🔊</button>
+<h1 data-en="The Dusk Labyrinth">宵闇の迷宮</h1><p id="rank" class="rank"></p>
+<button id="mute" type="button" aria-label="BGMと効果音を消音" data-label="Mute music and sound effects" aria-pressed="false">🔊</button>
 </header>
 <section id="select" class="panel menu" aria-labelledby="selectTitle">
-<h2 id="selectTitle" tabindex="-1">難易度を選択</h2>
-<button id="resume" class="action primary" type="button" hidden>探索を再開</button><div id="modes" style="display:grid;gap:6px"></div>
-<button class="action help" type="button">遊び方</button><p class="hint">地下100階を目指せ</p>
+<h2 id="selectTitle" tabindex="-1" data-en="Choose difficulty">難易度を選択</h2>
+<button id="resume" class="action primary" type="button" hidden data-en="Resume">探索を再開</button><div id="modes" style="display:grid;gap:6px"></div>
+<button class="action help" type="button" data-en="How to Play">遊び方</button><p class="hint" data-en="Reach the 100th floor below ground">地下100階を目指せ</p>
 <div class="guide-buttons">
-<button id="fullscreenGuide" class="action" type="button" aria-haspopup="dialog" aria-controls="fullscreenDialog">全画面にする方法</button>
-<button id="updateGuide" class="action" type="button" aria-haspopup="dialog" aria-controls="updateDialog">時々更新してください</button>
+<button id="fullscreenGuide" class="action" type="button" aria-haspopup="dialog" aria-controls="fullscreenDialog" data-en="Play in full screen">全画面にする方法</button>
+<button id="updateGuide" class="action" type="button" aria-haspopup="dialog" aria-controls="updateDialog" data-en="How to get updates">時々更新してください</button>
 </div>
 </section>
-<section id="game" hidden aria-label="迷宮探索">
+<section id="game" hidden aria-label="迷宮探索" data-label="Dungeon exploration">
 <div class="panel hud">
-<div class="metric"><span>難易度</span><strong id="difficulty"></strong></div>
-<div class="metric"><span>階層</span><strong id="depth"></strong></div>
+<div class="metric"><span data-en="Mode">難易度</span><strong id="difficulty"></strong></div>
+<div class="metric"><span data-en="Floor">階層</span><strong id="depth"></strong></div>
 <div class="health">
-<div class="metric"><span>生命力</span><strong id="hp"></strong></div>
-<div class="track" id="healthBar" role="progressbar" aria-label="生命力" aria-valuemin="0"><div id="fill"></div></div>
+<div class="metric"><span data-en="HP">生命力</span><strong id="hp"></strong></div>
+<div class="track" id="healthBar" role="progressbar" aria-label="生命力" data-label="Health" aria-valuemin="0"><div id="fill"></div></div>
 </div>
-<div class="metric" style="grid-column:1/-1"><span>装備・耐久</span><strong id="gear"></strong></div>
-<div class="metric"><span>スコア</span><strong id="score"></strong></div>
-<div class="metric"><span>最高記録</span><strong id="best"></strong></div>
+<div class="metric" style="grid-column:1/-1"><span data-en="Gear / durability">装備・耐久</span><strong id="gear"></strong></div>
+<div class="metric"><span data-en="Score">スコア</span><strong id="score"></strong></div>
+<div class="metric"><span data-en="Best">最高記録</span><strong id="best"></strong></div>
 </div>
 <div class="arena">
-<aside class="panel rail legend vertical" aria-label="カードの凡例"><span>◆敵</span><span>◆武器</span><span>◆回復</span><span>◆金貨</span><span class="gem-label">◆魔晶石</span></aside>
-<div id="board" class="board" aria-label="3×3の迷宮"></div>
-<aside class="panel rail right-rail" aria-label="勇者の称号と探索ログ">
+<aside class="panel rail legend vertical" aria-label="カードの凡例" data-label="Card key"><span data-en="◆ Enemy">◆敵</span><span data-en="◆ Weapon">◆武器</span><span data-en="◆ Heal">◆回復</span><span data-en="◆ Gold">◆金貨</span><span class="gem-label" data-en="◆ Gem">◆魔晶石</span></aside>
+<div id="board" class="board" aria-label="3×3の迷宮" data-label="3 by 3 dungeon"></div>
+<aside class="panel rail right-rail" aria-label="勇者の称号と探索ログ" data-label="Hero title and adventure log">
 <div><p id="sideRank" class="vertical"></p></div>
 <div><p id="event" class="vertical" role="status"></p></div>
 </aside>
 </div>
 <div class="toolbar">
-<button class="action help" type="button">遊び方</button>
-<button id="quit" class="action" type="button">途中でやめる</button>
+<button class="action help" type="button" data-en="How to Play">遊び方</button>
+<button id="quit" class="action" type="button" data-en="Exit run">途中でやめる</button>
 </div>
 </section>
 <section id="over" class="panel menu" hidden aria-labelledby="overTitle">
-<h2 id="overTitle" tabindex="-1">探索の終わり</h2>
+<h2 id="overTitle" tabindex="-1" data-en="Run over">探索の終わり</h2>
 <p id="result"></p>
-<p id="promotion" class="rank" hidden></p><div id="resultBests" aria-label="難易度を選択・難易度別の最高記録"></div>
-<button id="retry" class="action primary" type="button">同じ難易度でリトライ</button>
-<button id="back" class="action" type="button">難易度選択に戻る</button>
+<p id="promotion" class="rank" hidden></p><div id="resultBests" aria-label="難易度を選択・難易度別の最高記録" data-label="Best scores by difficulty. Choose a difficulty"></div>
+<button id="retry" class="action primary" type="button" data-en="Retry">同じ難易度でリトライ</button>
+<button id="back" class="action" type="button" data-en="Choose difficulty">難易度選択に戻る</button>
 </section>
 <dialog id="quitDialog" class="panel" aria-labelledby="quitTitle">
 <div class="menu">
-<h2 id="quitTitle">探索を中断しますか？</h2>
-<p>保存した探索はホームから再開できます。保存せずに戻ると、この探索を破棄します。</p>
-<button id="saveQuit" class="action primary" type="button">保存してホームへ</button>
-<button id="discardQuit" class="action" type="button">保存せずホームへ</button>
-<form method="dialog"><button class="action" autofocus>探索を続ける</button></form>
+<h2 id="quitTitle" data-en="Leave this run?">探索を中断しますか？</h2>
+<p data-en="Save to resume from the game menu later. Leaving without saving permanently discards this run.">保存した探索はホームから再開できます。保存せずに戻ると、この探索を破棄します。</p>
+<button id="saveQuit" class="action primary" type="button" data-en="Save and exit">保存してホームへ</button>
+<button id="discardQuit" class="action" type="button" data-en="Exit without saving">保存せずホームへ</button>
+<form method="dialog"><button class="action" autofocus data-en="Keep playing">探索を続ける</button></form>
 </div>
 </dialog>
 <dialog id="helpDialog" class="panel" aria-labelledby="helpTitle">
 <div class="menu">
-<h2 id="helpTitle">遊び方</h2>
-<div id="helpTabs" class="help-tabs" role="group" aria-label="難易度"></div>
+<h2 id="helpTitle" data-en="How to Play">遊び方</h2>
+<div id="helpTabs" class="help-tabs" role="group" aria-label="難易度" data-label="Difficulty"></div>
 <div id="helpText" aria-live="polite"></div>
-<form method="dialog"><button class="action">閉じる</button></form>
+<form method="dialog"><button class="action" data-en="Close">閉じる</button></form>
 </div>
 </dialog>
 <dialog id="fullscreenDialog" class="panel guide-dialog" aria-labelledby="fullscreenTitle">
 <div class="menu">
-<h2 id="fullscreenTitle">全画面で遊ぶ方法（ホーム画面に追加）</h2>
-<p>ブラウザのアドレスバーを消して、アプリのように全画面で遊ぶことができます。</p>
+<h2 id="fullscreenTitle" data-en="Play in full screen">全画面で遊ぶ方法（ホーム画面に追加）</h2>
+<p data-en="Add the game to your home screen to play without the browser address bar.">ブラウザのアドレスバーを消して、アプリのように全画面で遊ぶことができます。</p>
 <section aria-labelledby="fullscreenIphone">
-<h3 id="fullscreenIphone">【iPhone（Safari）の場合】</h3>
+<h3 id="fullscreenIphone" data-en="iPhone (Safari)">【iPhone（Safari）の場合】</h3>
 <ol>
-<li>画面下の「共有ボタン（四角から上矢印が出たマーク）」をタップ</li>
-<li>メニュー内の「ホーム画面に追加」をタップ</li>
-<li>右上の「追加」をタップして完了</li>
+<li data-en="Tap Share (the square with an upward arrow) at the bottom of the screen.">画面下の「共有ボタン（四角から上矢印が出たマーク）」をタップ</li>
+<li data-en="Choose “Add to Home Screen.”">メニュー内の「ホーム画面に追加」をタップ</li>
+<li data-en="Tap “Add” in the top right.">右上の「追加」をタップして完了</li>
 </ol>
 </section>
 <section aria-labelledby="fullscreenAndroid">
-<h3 id="fullscreenAndroid">【Android（Chrome）の場合】</h3>
+<h3 id="fullscreenAndroid" data-en="Android (Chrome)">【Android（Chrome）の場合】</h3>
 <ol>
-<li>画面右上のメニューボタン（縦に3つの点「⋮」）をタップ</li>
-<li>「ホーム画面に追加」（または「アプリをインストール」）をタップ</li>
-<li>「追加」をタップして完了</li>
+<li data-en="Tap the three dots (⋮) in the top right.">画面右上のメニューボタン（縦に3つの点「⋮」）をタップ</li>
+<li data-en="Tap “Add to Home screen” or “Install app.”">「ホーム画面に追加」（または「アプリをインストール」）をタップ</li>
+<li data-en="Tap “Add” to finish.">「追加」をタップして完了</li>
 </ol>
 </section>
-<p class="guide-note">※LINEなどのアプリ内ブラウザでは追加できないため、Chromeで開き直してください。</p>
-<form method="dialog"><button class="action">閉じる（×）</button></form>
+<p class="guide-note" data-en="If you opened this page inside an app like LINE, reopen it in Chrome to add it to your home screen.">※LINEなどのアプリ内ブラウザでは追加できないため、Chromeで開き直してください。</p>
+<form method="dialog"><button class="action" data-en="Close ×">閉じる（×）</button></form>
 </div>
 </dialog>
 <dialog id="updateDialog" class="panel guide-dialog" aria-labelledby="updateTitle">
 <div class="menu">
-<h2 id="updateTitle">最新版に更新する方法</h2>
-<p>ホーム画面からアプリとして開いている場合、古いデータのままになることがあります。時々、以下の手順でアプリを完全に終了してから開き直してください。</p>
+<h2 id="updateTitle" data-en="Get the latest version">最新版に更新する方法</h2>
+<p data-en="If you launch the game from your home screen, it may still show an older version. Occasionally close it completely and reopen it using these steps.">ホーム画面からアプリとして開いている場合、古いデータのままになることがあります。時々、以下の手順でアプリを完全に終了してから開き直してください。</p>
 <section aria-labelledby="updateIphone">
-<h3 id="updateIphone">【iPhoneの場合】</h3>
+<h3 id="updateIphone" data-en="iPhone">【iPhoneの場合】</h3>
 <ol>
-<li>画面の一番下から中央へスワイプして止める（ホームボタンがある機種はボタンを素早く2回押す）</li>
-<li>このアプリの画面を上に向かってスワイプして消す</li>
-<li>ホーム画面に戻り、もう一度アイコンをタップして開く</li>
+<li data-en="Swipe up from the bottom and pause in the middle. If your phone has a Home button, double-click it.">画面の一番下から中央へスワイプして止める（ホームボタンがある機種はボタンを素早く2回押す）</li>
+<li data-en="Swipe up on the game to close it.">このアプリの画面を上に向かってスワイプして消す</li>
+<li data-en="Return to your home screen and tap the game icon to reopen it.">ホーム画面に戻り、もう一度アイコンをタップして開く</li>
 </ol>
 </section>
 <section aria-labelledby="updateAndroid">
-<h3 id="updateAndroid">【Androidの場合】</h3>
+<h3 id="updateAndroid" data-en="Android">【Androidの場合】</h3>
 <ol>
-<li>画面下の「履歴ボタン（■や|||）」を押す（または画面下から中央へスワイプして止める）</li>
-<li>このアプリの画面を上に向かってスワイプして消す</li>
-<li>ホーム画面に戻り、もう一度アイコンをタップして開く</li>
+<li data-en="Tap Recent apps (■ or |||), or swipe up from the bottom and pause in the middle.">画面下の「履歴ボタン（■や|||）」を押す（または画面下から中央へスワイプして止める）</li>
+<li data-en="Swipe up on the game to close it.">このアプリの画面を上に向かってスワイプして消す</li>
+<li data-en="Return to your home screen and tap the game icon to reopen it.">ホーム画面に戻り、もう一度アイコンをタップして開く</li>
 </ol>
 </section>
-<form method="dialog"><button class="action">閉じる（×）</button></form>
+<form method="dialog"><button class="action" data-en="Close ×">閉じる（×）</button></form>
 </div>
 </dialog>
 </main>
@@ -301,6 +335,46 @@ header{padding-inline:70px}
 'use strict';
 const $ = id => document.getElementById(id);
 const board = $('board');
+const langKey = 'pockeme_lang';
+let lang;
+try { lang = localStorage.getItem(langKey); } catch {}
+if (lang !== 'ja' && lang !== 'en') lang = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
+const tr = (ja,en) => lang === 'en' ? en : ja;
+const staticText = document.querySelectorAll('[data-en]');
+for (const el of staticText) el.dataset.ja = el.textContent;
+const labels = document.querySelectorAll('[data-label]');
+for (const el of labels) el.dataset.originalLabel = el.getAttribute('aria-label');
+for (const parent of document.querySelectorAll('header,.toolbar,dialog .menu')) {
+  const group = document.createElement('div');
+  group.className = 'lang-switch';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','言語 / Language');
+  group.innerHTML = '<button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>';
+  if (parent.matches('.menu')) parent.prepend(group);
+  else if (parent.matches('.toolbar')) parent.lastElementChild.before(group);
+  else parent.append(group);
+  group.addEventListener('click', event => {
+    if (!event.target.dataset.lang) return;
+    lang = event.target.dataset.lang;
+    try { localStorage.setItem(langKey,lang); } catch {}
+    localize();
+  });
+}
+function localize() {
+  document.documentElement.lang = lang;
+  document.title = tr('宵闇の迷宮','The Dusk Labyrinth');
+  for (const el of staticText) el.textContent = el.dataset[lang];
+  for (const el of labels) el.setAttribute('aria-label',tr(el.dataset.originalLabel,el.dataset.label));
+  for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed',button.dataset.lang === lang);
+  for (const tab of $('helpTabs').children) tab.textContent = modes[tab.dataset.mode].label;
+  if ($('helpDialog').open) showHelp($('helpTabs').querySelector('[aria-pressed=true]').dataset.mode);
+  updateMute();
+  const screen = board.closest('main').dataset.screen;
+  if (screen === 'game') {
+    board.querySelectorAll('.runner,.speech,.float').forEach(el => el.remove());
+    render();
+  } else if (screen) show(screen);
+}
 const visibleViewport = window.visualViewport;
 if (visibleViewport) {
   const updateVisibleHeight = () => {
@@ -314,9 +388,9 @@ if (visibleViewport) {
 $('fullscreenGuide').addEventListener('click',() => $('fullscreenDialog').showModal());
 $('updateGuide').addEventListener('click',() => $('updateDialog').showModal());
 const modes = {
-  easy: {label:'初級編', title:'見習い冒険者', hp:15, weights:[35,25,24,13,3], step:12, base:3, multiplier:1},
-  normal: {label:'中級編', title:'熟練の戦士', hp:10, weights:[48,20,16,13,3], step:8, base:4, multiplier:1},
-  hard: {label:'上級編', title:'深淵の挑戦者', hp:8, weights:[57,18,13,9,3], step:5, base:6, multiplier:1.5}
+  easy: {get label(){return tr('初級編','Easy')}, get title(){return tr('見習い冒険者','Rookie Adventurer')}, hp:15, weights:[35,25,24,13,3], step:12, base:3, multiplier:1},
+  normal: {get label(){return tr('中級編','Normal')}, get title(){return tr('熟練の戦士','Veteran Warrior')}, hp:10, weights:[48,20,16,13,3], step:8, base:4, multiplier:1},
+  hard: {get label(){return tr('上級編','Hard')}, get title(){return tr('深淵の挑戦者','Abyss Challenger')}, hp:8, weights:[57,18,13,9,3], step:5, base:6, multiplier:1.5}
 };
 const kinds = ['enemy','weapon','heal','coin','gem'];
 const items = {
@@ -337,7 +411,7 @@ const lastWords = [
 const hero = '🧙‍♂️';
 const storageKey = 'dusk-labyrinth-v1';
 const count = (value, min=0, max=Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && value >= min && value <= max;
-const format = value => value.toLocaleString('ja-JP');
+const format = value => value.toLocaleString(tr('ja-JP','en-US'));
 let bests = {easy:0, normal:0, hard:0};
 const goal = 100;
 let run = null;
@@ -350,7 +424,7 @@ let musicBuffer;
 let musicGain;
 let master;
 let noise;
-let message = '';
+let message = {ja:'', en:''};
 let gesture = null;
 let shakeTimer;
 let ignoreClickUntil = 0;
@@ -390,7 +464,7 @@ function load() {
         completeRun();
         save();
       }
-      message = '探索を再開しました';
+      message = {ja:'探索を再開しました', en:'Run resumed.'};
     }
   } catch {
     // Storage can be unavailable or contain malformed JSON.
@@ -441,7 +515,7 @@ function completeRun() {
   rank = Math.min(rank+1,Number.MAX_SAFE_INTEGER);
 }
 function start(mode) {
-  if (paused && !window.confirm('保存中の探索を破棄して、新しい探索を始めますか？')) return;
+  if (paused && !window.confirm(tr('保存中の探索を破棄して、新しい探索を始めますか？','Discard your saved run and start a new one?'))) return;
   paused = false;
   stopMusic();
   run = {mode,hp:modes[mode].hp,turn:0,points:0,pos:4,gear:null,cards:Array(9).fill(null),finished:false};
@@ -452,7 +526,7 @@ function start(mode) {
     run.cards[adjacent[randomInt(0,adjacent.length-1)]] = cardFor(true);
   }
   board.replaceChildren();
-  message = '迷宮に足を踏み入れた';
+  message = {ja:'迷宮に足を踏み入れた', en:'You enter the labyrinth.'};
   save();
   show('game');
   board.querySelector('.reachable')?.focus({preventScroll:true});
@@ -460,12 +534,42 @@ function start(mode) {
 function total() {
   return run.points * modes[run.mode].multiplier;
 }
+const englishNames = {
+  "大コウモリ": "Giant Bat",
+  "ゴブリン": "Goblin",
+  "黒狼": "Black Wolf",
+  "骸骨騎士": "Bone Knight",
+  "鬼の番人": "Ogre Guard",
+  "古竜": "Elder Dragon",
+  "鉄の剣": "Iron Sword",
+  "戦斧": "Battle Axe",
+  "深海の槍": "Sea Spear",
+  "回復薬": "Potion",
+  "燻製肉": "Smoked Meat",
+  "金貨袋": "Gold Pouch",
+  "古代金貨": "Ancient Coin",
+  "魔晶石": "Mana Gem",
+  "深淵の魔晶石": "Abyss Gem",
+  "キィィッ！": "Screech!",
+  "翼が…！": "My wings!",
+  "うぎゃー！": "Aaargh!",
+  "ぐふっ…": "Oof…",
+  "アオォーン…": "Awoooo…",
+  "グルル…ッ": "Grrr…",
+  "カランコロン…": "Clatter…",
+  "無念…": "Alas…",
+  "おのれ人間めー！": "Curse you, human!",
+  "ぐおおおっ！": "Graaaah!",
+  "グオオォォォ…！": "Roooar…!",
+  "我が鱗が…": "My scales…"
+};
 function details(card) {
-  return items[card.kind][card.index];
+  const [icon,name] = items[card.kind][card.index];
+  return [icon,tr(name,englishNames[name])];
 }
 function show(screen) {
   board.closest('main').dataset.screen = screen;
-  $('rank').textContent = '勇者の階級 '+format(rank);
+  $('rank').textContent = tr('勇者の階級 ','Hero rank ')+format(rank);
   for (const name of ['select','game','over']) $(name).hidden = name !== screen;
   const mute = $('mute');
   const home = document.querySelector('.portal-home');
@@ -477,29 +581,29 @@ function show(screen) {
   }
   if (screen === 'select') {
     $('resume').hidden = !paused;
-    if (paused) $('resume').textContent = '探索を再開 · '+modes[run.mode].label+' 地下 '+(run.turn+1)+' 階';
+    if (paused) $('resume').textContent = tr('探索を再開 · ','Resume · ')+modes[run.mode].label+tr(' 地下 '+(run.turn+1)+' 階',' · Floor '+(run.turn+1));
     $('modes').replaceChildren(...Object.entries(modes).map(([key,mode]) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'mode action';
-      const summary = {easy:'回復と武器が豊富',normal:'装備と回復のやりくり',hard:'強敵が出現・スコア ×1.5'}[key];
-      button.innerHTML = '<strong>'+mode.label+'　'+mode.title+'</strong><small class="best">最高 '+format(bests[key])+
+      const summary = {easy:tr('回復と武器が豊富','Plenty of weapons and healing items'),normal:tr('装備と回復のやりくり','Balance gear and healing'),hard:tr('強敵が出現・スコア ×1.5','Tougher enemies · 1.5× score')}[key];
+      button.innerHTML = '<strong>'+mode.label+tr('　',' · ')+mode.title+'</strong><small class="best">'+tr('最高 ','Best ')+format(bests[key])+
         '</small><small>HP '+mode.hp+' · '+summary+'</small>';
       button.addEventListener('click',() => start(key));
       return button;
     }));
   }
   if (screen === 'over') {
-    $('overTitle').textContent = run.won ? '地下100階 踏破！' : '探索の終わり';
+    $('overTitle').textContent = run.won ? tr('地下100階 踏破！','Floor 100 cleared!') : tr('探索の終わり','Run over');
     $('promotion').hidden = !run.won;
-    $('promotion').textContent = '昇級！ 勇者の階級 '+format(rank);
-    $('retry').textContent = run.won ? '同じ難易度でもう一度' : '同じ難易度でリトライ';
-    $('result').textContent = modes[run.mode].label+' · 地下 '+Math.min(run.turn+1,goal)+' 階 · スコア '+format(total());
+    $('promotion').textContent = tr('昇級！ 勇者の階級 ','Promoted! Hero rank ')+format(rank);
+    $('retry').textContent = run.won ? tr('同じ難易度でもう一度','Play again') : tr('同じ難易度でリトライ','Retry');
+    $('result').textContent = modes[run.mode].label+tr(' · 地下 '+Math.min(run.turn+1,goal)+' 階 · スコア ',' · Floor '+Math.min(run.turn+1,goal)+' · Score ')+format(total());
     $('resultBests').replaceChildren(...Object.entries(modes).map(([key,mode]) => {
       const stat = document.createElement('button');
       stat.type = 'button';
       stat.className = 'action';
-      stat.innerHTML = mode.label+'<strong>最高 '+format(bests[key])+'</strong>';
+      stat.innerHTML = mode.label+'<strong>'+tr('最高 ','Best ')+format(bests[key])+'</strong>';
       stat.addEventListener('click',() => start(key));
       return stat;
     }));
@@ -509,16 +613,21 @@ function show(screen) {
 function heroTitle() {
   const depth = run.turn+1;
   const score = total();
-  if (run.won || rank >= 5) return '深淵の覇者';
-  if (depth >= 75 || score >= 450 || rank >= 3) return '深淵の探究者';
-  if (depth >= 45 || score >= 240 || rank >= 2) return '迷宮の守護者';
-  if (depth >= 20 || score >= 100) return '熟練の戦士';
-  return '見習い冒険者';
+  if (run.won || rank >= 5) return tr('深淵の覇者','Lord of the Abyss');
+  if (depth >= 75 || score >= 450 || rank >= 3) return tr('深淵の探究者','Abyss Explorer');
+  if (depth >= 45 || score >= 240 || rank >= 2) return tr('迷宮の守護者','Labyrinth Guardian');
+  if (depth >= 20 || score >= 100) return tr('熟練の戦士','Veteran Warrior');
+  return tr('見習い冒険者','Rookie Adventurer');
 }
 function renderLog() {
   const line = document.createElement('span');
   line.className = 'event-in';
-  for (const part of message.split(/([A-Za-z]{1,2}|[+−-]?\d{1,3})/g)) {
+  if (lang === 'en') {
+    line.textContent = message.en;
+    $('event').replaceChildren(line);
+    return;
+  }
+  for (const part of message.ja.split(/([A-Za-z]{1,2}|[+−-]?\d{1,3})/g)) {
     if (/^(?:[A-Za-z]{1,2}|[+−-]?\d{1,3})$/.test(part)) {
       const compact = document.createElement('span');
       compact.className = 'compact';
@@ -538,7 +647,7 @@ function render() {
   $('healthBar').setAttribute('aria-valuenow',run.hp);
   $('healthBar').setAttribute('aria-valuemax',mode.hp);
   $('fill').style.width = 100*run.hp/mode.hp+'%';
-  $('gear').textContent = run.gear ? details(run.gear).join(' ')+' / '+run.gear.value : 'なし';
+  $('gear').textContent = run.gear ? details(run.gear).join(' ')+' / '+run.gear.value : tr('なし','None');
   $('score').textContent = format(total());
   $('best').textContent = format(bests[run.mode]);
   $('sideRank').textContent = heroTitle();
@@ -546,7 +655,7 @@ function render() {
   const adjacent = neighbors(run.pos);
   run.cards.forEach((card,index) => {
     const current = board.children[index];
-    const signature = card ? card.kind+':'+card.index+':'+card.value : 'hero';
+    const signature = lang + ':' + (card ? card.kind+':'+card.index+':'+card.value : 'hero');
     const reachable = adjacent.includes(index) && !run.finished;
     if (current?.dataset.signature === signature) {
       current.classList.toggle('reachable',reachable);
@@ -562,9 +671,9 @@ function render() {
     tile.dataset.tile = index;
     tile.tabIndex = reachable ? 0 : -1;
     tile.setAttribute('aria-disabled',!reachable);
-    const [icon,name] = card ? details(card) : [hero,'勇者'];
-    const unit = {enemy:'攻撃力',weapon:'耐久',heal:'回復量',coin:'価値',gem:'価値'};
-    tile.setAttribute('aria-label',card ? name+'、'+unit[card.kind]+' '+card.value : name);
+    const [icon,name] = card ? details(card) : [hero,tr('勇者','Hero')];
+    const unit = {enemy:tr('攻撃力','Attack'),weapon:tr('耐久','Durability'),heal:tr('回復量','Healing'),coin:tr('価値','Value'),gem:tr('価値','Value')};
+    tile.setAttribute('aria-label',card ? name+tr('、',', ')+unit[card.kind]+' '+card.value : name);
     tile.innerHTML = '<span class="icon" aria-hidden="true">'+icon+'</span><span class="name">'+name+'</span>'+
       (card ? '<span class="badge" aria-hidden="true">'+card.value+'</span>' : '');
     if (current) current.replaceWith(tile);
@@ -572,7 +681,8 @@ function render() {
   });
 }
 function useCard(card) {
-  const [icon,name] = details(card);
+  const [icon,name] = items[card.kind][card.index];
+  const en = englishNames[name];
   const value = card.value;
   const pointPop = points => '+'+format(points*modes[run.mode].multiplier);
   if (card.kind === 'enemy') {
@@ -585,11 +695,11 @@ function useCard(card) {
     run.hp -= damage;
     sound('sword');
     if (!run.hp) {
-      message = name+'の一撃で力尽きた';
+      message = {ja:name+'の一撃で力尽きた', en:'Defeated by '+en+'.'};
       return {pop:'−'+damage,tone:'enemy',damage};
     }
     run.points += value;
-    message = name+'を撃破'+(blocked ? '・'+blocked+'相殺' : '')+(damage ? '・HP −'+damage : '');
+    message = {ja:name+'を撃破'+(blocked ? '・'+blocked+'相殺' : '')+(damage ? '・HP −'+damage : ''), en:'Defeated '+en+(blocked ? ' · Blocked '+blocked : '')+(damage ? ' · HP −'+damage : '')};
     sound('groan',.065);
     const cries = lastWords[card.index];
     return {pop:damage ? '−'+damage : pointPop(value),tone:damage ? 'enemy' : 'coin',
@@ -597,7 +707,7 @@ function useCard(card) {
   }
   if (card.kind === 'weapon' && value > (run.gear?.value ?? 0)) {
     run.gear = {...card};
-    message = icon+' '+name+'を装備';
+    message = {ja:icon+' '+name+'を装備', en:'Equipped '+en};
     sound('sword');
     return {pop:'+'+value,tone:'weapon'};
   }
@@ -605,14 +715,14 @@ function useCard(card) {
     const heal = Math.min(value,modes[run.mode].hp-run.hp);
     if (heal) {
       run.hp += heal;
-      message = name+'で HP +'+heal;
+      message = {ja:name+'で HP +'+heal, en:en+' · HP +'+heal};
       sound('heal');
       return {pop:'+'+heal,tone:'heal'};
     }
   }
   const points = (card.kind === 'coin' || card.kind === 'gem') ? value : card.kind === 'heal' ? 1 : Math.ceil(value/2);
   run.points += points;
-  message = name+(card.kind === 'heal' ? '・HP満タンボーナス' : card.kind === 'weapon' ? 'を換金' : 'を獲得');
+  message = {ja:name+(card.kind === 'heal' ? '・HP満タンボーナス' : card.kind === 'weapon' ? 'を換金' : 'を獲得'), en:card.kind === 'heal' ? en+' · Full HP bonus' : (card.kind === 'weapon' ? 'Sold ' : 'Collected ')+en};
   const tone = card.kind === 'gem' ? 'gem' : 'coin';
   sound(tone);
   return {pop:pointPop(points),tone};
@@ -636,10 +746,11 @@ function move(target, restoreFocus=false) {
   bests[run.mode] = Math.max(bests[run.mode],total());
   if (!run.finished && run.turn >= goal-1) {
     completeRun();
-    message = '地下100階に到達！';
+    message = {ja:'地下100階に到達！', en:'You reached floor 100!'};
     sound('level',.14);
   } else if (!run.finished && run.turn%5 === 0) {
-    message += ' · 深度進行';
+    message.ja += ' · 深度進行';
+    message.en += ' · Deeper into the maze';
     sound('level',.14);
   }
   save();
@@ -680,7 +791,7 @@ function animate(previous,target,effect) {
     const speech = document.createElement('span');
     speech.className = 'speech';
     speech.setAttribute('aria-hidden','true');
-    speech.textContent = effect.cry;
+    speech.textContent = tr(effect.cry,englishNames[effect.cry]);
     board.append(speech);
     const center = newTile.offsetLeft+(newTile.offsetWidth-speech.offsetWidth)/2;
     speech.style.left = Math.max(2,Math.min(center,board.clientWidth-speech.offsetWidth-2))+'px';
@@ -844,7 +955,7 @@ function sound(name,delay=0) {
 function updateMute() {
   $('mute').textContent = muted ? '🔇' : '🔊';
   $('mute').setAttribute('aria-pressed',muted);
-  $('mute').title = muted ? 'BGM・効果音 オフ' : 'BGM・効果音 オン';
+  $('mute').title = muted ? tr('BGM・効果音 オフ','Music and sound effects off') : tr('BGM・効果音 オン','Music and sound effects on');
 }
 function moveDirection(x,y) {
   if (!run) return;
@@ -863,16 +974,16 @@ document.addEventListener('click',event => {
   if (!event.target.closest('#mute') && (!audio || audio.state !== 'running')) unlockAudio();
 });
 const helpNotes = {
-  easy:'HP 15。武器と回復薬が比較的多く出ます。武器を拾ってから敵と戦い、HPが減ったら回復薬へ。',
-  normal:'HP 10。敵が増え、回復薬が減ります。敵の攻撃力と武器の残り耐久を見比べ、次に取れるカードも確認しましょう。',
-  hard:'HP 8。序盤から鬼の番人や古竜が現れ、敵の成長も速めです。武器や回復薬を確保しましょう。獲得スコアは1.5倍です。'
+  easy:() => tr('HP 15。武器と回復薬が比較的多く出ます。武器を拾ってから敵と戦い、HPが減ったら回復薬へ。','Start with 15 HP. Weapons and potions are plentiful. Grab a weapon before fighting and look for a potion when your HP runs low.'),
+  normal:() => tr('HP 10。敵が増え、回復薬が減ります。敵の攻撃力と武器の残り耐久を見比べ、次に取れるカードも確認しましょう。','Start with 10 HP. More enemies, fewer potions. Compare enemy attack with your remaining weapon durability and plan your next move.'),
+  hard:() => tr('HP 8。序盤から鬼の番人や古竜が現れ、敵の成長も速めです。武器や回復薬を確保しましょう。獲得スコアは1.5倍です。','Start with 8 HP. Ogre Guards and Elder Dragons appear early, and enemies grow stronger faster. Stock up on weapons and healing items. Scores are multiplied by 1.5.')
 };
 function showHelp(mode) {
   for (const tab of $('helpTabs').children) tab.setAttribute('aria-pressed',tab.dataset.mode === mode);
-  $('helpText').innerHTML = '<p>'+helpNotes[mode]+'</p>'+
-    '<p>金枠のマスへタップ・スワイプ・矢印キーで移動。進むたびに階層が1つ進み、元のマスに新しいカードが出ます。</p>'+
-    '<p>敵の攻撃は武器の耐久を消費して相殺し、残りはHPから引かれます。強い武器は装備、同じか弱い武器は換金。回復薬はHPを戻し、金貨はスコアになります。レアな魔晶石は高得点です。</p>'+
-    '<p>HPが0になると敗北。HPを残して地下100階に着くとクリアし、勇者の階級が1つ上がります。</p>';
+  $('helpText').innerHTML = '<p>'+helpNotes[mode]()+'</p>'+
+    tr('<p>金枠のマスへタップ・スワイプ・矢印キーで移動。進むたびに階層が1つ進み、元のマスに新しいカードが出ます。</p>','<p>Tap a gold-bordered tile, swipe or use the arrow keys to move. Each move takes you one floor deeper and leaves a new card behind.</p>')+
+    tr('<p>敵の攻撃は武器の耐久を消費して相殺し、残りはHPから引かれます。強い武器は装備、同じか弱い武器は換金。回復薬はHPを戻し、金貨はスコアになります。レアな魔晶石は高得点です。</p>','<p>Your weapon loses durability to absorb attacks. Any remaining damage comes out of your HP. Stronger weapons are equipped automatically. Equal or weaker ones are sold for points. Healing items restore HP or give bonus points at full health. Gold adds to your score, and rare gems are worth even more.</p>')+
+    tr('<p>HPが0になると敗北。HPを残して地下100階に着くとクリアし、勇者の階級が1つ上がります。</p>','<p>At zero HP, your run ends. Reach floor 100 alive to win and gain one hero rank.</p>');
 }
 for (const [key,mode] of Object.entries(modes)) {
   const tab = document.createElement('button');
@@ -905,7 +1016,7 @@ $('saveQuit').addEventListener('click',() => {
   if (save()) returnHome();
   else {
     paused = false;
-    window.alert('このブラウザでは探索を保存できませんでした。');
+    window.alert(tr('このブラウザでは探索を保存できませんでした。','Could not save your run in this browser.'));
   }
 });
 $('discardQuit').addEventListener('click',() => {
@@ -916,7 +1027,7 @@ $('discardQuit').addEventListener('click',() => {
 $('resume').addEventListener('click',() => {
   if (!paused || !run || run.finished) return;
   paused = false;
-  message = '探索を再開しました';
+  message = {ja:'探索を再開しました', en:'Run resumed.'};
   save();
   show('game');
   board.querySelector('.reachable')?.focus({preventScroll:true});
@@ -957,7 +1068,7 @@ document.addEventListener('keydown',event => {
   if (!event.repeat) moveDirection(...direction);
 });
 load();
-updateMute();
+localize();
 show(run && !paused ? (run.finished ? 'over' : 'game') : 'select');
 </script>
 </body>
