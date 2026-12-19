@@ -13,7 +13,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#131c1b">
-<title>ひとつ上へ | マージパズル</title>
+<title data-en="Merge Puzzle | Step Up">ひとつ上へ | マージパズル</title>
 <style>
   :root {
     color-scheme: dark;
@@ -25,20 +25,37 @@
     --panel: #222f2c;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
   main {
     width: min(100% - 32px, 30rem);
-    width: min(100% - 32px, 30rem, max(15rem, 100dvh - 13rem));
+    width: min(100% - 32px, 30rem, max(15rem, 100dvh - 16rem));
     padding: 16px 0;
   }
-  header { display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+  .portal-home { justify-self: start; }
+  .lang-switch {
+    display: flex; align-items: center; justify-self: end; gap: 1px; padding: 3px;
+    background: var(--panel); border: 1px solid #58685c; border-radius: 2rem;
+    color: var(--muted); font: 800 12px system-ui;
+  }
+  .lang-switch button {
+    min-width: 34px; min-height: 32px; padding: 0; margin: 0;
+    border-radius: 2rem; background: transparent; color: #f4f1e8; font: inherit;
+  }
+  .lang-switch button[aria-pressed="true"] { background: #6ee7b7; color: #10151e; }
+  dialog .lang-switch { width: max-content; margin: 0 auto 12px; }
   h1, h2, p { margin: 0; }
   h1 { font-size: clamp(1.45rem, 5.6vw, 2.65rem); letter-spacing: -.06em; line-height: 1.15; }
   .scores { display: flex; gap: 6px; margin: 0; text-align: center; }
   .scores div { min-width: 3.4rem; padding: 5px 8px; background: var(--panel); border-radius: 9px; }
   dt { font-size: .68rem; color: var(--muted); }
   dd { margin: 0; font-size: 1.05rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-  .toolbar { margin: 12px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .toolbar {
+    margin: 12px 0; display: grid; gap: 6px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.3fr);
+  }
+  .toolbar > * { min-width: 0; min-height: 38px; padding: 5px 3px; white-space: normal; }
+  .toolbar select { text-align: center; }
   .controls { color: var(--muted); font-size: .78rem; }
   .controls { text-align: center; margin-top: 9px; }
   button, select {
@@ -117,20 +134,35 @@
   background:#fff5df; color:#634633; border:1px solid #d3b997;
   font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
 }
-@media(max-width:460px){
-  header{display:grid;grid-template-columns:1fr auto;gap:5px}
-  header .scores{grid-column:2;grid-row:1/3;align-self:center}
-  .portal-home{justify-self:start}
-}
+  dialog { overflow-y: auto; overflow-wrap: anywhere; }
+  #result { max-height: 96%; }
+  #help li { line-height: 1.45; }
+  h1 { font-size: clamp(1.15rem, 5.6vw, 1.85rem); }
+  @media (max-width: 380px), (max-height: 620px) {
+    main { width: min(100% - 16px, 30rem, max(16rem, 100dvh - 14rem)); padding: 6px 0; }
+    .toolbar { margin: 7px 0; gap: 4px; }
+    .toolbar > * { font-size: .72rem; min-height: 34px; }
+    .scores div { min-width: 3rem; padding: 4px; }
+    dd { font-size: .9rem; }
+    h1 { font-size: 1.12rem; }
+    .controls { font-size: .72rem; }
+    dialog:modal { padding: 14px; }
+  }
 </style>
 </head>
 <body>
 <main aria-labelledby="title">
-  <header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
-    <h1 id="title">ひとつ上へ</h1>
+  <header>
+    <a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
+    <div class="lang-switch" role="group" aria-label="言語 / Language">
+      <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <h1 id="title" data-en="Merge Puzzle">ひとつ上へ</h1>
     <dl class="scores" aria-label="スコア">
-      <div><dt>スコア</dt><dd id="score">0</dd></div>
-      <div><dt>ベスト</dt><dd id="best">0</dd></div>
+      <div><dt data-en="Score">スコア</dt><dd id="score">0</dd></div>
+      <div><dt data-en="Best">ベスト</dt><dd id="best">0</dd></div>
     </dl>
   </header>
   <div class="toolbar" role="group" aria-label="ゲーム操作">
@@ -141,10 +173,10 @@
       <option value="5">5×5</option>
       <option value="6">6×6</option>
     </select>
-    <button id="new-game" type="button">ニューゲーム</button>
-    <button id="undo" class="secondary" type="button" disabled>1手戻る</button>
+    <button id="new-game" type="button" data-en="New Game">ニューゲーム</button>
+    <button id="undo" class="secondary" type="button" disabled data-en="Undo">1手戻る</button>
     <button id="sound" class="secondary" type="button">効果音 ON</button>
-    <button id="open-help" class="secondary" type="button">遊び方（？）</button>
+    <button id="open-help" class="secondary" type="button" data-en="How to Play (?)">遊び方（？）</button>
   </div>
   <div class="board" id="board" role="region" aria-label="4行4列のゲーム盤" aria-describedby="controls" tabindex="0">
     <div class="cells" aria-hidden="true"></div>
@@ -152,33 +184,41 @@
     <dialog id="result" aria-labelledby="result-title" aria-describedby="result-text">
       <h2 id="result-title"></h2>
       <p id="result-text"></p>
-      <button id="continue" type="button">そのまま記録を伸ばす</button>
-      <button id="replay" type="button">もう一度遊ぶ</button>
+      <button id="continue" type="button" data-en="Keep Playing">そのまま記録を伸ばす</button>
+      <button id="replay" type="button" data-en="Play Again">もう一度遊ぶ</button>
     </dialog>
   </div>
-  <p class="controls" id="controls">矢印キー・WASD・スワイプで移動</p>
+  <p class="controls" id="controls" data-en="Use arrow keys, WASD, or swipe to move">矢印キー・WASD・スワイプで移動</p>
 </main>
 <canvas id="confetti" aria-hidden="true" hidden></canvas>
 <dialog id="help" aria-labelledby="help-title">
-  <h2 id="help-title">遊び方</h2>
+  <h2 id="help-title" data-en="How to Play">遊び方</h2>
   <ul>
-    <li>矢印キー、WASD、または盤面のスワイプで、すべてのタイルを同じ方向に動かします。</li>
-    <li>同じ数字がぶつかると合体して2倍になり、その数字がスコアに加わります。合体でできたタイルは次の手から合体できます。</li>
-    <li>「1手戻る」で直前の移動前の盤面とスコアに戻せます。次にタイルを動かすと、また1手戻せるようになります。</li>
-    <li>ゴールは2048と4096から選べます。選んだ数字のタイルを作るとクリアです。「そのまま記録を伸ばす」で続けられます。</li>
+    <li data-en="Use arrow keys, WASD, or swipe on the board to slide all tiles in one direction.">矢印キー、WASD、または盤面のスワイプで、すべてのタイルを同じ方向に動かします。</li>
+    <li data-en="When two tiles with the same number collide, they merge into double the value and add to your score. Newly merged tiles can merge again on the next move.">同じ数字がぶつかると合体して2倍になり、その数字がスコアに加わります。合体でできたタイルは次の手から合体できます。</li>
+    <li data-en="Tap &quot;Undo&quot; to revert to the board and score right before your last move. Make another move to recharge Undo.">「1手戻る」で直前の移動前の盤面とスコアに戻せます。次にタイルを動かすと、また1手戻せるようになります。</li>
+    <li data-en="Choose between 2048 and 4096 as your goal. Create that tile to clear the stage, or select &quot;Keep Playing&quot; to push your high score further.">ゴールは2048と4096から選べます。選んだ数字のタイルを作るとクリアです。「そのまま記録を伸ばす」で続けられます。</li>
   </ul>
-  <form method="dialog"><button>閉じる</button></form>
+  <form method="dialog"><button data-en="Close">閉じる</button></form>
 </dialog>
 <dialog id="settings-confirm" aria-labelledby="settings-title" aria-describedby="settings-message">
   <h2 id="settings-title"></h2>
   <p id="settings-message"></p>
   <form method="dialog">
-    <button value="cancel" autofocus>キャンセル</button>
-    <button value="change">変更する</button>
+    <button value="cancel" autofocus data-en="Cancel">キャンセル</button>
+    <button value="change" data-en="Change">変更する</button>
   </form>
 </dialog>
 <script>
 'use strict';
+
+const languageKey = 'pockeme_lang';
+let language;
+try { language = localStorage.getItem(languageKey); } catch {}
+if (language !== 'ja' && language !== 'en') {
+  language = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
+}
+const tr = (ja, en) => language === 'en' ? en : ja;
 
 const DEFAULT_SIZE = 4;
 const DEFAULT_GOAL = 2048;
@@ -264,7 +304,7 @@ const elements = new Map();
 
 function renderCells(size) {
   board.style.setProperty('--size', size);
-  board.setAttribute('aria-label', `${size}行${size}列のゲーム盤`);
+  updateBoardLabel();
   cells.replaceChildren();
   for (let i = 0; i < size * size; i++) {
     const cell = document.createElement('div');
@@ -299,7 +339,7 @@ function render(grid, born = new Set(), merged = new Set()) {
       tiles.append(element);
     }
     element.setAttribute('role', 'img');
-    element.setAttribute('aria-label', `${y + 1}行${x + 1}列、${tile.value}`);
+    updateTileLabel(element, y, x, tile.value);
     position(element, y, x);
   }));
   for (const [id, element] of elements) {
@@ -401,7 +441,7 @@ function createSound() {
     if (enabled) prepare();
     return enabled;
   }
-  return { prepare, play, toggle };
+  return { prepare, play, toggle, get enabled() { return enabled; } };
 }
 
 // 紙吹雪。左右の発射口から飛ばし、時間差分で重力・空気抵抗・回転を更新する。
@@ -516,7 +556,7 @@ function start() {
   confetti.stop();
   result.close();
   sizeSelect.value = String(size);
-  goalButton.textContent = `ゴール：${goal}`;
+  updateGoalLabel();
   best = 0;
   try { best = Number(localStorage.getItem(bestKey())) || 0; } catch { /* 保存不可でもプレイできる。 */ }
   renderCells(size);
@@ -538,9 +578,16 @@ function undo() {
   board.focus({ preventScroll: true });
 }
 
+function updateResultText(won) {
+  document.querySelector('#result-title').textContent = won
+    ? tr(goal + '達成！おめでとう！', 'You reached ' + goal + '! Congratulations!')
+    : tr('ゲームオーバー', 'Game Over');
+  document.querySelector('#result-text').textContent = tr('最終スコア ', 'Final Score: ') +
+    score.toLocaleString(tr('ja-JP', 'en-US'));
+}
+
 function showResult(won) {
-  document.querySelector('#result-title').textContent = won ? `${goal}達成！おめでとう！` : 'ゲームオーバー';
-  document.querySelector('#result-text').textContent = `最終スコア ${score.toLocaleString('ja-JP')}`;
+  updateResultText(won);
   continueButton.hidden = !won;
   result.show();
   if (won) confetti.launch();
@@ -630,7 +677,8 @@ document.querySelector('#new-game').addEventListener('click', start);
 replay.addEventListener('click', start);
 undoButton.addEventListener('click', undo);
 soundButton.addEventListener('click', () => {
-  soundButton.textContent = sound.toggle() ? '効果音 ON' : '効果音 OFF';
+  sound.toggle();
+  updateSoundLabel();
 });
 document.querySelector('#open-help').addEventListener('click', () => {
   queued = null;
@@ -646,13 +694,24 @@ help.addEventListener('click', event => {
 });
 
 // サイズとゴールは確認を確定してから適用する。
-function confirmSettings(next, title, message) {
+function updateSettingsText() {
+  const resizing = pendingSettings.size !== size;
+  const target = pendingSettings.size + '×' + pendingSettings.size;
+  document.querySelector('#settings-title').textContent = resizing
+    ? tr('盤面サイズを変更', 'Change board size?') : tr('ゴールを変更', 'Change goal?');
+  document.querySelector('#settings-message').textContent = resizing
+    ? tr(target + 'に変更すると、いまのゲームをリセットします。',
+         'Switching to ' + target + ' will reset your current game.')
+    : tr('ゴールを' + pendingSettings.goal + 'に変更すると、いまのゲームをリセットします。',
+         'Changing the goal to ' + pendingSettings.goal + ' will reset your current game.');
+}
+
+function confirmSettings(next) {
   pendingSettings = next;
   queued = null;
   swipe = null;
   settingsConfirm.returnValue = 'cancel';
-  document.querySelector('#settings-title').textContent = title;
-  document.querySelector('#settings-message').textContent = message;
+  updateSettingsText();
   settingsConfirm.showModal();
 }
 
@@ -660,8 +719,7 @@ sizeSelect.addEventListener('change', () => {
   const requested = Number(sizeSelect.value);
   if (requested === size) return;
   sizeSelect.value = String(size);
-  confirmSettings({ size: requested, goal }, '盤面サイズを変更',
-    `${requested}×${requested}に変更すると、いまのゲームをリセットします。`);
+  confirmSettings({ size: requested, goal });
 });
 
 goalButton.addEventListener('click', () => {
@@ -671,8 +729,7 @@ goalButton.addEventListener('click', () => {
     start();
     return;
   }
-  confirmSettings({ size, goal: requested }, 'ゴールを変更',
-    `ゴールを${requested}に変更すると、いまのゲームをリセットします。`);
+  confirmSettings({ size, goal: requested });
 });
 
 settingsConfirm.addEventListener('close', () => {
@@ -688,7 +745,55 @@ continueButton.addEventListener('click', () => {
   if (hasMoves(grid)) board.focus({ preventScroll: true });
   else showResult(false);
 });
+const texts = document.querySelectorAll('[data-en]');
+for (const el of texts) el.dataset.ja = el.textContent;
+const switcher = document.querySelector('.lang-switch');
+for (const dialog of [help, settingsConfirm]) dialog.prepend(switcher.cloneNode(true));
+const languageButtons = document.querySelectorAll('[data-lang]');
+
+function updateBoardLabel() {
+  board.setAttribute('aria-label', tr(size + '行' + size + '列のゲーム盤', size + ' by ' + size + ' game board'));
+}
+function updateTileLabel(element, y, x, value) {
+  element.setAttribute('aria-label', tr(
+    (y + 1) + '行' + (x + 1) + '列、' + value,
+    'Row ' + (y + 1) + ', column ' + (x + 1) + ', ' + value
+  ));
+}
+function updateGoalLabel() {
+  goalButton.textContent = tr('ゴール：', 'Goal: ') + goal;
+}
+function updateSoundLabel() {
+  soundButton.textContent = tr('効果音 ', 'Sound ') + (sound.enabled ? 'ON' : 'OFF');
+}
+function applyLanguage() {
+  document.documentElement.lang = language;
+  for (const el of texts) el.textContent = el.dataset[language];
+  for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.lang === language);
+  document.querySelector('.portal-home').setAttribute('aria-label', tr('Pockemeのトップへ戻る', 'Back to Pockeme home'));
+  document.querySelector('.scores').setAttribute('aria-label', tr('スコア', 'Score'));
+  document.querySelector('.toolbar').setAttribute('aria-label', tr('ゲーム操作', 'Game controls'));
+  sizeSelect.setAttribute('aria-label', tr('盤面サイズ', 'Board size'));
+  tiles.setAttribute('aria-label', tr('タイル', 'Tiles'));
+  updateGoalLabel();
+  updateSoundLabel();
+  updateBoardLabel();
+  grid.forEach((row, y) => row.forEach((tile, x) => {
+    if (tile) updateTileLabel(elements.get(tile.id), y, x, tile.value);
+  }));
+  if (pendingSettings) updateSettingsText();
+  if (result.open) updateResultText(!continueButton.hidden);
+}
+
+for (const button of languageButtons) {
+  button.addEventListener('click', () => {
+    language = button.dataset.lang;
+    try { localStorage.setItem(languageKey, language); } catch {}
+    applyLanguage();
+  });
+}
 start();
+applyLanguage();
 </script>
 </body>
 </html>
