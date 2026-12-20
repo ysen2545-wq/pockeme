@@ -70,6 +70,54 @@ header h1{flex:1;text-align:center}
   .tile small{font-size:11px}
   #levels{grid-template-columns:1fr}
 }
+@media (max-width:480px) and (orientation:portrait) {
+  main {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    padding: 6px 10px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  header { gap: 2px 6px; margin-bottom: 5px; }
+  header h1 { font-size: 18px; line-height: 1.2; }
+  .layout, aside { gap: 7px; }
+  .stats { grid-template-columns: 1fr 1fr 2.15fr; margin-bottom: 5px; }
+  .tile { padding: 4px; border-radius: 11px; line-height: 1.2; }
+  .tile small { font-size: clamp(10px, 2.9vw, 12px); }
+  .tile strong { font-size: clamp(14px, 4vw, 18px); }
+  .next { gap: 3px; }
+  .next canvas { width: clamp(24px, 7vw, 32px); }
+  #nextName {
+    font-size: clamp(9px, 2.75vw, 12px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Reserve space for the header, stats, hint, controls and bottom clearance.
+     Fit the 440 × 540 canvas by width, adding the two 5px borders separately. */
+  .board {
+    --available: calc(100vh - 286px - var(--safe-bottom));
+    width: min(100%, calc(max(150px, var(--available)) * 440 / 540 + 10px));
+    margin-inline: auto;
+    border-width: 5px;
+    border-radius: 15px;
+    box-shadow: 0 3px 0 #714935, 0 6px 12px #744a3920;
+  }
+  @supports (height: 100dvh) {
+    .board { --available: calc(100dvh - 286px - var(--safe-bottom)); }
+  }
+  #game { height: auto; aspect-ratio: 440 / 540; }
+  .hint { margin: 7px 0 0; font-size: 12px; line-height: 1.3; }
+  .controls {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    padding: 6px; gap: 6px;
+  }
+  .controls legend { margin-bottom: 2px; font-size: 12px; line-height: 1.25; }
+  .speeds { gap: 4px; }
+  .speeds label { padding: 3px 1px; gap: 1px; line-height: 1.25; text-align: center; }
+  .speeds input { flex: none; }
+  #shuffle { font-size: 12px; line-height: 1.3; padding: 4px; text-wrap: balance; }
+  .overlay { padding: 5px; overflow: auto; }
+  .overlay .panel { padding: 8px; }
+  .overlay h2 { font-size: 17px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
 </head>
