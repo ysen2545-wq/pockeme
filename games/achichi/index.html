@@ -283,6 +283,42 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
   header h1{flex-basis:calc(100% - 72px);line-height:28px}
 }
 dialog .portal-home{margin-bottom:6px}
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;background:#173d37;color:#b6cfc6;border-radius:30px;font-size:11px}
+.lang-switch button{margin:0;padding:0;width:31px;min-height:30px;border:none;border-radius:30px;background:transparent;color:white;box-shadow:none;font-weight:800}
+.lang-switch [aria-pressed=true]{background:#6ee7b7;color:#10271e}
+dialog .lang-switch{float:right}
+#book{width:auto;padding-inline:6px}
+header{gap:4px;flex-wrap:wrap}
+:lang(en) :is(#dock button,nav button,.catalog button,.desk-panel){min-width:0;overflow-wrap:anywhere;letter-spacing:0}
+html:lang(en) .desk-panel{overflow:auto}
+html:lang(en) #deskGuide li p{line-height:1.32}
+html:lang(en) #dexEntries small{letter-spacing:0}
+html:lang(en) #tag{font-size:13px;letter-spacing:0}
+@media(max-width:1023px){
+ header h1 span,#book span{display:none}
+ header h1{font-size:16px;letter-spacing:0}
+ html:lang(en) nav{display:grid;grid-template-columns:1.15fr .8fr .85fr 1.55fr;gap:4px}
+ html:lang(en) #inspect span{display:none}
+ html:lang(en) #dock button{font-size:clamp(10px,2.8vw,12px)}
+ html:lang(en) #hideout{bottom:98px}
+ html:lang(en) #memo{line-height:1.35;padding:6px 8px}
+}
+@media(max-width:470px){
+ header h1{flex:auto;line-height:32px}
+ header{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 6px}
+ header .lang-switch{grid-column:3/5;justify-self:end}
+ #book{grid-area:2/2}
+ header button{min-height:36px}
+ main{gap:5px}
+ nav button{font-size:12px}
+ footer{font-size:11px}
+}
+@media(max-width:1023px) and (max-height:740px){
+ body{overflow-y:auto}
+ main{height:auto;min-height:100dvh}
+ #field{min-height:230px}
+ #subject{bottom:34%}
+}
 </style>
 </head>
 <body>
@@ -292,7 +328,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <aside class="desk-panel guide" id="deskGuide" aria-label="Achichi 観察ガイド"></aside>
 <main>
-<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1><span data-mark="sprout"></span>Achichi</h1><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1><span data-mark="sprout"></span>Achichi</h1><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ja" lang="ja">JP</button>/<button data-lang="en" lang="en">EN</button></div><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
 <button id="help" aria-label="遊び方ガイド" title="遊び方ガイド" aria-haspopup="dialog">?</button>
 <button id="settings" aria-label="設定" title="設定" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 3 2 .9 2.7-1.4 2 3.4-2.2 2.1v4l2.2 2.1-2 3.4-2.7-1.4-2 .9-.7 3h-4l-.7-3-2-.9-2.7 1.4-2-3.4L4.8 14v-4L2.6 7.9l2-3.4 2.7 1.4 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg>
@@ -316,7 +352,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="dex-summary">達成状況 <strong id="dexCount" aria-live="polite"></strong></div>
  <ol id="dexEntries"></ol>
 </aside>
-<dialog id="modal" aria-labelledby="modalTitle"><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ja" lang="ja">JP</button>/<button data-lang="en" lang="en">EN</button></div><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
 <template id="egg">
 <svg viewBox="0 0 240 240" role="img" aria-label="透明な膜の中で丸まる謎の胚">
 <defs>
@@ -337,6 +373,189 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 'use strict'
 const $=id=>document.getElementById(id), H=3600000, key='embryoDiary.v1'
+// Keep the original Japanese messages in embryoDiary.v1, including queued events.
+let lang
+try{lang=localStorage.getItem('pockeme_lang')}catch{}
+if(lang!=='en'&&lang!=='ja')lang=/^ja(?:-|$)/i.test(navigator.language)?'ja':'en'
+const english={
+ "図鑑": "Bestiary",
+ "遊び方ガイド": "How to Play",
+ "設定": "Settings",
+ "今日の食事": "Today's Meals",
+ "シャーレ": "Petri Dish",
+ "陸地": "Land",
+ "水場": "Water",
+ "特徴を調べる": "Inspect Traits",
+ "新しい胚を観察する": "Observe New Embryo",
+ "エサと道具": "Food & Tools",
+ "タップで与える ・ 1日2食": "Tap to feed ・ 2 meals/day",
+ "生物図鑑": "Creature Encyclopedia",
+ "達成状況": "Completion",
+ "閉じる": "Close",
+ "透明な膜の中で丸まる謎の胚": "A mystery embryo curled up inside a clear membrane",
+ "カマキリ": "Praying Mantis",
+ "六本の脚がある。小さな動くものを目で追う。": "It has six legs. Its eyes follow tiny moving objects.",
+ "鎌のような前脚で、近づいた昆虫を素早く捕らえる。": "It snatches passing insects with its sickle-shaped front legs.",
+ "カエル": "Frog",
+ "尾で水をかき、藻をついばむ。皮膚は湿っている。": "It swims with its tail and nibbles on algae. Its skin feels damp.",
+ "ヨーロッパアカガエルは池に卵を産む。成体はナメクジなども食べる。": "Common frogs lay eggs in ponds. Adults eat slugs and other small prey.",
+ "ウサギ": "Rabbit",
+ "柔らかな毛が生え、体が温かい。葉の匂いに鼻を動かす。": "It has soft fur and feels warm. Its nose twitches at the scent of leaves.",
+ "アナウサギは草を食べ、地下に広がる巣穴で群れをつくる。": "European rabbits graze on grass and live in groups in networks of underground burrows.",
+ "ティラノサウルス": "T. rex",
+ "後ろ脚が太く、鋭い歯が並ぶ。肉の匂いに強く反応する。": "It has powerful hind legs and sharp teeth. It reacts strongly to the smell of meat.",
+ "白亜紀末の大型肉食恐竜。強い顎と歯で獲物の肉を切り裂いた。": "This large predator lived at the end of the Cretaceous. It tore flesh from prey with powerful jaws and sharp teeth.",
+ "タンポポの葉": "Dandelion Leaf",
+ "野イチゴ・木の実": "Wild Berries & Nuts",
+ "アブラムシ・小虫": "Aphids & Small Insects",
+ "アカムシ": "Bloodworms",
+ "水草": "Pondweed",
+ "生肉": "Raw Meat",
+ "枯れ葉・隠れ家": "Leaf Shelter",
+ "小さな胚がゆっくり脈打っている。環境を選び、最初のエサを与えよう。": "The tiny embryo pulses slowly. Choose a habitat and offer its first meal.",
+ "天敵に捕食された": "A predator ate it.",
+ "野鳥が襲来！": "A bird attacks!",
+ "ヘビが襲来！": "A snake attacks!",
+ "隠れ家に身を潜めてやり過ごした！ 枯れ葉を使い切った。": "It hid safely under the leaves! The shelter is now gone.",
+ "成長の記録": "Growth Log",
+ "枯れ葉を設置。天敵から一度だけ身を守れる。": "Leaf shelter in place. It will stop one attack.",
+ "隠れ家を取り外した。": "Shelter removed.",
+ "食べ過ぎで消化不良！ HP −15。6時間を超えてから与えよう。": "Indigestion! HP −15. Wait more than 6 hours between meals.",
+ "消化不良で力尽きた": "It died of indigestion.",
+ "大量の肉をぺろりと食べた！": "It gobbled up a huge helping of meat!",
+ "よく食べた！ この環境とエサが合うようだ。": "It ate eagerly! This food and habitat seem to suit it.",
+ "嫌がっている。HP −10。環境やエサを変えてみよう。": "It pulled away. HP −10. Try another food or habitat.",
+ "エサが合わず力尽きた": "It died from an unsuitable diet.",
+ "少し食べた。もっと好みに合う組み合わせがありそうだ。": "It ate a little. Another combination might suit it better.",
+ "？？？": "???",
+ "発見済み": "Discovered",
+ "未発見": "Undiscovered",
+ "成体": "Adult",
+ "幼体": "Juvenile",
+ "観察終了": "Observation ended",
+ "謎の胚": "Mystery Embryo",
+ "サウンド": "Sound",
+ "音をオンにする": "Turn sound on",
+ "消音する": "Mute",
+ "観察メモ": "Field Notes",
+ "謎の胚を育てよう": "Raise a mystery embryo",
+ "最初はみんな同じ胚。エサと環境（陸地・水場）の選び方で、4種類の生き物に進化します。": "Every embryo starts out the same. Food and habitat (land or water) determine which of four creatures it becomes.",
+ "野イチゴ": "Wild Berries",
+ "実時間で約12時間おきに、好みのエサをあげよう。6時間以内の食べ過ぎや、24時間の絶食は危険です。": "Offer a favorite food about every 12 real hours. Feeding again within 6 hours or going 24 hours without food is dangerous.",
+ "特徴を調べて推理": "Look for clues",
+ "「特徴を調べる」のヒントやエサへの反応から正体を推理し、暮らしやすい環境を整えよう。": "Use Inspect Traits and watch how it reacts to food to work out what it is and where it thrives.",
+ "隠れ家": "Shelter",
+ "天敵から守ろう": "Watch for predators",
+ "放置中に野鳥やヘビが襲うことも。「枯れ葉・隠れ家」を置くと、1回だけ身を守れます。": "Birds and snakes may attack while you're away. A Leaf Shelter protects against one attack.",
+ "観察をはじめる": "Start Observing",
+ "野イチゴ・実": "Berries & Nuts",
+ "アブラムシ": "Aphids",
+ "設置中": "In use",
+ "透き通った膜の中に小さな影が見える。まだ体温や皮膚の特徴は分からない。陸地と水場で、エサへの反応を比べてみよう。": "A tiny shape stirs inside the clear membrane. You can't tell what its skin feels like or how warm it is yet. Compare its reactions to food on land and in water.",
+ "育成ルールはゲーム独自の設定です。": "These care rules apply only in the game.",
+ "カマキリは頭を約180度回せる。体を動かさず、近づく獲物を目で追える。": "A mantis can turn its head about 180 degrees to track approaching prey without moving its body.",
+ "ヨーロッパアカガエルには緑色や茶色のほか、赤や黄色に近い個体もいる。": "Common frogs can be green or brown, and some are almost red or yellow.",
+ "アナウサギが草むらで耳をぴんと立てているときは、天敵を警戒していることがある。": "A European rabbit sitting in the grass with its ears upright may be listening for predators.",
+ "ティラノサウルスは肉をすりつぶさず、塊のまま飲み込んでいたと考えられている。": "Scientists think T. rex swallowed chunks of meat whole instead of grinding them up.",
+ "全4種の観察記録がそろいました！": "You've recorded all four species!",
+ "生き物をタップして記録を読みましょう。": "Tap a creature to read its record.",
+ "成体まで育てると記録されます。": "Raise a creature to adulthood to add it here.",
+ "育てた日数 ・ 最長記録": "Longest time raised",
+ "以前の記録のため、正確な日数は不明です": "The exact duration wasn't saved in this older record.",
+ "生態メモ": "Natural History",
+ "豆知識": "Did You Know?",
+ "生態の資料（英語）": "Learn more (English)",
+ "観察記録をコピー（シェア用）": "Copy Record to Share",
+ "図鑑に戻る": "Back to Bestiary",
+ "観察記録をコピーしました。": "Record copied.",
+ "選択した文章を長押ししてコピーしてください。": "Press and hold the selected text to copy it.",
+ "動作確認": "Test Controls",
+ "変更は現在の観察記録に保存されます。": "Changes will be saved to your current observation.",
+ "＋6時間スキップ": "Skip 6 Hours",
+ "強制リセット": "Force Reset",
+ "図鑑、最長育成日数、音の設定は引き継がれます。": "You'll keep your encyclopedia entries, longest times and sound settings.",
+ "新しい胚からやり直す（育成リセット）": "Start Over with a New Embryo",
+ "育成リセット": "Reset Care",
+ "現在の観察を終了して、新しい胚からやり直しますか？": "End this observation and start over with a new embryo?",
+ "※図鑑の記録は残ります": "Your encyclopedia entries will be kept.",
+ "新しい胚からやり直す": "Start with a New Embryo",
+ "キャンセル": "Cancel",
+ "Achichi - 育てようミステリー胚": "Achichi - Raise a Mystery Embryo",
+ "🏠 ホーム": "🏠 Home",
+ "Pockemeのトップへ戻る": "Back to Pockeme",
+ "音声切替": "Toggle sound",
+ "保存できません": "Unable to save",
+ "Achichi 観察ガイド": "Achichi Field Guide",
+ "Achichi 遊び方": "How to Play Achichi",
+ "1日2回の食事ルール": "Two meals a day",
+ "身を守れなかった。HP −50": "It couldn’t escape. HP −50",
+ "24時間食べられず餓死した": "It starved after 24 hours without food.",
+ "乾燥で力尽きた": "It died of dehydration.",
+ "溺れで力尽きた": "It drowned.",
+ "乾燥で HP −25。環境を変えよう。": "Dehydration! HP −25. Change habitats.",
+ "溺れで HP −25。環境を変えよう。": "Drowning! HP −25. Change habitats.",
+ "危険！ 乾燥している。6時間ごとに HP −25。": "Danger! It’s drying out. HP −25 every 6 hours.",
+ "危険！ 溺れそうだ。6時間ごとに HP −25。": "Danger! It’s drowning. HP −25 every 6 hours.",
+ "シャーレに移した。ここでは成長の手がかりを得にくい。": "Back in the petri dish. Growth clues are scarce here.",
+ "陸地に移した。静かに様子を見よう。": "Moved to land. Watch quietly.",
+ "水場に移した。静かに様子を見よう。": "Moved to water. Watch quietly.",
+ "24時間で幼体、96時間で成体に。食事は12時間おきが目安。6時間以内の追加は消化不良、24時間の絶食は餓死につながる。枯れ葉で天敵を一度防げる。": "It becomes a juvenile at 24 hours and an adult at 96. Feed it about every 12 hours. Feeding again within 6 hours causes indigestion. After 24 hours without food, it starves. A leaf shelter blocks one attack."
+}
+function translate(ja){
+ if(lang==='ja')return ja
+ if(Object.hasOwn(english,ja))return english[ja]
+ const end='。観察を終了しました。'
+ if(ja.endsWith(end))return translate(ja.slice(0,-end.length))+' Observation ended.'
+ for(const [name] of Object.values(species)){
+  if(ja===name+'が成体になった！ 図鑑に登録しました。')return english[name]+' reached adulthood! Added to the encyclopedia.'
+  if(ja===name+'の幼体が生まれた！ 特徴を調べてみよう。')return 'New juvenile: '+english[name]+'! Inspect its traits.'
+  if(ja===name+' の観察記録')return english[name]+' — Field Notes'
+ }
+ return ja.replace(/^(\d+\. )(.+)$/,(_,number,title)=>number+(english[title]||title))
+  .replace(/^生き物図鑑　/,'Creature Encyclopedia ')
+  .replace(/^経過 (\d+)時間 ／ まだ食事なし$/,'Age: $1 h / No meals yet')
+  .replace(/^経過 (\d+)時間 ／ 食後 (\d+)時間$/,'Age: $1 h / Last meal: $2 h ago')
+  .replace(/^4日以上$/,'4+ days').replace(/^(\d+)日$/,'$1 days')
+  .replace(/^No\. (\d+) ・ (発見済み|未発見)$/,(_,n,state)=>'No. '+n+' · '+english[state])
+  .replace(/^＋6時間スキップ（現在 (\d+)時間）$/,'Skip 6 Hours (age: $1 h)')
+}
+
+// Retain source text on live nodes so switching never rebuilds an open dialog.
+const originals=new WeakMap()
+function localize(root){
+ function apply(node){
+  const source=originals.get(node)??node.nodeValue
+  if(!/[ぁ-龠？]/.test(source))return
+  originals.set(node,source)
+  const value=source.replace(/\S(?:.*\S)?/,translate)
+  if(node.nodeValue!==value)node.nodeValue=value
+ }
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(walk.nextNode())apply(walk.currentNode)
+ for(const el of [root,...root.querySelectorAll('[aria-label],[title]')]){
+  for(const name of ['aria-label','title']){
+   const attr=el.getAttributeNode(name)
+   if(attr)apply(attr)
+  }
+ }
+}
+function applyLanguage(){
+ document.documentElement.lang=lang
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))
+ for(const selector of ['title','header','nav','footer','#restart','#status small','#dock','#hideout','#deskGuide','#deskDex','dialog']){
+  localize(document.querySelector(selector))
+ }
+ lastSubject=lastScene=lastCount=null
+ delete $('sound').dataset.state
+ if($('shareText'))$('shareText').value=shareMessage($('content').dataset.kind)
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+ lang=b.dataset.lang
+ try{localStorage.setItem('pockeme_lang',lang)}catch{}
+ applyLanguage()
+ render()
+})
+
 const species={
  mantis:['カマキリ',1,[2],[0,5,4],'六本の脚がある。小さな動くものを目で追う。','鎌のような前脚で、近づいた昆虫を素早く捕らえる。','https://www.rhs.org.uk/gardens/pdf/rhs-gardens/praying-mantis-fact-sheet.pdf'],
  frog:['カエル',2,[3],[5,1],'尾で水をかき、藻をついばむ。皮膚は湿っている。','ヨーロッパアカガエルは池に卵を産む。成体はナメクジなども食べる。','https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog'],
@@ -363,7 +582,7 @@ let s,audioCtx
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 if(!s)s=startObservation()
 s.days??={}
-function save(){recordDays();try{localStorage.setItem(key,JSON.stringify(s))}catch{$('tip').textContent='保存できません'}}
+function save(){recordDays();try{localStorage.setItem(key,JSON.stringify(s))}catch{$('tip').textContent=translate('保存できません')}}
 // 小さなオルゴール。時刻は AudioContext の秒単位で予約する。
 const music=(()=>{
  let bus,timer,step=0,next=0,pending='',ending=false,hidden=document.hidden
@@ -548,7 +767,7 @@ function feed(i){
 // 図版の共通パレット。各 SVG の中で固有のグラデーションを定義する。
 let serial=0
 function art(id,label,cls='icon'){
- if(id==='embryo')return $('egg').innerHTML
+ if(id==='embryo')return $('egg').innerHTML.replace('透明な膜の中で丸まる謎の胚',translate('透明な膜の中で丸まる謎の胚'))
  const uid='plate'+(++serial)+'-'
  const colors={leaf:['e2ed88','85b847','416b32'],fern:['b5dc88','509266','205047'],gold:['fff3af','efac48','aa5e28'],cream:['fffef0','f9e0b3','cb9463'],fur:['fff0cc','d9a678','986345'],rose:['ffd6c1','ed9175','b95445'],red:['ffb178','db523b','852e30'],blue:['d7ebd9','709aa0','36566a'],dark:['89a18d','436263','1c343f'],stone:['fff6d8','b5b298','726f60']}
  const paint=c=>colors[c]?'url(#'+uid+c+')':c
@@ -720,12 +939,13 @@ function renderPanels(){
    art(k+'_adult',label,'')+'</span><div><small>No. 0'+(i+1)+' ・ '+(found?'発見済み':'未発見')+
    '</small><b>'+label+'</b></div>'+(found?'':mark('lock'))+'</li>'
  }).join('')
+ localize(guide);localize($('deskDex'))
 }
 function renderScene(){
  const bg=env[s.env]
  lastScene=bg[0]
  $('field').className=bg[0]
- $('scene').innerHTML=art('bg_'+bg[0],bg[1],'')
+ $('scene').innerHTML=art('bg_'+bg[0],translate(bg[1]),'')
 }
 function switchLayout(){renderPanels();renderScene()}
 if(desktop.addEventListener)desktop.addEventListener('change',switchLayout)
@@ -740,29 +960,29 @@ function render(){
  if(lastScene!==bg[0])renderScene()
  if(lastSubject!==id){
  lastSubject=id
- $('tag').textContent=s.dead?'観察終了':v?v[0]+' ・ '+stage:'謎の胚'
+ $('tag').textContent=s.dead?translate('観察終了'):v?translate(v[0])+' · '+translate(stage):translate('謎の胚')
  $('subject').dataset.art=id
  $('subject').innerHTML=art(id,$('tag').textContent,'specimen')
  $('subject').style.animationPlayState=s.dead?'paused':'running'
  }
  $('hideout').hidden=!s.cover||!!s.dead
  if($('sound').dataset.state!==String(s.mute)){$('sound').dataset.state=s.mute;$('sound').innerHTML=mark(s.mute?'mute':'sound')
- $('sound').setAttribute('aria-label','サウンド')
+ $('sound').setAttribute('aria-label',translate('サウンド'))
  $('sound').setAttribute('aria-pressed',String(!s.mute))
- $('sound').title=s.mute?'音をオンにする':'消音する'}
- $('day').textContent=Math.floor(s.age/(24*H))+'日目'
+ $('sound').title=translate(s.mute?'音をオンにする':'消音する')}
+ $('day').textContent=lang==='en'?'Day '+Math.floor(s.age/(24*H)):Math.floor(s.age/(24*H))+'日目'
  const hungry=elapsed()>=12*H,seconds=Math.ceil(((hungry?24:12)*H-elapsed())/1000)
- $('clock').textContent=s.dead?'観察終了':(hungry?'餓死まで ':'空腹まで ')+[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+ $('clock').textContent=s.dead?translate('観察終了'):(lang==='en'?(hungry?'Starves in ':'Hungry in '):hungry?'餓死まで ':'空腹まで ')+[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
  $('clock').style.color=hungry?'#ad4025':''
  $('hp').textContent='HP '+s.hp
  $('bar').style.width=s.hp+'%';$('bar').style.background=s.hp<40?'#b45338':''
  if(lastCount!==s.count){
  lastCount=s.count
- $('meals').ariaLabel=s.count+'食'
+ $('meals').ariaLabel=s.count+(lang==='ja'?'食':s.count===1?' meal':' meals')
  $('meals').innerHTML=[0,1].map(i=>'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M10 2v5c0 3 3-3 8 0 7 5 0 16-7 12-4-2-5 0-5 3H2q0-9 6-9c2 0-2-3-2-6V2Z" stroke="#88734b" stroke-width="1.5" fill="'+(s.count>i?'#e9ac47':'#ede7d5')+'"/></svg>').join('')
  }
- const note=(hungry&&!s.dead?'空腹です！ ':'')+s.memo
- if($('memo').dataset.note!==note){$('memo').dataset.note=note;$('memo').textContent=note;let label=document.createElement('small');label.textContent='観察メモ';$('memo').prepend(label)}
+ const note=(hungry&&!s.dead?(lang==='en'?'Hungry! ':'空腹です！ '):'')+translate(s.memo)
+ if($('memo').dataset.note!==note){$('memo').dataset.note=note;$('memo').textContent=note;let label=document.createElement('small');label.textContent=translate('観察メモ');$('memo').prepend(label)}
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',s.env===i))
  $('dock').lastElementChild.setAttribute('aria-pressed',s.cover)
  document.querySelectorAll('nav button,#dock button').forEach(b=>b.disabled=!!s.dead)
@@ -794,6 +1014,7 @@ function show(title,html,event=false,guide=false){
  $('closeBtn').textContent=guide?'観察をはじめる':'閉じる'
  modal.dataset.event=event?'1':'0'
  $('content').innerHTML='<h2 id="modalTitle">'+title+'</h2>'+html
+ localize(modal)
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
@@ -881,7 +1102,13 @@ function detail(k){
   '<button class="primary" id="copyRecord">観察記録をコピー（シェア用）</button>'+
   '<div role="status" id="copyStatus"></div><button id="backBook">図鑑に戻る</button>')
  $('backBook').onclick=catalog
- $('copyRecord').onclick=()=>copyRecord('『Achichi』で【'+v[0]+'】を成体まで育てました！図鑑達成率 '+s.dex.length+'/4')
+ $('content').dataset.kind=k
+ $('copyRecord').onclick=()=>copyRecord(shareMessage(k))
+}
+function shareMessage(k){
+ const name=species[k][0]
+ return lang==='en'?'I raised '+english[name]+' to adulthood in Achichi! Encyclopedia: '+s.dex.length+'/4':
+  '『Achichi』で【'+name+'】を成体まで育てました！図鑑達成率 '+s.dex.length+'/4'
 }
 async function copyRecord(message){
  const status=$('copyStatus')
@@ -899,6 +1126,7 @@ async function copyRecord(message){
   if(copied)status.textContent='観察記録をコピーしました。'
   else status.prepend('選択した文章を長押ししてコピーしてください。')
  }
+ localize(status)
 }
 $('book').onclick=()=>sync(catalog)
 
@@ -919,7 +1147,7 @@ document.addEventListener('click',e=>{
   $('skip').onclick=()=>{
    play(()=>advance(6*H))
    if(s.dead||s.events.length)modal.close()
-   else $('skip').textContent='＋6時間スキップ（現在 '+Math.floor(s.age/H)+'時間）'
+   else { $('skip').textContent='＋6時間スキップ（現在 '+Math.floor(s.age/H)+'時間）';localize(modal) }
   }
   $('force').onclick=confirmRestart
  })
@@ -933,6 +1161,7 @@ $('restart').onclick=()=>sync(confirmRestart)
 function confirmRestart(){
  show('育成リセット','<p>現在の観察を終了して、新しい胚からやり直しますか？<br>※図鑑の記録は残ります</p><button id="confirmReset" disabled>新しい胚からやり直す</button>')
  $('closeBtn').textContent='キャンセル'
+ localize(modal)
  $('closeBtn').focus()
  const confirm=$('confirmReset')
  // メニューを開いた指の連続タップで確定しないようにする。
@@ -950,6 +1179,7 @@ function confirmRestart(){
 $('dust').innerHTML=Array.from({length:5},(_,i)=>'<g style="animation-delay:-'+i*3+'s;animation-duration:'+(7+i*2)+'s">'+Array.from({length:17},()=>'<circle cx="'+Math.random()*100+'%" cy="'+Math.random()*100+'%" r="'+(Math.random()**5*9+.6)+'" fill="#fffee4" opacity="'+(.08+Math.random()*.22)+'"/>').join('')+'</g>').join('')
 let guideRead=false
 try{guideRead=localStorage.getItem(guideKey)==='1'}catch{}
+applyLanguage()
 if(!guideRead)openGuide()
 sync()
 setInterval(()=>sync(),1000)
