@@ -27,7 +27,7 @@
   --ink:#f4f8ff;
   --p:#40edff;
   --a:#ff5ca8;
-  --pad:clamp(36px,6.2dvh,54px);
+  --stick-size:150px;
   font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 * { box-sizing:border-box }
@@ -39,7 +39,7 @@ button[hidden], [hidden] { display:none!important }
 .app {
   height:100vh; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
   gap:8px; padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
-    max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+    max(28px,calc(env(safe-area-inset-bottom) + 16px)) max(10px,env(safe-area-inset-left));
   background:radial-gradient(ellipse at 50% 45%,#18253e 0%,#090d17 70%);
 }
 header { width:min(100%,760px); margin:auto; display:grid; gap:6px }
@@ -47,7 +47,7 @@ header { width:min(100%,760px); margin:auto; display:grid; gap:6px }
 .brand { margin:0; white-space:nowrap; font-size:clamp(15px,4vw,22px); letter-spacing:.12em }
 .brand small { font-size:.52em; color:var(--dim); letter-spacing:.09em; margin-left:.3em }
 .actions { display:flex; gap:5px }
-.chip,.choice,.pad button {
+.chip,.choice {
   border:1px solid var(--line); background:#172135; border-radius:9px;
 }
 .chip { min-height:34px; padding:4px 8px; font-size:11px; white-space:nowrap }
@@ -93,17 +93,47 @@ legend { padding:0 0 3px; color:var(--dim); font-size:11px; font-weight:700 }
   background:var(--p); color:#09101a; font-weight:850 }
 .result-actions { display:grid; gap:7px }
 #result.win h2 { color:var(--p); text-shadow:0 0 25px var(--p) }
-footer { display:grid; justify-items:center; gap:5px }
+footer { display:grid; justify-items:center; gap:7px; min-width:0 }
 .legend { display:flex; gap:16px; font-size:10px; color:var(--dim); letter-spacing:.08em }
 .legend span { display:flex; align-items:center; gap:6px }
-.pad { display:grid; grid-template-columns:repeat(3,var(--pad)); grid-template-rows:repeat(2,var(--pad)); gap:4px }
-.pad button { font-size:20px; padding:0; touch-action:none }
-.pad button:active,.pad button.pressed { background:#344761; border-color:var(--p) }
-.pad button:disabled { opacity:.48; cursor:default }
-.pad button:first-child { grid-column:2 }
-.pad button:nth-child(2) { grid-column:1; grid-row:2 }
-.pad button:nth-child(3) { grid-column:2; grid-row:2 }
-.pad button:nth-child(4) { grid-column:3; grid-row:2 }
+/* One continuous touch surface: cardinal guides are visual, not buttons. */
+.joystick {
+  position:relative; width:var(--stick-size); height:var(--stick-size);
+  flex:none; border-radius:50%; border:1px solid #435875;
+  background:radial-gradient(circle,#223b55 0%,#15243a 48%,#101b2d 75%);
+  box-shadow:inset 0 0 0 5px #0a111e80,0 6px 20px #0005;
+  touch-action:none; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent; cursor:grab;
+}
+.joystick[aria-disabled="true"] { opacity:.55; cursor:default }
+.joystick:focus-visible { outline:2px solid var(--p); outline-offset:3px }
+.joystick::before {
+  content:""; position:absolute; inset:23%; border-radius:50%;
+  border:1px solid #52708d66; pointer-events:none;
+}
+.joystick.dragging { cursor:grabbing; border-color:var(--p) }
+.stick-guide {
+  position:absolute; display:grid; place-items:center; width:24%; height:24%;
+  color:#9aacc5; font-size:clamp(17px,3vmin,23px); font-weight:700;
+  line-height:1; border-radius:50%; pointer-events:none;
+}
+.stick-guide[data-dir="0"] { top:2%; left:38% }
+.stick-guide[data-dir="1"] { right:2%; top:38% }
+.stick-guide[data-dir="2"] { bottom:2%; left:38% }
+.stick-guide[data-dir="3"] { left:2%; top:38% }
+.stick-guide.lit {
+  color:var(--p); background:#ffffff15;
+  text-shadow:0 0 10px var(--p),0 0 18px var(--p);
+}
+.stick-knob {
+  position:absolute; left:50%; top:50%; width:35%; height:35%;
+  border:1px solid #7895b5; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 35% 28%,#486885,#21354d 65%,#14243a);
+  box-shadow:0 3px 9px #0008,inset 0 1px 3px #ffffff40;
+  transform:translate(-50%,-50%) translate(var(--stick-x,0px),var(--stick-y,0px));
+  transition:transform .1s ease-out;
+}
+.joystick.dragging .stick-knob { transition:none; border-color:var(--p); box-shadow:0 0 15px var(--p),inset 0 1px 3px #ffffff40 }
 #confetti { position:fixed; inset:0; width:100%; height:100%; z-index:4; pointer-events:none }
 dialog {
   width:min(430px,calc(100% - 24px)); max-height:calc(100dvh - 24px); overflow:auto;
@@ -124,7 +154,7 @@ dialog .chip { width:100%; margin-top:7px }
   form .primary { grid-column:1/-1 }
   .choice { min-height:27px }
 }
-@media (prefers-reduced-motion:reduce) { .count.pop { animation:none } }
+@media (prefers-reduced-motion:reduce) { .count.pop { animation:none } .stick-knob { transition:none } }
 .lang-switch {
   display:flex; align-items:center; gap:1px; padding:2px; border-radius:2rem;
   border:1px solid #485b81; background:#172135; color:var(--dim); font:800 12px system-ui;
@@ -162,8 +192,37 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
   #settings .primary { min-height:32px }
   legend { padding-bottom:1px }
 }
+@media (max-width:540px) {
+  .app {
+    padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right));
+    gap:6px;
+  }
+  header { padding-inline:4px }
+}
+@media(max-height:730px) and (orientation:portrait) {
+  :root { --stick-size:clamp(120px,20dvh,150px) }
+  .app { gap:4px; padding-top:max(5px,env(safe-area-inset-top));
+    padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px)) }
+  footer { gap:4px }
+  #setup h2 { margin-bottom:4px }
+  #settings { gap:4px }
+}
+@media(max-height:620px) and (orientation:portrait) {
+  :root { --stick-size:clamp(104px,20dvh,124px) }
+  .top .chip { min-height:28px }
+  .lang-switch button { min-height:25px }
+  #settings { grid-template-columns:1fr 1fr; gap:4px 6px }
+  #settings .primary { grid-column:1/-1 }
+  #themes { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #themes .choice { min-height:25px; font-size:9px; gap:2px }
+  .theme-name { font-size:9px }
+  #setup { padding:7px }
+}
 @media(orientation:landscape) and (max-height:570px) {
-  .app { grid-template-columns:minmax(0,1fr) auto }
+  :root { --stick-size:clamp(108px,33dvh,150px) }
+  .app { grid-template-columns:minmax(0,1fr) auto;
+    padding-bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px)) }
+  footer { padding-inline:8px }
 }
 </style>
 </head>
@@ -192,7 +251,7 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
 
   <main id="main">
     <div class="arena">
-      <canvas id="board" aria-label="36列56行の対戦盤面" data-label="Game board, 36 columns by 56 rows"></canvas>
+      <canvas id="board" aria-label="42列42行の対戦盤面" data-label="Game board, 42 columns by 42 rows"></canvas>
       <div id="count" class="count" role="status" aria-live="polite" hidden></div>
     </div>
 
@@ -238,11 +297,13 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
       <span><i style="--dot:var(--p)"></i><span data-en="Player">プレイヤー</span></span>
       <span><i style="--dot:var(--a)"></i>AI</span>
     </div>
-    <div class="pad" role="group" aria-label="方向操作" data-label="Direction controls">
-      <button type="button" data-dir="0" aria-label="上" data-label="Up">↑</button>
-      <button type="button" data-dir="3" aria-label="左" data-label="Left">←</button>
-      <button type="button" data-dir="2" aria-label="下" data-label="Down">↓</button>
-      <button type="button" data-dir="1" aria-label="右" data-label="Right">→</button>
+    <div id="joystick" class="joystick" role="group" tabindex="-1" aria-disabled="true"
+      aria-label="ジョイスティック：中心から上下左右にドラッグ" data-label="Joystick: drag from the center up, down, left or right">
+      <span class="stick-guide" data-dir="0" aria-hidden="true">↑</span>
+      <span class="stick-guide" data-dir="1" aria-hidden="true">→</span>
+      <span class="stick-guide" data-dir="2" aria-hidden="true">↓</span>
+      <span class="stick-guide" data-dir="3" aria-hidden="true">←</span>
+      <span class="stick-knob" aria-hidden="true"></span>
     </div>
   </footer>
 </div>
@@ -254,8 +315,8 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
   <p data-copy="en"><strong>Trap the AI using your trail and walls so it has nowhere left to move!</strong> If you get boxed in or hit a wall, trail, or block, you lose.</p>
   <p data-copy="ja">マス目を縦・横の4方向に進み続けます（斜め移動や真後ろへのUターンはできません）。自分とAIは毎ターン同時に1マス進み、通ったマスに軌跡を残します。両者が同じマスに進んだ場合や、同じターンに衝突した場合は引き分けです。</p>
   <p data-copy="en">Move continuously in 4 directions (up, down, left, right—no diagonals or 180-degree U-turns). You and the AI advance 1 tile per turn simultaneously, leaving a trail behind. If both enter the same tile or collide on the same turn, it's a draw.</p>
-  <p data-copy="ja">スマホは画面スワイプまたは下の十字ボタン、PCは矢印キー / WASDキーで方向を変えます。カウントダウン中から方向を入力できます。</p>
-  <p data-copy="en">On mobile, swipe the screen or use the D-pad below. On PC, use Arrow keys or WASD. You can buffer your initial direction during the countdown.</p>
+  <p data-copy="ja">スマホは盤面をスワイプするか、下の円形ジョイスティックの中心から上下左右へ指をずらして曲がります。指を離さずになぞって連続で方向転換できます。PCは矢印キー / WASDキーで操作できます。カウントダウン中から方向を入力できます。</p>
+  <p data-copy="en">On mobile, swipe the board or drag the circular joystick from its center in any cardinal direction. Slide without lifting your finger to turn continuously. On PC, use Arrow keys or WASD. You can buffer your initial direction during the countdown.</p>
   <p data-copy="ja"><b>ノーマル</b>は障害物なし。<b>ブロック配置</b>は点対称の固定障害物。<b>ランダム迷路風</b>は試合ごとに壁の位置が変わります。</p>
   <p data-copy="en"><b>Plain</b> has no obstacles. <b>Blocks</b> features symmetric fixed barriers. <b>Random Maze</b> generates a new wall layout every match.</p>
   <p data-copy="ja">AIは強さに応じて、空きマスの広さや数手先の進路を考えて動きます。対戦中にこの画面を開くと一時停止します。</p>
@@ -276,7 +337,7 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
 "use strict";
 
 const $ = id => document.getElementById(id);
-const W = 36, H = 56, SIZE = W * H;
+const W = 42, H = 42, SIZE = W * H;
 const UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3;
 const EMPTY = 0, PLAYER = 1, AI = 2, WALL = 3;
 const index = (x, y) => y * W + x;
@@ -302,7 +363,10 @@ const grid = new Uint8Array(SIZE);
 const board = $("board"), view = board.getContext("2d");
 const confetti = $("confetti"), confettiView = confetti.getContext("2d");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const padButtons = [...document.querySelectorAll(".pad button")];
+const joystick = $("joystick");
+const stickKnob = joystick.querySelector(".stick-knob");
+const stickGuides = [...joystick.querySelectorAll(".stick-guide")];
+let stickPointer = null, stickSector = null, guideTimer = 0;
 const settings = $("settings");
 
 let colors = palettes[0].slice(1);
@@ -373,9 +437,10 @@ function applyTheme() {
 
 function makeBoard(stage) {
   grid.fill(EMPTY);
-  player = { cell:index(12, 26), dir:RIGHT };
-  rival = { cell:index(23, 29), dir:LEFT };
-  const safe = (x, y) => x >= 7 && x <= 28 && y >= 20 && y <= 35;
+  const cx = Math.floor(W / 2), cy = Math.floor(H / 2);
+  player = { cell:index(cx - 7, cy - 2), dir:RIGHT };
+  rival = { cell:index(W - 1 - (cx - 7), H - 1 - (cy - 2)), dir:LEFT };
+  const safe = (x, y) => x >= cx - 12 && x < cx + 12 && y >= cy - 7 && y < cy + 7;
   function put(x, y) {
     if (x > 0 && x < W - 1 && y > 0 && y < H - 1 && !safe(x, y)) {
       grid[index(x, y)] = WALL;
@@ -383,7 +448,7 @@ function makeBoard(stage) {
   }
   if (stage === "blocks") {
     for (const [x, y, width, height] of [
-      [5, 7, 8, 2], [21, 10, 2, 8], [26, 16, 6, 2], [4, 19, 2, 8], [11, 16, 5, 2]
+      [5, 5, 8, 2], [21, 6, 2, 7], [32, 13, 6, 2], [4, 16, 2, 7], [11, 11, 5, 2]
     ]) {
       for (let dy = 0; dy < height; dy++) {
         for (let dx = 0; dx < width; dx++) {
@@ -411,7 +476,7 @@ function makeBoard(stage) {
 
 function resizeBoard() {
   const main = $("main");
-  const height = Math.max(1, Math.min(main.clientHeight, main.clientWidth * H / W));
+  const height = Math.max(1, Math.min(main.clientHeight, main.clientWidth * H / W, 760));
   const width = height * W / H;
   const scale = Math.min(devicePixelRatio || 1, 3);
   cssWidth = width;
@@ -763,9 +828,34 @@ function celebrate() {
   particleFrame = requestAnimationFrame(frame);
 }
 
+function controlsActive() {
+  return (phase === "play" || phase === "countdown") && pausedAt === null;
+}
+function lightGuide(dir) {
+  for (const guide of stickGuides) guide.classList.toggle("lit", Number(guide.dataset.dir) === dir);
+}
+function flashGuide(dir) {
+  if (stickPointer !== null) return;
+  clearTimeout(guideTimer);
+  lightGuide(dir);
+  guideTimer = setTimeout(() => lightGuide(null), 120);
+}
+function resetStick() {
+  const id = stickPointer;
+  stickPointer = null;
+  stickSector = null;
+  clearTimeout(guideTimer);
+  joystick.classList.remove("dragging");
+  joystick.style.setProperty("--stick-x", "0px");
+  joystick.style.setProperty("--stick-y", "0px");
+  lightGuide(null);
+  if (id !== null && joystick.hasPointerCapture(id)) joystick.releasePointerCapture(id);
+}
 function updatePad() {
-  const active = phase === "play" || phase === "countdown";
-  for (const button of padButtons) button.disabled = !active;
+  const active = controlsActive();
+  joystick.setAttribute("aria-disabled", String(!active));
+  joystick.tabIndex = active ? 0 : -1;
+  if (!active) resetStick();
 }
 function showCount(text) {
   const count = $("count");
@@ -904,6 +994,7 @@ $("again").addEventListener("click", start);
 $("back").addEventListener("click", () => {
   stopConfetti();
   phase = "setup";
+  updatePad();
   $("resultLayer").hidden = true;
   $("setupLayer").hidden = false;
   makeBoard(options.stage);
@@ -916,6 +1007,8 @@ function syncPause() {
   const shouldPause = document.hidden || $("helpDialog").open || $("resetDialog").open;
   if (shouldPause && pausedAt === null) {
     pausedAt = performance.now();
+    swipe = null;
+    updatePad();
     clearTimeout(timer);
     stopMusic();
   } else if (!shouldPause && pausedAt !== null) {
@@ -923,6 +1016,7 @@ function syncPause() {
     deadline += duration;
     if (goUntil) goUntil += duration;
     pausedAt = null;
+    updatePad();
     startMusic();
     scheduleTick();
   }
@@ -949,10 +1043,12 @@ $("resetDialog").addEventListener("close", () => {
 });
 
 function queueTurn(dir) {
-  if ((phase !== "play" && phase !== "countdown") || pausedAt !== null) return;
+  if (!controlsActive()) return false;
   const previous = turns.at(-1) ?? player.dir;
-  if (dir === previous || dir === opposite(previous) || turns.length >= 2) return;
+  // Buffer up to three distinct legal turns for quick continuous gestures.
+  if (dir === previous || dir === opposite(previous) || turns.length >= 3) return false;
   turns.push(dir);
+  return true;
 }
 const keyDirections = new Map([
   ["arrowup", UP], ["w", UP], ["arrowright", RIGHT], ["d", RIGHT],
@@ -966,19 +1062,54 @@ window.addEventListener("keydown", event => {
   event.preventDefault();
   if (!event.repeat) {
     queueTurn(dir);
-    const button = padButtons.find(item => Number(item.dataset.dir) === dir);
-    button.classList.add("pressed");
-    setTimeout(() => button.classList.remove("pressed"), 100);
+    flashGuide(dir);
   }
 });
-for (const button of padButtons) {
-  button.addEventListener("pointerdown", event => {
-    if (event.button === 0) queueTurn(Number(button.dataset.dir));
-  });
-  button.addEventListener("click", event => {
-    if (event.detail === 0) queueTurn(Number(button.dataset.dir));
+
+// Fixed center, 15px entry dead zone and 10px release dead zone.
+// A 1.2 dominance ratio creates hysteresis at diagonal boundaries, preventing
+// a wobbling thumb from repeatedly switching between adjacent directions.
+function stickDirection(dx, dy, previous) {
+  const radius = Math.hypot(dx, dy);
+  if (radius < 10) return null;
+  if (radius < 15) return previous;
+  const ax = Math.abs(dx), ay = Math.abs(dy);
+  if (ax >= ay * 1.2) return dx > 0 ? RIGHT : LEFT;
+  if (ay >= ax * 1.2) return dy > 0 ? DOWN : UP;
+  return previous;
+}
+function readStick(event) {
+  if (event.pointerId !== stickPointer || !controlsActive()) return;
+  const rect = joystick.getBoundingClientRect();
+  const dx = event.clientX - (rect.left + rect.width / 2);
+  const dy = event.clientY - (rect.top + rect.height / 2);
+  const length = Math.hypot(dx, dy);
+  const maxTravel = Math.max(1, (rect.width - stickKnob.offsetWidth) / 2 - 5);
+  const scale = length ? Math.min(1, maxTravel / length) : 1;
+  joystick.style.setProperty("--stick-x", `${dx * scale}px`);
+  joystick.style.setProperty("--stick-y", `${dy * scale}px`);
+  const direction = stickDirection(dx, dy, stickSector);
+  if (direction === stickSector) return;
+  stickSector = direction;
+  lightGuide(direction);
+  if (direction !== null) queueTurn(direction);
+}
+joystick.addEventListener("pointerdown", event => {
+  if (!controlsActive() || stickPointer !== null || event.button !== 0) return;
+  event.preventDefault();
+  stickPointer = event.pointerId;
+  clearTimeout(guideTimer);
+  joystick.classList.add("dragging");
+  joystick.setPointerCapture(event.pointerId);
+  readStick(event);
+});
+joystick.addEventListener("pointermove", readStick);
+for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  joystick.addEventListener(eventName, event => {
+    if (event.pointerId === stickPointer) resetStick();
   });
 }
+window.addEventListener("blur", resetStick);
 
 let swipe = null;
 board.addEventListener("pointerdown", event => {
@@ -988,10 +1119,12 @@ board.addEventListener("pointerdown", event => {
   board.setPointerCapture(event.pointerId);
 });
 function readSwipe(event) {
-  if (!swipe || swipe.id !== event.pointerId) return;
+  if (!swipe || swipe.id !== event.pointerId || !controlsActive()) return;
   const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return;
-  queueTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? RIGHT : LEFT) : (dy > 0 ? DOWN : UP));
+  const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? RIGHT : LEFT) : (dy > 0 ? DOWN : UP);
+  queueTurn(dir);
+  flashGuide(dir);
   swipe.x = event.clientX;
   swipe.y = event.clientY;
 }
