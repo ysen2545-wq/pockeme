@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ワンタップ・ジャンプ</title>
+<script>
+window.dataLayer=window.dataLayer||[];
+window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFZP5XR5"></script>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#090819;color:white;font:bold 15px Arial,"Yu Gothic",sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{width:min(100vw,166dvh,1440px);position:relative;box-shadow:0 0 80px #55148633}
+canvas{display:block;width:100%;cursor:pointer}
+
+main{container-type:inline-size} @media(max-aspect-ratio:1/1){main{max-width:84dvh}}
+[hidden]{display:none!important}
+button{cursor:pointer;color:white;font:inherit;border:1px solid #ffffff55;background:#180f39df;border-radius:9px;padding:.65em 1em}
+button:hover{border-color:white;filter:brightness(1.18)}
+button:active{translate:0 2px}
+nav{position:absolute;right:3%;top:4%;display:flex;gap:.5em;font-size:clamp(11px,1.45cqw,18px)}
+nav button{min-height:36px;padding:.5em .8em}
+section{position:absolute;top:8%;left:6%;width:56%;font-size:1.6cqw}
+small{color:#ceff45;letter-spacing:.24em;font:bold 1em Arial}
+h1{font:italic 1000 5.15cqw/1.2 "Yu Gothic",sans-serif;letter-spacing:-.06em;margin:.28em 0 .45em;text-shadow:0 .09em #6123a3;white-space:nowrap}
+h1 b{color:#ceff45}
+#levels{display:flex;gap:2%;width:86%}
+#levels button{flex:1;padding:.45em 0;font-size:1.12em}
+em{display:block;font:800 .59em Arial;letter-spacing:.14em;margin-top:.25em}
+#levels [aria-pressed=true]{background:#ceff45;color:#181137;border-color:#ceff45}
+#record{margin:1em 0;text-shadow:0 2px 5px #170a32}
+#go{background:#ceff45;color:#16112e;border:0;box-shadow:0 4px #729428;font-size:1.15em;padding:.65em 1.9em;transform:skew(-6deg)}
+#back{margin-left:1em}
+#result{font:bold 4em Arial}
+.new{color:#ceff45;animation:pop .55s ease-out infinite alternate}
+@keyframes pop{to{text-shadow:0 0 16px #ceff45;transform:translateY(-3px)}}
+@media(max-aspect-ratio:1/1){section{top:12%;width:88%;font-size:3.35cqw}h1{font-size:8.7cqw}#levels{width:100%}nav{top:2%;font-size:3cqw}#result{font-size:3em}#go{padding:.65em 1.3em}}
+
+section{top:6%;width:60%;font-size:1.48cqw}
+h1{margin:.18em 0 .3em}
+#record{margin:.65em 0;line-height:1.55;white-space:pre-line;font-variant-numeric:tabular-nums}
+#result{font-size:3em}
+#erase{margin-left:.9em;padding:.7em .9em}
+#rank{display:block;width:fit-content;margin-top:1em;color:white;text-underline-offset:.25em}
+#notice{position:absolute;bottom:0;background:#7b1432;padding:5px}
+#register{background:#ceff45;color:#17122e}
+nav{z-index:2}
+@media(max-aspect-ratio:1/1){
+ section{top:12%;width:91%;font-size:3.2cqw}
+ #levels{width:97%}
+ #go,#register,#back,#erase{padding:.65em .75em}
+ #rank{margin-top:.7em}
+}
+</style>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<main><canvas aria-label="タップかスペースでジャンプ"></canvas>
+<nav><button id="home" title="ポケメのホームへ移動">⌂ ホーム</button><button id="titleBtn" hidden>タイトルへ</button><button id="reset" hidden>↻ 再開</button><button id="sound" aria-label="音の切り替え">♫ ON</button></nav>
+<section>
+<small id="tag">▲ ▲　 ONE TAP JUMP</small>
+<h1>ワンタップ<b>・ジャンプ</b></h1>
+<div id="levels"><button>初級<em>EASY</em></button><button>中級<em>NORMAL</em></button><button>上級<em>HARD</em></button></div>
+<div id="result" hidden></div>
+<div id="record"></div>
+<button id="go">スタート　▶</button><button id="back" hidden>タイトルへ</button>
+<button id="erase">記録リセット</button>
+<button id="register" hidden>ホームページに記録を登録する</button>
+<a id="rank" href="../records/">みんなの記録（ランキング）を見る ↗</a>
+</section><div id="notice" role="alert" hidden>保存できません。ブラウザの保存設定をご確認ください。</div></main>
+<script>
+'use strict';
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),go=document.querySelector('#go'),sound=document.querySelector('#sound');
+const lime='#ceff45',pink='#ff3969',white='#fffafa',H=640,G=500;
+let W,X,state='title',score=0,speed=430,road=0,time=0,death=0,held=false,enabled=true,audio;
+let y=G,v=0,jumps=0,stretch=0,dust=0,next=0,obs=[],bits=[],rings=[];
+
+const $=q=>document.querySelector(q),panel=$('section'),levels=$('#levels'),record=$('#record'),result=$('#result'),back=$('#back'),homeBtn=$('#home'),resetBtn=$('#reset');
+const modes=[
+ {name:'初級',id:'easy',base:320,cap:540,gain:.24,gap:1.72},
+ {name:'中級',id:'normal',base:430,cap:760,gain:.48,gap:1.12},
+ {name:'上級',id:'hard',base:530,cap:865,gain:.85,gap:.96}
+];
+
+const GOAL=42195,KEY='ot_jump_progress',erase=$('#erase'),register=$('#register');
+let mode,p,high=false,pointer=null,clockStart=null,savedAt=0,finishAge=0;
+const fresh=()=>({totalDistance:0,totalTimeMs:0,bestClearTimeMs:null,clearDate:null});
+function read(){
+ try{return JSON.parse(localStorage.getItem(KEY))||{}}
+ catch{$('#notice').hidden=false;return {}}
+}
+const progress=read();
+function save(){
+ try{
+ const all=read();
+ all[mode.id]={...p,totalTimeMs:Math.round(p.totalTimeMs)};
+ localStorage.setItem(KEY,JSON.stringify(all));savedAt=performance.now()
+ }catch{$('#notice').hidden=false}
+}
+function tick(){
+ if(clockStart===null)return;
+ const now=performance.now();p.totalTimeMs+=now-clockStart;clockStart=now
+}
+function pause(){tick();clockStart=null;save()}
+function resume(){if(state==='play'&&!document.hidden){clockStart=performance.now();last=clockStart;acc=0}}
+document.addEventListener('visibilitychange',()=>{
+ if(state!=='play')return;
+ if(document.hidden)pause();else resume()
+});
+window.addEventListener('pagehide',()=>{if(state==='play')pause()});
+window.addEventListener('pageshow',()=>{if(state==='play')resume()});
+function format(ms){
+ const n=Math.floor(ms/10),pad=x=>String(Math.floor(x)).padStart(2,'0');
+ return pad(n/360000)+':'+pad(n/6000%60)+':'+pad(n/100%60)+'.'+pad(n%100)
+}
+function distance(){return (Math.floor(p.totalDistance)/1000).toFixed(3)+' / 42.195 km'}
+function select(i){
+ mode=modes[i];p=progress[mode.id];score=p.totalDistance;
+ Array.from(levels.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ ui()
+}
+function ui(){
+ const title=state==='title',over=state==='over',clear=state==='clear';
+ panel.hidden=!title&&!over&&!clear;
+ $('#titleBtn').hidden=resetBtn.hidden=state!=='play';
+ levels.hidden=erase.hidden=$('#rank').hidden=!title;
+ register.hidden=!clear;go.hidden=clear;back.hidden=result.hidden=title;
+ $('h1').innerHTML=title?'ワンタップ<b>・ジャンプ</b>':clear?'完走おめでとう！':'GAME <b>OVER</b>';
+ $('#tag').textContent=title?'42.195 KM　 /　 MARATHON':clear?mode.name+'　｜　最終完走タイム':mode.name+'　｜　衝突ペナルティ ＋3秒';
+ $('#tag').style.fontSize=clear?'1.5em':'1em';
+ go.textContent=over?'リトライ ▶':score>=GOAL?'完走結果を見る':score?'続きから ▶':'スタート ▶';
+ result.textContent=format(p.totalTimeMs);
+ const best=p.bestClearTimeMs===null?'未完走':format(p.bestClearTimeMs);
+ record.className=clear&&high?'new':'';
+ record.textContent=(clear&&high?'★ 自己ベスト更新！　':'')+distance()+'\n'+
+ (title?'累計 '+format(p.totalTimeMs)+'　':'')+'最速 '+best
+}
+function button(b,action){
+ b.onpointerdown=e=>e.stopPropagation();
+ b.onclick=e=>{e.stopPropagation();b.blur();unlock();tone(600,960,.09);action()}
+}
+modes.forEach((m,i)=>{
+ const row=progress[m.id]||{};
+ progress[m.id]={...fresh(),...row};
+ button(levels.children[i],()=>select(i))
+});
+select(1);
+button(homeBtn,()=>{
+ if(state==='play'){
+ pause();
+ if(!confirm('ゲームを中断してサイトのホームに戻りますか？')){resume();return}
+ }
+ location.href='../'
+});
+button($('#titleBtn'),titleScreen);button(back,titleScreen);button(resetBtn,start);button(go,start);
+button(erase,()=>{
+ if(!confirm(mode.name+'の累計距離とタイムをリセットし、最初から挑戦しますか？ 最速完走タイムは残ります。'))return;
+ Object.assign(p,fresh(),{bestClearTimeMs:p.bestClearTimeMs});score=0;high=false;save();ui()
+});
+button(register,()=>{
+ try{localStorage.setItem('ot_jump_pending_record',JSON.stringify({
+ difficulty:mode.id,timeMs:p.totalTimeMs,date:p.clearDate
+ }))}catch{$('#notice').hidden=false;return}
+ location.href=$('#rank').href
+});
+function titleScreen(){
+ if(state==='play')pause();
+ state='title';y=G;stretch=0;obs=[];bits=[];rings=[];high=false;ui()
+}
+function resize(){
+ W=Math.round(Math.min(1120,innerWidth<=innerHeight?540:Math.max(820,H*innerWidth/innerHeight)));
+ X=W*.18;
+ const scale=Math.min(2,devicePixelRatio*canvas.clientWidth/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+}
+resize();window.onresize=resize;
+function unlock(){
+ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}catch{}
+}
+function tone(a,b,d,type='sine',delay=0){
+ if(!enabled||!audio)return;
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
+ o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.13,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)
+}
+button(sound,()=>{enabled=!enabled;sound.textContent=enabled?'♫ ON':'♫ OFF';if(enabled)tone(520,840,.1)});
+function start(){
+ if(state==='play')pause();
+ if(p.totalDistance>=GOAL){state='clear';finishAge=3;ui();return}
+ unlock();state='play';score=p.totalDistance;road=death=jumps=v=stretch=dust=0;
+ speed=Math.min(mode.cap,mode.base+score*mode.gain);
+ y=G;held=false;pointer=null;high=false;ui();resume();
+ obs=[];bits=[];rings=[];next=45
+}
+function finish(){
+ tick();clockStart=null;
+ score=p.totalDistance=GOAL;p.totalTimeMs=Math.round(p.totalTimeMs);
+ high=p.bestClearTimeMs===null||p.totalTimeMs<p.bestClearTimeMs;
+ if(high)p.bestClearTimeMs=p.totalTimeMs;
+ p.clearDate=new Date().toISOString();save();
+ state='clear';y=G;stretch=0;finishAge=0;obs=[];ui();
+ [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,f,i===5?.8:.23,'triangle',i*.13))
+}
+function burst(x,h,n,power,color){
+ for(let i=0;i<n;i++){
+ let t=Math.random()*Math.PI*2,f=Math.random()*power,l=.2+Math.random()*.45;
+ bits.push({x,y:h,dx:Math.cos(t)*f-90,dy:Math.sin(t)*f-100,l,max:l,s:2+Math.random()*7,color:color||[lime,pink,white,'#ffb340'][i%4]})
+ }}
+function press(){
+ unlock();
+ if(state==='title'||state==='over'){tone(600,960,.09);start();return}
+ if(state!=='play'||held||jumps>=2)return;
+ held=true;jumps++;v=-730;stretch=.26;
+ rings.push({x:X,y,t:0});burst(X,y,12,150,lime);
+ if(jumps===1)tone(240,780,.18,'triangle');
+ else{tone(510,1100,.16);tone(790,1500,.14,'triangle',.055)}
+}
+canvas.onpointerdown=e=>{if(state==="play"&&e.button===0&&pointer===null){e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture(pointer);press()}};
+function release(){held=false;if(v<0)v=Math.max(v,-425)}
+canvas.onpointerup=canvas.onpointercancel=e=>{if(pointer===e.pointerId){pointer=null;release()}};
+window.onkeydown=e=>{if(e.code==='Space'&&!e.target.closest?.('button,a')){e.preventDefault();if(!e.repeat)press()}};
+window.onkeyup=e=>{if(e.code==='Space')release()};
+window.onblur=()=>{pointer=null;release()};
+function crash(){
+ state='hit';death=0;burst(X,y-20,85,530);tone(190,28,.46,'sawtooth');tone(95,22,.57,'triangle');
+ 
+ tick();clockStart=null;p.totalTimeMs+=3000;save();ui()
+}
+function step(dt){
+ time+=dt;
+ if(state==='clear'){finishAge+=dt;return}
+ if(state==='over')return;
+ if(state==='hit'){
+ death+=dt;
+ if(death>.62){state='over';ui()}
+ }else{
+ const move=(state==='play'?speed:100)*dt;road+=move;
+ stretch*=Math.exp(-15*dt);
+ if(state==='play'){
+ score=p.totalDistance=Math.min(GOAL,score+move/10);
+ if(score>=GOAL){finish();return}
+ speed=Math.min(mode.cap,mode.base+score*mode.gain);
+ v+=(held&&v<0?1750:2550)*dt;y+=v*dt;
+ if(y>=G){
+ if(jumps){stretch=-.24;burst(X,G,10,130,lime)}
+ y=G;v=jumps=0
+ }
+ next-=move;
+ if(next<=0&&score+(W+90-X)/10<GOAL-30){
+ const r=Math.random(),x=W+90;
+ const combo=mode===modes[2]&&r<.53;
+ if(combo){
+   const reverse=Math.random()<.5;
+   obs.push({x,kind:reverse?2:0,n:1},{x:x+speed*.16,kind:reverse?0:2,n:1})
+ }else{
+   const roll=Math.random(),kind=score<60?0:roll<.32?1:roll<.55?2:0;
+   obs.push({x,kind,n:kind||mode===modes[0]?1:score>100&&Math.random()<.45?2:1})
+ }
+ next=speed*(mode.gap+Math.random()*(mode===modes[2]?.32:.54)+(combo?.12:0))
+ }
+ for(const o of obs){
+ o.x-=move;
+ const dx=X-o.x;
+ if(o.kind){
+ let bottom=G-(o.kind===1?78:29);
+ if(Math.abs(dx)<40&&y>bottom-49&&y-36<bottom)crash()
+ }else for(let i=0;i<o.n;i++){
+ const d=Math.max(0,Math.abs(dx-i*42)-15);
+ if(d<21&&y>G-47*(1-d/21)){crash();break}
+ }
+ if(state==='hit')break
+ }
+ obs=obs.filter(o=>o.x>-100)
+ }
+ if(y===G&&(dust-=dt)<=0){dust=.035;burst(X-17,G-3,1,70,lime)}
+ }
+ for(const p of bits){p.l-=dt;p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=640*dt}
+ bits=bits.filter(p=>p.l>0&&p.y<G+10);
+ for(const r of rings){r.t+=dt;r.x-=dt*100}
+ rings=rings.filter(r=>r.t<.32)
+}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function poly(f,...a){c.fillStyle=f;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
+function label(s,x,y,size,color=white,align='left',weight=800){
+ c.fillStyle=color;c.textAlign=align;c.font=weight+' '+size+'px Arial,"Yu Gothic",sans-serif';c.fillText(s,x,y)
+}
+function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,h);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));return g}
+function world(){
+ const hue=Math.min(115,score*.19),sky=(a,l)=>'hsl('+(a+hue)+' 72% '+l+'%)';
+ rect(-30,-30,W+60,H+60,grad(0,G,sky(245,10),sky(261,28),sky(310,45),sky(12,65)));
+ for(let i=1;i<115;i++){
+ let x=(i*313.74-road*.023%W+W)%W,h=i*i*19%340;
+ rect(x,h,i%4===0?3:1.4,1.6,'#fff8')
+ }
+ const sx=W*.78,sy=290,R=Math.min(W*.162,170);
+ let glow=c.createRadialGradient(sx,sy,0,sx,sy,R*1.6);
+ glow.addColorStop(0,'#ff9241aa');glow.addColorStop(1,'#ff395500');
+ rect(0,0,W,G,glow);
+ c.save();c.beginPath();c.arc(sx,sy,R,0,7);c.clip();
+ let sun=grad(sy-R,sy+R,'#fff7ac','#ff9152','#ff238a');
+ rect(0,0,W,sy-20,sun);
+ for(let i=0;i<12;i++)rect(0,sy-17+17*i,W,15-i,sun);
+ c.restore();
+ for(let k=0;k<3;k++){
+ const width=105-k*19,off=road*[.07,.15,.31][k],base=385+k*41;
+ for(let i=Math.floor(off/width)-2;i<(off+W+200)/width;i++){
+ let x=i*width-off,h=base-35-38*Math.sin(i*14+k)-20*Math.cos(i*3.5);
+ poly(['#743387','#381d65','#19143e'][k],x-width,G,x,h,x+width*1.6,G);
+ poly(['#a34893','#542578','#2c1a54'][k],x,h,x+width*.43,G,x+width*1.6,G)
+ }}
+ rect(-30,G,W+60,180,grad(G,H,'#341d65','#0b0922'));
+ for(let i=-16;i<17;i++){let x=W/2+i*62-road%62;poly('#7543a777',x,G,x+1,G,2*x-W/2+3,H+30,2*x-W/2,H+30)}
+ for(let i of [12,30,59,104,166])rect(-30,G+i,W+60,1.5,'#7749ad99');
+ rect(-30,G,W+60,5,'#ffe9ff');rect(-30,G+5,W+60,4,'#ff39ab');
+ for(let x=-road%150;x<W;x+=150)rect(x,G+11,66,4,'#fa46a4')
+}
+function obstacle(o){
+ c.save();c.translate(o.x,G);
+ if(o.kind){
+ c.translate(0,o.kind===1?-103:-54);
+ for(let r of [29,23,13]){c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4+Math.PI/8;c.lineTo(r*Math.cos(a),r*Math.sin(a))}c.closePath();c.fillStyle=r===29?pink:r===23?'#340f39':'#ff795e';c.fill()}
+ rect(-6,-6,12,12,white)
+ }else for(let i=0;i<o.n;i++){
+ poly('#ffced5',-24,0,0,-54,24,0);poly(pink,-21,0,0,-48,21,0);poly('#8f124e',0,0,0,-43,17,0);c.translate(42,0)
+ }
+ c.restore()
+}
+function runner(){
+ c.save();c.translate(X,y);
+ const s=stretch+(y===G?.044*Math.sin(time*31):0);
+ c.scale(1-s,1+s);
+ for(let i=0;i<3;i++)rect(-35-i*13,-33+i*10,28+i*10,4,'#ceff4599');
+ c.rotate(y===G?0:Math.min(.27,v*.0004));
+ rect(-19,-41,39,35,lime);rect(-13,-45,25,6,lime);
+ rect(-5,-34,28,17,'#17132f');rect(2,-31,5,9,white);rect(14,-31,4,9,white);
+ rect(-15,-34,5,10,'#86b31f');
+ let f=y===G?Math.sin(time*31)*8:4;
+ rect(-16+f,-9,14,9,lime);rect(5-f,-9,14,9,lime);c.restore()
+}
+
+function ribbon(){
+ const end=state==='clear',t=end?Math.min(finishAge,1):0;
+ const x=end?X:X+(GOAL-score)*10;
+ if(x>W+60)return;
+ if(!end||finishAge<1)for(const side of [-1,1]){
+ c.save();c.translate(x+side*t*125,G-24-110*Math.sin(t*3));c.rotate(side*t*2);
+ for(let i=0;i<9;i++){
+ const h=5*Math.sin(i*.5+time*8)*t;
+ rect(side*i*9-5,h,10,15,pink);rect(side*i*9-5,h+4,10,4,white)
+ }
+ c.restore()
+ }
+ if(end)for(let i=0;i<110;i++){
+ const u=finishAge-i%16*.018;
+ if(u<0||u>2.6)continue;
+ c.save();c.translate(X+u*(i*173%950-160),G-32-u*(390+i*67%620)+400*u*u);
+ c.rotate(i+u*9);rect(-4,-7,8,14,[lime,pink,white,'#ffcc42'][i%4]);c.restore()
+ }
+}
+function draw(){
+ c.save();
+ if(state==='hit'){let a=38*Math.exp(-6*death);c.translate((Math.random()-.5)*a,(Math.random()-.5)*a)}
+ world();
+ if(state==='title'){obstacle({x:W*.65,n:2});obstacle({x:W*.9,kind:1})}
+ else obs.forEach(obstacle);
+ for(let p of bits){c.globalAlpha=p.l/p.max;rect(p.x,p.y,p.s,p.s,p.color)}
+ for(let r of rings){c.globalAlpha=1-r.t/.32;c.beginPath();c.ellipse(r.x,r.y,16+r.t*200,3+r.t*40,0,0,7);c.strokeStyle=lime;c.lineWidth=4;c.stroke()}
+ c.globalAlpha=1;
+ if(state==='play'||state==='clear')ribbon();
+ if(state==='title'||state==='play'||state==='clear')runner();
+ if(state==='hit'&&death<.08)rect(-30,-30,W+60,H+60,'#fff7');
+ c.restore();
+
+ if(state==='title'||state==='over'||state==='clear'){
+ if(state!=='title')rect(0,0,W,H,state==='clear'?'#0b082775':'#0b0827c9');
+ label(state==='clear'?'FINISH   /   42.195 km':'タップ・クリック・スペースでジャンプ',W/2,565,21,white,'center');
+ label(state==='clear'?'記録リセットで次の挑戦へ':'長押しで高く  ／  空中でもう一度で２段ジャンプ',W/2,601,Math.min(18,W/28),'#d7b9ff','center')
+ }else{
+ c.save();
+ if(W<700)c.translate(0,72);
+ rect(12,12,400,124,'#0b082799');
+ label(distance(),26,46,29);
+ rect(26,58,370,8,'#ffffff44');rect(26,58,370*score/GOAL,8,lime);
+ label(mode.name+'　累計 '+format(p.totalTimeMs),26,98,23,lime);
+ for(let i=0;i<2;i++)rect(26+i*41,114,36,6,i<2-jumps?lime:'#ffffff33');
+ label('最速 '+(p.bestClearTimeMs===null?'未完走':format(p.bestClearTimeMs)),145,124,16);
+ if(state==='hit')label('＋3 秒',W/2,300,52,white,'center');
+ c.restore();
+ }
+}
+let last=0,acc=0;
+function frame(t){
+ if(!document.hidden){
+ if(state==='play')tick();
+ acc+=Math.max(0,Math.min(.1,(t-last)/1000));
+ while(acc>=1/120){step(1/120);acc-=1/120}
+ if(state==='play'&&performance.now()-savedAt>=1000)save();
+ draw()
+ }
+ last=t;requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
+
+

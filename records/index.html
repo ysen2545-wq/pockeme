@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ワンタップ・ジャンプ 完走記録 | Pockeme</title>
+<link rel="canonical" href="https://pockeme.com/records/">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/home.css">
+<script defer src="../assets/js/main.js"></script>
+<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'})</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFZP5XR5"></script>
+<style>
+.header-inner .nav { margin-left:auto; gap:.2rem .45rem }
+.lang-switch { display:flex; align-items:center; border:1px solid var(--line); border-radius:2rem; padding:3px; color:#a4b4ca; font-size:.78rem; }
+.lang-switch button { border:0; background:transparent; color:#e2eaf5; border-radius:2rem; font:inherit; font-weight:800; min-width:36px; min-height:34px; cursor:pointer }
+.lang-switch button[aria-pressed=true] { background:#6ee7b7; color:#10151e }
+.lang-switch button:focus-visible { outline:2px solid white; outline-offset:2px }
+@media(max-width:1199px){
+  .header-inner .nav { order:1; flex-basis:100%; margin:0 }
+  .lang-switch { margin-left:auto }
+}
+
+[hidden]{display:none!important}
+#board{max-width:840px;margin:3rem auto 5rem;width:92%;color:#eef5ff}
+#board h1{font-size:clamp(1.6rem,5vw,2.55rem);color:white;line-height:1.25;margin:.5rem 0}
+#board h2{color:white;font-size:1.3rem;margin:0}
+#board p{color:#bbcbe0;margin:.65rem 0}
+#board a,#board strong,#board label{color:#6ee7b7}
+#board form,.list{padding:clamp(.8rem,3vw,1.6rem);background:#142338;border:1px solid #34465e;border-radius:20px;margin:1.4rem 0}
+#board form{border-color:#6ee7b7}
+#board button,input{font:inherit;padding:.7em;border:1px solid #466078;border-radius:12px;background:#0c192a;color:white;min-width:0}
+#board button{cursor:pointer;font-weight:bold}
+#board button:hover{border-color:#6ee7b7}
+#board button[aria-pressed=true],#board form button{background:#6ee7b7;color:#0b2031}
+.tabs,.entry{display:flex;gap:.5rem;margin-top:.65rem}
+.tabs button{flex:1;font-size:clamp(.73rem,2vw,1rem)!important}
+.entry{flex-wrap:wrap}
+.entry input{flex:1 1 14rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:1rem}
+th,td{text-align:left;padding:.9em .35em;border-bottom:1px solid #34465e}
+th{color:#acbed5;font-size:.83em}
+td:nth-child(2){overflow-wrap:anywhere;max-width:12em}
+td:nth-child(3){white-space:nowrap;font-weight:700}
+td:last-child{text-align:right}
+.mine{background:#18423f;color:#91ffdb}
+#board td button{padding:.4em;font-size:.86em}
+@media(max-width:560px){table{font-size:12px}.tabs button{padding:.7em .25em!important}td:nth-child(2){max-width:7em}}
+</style></head><body class="home">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5" hidden></iframe></noscript>
+<header class="site-header"><div class="shell header-inner">
+  <a class="brand" href="../" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー"><a href="../">トップ</a><a href="../#games">ゲーム一覧</a><a href="./" aria-current="page">完走記録</a><a href="../crossword/index.html">クロスワード</a><a href="../blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="../about.html">運営者情報</a></nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+</div></header>
+<main id="board">
+<strong>42.195 KM　/　ONE-TAP JUMP</strong>
+<h1 data-en="One-Tap Jump · Leaderboard">ワンタップ・ジャンプ 完走記録</h1>
+<a href="../ot-jump/" data-en="Play One-Tap Jump →">ゲームを遊ぶ →</a>
+<form hidden>
+<h2 data-en="Register your finish time">完走タイム登録フォーム</h2>
+<p id="finish"></p>
+<label for="nickname" data-en="Nickname (up to 12 characters)">仮の名前（ニックネーム・最大12文字）</label>
+<div class="entry"><input id="nickname" autocomplete="off" required maxlength="12"><button data-en="Register time">記録を登録する</button></div>
+</form>
+<p role="status" id="message"></p>
+<div class="list">
+<h2 data-en="Fastest finishes">完走タイムランキング</h2>
+<p data-en="Only times saved in this browser and sample targets appear here. Your entries are highlighted.">このブラウザの登録記録とサンプルの目標タイムを表示します。自分の記録は緑色で表示されます。</p>
+<div class="tabs"><button data-en="EASY">初級 EASY</button><button data-en="NORMAL">中級 NORMAL</button><button data-en="HARD">上級 HARD</button></div>
+<table><thead><tr><th data-en="Rank">順位</th><th data-en="Nickname">名前</th><th data-en="Time">完走タイム</th><th data-en="Entry">区分</th></tr></thead><tbody></tbody></table>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner">
+  <a class="brand" href="../" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="../about.html">運営者情報</a><a href="../privacy.html">プライバシーポリシー</a><a href="../contact.html">お問い合わせ</a></nav>
+  <small>© <span data-copyright-year>2026</span> Pockeme</small>
+</div></footer>
+<script>
+'use strict';
+const english = new Map(Object.entries({
+    "完走記録":"Leaderboard", "ワンタップ・ジャンプ":"One-Tap Jump", "アクション / マラソン":"Action / Marathon",
+    "42.195km完走を目指すハイスピード・ワンタップアクション！途中の距離は自動保存され、トータル完走タイムを競います。":"Race through 42.195 km in this high-speed one-tap platformer! Your distance is saved automatically. Compete for the fastest total finish time.",
+    "本文へ移動": "Skip to content",
+    "トップ": "Home",
+    "ゲーム一覧": "Games",
+    "クロスワード": "Crosswords",
+    "開発ブログ": "Dev Blog",
+    "お知らせ": "News",
+    "レビュー": "Reviews",
+    "特集コラム": "Features",
+    "運営者情報": "About",
+    "ひと息ついたら、": "Take a break.",
+    "ポケットゲーム。": "Play a game.",
+    "通勤時間や待ち時間に、サッと遊べるポケットゲーム集。インストール不要のブラウザゲームを、その日の気分で。": "On the train or waiting in line? Pick a game to suit your mood and play right in your browser. No download needed.",
+    "ゲームを選ぶ": "Browse games",
+    "背景を一時停止": "Pause background",
+    "新作『Vol.2 ひらめきクロス｜なぞなぞパズル』を公開しました！やわらかい頭で解く言葉遊びクロスワードです。": "New in Vol. 2: Riddle Crosswords! Think sideways to solve these Japanese word puzzles.",
+    "クロスワード専用ページを公開し、第1弾『Vol.1 かな日和』を追加しました": "Our crossword collection is live, starting with Vol. 1: Kana Days.",
+    "特集コラム『5分のゲーム休憩で、気分はどう変わる？』": "Feature: How does a five-minute gaming break affect your mood?",
+    "パズルやローグライト、陣取り対戦など、公開中の12本。": "Explore 12 games, from puzzles and roguelites to territory battles.",
+    "新作ゲーム『カギを開けろ』を公開しました！": "New game: Unlock the Vault is here!",
+    "カギを開けろ": "Unlock the Vault",
+    "タイミング / 1タップアクション": "Timing / One-tap action",
+    "回る光の針を点の上で止めて錠前を解除！タップするたび逆回転＆加速する、単純なのにハマる1タップ金庫破りアクション。": "Tap when the glowing hand reaches the dot to crack the safe. Each hit reverses the hand and speeds it up!",
+    "クイックリバーシ": "Quick Reversi",
+    "ボードゲーム / 1分決着": "Board game / 1-minute matches",
+    "コマが爽快に返る演出＆野球盤風の盤面！1駅分でサクッと決着がつく6×6モード搭載のスピードリバーシ。": "Watch the discs flip on a baseball-themed board. Try a speedy 6×6 match between train stops.",
+    "今すぐ遊ぶ": "Play now",
+    "ルール・攻略を読む": "Rules & tips",
+    "レビューを見る": "Read reviews",
+    "宵闇の迷宮": "Twilight Labyrinth",
+    "（3×3ローグライト）": "3×3 dungeon crawler",
+    "ローグライトRPG": "Roguelite RPG",
+    "3×3マスのダンジョンを突き進む手軽な本格ローグライト！コミカルな冒険BGMや敵の断末魔演出も搭載。上級クリアを目指そう。": "Fight through tiny 3×3 dungeons to a playful soundtrack. Listen for each monster’s final cry and see if you can beat Hard mode.",
+    "果実ドロップ": "Fruit Drop",
+    "（果実落とし）": "Drop and merge",
+    "落ちもの合体パズル": "Physics puzzle",
+    "同じフルーツをぶつけて大きく進化させる物理演算パズル！爽快な連鎖サウンドとBGM付き。ハイスコアに挑戦しよう。": "Drop matching fruit together to grow bigger fruit. Chain merges for a burst of sound and a new high score.",
+    "stack-shift": "Stack Shift",
+    "（ブロック重ね）": "Block stacking",
+    "ブロック積みパズル": "Timing puzzle",
+    "タイミングよくブロックを重ねて、どこまで高く積み上げられるか挑戦しよう！": "Time each drop to line up the blocks. How high can you build your tower?",
+    "マージパズル": "Merge Puzzle",
+    "数字合体パズル": "Number puzzle",
+    "同じ数字のタイルを合体させて、2048を目指そう！": "Slide matching tiles together to make bigger numbers. Can you reach 2048?",
+    "Cat-marge": "Cat Merge",
+    "（猫マージパズル）": "A cat puzzle",
+    "合体パズル": "Merge puzzle",
+    "同じ猫を合体させて、次の猫を見つけよう！": "Pair up identical cats to discover the next cat in the collection.",
+    "光路 / GRID DUEL": "Grid Duel",
+    "陣取りアクション / AI対戦": "Territory battle / vs. AI",
+    "光の軌跡でAIの進路をふさごう。スピード、AIの強さ、障害物を選んで対戦できます。": "Cut off your rival with a trail of light. Set the speed, AI difficulty and obstacles before you play.",
+    "絶叫！うんちブリブリ": "Poop Panic!",
+    "回避アクション": "Dodging game",
+    "恐怖BGMの中、左右に揺れながら落ちるウンチをよけろ！当たると「ギャー！」と絶叫するスリル満点の回避アクション。": "Dodge the falling poop as it sways from side to side. The spooky music is a warning: one hit and you’ll hear a scream!",
+    "電脳海戦（CYBER NAVAL WARFARE）": "Cyber Naval Warfare",
+    "ターン制戦略 / AI対戦": "Turn-based strategy / vs. AI",
+    "9×9マスのレーダー盤面で戦艦・戦闘機・潜水艦・ドローンを指揮してAIと戦う近代海空戦ボードゲーム！三すくみと索敵の読み合いを楽しめます。": "Command ships, jets, subs and drones on a 9×9 radar grid. Scout the enemy and pick the right unit to counter each threat.",
+    "放置育成 / 生物観察": "Idle game / Creature care",
+    "正体不明の小さな『胚』を育てる放置系・生物観察ゲーム『Achichi』。1日2回のエサやりや環境選びで、4種類の生き物へ進化！": "Raise a mysterious embryo. Feed it twice a day and choose its habitat to see which of four creatures it becomes.",
+    "シリーズ": "Series",
+    "クロスワード集": "Japanese Crosswords",
+    "Vol.2 ひらめきクロス追加！": "New in Vol. 2: Riddle Crosswords!",
+    "定番の「かな日和」全5ステージと、なぞなぞで解く「ひらめきクロス」全3ステージ。どちらも7×7マスで、フリックと連続タップに対応。": "Play five classic Kana Days puzzles or crack three sets of riddles. All use a 7×7 grid with flick and multi-tap input.",
+    "クロスワード集へ": "Browse crosswords",
+    "Pockemeのこだわり": "Why Pockeme?",
+    "ブラウザですぐ起動": "Play in your browser",
+    "スマホやPCからリンクを開くだけ。座ってひと息つけたら、すぐに一局始められます。": "Open a link on your phone or computer and start a round whenever you have a moment.",
+    "対応するデータは自動保存": "Automatic saves",
+    "記録や設定など、保存対象はゲームごとに異なります。再開は、いつもの端末・ブラウザと元のゲームURLから。": "Each game saves different data, such as scores or settings. To pick up where you left off, use the same device, browser and game link.",
+    "無料で、登録不要": "Free to play, no sign-up",
+    "どのゲームも無料で遊べます。気になった作品を一回だけ試すときも、アカウントは不要です。": "Every game is free. Try one for a single round without creating an account.",
+    "記事一覧へ →": "All posts →",
+    "通勤時間や病院の待ち時間にブラウザゲームが最適な理由": "Why browser games work so well on commutes and in waiting rooms",
+    "終わる時間が読めない待ち時間に、気持ちよく始めて切り上げるためのゲームの選び方。": "How to choose a game that’s easy to start and stop when you don’t know how long you’ll be waiting.",
+    "スマホのホーム画面に追加してWebゲームを全画面アプリのように快適に遊ぶ方法": "Play web games like full-screen apps from your home screen",
+    "iPhoneのSafariとAndroidのChromeで、遊び慣れたゲームをホーム画面から開く手順。": "Add a favorite game to your home screen with Safari on iPhone or Chrome on Android.",
+    "Pockeme公開のお知らせと各ゲームの制作コンセプト紹介": "Launching Pockeme: the ideas behind our first games",
+    "最初の6本で試したことと、スキマ時間のためのゲーム作りで大切にしていること。": "What we tried in our first six games and what matters when designing for short breaks.",
+    "プライバシーポリシー": "Privacy Policy",
+    "お問い合わせ": "Contact",
+    "（2048）": "(2048)",
+    "背景を再生": "Resume background",
+    "Pockeme（ポケミー） トップ": "Pockeme home",
+    "メインメニュー": "Main menu",
+    "フッターメニュー": "Footer menu"
+}));
+  
+const $=s=>document.querySelector(s),ids=['easy','normal','hard'],tabs=[...document.querySelectorAll('.tabs button')];
+const key='ot_jump_leaderboard',temp='ot_jump_pending_record',form=$('form'),nick=$('#nickname'),msg=$('#message');
+const samples=[[815000,900000,1030000],[575000,655000,780000],[505000,591000,688000]];
+function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
+function valid(n){return Number.isSafeInteger(n)&&n>0}
+function pending(){const a=read(temp);return ids.includes(a.difficulty)&&valid(a.timeMs)?a:null}
+let active=pending()?.difficulty||'normal',en=false;
+const tr=(ja,eng)=>en?eng:ja;
+function clock(ms){
+ const n=Math.floor(ms/10),pad=x=>String(Math.floor(x)).padStart(2,'0');
+ return pad(n/360000)+':'+pad(n/6000%60)+':'+pad(n/100%60)+'.'+pad(n%100)
+}
+function rows(id){
+ const list=read(key)[id];
+ return Array.isArray(list)?list.filter(r=>r&&typeof r.name==='string'&&valid(r.timeMs)):[]
+}
+function save(id,list){
+ const data=read(key);data[id]=list;
+ localStorage.setItem(key,JSON.stringify(data))
+}
+function fail(){msg.textContent=tr('保存できません。ブラウザの保存設定をご確認ください。','Storage unavailable. Check your browser settings.')}
+function paint(){
+ const i=ids.indexOf(active),list=rows(active),a=pending(),best=read('ot_jump_progress')[active]?.bestClearTimeMs;
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const candidate=a||{difficulty:active,timeMs:best};
+ const dup=rows(candidate.difficulty).some(r=>a?r.date===a.date&&r.timeMs===a.timeMs:r.timeMs===best);
+ form.hidden=dup||!valid(candidate.timeMs);
+ if(dup&&a){
+   try{localStorage.removeItem(temp)}catch{fail()}
+   msg.textContent=tr('この完走記録は登録済みです。','This finish is already registered.')
+ }
+ $('#finish').textContent=(a?'':tr('自己ベスト　','Personal best · '))+tabs[ids.indexOf(candidate.difficulty)].textContent+'　'+clock(candidate.timeMs);
+ form.dataset.record=JSON.stringify(candidate);
+ const body=$('tbody');body.replaceChildren();
+ const targets=samples[i].map((timeMs,j)=>({name:tr('目標 ','Target ')+['A','B','C'][j],timeMs,sample:true}));
+ [...list,...targets].sort((a,b)=>a.timeMs-b.timeMs).forEach((r,j)=>{
+ const row=body.insertRow();
+ for(const x of [String(j+1)+tr('位',''),r.name,clock(r.timeMs)])row.insertCell().textContent=x;
+ const cell=row.insertCell();
+ if(r.sample){cell.textContent=tr('サンプル','Sample');return}
+ row.className='mine';
+ const del=document.createElement('button');del.textContent=tr('削除','Delete');
+ del.onclick=()=>{
+ if(!confirm(tr('この記録を削除しますか？','Delete this entry?')))return;
+ try{save(active,rows(active).filter(x=>x.id!==r.id));msg.textContent=tr('削除しました。','Entry deleted.');paint()}catch{fail()}
+ };
+ cell.append(del)
+ })
+}
+form.onsubmit=e=>{
+ e.preventDefault();if(form.hidden)return;
+ const name=nick.value.trim();
+ if(!name||[...name].length>12){nick.setCustomValidity(tr('名前を1〜12文字で入力してください。','Enter 1–12 characters.'));nick.reportValidity();return}
+ const a=pending(),r=JSON.parse(form.dataset.record),id=r.difficulty,list=rows(id);
+ if((a?JSON.stringify(a)!==form.dataset.record:id!==active||read('ot_jump_progress')[id]?.bestClearTimeMs!==r.timeMs)||list.some(x=>x.timeMs===r.timeMs&&(!a||x.date===r.date))){paint();return}
+ try{
+ list.push({id:Date.now()+'-'+Math.random(),name,timeMs:r.timeMs,date:r.date||null});
+ save(id,list);if(a)localStorage.removeItem(temp);
+ active=id;nick.value='';msg.textContent=tr('記録を登録しました。','Time registered.');paint()
+ }catch{fail()}
+};
+nick.oninput=()=>nick.setCustomValidity('');
+tabs.forEach((b,i)=>b.onclick=()=>{active=ids[i];msg.textContent='';paint()});
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),texts=[];
+while(walker.nextNode()){
+ const node=walker.currentNode,ja=node.data.trim(),translation=node.parentElement.dataset.en||english.get(ja);
+ if(translation)texts.push([node,node.data,node.data.replace(ja,translation)])
+}
+const switches=document.querySelectorAll('[data-lang]');
+function language(lang){
+ en=lang==='en';document.documentElement.lang=lang;
+ document.title=$('h1').dataset.en+' | Pockeme';
+ if(!en)document.title='ワンタップ・ジャンプ 完走記録 | Pockeme';
+ for(const [node,ja,eng] of texts)node.data=en?eng:ja;
+ switches.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ paint()
+}
+let lang=navigator.language.startsWith('ja')?'ja':'en';
+try{lang=localStorage.getItem('pockeme_lang')||lang}catch{}
+language(lang);
+switches.forEach(b=>b.onclick=()=>{language(b.dataset.lang);try{localStorage.setItem('pockeme_lang',b.dataset.lang)}catch{}});
+window.addEventListener('pageshow',()=>{if(pending())active=pending().difficulty;paint()});
+window.addEventListener('storage',paint);
+</script></body></html>

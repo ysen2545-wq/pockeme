@@ -54,7 +54,7 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
   <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="index.html" aria-current="page">トップ</a><a href="index.html#games">ゲーム一覧</a><a href="./crossword/index.html">クロスワード</a><a href="blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="about.html">運営者情報</a></nav>
+  <nav class="nav" aria-label="メインメニュー"><a href="index.html" aria-current="page">トップ</a><a href="index.html#games">ゲーム一覧</a><a href="./records/">完走記録</a><a href="./crossword/index.html">クロスワード</a><a href="blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="about.html">運営者情報</a></nav>
   <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main id="main" tabindex="-1">
@@ -256,6 +256,24 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
         </div>
       </div>
     </article>
+    <article class="portal-card" aria-labelledby="portal-title-12" style="--accent:#ceff45;--cover-light:#9a368c;--cover-dark:#19143e">
+      <div class="portal-cover"><span class="portal-volume">Vol.12</span>
+        <div class="portal-art" aria-hidden="true"><svg width="164" height="100" viewBox="0 0 164 100">
+          <circle cx="116" cy="46" r="39" fill="#ff936b"/>
+          <path d="M0 87h164" stroke="#ffecff" stroke-width="4"/>
+          <path d="M82 85l16-36 16 36 16-36 16 36" fill="#ff3969" stroke="#ffe0ef" stroke-width="3"/>
+          <g transform="rotate(-14 54 40)"><path d="M4 26h30M14 37h20M8 48h26" stroke="#ceff45" stroke-width="4"/>
+          <rect x="34" y="14" width="42" height="43" rx="6" fill="#ceff45"/><path d="M50 26h28v17H50z" fill="#19143e"/><path d="M57 30v8m12-8v8" stroke="white" stroke-width="5"/></g>
+        </svg></div>
+      </div>
+      <div class="portal-content">
+        <div class="portal-title"><h3 id="portal-title-12">ワンタップ・ジャンプ</h3></div>
+        <p class="portal-genre">アクション / マラソン</p>
+        <p class="portal-intro">42.195km完走を目指すハイスピード・ワンタップアクション！途中の距離は自動保存され、トータル完走タイムを競います。</p>
+        <div class="portal-actions"><a class="button portal-play" href="./ot-jump/" aria-label="今すぐ遊ぶ：ワンタップ・ジャンプ">今すぐ遊ぶ <span aria-hidden="true">→</span></a>
+          <a class="portal-guide" href="./records/">完走記録</a></div>
+      </div>
+    </article>
     <article class="portal-card" aria-labelledby="portal-crossword" style="--accent:#9ce9d0;--cover-light:#237f75;--cover-dark:#11283c">
       <div class="portal-cover">
         <span class="portal-volume">シリーズ</span>
@@ -298,6 +316,8 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
 (() => {
   const key = 'pockeme_lang';
   const english = new Map(Object.entries({
+    "完走記録":"Leaderboard", "ワンタップ・ジャンプ":"One-Tap Jump", "アクション / マラソン":"Action / Marathon",
+    "42.195km完走を目指すハイスピード・ワンタップアクション！途中の距離は自動保存され、トータル完走タイムを競います。":"Race through 42.195 km in this high-speed one-tap platformer! Your distance is saved automatically. Compete for the fastest total finish time.",
     "本文へ移動": "Skip to content",
     "トップ": "Home",
     "ゲーム一覧": "Games",
