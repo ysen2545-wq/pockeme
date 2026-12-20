@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>光路 / GRID DUEL</title>
+<title data-en="GRID DUEL">光路 / GRID DUEL</title>
 <style>
 :root {
   color-scheme: dark;
@@ -125,53 +125,98 @@ dialog .chip { width:100%; margin-top:7px }
   .choice { min-height:27px }
 }
 @media (prefers-reduced-motion:reduce) { .count.pop { animation:none } }
+.lang-switch {
+  display:flex; align-items:center; gap:1px; padding:2px; border-radius:2rem;
+  border:1px solid #485b81; background:#172135; color:var(--dim); font:800 12px system-ui;
+}
+.lang-switch button { border:0; border-radius:2rem; min-width:34px; min-height:30px; padding:0; background:transparent; color:var(--ink) }
+.lang-switch button[aria-pressed="true"] { background:#6ee7b7; color:#10151e }
+dialog .lang-switch { width:max-content; margin:0 auto 10px }
+html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
+.app { grid-template-columns:minmax(0,1fr) }
+.scores > span { min-width:0; overflow-wrap:anywhere }
+.scores strong { display:inline-block }
+.scrim { overflow:auto; grid-template-columns:minmax(0,1fr); align-items:safe center }
+.choice { min-width:0; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+.theme-name { white-space:normal; line-height:1.15 }
+@media(max-width:540px) {
+  .top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
+  .actions { display:contents }
+  .brand { grid-area:1/1/2/3; letter-spacing:.06em }
+  .brand small { display:inline }
+  .top .lang-switch { grid-area:1/3; justify-self:end }
+  .top .chip { min-width:0; padding:3px; justify-content:center; white-space:normal }
+  header { gap:4px }
+  .scores strong { white-space:normal }
+  #setup { padding:9px }
+  #settings { gap:5px }
+  #themes { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-flow:row }
+  #themes .choice { display:flex; align-items:center; gap:5px; min-height:28px }
+  .theme-name { margin:0; font-size:10px }
+}
+@media(max-height:650px) and (orientation:portrait) {
+  .app { gap:4px; padding-block:5px }
+  #setup h2 { font-size:17px; margin-bottom:4px }
+  #settings { gap:3px }
+  #settings .choice { min-height:27px }
+  #settings .primary { min-height:32px }
+  legend { padding-bottom:1px }
+}
+@media(orientation:landscape) and (max-height:570px) {
+  .app { grid-template-columns:minmax(0,1fr) auto }
+}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <div class="top">
-      <h1 class="brand">光路 <small>GRID DUEL</small></h1>
+      <h1 class="brand"><span data-copy="ja">光路 <small>GRID DUEL</small></span><span data-copy="en">GRID DUEL</span></h1>
       <div class="actions">
-        <a class="chip home-link" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
+        <a class="chip home-link" href="../../" aria-label="Pockemeのトップへ戻る" data-label="Back to Pockeme home" data-en="🏠 Home">🏠 ホーム</a>
         <button id="sound" class="chip" type="button" aria-pressed="true">サウンド ON</button>
-        <button id="help" class="chip" type="button" aria-label="遊び方">遊び方 ？</button>
+        <button id="help" class="chip" type="button" aria-label="遊び方" data-label="How to Play" data-en="How to Play ?">遊び方 ？</button>
+        <div class="lang-switch" role="group" aria-label="言語 / Language">
+          <button type="button" lang="ja" data-lang="ja" aria-label="日本語">JP</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" lang="en" data-lang="en" aria-label="English">EN</button>
+        </div>
       </div>
     </div>
     <div class="scores">
-      <span>今回<strong id="sessionScore">0勝 0敗 0分</strong></span>
-      <span>通算<strong id="totalScore">0勝 0敗 0分</strong></span>
-      <button id="reset" class="chip" type="button" aria-label="今回と通算の戦績をリセット">リセット</button>
+      <span><span data-en="Session">今回</span><strong id="sessionScore">0勝 0敗 0分</strong></span>
+      <span><span data-en="Total">通算</span><strong id="totalScore">0勝 0敗 0分</strong></span>
+      <button id="reset" class="chip" type="button" aria-label="今回と通算の戦績をリセット" data-label="Reset session and total records" data-en="Reset">リセット</button>
     </div>
   </header>
 
   <main id="main">
     <div class="arena">
-      <canvas id="board" aria-label="36列56行の対戦盤面"></canvas>
+      <canvas id="board" aria-label="36列56行の対戦盤面" data-label="Game board, 36 columns by 56 rows"></canvas>
       <div id="count" class="count" role="status" aria-live="polite" hidden></div>
     </div>
 
     <section id="setupLayer" class="scrim">
       <div id="setup" class="card">
-        <h2>対戦設定</h2>
+        <h2 data-en="Match Settings">対戦設定</h2>
         <form id="settings">
-          <fieldset><legend>スピード</legend><div class="choices">
-            <label class="choice"><input type="radio" name="speed" value="slow">遅い</label>
-            <label class="choice"><input type="radio" name="speed" value="normal" checked>普通</label>
-            <label class="choice"><input type="radio" name="speed" value="fast">速い</label>
+          <fieldset><legend data-en="Speed">スピード</legend><div class="choices">
+            <label class="choice"><input type="radio" name="speed" value="slow"><span data-en="Slow">遅い</span></label>
+            <label class="choice"><input type="radio" name="speed" value="normal" checked><span data-en="Normal">普通</span></label>
+            <label class="choice"><input type="radio" name="speed" value="fast"><span data-en="Fast">速い</span></label>
           </div></fieldset>
-          <fieldset><legend>AIの強さ</legend><div class="choices">
-            <label class="choice"><input type="radio" name="level" value="easy">弱い</label>
-            <label class="choice"><input type="radio" name="level" value="normal" checked>普通</label>
-            <label class="choice"><input type="radio" name="level" value="hard">強い</label>
+          <fieldset><legend data-en="AI Level">AIの強さ</legend><div class="choices">
+            <label class="choice"><input type="radio" name="level" value="easy"><span data-en="Easy">弱い</span></label>
+            <label class="choice"><input type="radio" name="level" value="normal" checked><span data-en="Normal">普通</span></label>
+            <label class="choice"><input type="radio" name="level" value="hard"><span data-en="Hard">強い</span></label>
           </div></fieldset>
-          <fieldset><legend>ステージ</legend><div class="choices">
-            <label class="choice"><input type="radio" name="stage" value="plain" checked>ノーマル</label>
-            <label class="choice"><input type="radio" name="stage" value="blocks">ブロック配置</label>
-            <label class="choice"><input type="radio" name="stage" value="maze">ランダム迷路風</label>
+          <fieldset><legend data-en="Stage">ステージ</legend><div class="choices">
+            <label class="choice"><input type="radio" name="stage" value="plain" checked><span data-en="Plain">ノーマル</span></label>
+            <label class="choice"><input type="radio" name="stage" value="blocks"><span data-en="Blocks">ブロック配置</span></label>
+            <label class="choice"><input type="radio" name="stage" value="maze"><span data-en="Random Maze">ランダム迷路風</span></label>
           </div></fieldset>
-          <fieldset><legend>カラー（自分 / AI）</legend><div id="themes" class="choices"></div></fieldset>
-          <button class="primary" type="submit">対戦スタート</button>
+          <fieldset><legend data-en="Color (You / AI)">カラー（自分 / AI）</legend><div id="themes" class="choices"></div></fieldset>
+          <button class="primary" type="submit" data-en="Start Match">対戦スタート</button>
         </form>
       </div>
     </section>
@@ -181,8 +226,8 @@ dialog .chip { width:100%; margin-top:7px }
         <h2 id="resultTitle" tabindex="-1"></h2>
         <p id="resultText"></p>
         <div class="result-actions">
-          <button id="again" class="primary" type="button">もう一戦</button>
-          <button id="back" class="chip" type="button">設定に戻る</button>
+          <button id="again" class="primary" type="button" data-en="Rematch">もう一戦</button>
+          <button id="back" class="chip" type="button" data-en="Back to Settings">設定に戻る</button>
         </div>
       </div>
     </section>
@@ -190,35 +235,40 @@ dialog .chip { width:100%; margin-top:7px }
 
   <footer>
     <div class="legend">
-      <span><i style="--dot:var(--p)"></i>プレイヤー</span>
+      <span><i style="--dot:var(--p)"></i><span data-en="Player">プレイヤー</span></span>
       <span><i style="--dot:var(--a)"></i>AI</span>
     </div>
-    <div class="pad" role="group" aria-label="方向操作">
-      <button type="button" data-dir="0" aria-label="上">↑</button>
-      <button type="button" data-dir="3" aria-label="左">←</button>
-      <button type="button" data-dir="2" aria-label="下">↓</button>
-      <button type="button" data-dir="1" aria-label="右">→</button>
+    <div class="pad" role="group" aria-label="方向操作" data-label="Direction controls">
+      <button type="button" data-dir="0" aria-label="上" data-label="Up">↑</button>
+      <button type="button" data-dir="3" aria-label="左" data-label="Left">←</button>
+      <button type="button" data-dir="2" aria-label="下" data-label="Down">↓</button>
+      <button type="button" data-dir="1" aria-label="右" data-label="Right">→</button>
     </div>
   </footer>
 </div>
 <canvas id="confetti" aria-hidden="true" hidden></canvas>
 
 <dialog id="helpDialog">
-  <h2>遊び方</h2>
-  <p>自分の通った跡や壁を使って、<strong>AIの進む道を封じ込めて動けなくすれば勝ち</strong>です！逆に自分が閉じ込められたり、壁や軌跡・ブロックにぶつかると負けになります。</p>
-  <p>マス目を縦・横の4方向に進み続けます（斜め移動や真後ろへのUターンはできません）。自分とAIは毎ターン同時に1マス進み、通ったマスに軌跡を残します。両者が同じマスに進んだ場合や、同じターンに衝突した場合は引き分けです。</p>
-  <p>スマホは画面スワイプまたは下の十字ボタン、PCは矢印キー / WASDキーで方向を変えます。カウントダウン中から方向を入力できます。</p>
-  <p><b>ノーマル</b>は障害物なし。<b>ブロック配置</b>は点対称の固定障害物。<b>ランダム迷路風</b>は試合ごとに壁の位置が変わります。</p>
-  <p>AIは強さに応じて、空きマスの広さや数手先の進路を考えて動きます。対戦中にこの画面を開くと一時停止します。</p>
-  <form method="dialog"><button class="chip" autofocus>閉じる</button></form>
+  <h2 data-en="How to Play">遊び方</h2>
+  <p data-copy="ja">自分の通った跡や壁を使って、<strong>AIの進む道を封じ込めて動けなくすれば勝ち</strong>です！逆に自分が閉じ込められたり、壁や軌跡・ブロックにぶつかると負けになります。</p>
+  <p data-copy="en"><strong>Trap the AI using your trail and walls so it has nowhere left to move!</strong> If you get boxed in or hit a wall, trail, or block, you lose.</p>
+  <p data-copy="ja">マス目を縦・横の4方向に進み続けます（斜め移動や真後ろへのUターンはできません）。自分とAIは毎ターン同時に1マス進み、通ったマスに軌跡を残します。両者が同じマスに進んだ場合や、同じターンに衝突した場合は引き分けです。</p>
+  <p data-copy="en">Move continuously in 4 directions (up, down, left, right—no diagonals or 180-degree U-turns). You and the AI advance 1 tile per turn simultaneously, leaving a trail behind. If both enter the same tile or collide on the same turn, it's a draw.</p>
+  <p data-copy="ja">スマホは画面スワイプまたは下の十字ボタン、PCは矢印キー / WASDキーで方向を変えます。カウントダウン中から方向を入力できます。</p>
+  <p data-copy="en">On mobile, swipe the screen or use the D-pad below. On PC, use Arrow keys or WASD. You can buffer your initial direction during the countdown.</p>
+  <p data-copy="ja"><b>ノーマル</b>は障害物なし。<b>ブロック配置</b>は点対称の固定障害物。<b>ランダム迷路風</b>は試合ごとに壁の位置が変わります。</p>
+  <p data-copy="en"><b>Plain</b> has no obstacles. <b>Blocks</b> features symmetric fixed barriers. <b>Random Maze</b> generates a new wall layout every match.</p>
+  <p data-copy="ja">AIは強さに応じて、空きマスの広さや数手先の進路を考えて動きます。対戦中にこの画面を開くと一時停止します。</p>
+  <p data-copy="en">Stronger AI evaluates open space and thinks several moves ahead. Opening this screen during a match pauses the game.</p>
+  <form method="dialog"><button class="chip" autofocus data-en="Close">閉じる</button></form>
 </dialog>
 
 <dialog id="resetDialog">
-  <h2>戦績をリセットしますか？</h2>
-  <p>今回と通算の勝敗・引き分けをすべて0に戻します。</p>
+  <h2 data-en="Reset match records?">戦績をリセットしますか？</h2>
+  <p data-en="Both session and total wins, losses, and draws will be reset to 0.">今回と通算の勝敗・引き分けをすべて0に戻します。</p>
   <form method="dialog">
-    <button class="chip" value="cancel" autofocus>キャンセル</button>
-    <button class="chip" value="reset">リセット</button>
+    <button class="chip" value="cancel" autofocus data-en="Cancel">キャンセル</button>
+    <button class="chip" value="reset" data-en="Reset">リセット</button>
   </form>
 </dialog>
 
@@ -277,8 +327,14 @@ try {
     total = saved.map(value => Number.isSafeInteger(value) && value >= 0 ? value : 0);
   }
 } catch { /* Start with a clean score. */ }
+const languageKey = "pockeme_lang";
+const savedLanguage = readStorage(languageKey);
+let language = ["ja", "en"].includes(savedLanguage) ? savedLanguage :
+  (/^ja(?:-|$)/i.test(navigator.language) ? "ja" : "en");
+const tr = (ja, en) => language === "en" ? en : ja;
+let lastOutcome;
 function showScores() {
-  const format = ([wins, losses, draws]) => `${wins}勝 ${losses}敗 ${draws}分`;
+  const format = ([wins, losses, draws]) => tr(`${wins}勝 ${losses}敗 ${draws}分`, `${wins}W ${losses}L ${draws}D`);
   $("sessionScore").textContent = format(session);
   $("totalScore").textContent = format(total);
 }
@@ -300,7 +356,10 @@ palettes.forEach(([name, first, second], number) => {
   }
   const caption = document.createElement("span");
   caption.className = "theme-name";
-  caption.textContent = name.split(" / ").join(" / ");
+  const englishName = ["Cyan / Pink", "Green / Orange", "Yellow / Purple", "Blue / Red"][number];
+  radio.dataset.label = englishName;
+  caption.dataset.en = englishName;
+  caption.textContent = name;
   caption.setAttribute("aria-hidden", "true");
   label.append(radio, swatch, caption);
   $("themes").append(label);
@@ -533,7 +592,7 @@ let audio = null, master = null, musicGain = null, musicTimer = 0;
 let muted = readStorage(muteKey) === "1";
 
 function soundLabel() {
-  $("sound").textContent = muted ? "サウンド MUTE" : "サウンド ON";
+  $("sound").textContent = tr("サウンド ", "Sound ") + (muted ? "OFF" : "ON");
   $("sound").setAttribute("aria-pressed", String(!muted));
 }
 soundLabel();
@@ -779,6 +838,14 @@ function step() {
   else if (a < 0) finish(0);
 }
 
+function renderResult() {
+  $("resultTitle").textContent = tr(["勝利！", "敗北", "引き分け！"], ["You Win!", "You Lose", "Draw!"])[lastOutcome];
+  $("resultText").textContent = tr(
+    ["AIが進路を失いました。", "プレイヤーが衝突しました。", "両者が同じターンに衝突しました。"],
+    ["The AI ran out of moves.", "You crashed.", "Both players crashed on the same turn."]
+  )[lastOutcome];
+}
+
 function finish(outcome) {
   phase = "result";
   goUntil = 0;
@@ -792,8 +859,8 @@ function finish(outcome) {
   updatePad();
   $("result").classList.toggle("win", outcome === 0);
   $("resultLayer").classList.toggle("loss", outcome === 1);
-  $("resultTitle").textContent = ["YOU WIN!", "YOU LOSE...", "DRAW"][outcome];
-  $("resultText").textContent = ["AIが進路を失いました。", "プレイヤーが衝突しました。", "両者が同じターンに衝突しました。"][outcome];
+  lastOutcome = outcome;
+  renderResult();
   $("resultLayer").hidden = false;
   $("resultTitle").focus({ preventScroll:true });
   if (outcome === 0) celebrate();
@@ -939,6 +1006,31 @@ for (const eventName of ["pointercancel", "lostpointercapture"]) {
   });
 }
 
+const switcher = document.querySelector(".lang-switch");
+for (const dialog of [$("helpDialog"), $("resetDialog")]) dialog.prepend(switcher.cloneNode(true));
+const languageButtons = document.querySelectorAll("[data-lang]");
+const texts = document.querySelectorAll("[data-en]");
+const labels = document.querySelectorAll("[data-label]");
+for (const el of texts) el.dataset.ja = el.textContent;
+for (const el of labels) el.dataset.originalLabel = el.getAttribute("aria-label");
+
+function applyLanguage() {
+  document.documentElement.lang = language;
+  for (const el of texts) el.textContent = el.dataset[language];
+  for (const el of labels) el.setAttribute("aria-label", tr(el.dataset.originalLabel, el.dataset.label));
+  for (const button of languageButtons) button.setAttribute("aria-pressed", button.dataset.lang === language);
+  soundLabel();
+  showScores();
+  if (phase === "result") renderResult();
+}
+for (const button of languageButtons) {
+  button.addEventListener("click", () => {
+    language = button.dataset.lang;
+    writeStorage(languageKey, language);
+    applyLanguage();
+  });
+}
+applyLanguage();
 makeBoard("plain");
 updatePad();
 resizeBoard();
