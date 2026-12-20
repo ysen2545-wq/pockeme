@@ -36,8 +36,8 @@ header{border-bottom:1px solid var(--line);padding-bottom:14px}
 .masthead{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(14px,3vw,32px) 0 18px}
 .masthead h1{color:var(--green);font-size:clamp(32px,6vw,64px);line-height:1.12;letter-spacing:.14em;text-shadow:0 0 20px #00ff6666}
 .masthead .subtitle{display:block;margin-top:7px;color:#9cf6bd;letter-spacing:.2em;font-size:clamp(11px,2vw,16px)}
-.masthead .system{position:absolute;right:0;top:0;font-size:11px}
-@media(max-width:600px){.masthead .system{position:static;margin-top:10px}}
+.masthead .system{font-size:11px}
+
 h1,h2,p{margin:0}
 h1{font-size:clamp(24px,4vw,38px);letter-spacing:.11em}
 h2{font-size:15px;letter-spacing:.08em}
@@ -129,11 +129,51 @@ dialog::backdrop{background:#010805dc}
 @keyframes burst{0%{opacity:0;scale:.35}24%{opacity:1}100%{opacity:0;scale:1.65}}
 @media(prefers-reduced-motion:reduce){.effect,.hp i.hit-drain{animation:none}.effect{opacity:.65}}
 @media(max-width:760px){#battle{grid-template-columns:minmax(0,1fr)}#log{height:190px}}
+
+.masthead{padding-top:0;grid-template-columns:minmax(0,1fr);gap:14px}
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.home,.lang-switch{display:inline-flex;align-items:center;background:#0a2118;border:1px solid #397454;color:var(--cyan);font-size:13px}
+.home{padding:7px 10px;text-decoration:none;border-radius:3px}
+.home:hover,.home:focus-visible{outline:2px solid var(--cyan)}
+.lang-switch{border-radius:24px;gap:3px;padding:2px;color:var(--dim)}
+.lang-switch button{border:0;border-radius:20px;padding:5px 8px;font-weight:bold;color:var(--ink)}
+.lang-switch [aria-pressed=true]{background:var(--green);color:#032010}
+html:lang(en) .subtitle{display:none}
+html:lang(en) h1{text-transform:uppercase;letter-spacing:.05em;font-size:clamp(21px,6.9vw,56px);text-wrap:balance}
+.options label,select{min-width:0;max-width:100%}
+.options label{flex:1 1 215px}
+nav button{overflow-wrap:anywhere}
+#sound,#bgm{min-width:10ch}
+#sound[aria-pressed=true],#bgm[aria-pressed=true]{color:var(--green);border-color:#398259}
+#sound[aria-pressed=false]~#bgm{color:var(--dim)}
+#unit,.manual-section{overflow-wrap:anywhere}
+.spec-table{table-layout:fixed}
+.spec-table th:first-child{width:20%}
+.spec-table th:nth-child(2){width:23%}
+@media(max-width:600px){
+  .system{font-size:10px}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  nav button{font-size:12px;padding:7px 3px;min-height:40px}
+  #setup{position:static;transform:none;width:100%;margin:14px 0;padding:10px}
+  .options{margin:12px 0;gap:8px}
+  select{font-size:14px;padding:8px 4px;width:100%}
+  dialog{padding:12px}
+  .manual-head>div:first-child{width:100%}
+  .spec-table,.spec-table tbody,.spec-table tr,.spec-table tbody th{display:block;min-width:0;width:100%}
+  .spec-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .spec-table tr+tr{margin-top:12px}
+  .spec-table tbody th:first-child{width:100%;background:#0a2118}
+  .spec-table td{display:grid;grid-template-columns:34% minmax(0,1fr);gap:8px;border-top:none}
+  .spec-table td::before{content:attr(data-label);color:var(--dim)}
+}
 </style>
 </head>
 <body>
 <main>
-<header class="masthead"><div><h1>電脳海戦</h1><span class="subtitle">CYBER NAVAL WARFARE</span></div><small class="system">SYS: ONLINE</small></header>
+<header class="masthead">
+<div class="topbar"><a class="home" href="../">🏠 ホーム</a><small class="system">SYS: ONLINE</small><div class="lang-switch" role="group" aria-label="JP / EN"><button type="button" data-lang="ja" lang="ja">JP</button>/<button type="button" data-lang="en" lang="en">EN</button></div></div>
+<div><h1>電脳海戦</h1><span class="subtitle">CYBER NAVAL WARFARE</span></div>
+</header>
 <div class="metrics" id="score"></div>
 <nav aria-label="作戦コントロール">
 <button id="manual-open" type="button">作戦マニュアル / HOW TO PLAY</button>
@@ -142,6 +182,7 @@ dialog::backdrop{background:#010805dc}
 <button id="retry" disabled>再出撃 / RETRY</button>
 <button id="reset">戦績消去 / RESET SCORE</button>
 <button id="sound" aria-pressed="true">SOUND ON</button>
+<button id="bgm" aria-pressed="true">BGM ON</button>
 </nav>
 <button id="demo-back" type="button" hidden>出撃設定に戻る</button>
 <div id="stage" class="menu">
@@ -187,12 +228,12 @@ dialog::backdrop{background:#010805dc}
 </section>
 </div>
 <footer class="tactical-footer">
-<a href="../">← Pockeme トップへ戻る</a>
+
 <a id="footer-share" class="share-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">Xで戦果をシェア</a>
 <small>© 2026 電脳海戦 PROJECT</small>
 </footer>
 <dialog id="manual" aria-labelledby="manual-title">
-<div class="manual-head"><div><small>CIC / 操作要領</small><h2 id="manual-title">作戦マニュアル / HOW TO PLAY</h2></div><form method="dialog"><button autofocus>閉じる</button></form></div>
+<div class="manual-head"><div><small>CIC / 操作要領</small><h2 id="manual-title">作戦マニュアル / HOW TO PLAY</h2></div><div class="lang-switch" role="group" aria-label="JP / EN"><button type="button" data-lang="ja" lang="ja">JP</button>/<button type="button" data-lang="en" lang="en">EN</button></div><form method="dialog"><button autofocus>閉じる</button></form></div>
 <section class="manual-section"><h2>作戦目的</h2><p>敵旗艦（戦艦）をすべて撃破するか、敵部隊を全滅させれば勝利です。</p></section>
 <section class="manual-section"><h2>基本操作</h2><p>味方ユニットを選び、青枠の空きマスへ移動するか、赤枠の敵を攻撃します。移動も攻撃もしないときは「手番終了」を押します。</p><div class="diagram"><span class="sample">青枠　移動</span><span class="sample hit">赤枠　攻撃</span></div></section>
 <section class="manual-section"><h2>兵器の三すくみ</h2><div class="diagram" id="manual-counter"></div><p>矢印の先にいる兵器にはダメージが1.5倍になります。</p></section>
@@ -207,6 +248,154 @@ dialog::backdrop{background:#010805dc}
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+let lang;
+try { lang=localStorage.getItem("pockeme_lang"); } catch {}
+if(lang!=="ja" && lang!=="en") lang=/^ja(?:-|$)/i.test(navigator.language)?"ja":"en";
+const english={
+  "電脳海戦": "Cyber Naval Warfare",
+  "作戦マニュアル / HOW TO PLAY": "How to Play",
+  "デモ観戦（遊び方実演）": "Watch Demo",
+  "撤退 / ABORT": "Abort",
+  "再出撃 / RETRY": "Retry",
+  "戦績消去 / RESET SCORE": "Reset Score",
+  "出撃設定に戻る": "Back to Setup",
+  "出撃設定": "Deployment Setup",
+  "作戦海域": "Battle Zone",
+  "小型 7×7 / 6機": "Small 7×7 / 6 units",
+  "標準 9×9 / 9機": "Standard 9×9 / 9 units",
+  "大型 11×11 / 13機": "Large 11×11 / 13 units",
+  "敵指揮官": "Enemy Commander",
+  "LV 1 訓練生": "LV 1 Cadet",
+  "LV 2 艦長": "LV 2 Captain",
+  "LV 3 提督": "LV 3 Admiral",
+  "出撃 / DEPLOY": "Deploy",
+  "戦術ガイド": "Tactical Guide",
+  "もう一度デモを見る": "Replay Demo",
+  "実際に出撃する": "Take Command",
+  "CYAN / 味方　RED / 敵": "CYAN / Allies　RED / Enemies",
+  "手番終了 / PASS": "Pass Turn",
+  "Xで勝利をシェア": "Share Victory on X",
+  "ユニット情報": "Unit Intel",
+  "Xで戦果をシェア": "Share on X",
+  "© 2026 電脳海戦 PROJECT": "© 2026 Cyber Naval Warfare Project",
+  "CIC / 操作要領": "CIC / FIELD MANUAL",
+  "閉じる": "Close",
+  "作戦目的": "Mission Objective",
+  "敵旗艦（戦艦）をすべて撃破するか、敵部隊を全滅させれば勝利です。": "Destroy all enemy flagships (battleships) or wipe out the entire enemy fleet to win.",
+  "基本操作": "Controls",
+  "味方ユニットを選び、青枠の空きマスへ移動するか、赤枠の敵を攻撃します。移動も攻撃もしないときは「手番終了」を押します。": "Select a friendly unit. Choose an empty square outlined in blue to move, or an enemy outlined in red to attack. Select Pass Turn to do neither.",
+  "青枠　移動": "Blue: Move",
+  "赤枠　攻撃": "Red: Attack",
+  "兵器の三すくみ": "Unit Matchups",
+  "矢印の先にいる兵器にはダメージが1.5倍になります。": "Each unit deals 1.5× damage to the unit its arrow points to.",
+  "ステルスと索敵": "Stealth & Detection",
+  "潜水艦は敵から周囲1マス以内に接近されると発見されます。戦闘機とドローンは斜めを含め、周囲2マスまで潜水艦を探知します。": "Any unit can detect a submarine one square away. Fighters and drones detect submarines up to two squares away, including diagonally.",
+  "兵器スペック一覧": "Unit Specifications",
+  "各兵器の移動範囲・攻撃射程・特性": "Movement, attack range and abilities by unit",
+  "兵器": "Unit",
+  "移動範囲": "Movement",
+  "攻撃射程": "Attack Range",
+  "相性・特殊能力": "Strengths & Abilities",
+  "戦艦（旗艦）": "Battleship (Flagship)",
+  "前後左右 1〜2マス": "1–2 squares horizontally or vertically",
+  "前後左右 2〜3マス先（隣1マスは攻撃不可）": "2–3 squares horizontally or vertically. Cannot hit adjacent targets.",
+  "戦闘機に強い": "Strong against fighters",
+  "潜水艦": "Submarine",
+  "全方向 1〜2マス": "1–2 squares in any direction",
+  "全方向 1マス先（隣接のみ）": "Any adjacent square, including diagonals",
+  "戦艦に強い・ステルス潜伏": "Strong against battleships. Stealth capability.",
+  "戦闘機": "Fighter",
+  "全方向 3〜4マスの高速移動（1〜2マスも可）": "1–4 squares in any direction",
+  "全方向 1〜2マス先": "1–2 squares in any direction",
+  "潜水艦に強い・周囲2マス探知": "Strong against submarines. Detects subs within 2 squares.",
+  "ドローン": "Drone",
+  "前後左右 1マス": "1 square horizontally or vertically",
+  "前後左右 1マス先（隣接のみ）": "1 square horizontally or vertically",
+  "周囲2マスの広域探知": "Detects subs within 2 squares",
+  "訓練生": "Cadet",
+  "艦長": "Captain",
+  "提督": "Admiral",
+  "直近の勝利をXでシェア": "Share your latest victory on X",
+  "AIとの対戦で勝利するとシェアできます": "Win a battle against the AI to unlock sharing",
+  "プレイヤー勝利 ": "Player wins: ",
+  " / AI勝利 ": " / AI wins: ",
+  " / 累計戦果 ": " / Score: ",
+  "① 自軍の兵器をクリックすると、移動できる範囲（青枠）が表示されます。": "① Select a friendly unit. Blue outlines show where it can move.",
+  "② 攻撃が届く位置（青枠）を選んで移動します。": "② Move to a blue square that brings the enemy within range.",
+  "③ 射程内の敵（赤枠）をクリックして攻撃！命中すると相手の能力（耐久力）が下がります。": "③ Select an enemy outlined in red to fire. Each hit reduces the target’s HP.",
+  "④ 逆に攻撃されると自軍の攻撃能力・耐久力が下がり、0になると撃破されます。旗艦を失うか全滅すると負けです。": "④ Taking fire reduces attack power and HP. At zero HP, a unit is destroyed. Lose all flagships or your entire fleet and you lose the battle.",
+  "⑤ 青軍が再び砲撃。射程に収めた敵旗艦を狙い続けます。": "⑤ Blue fires again, keeping the enemy flagship in its sights.",
+  "⑤ 赤軍が再度反撃。旗艦の残りHPを確かめましょう。": "⑤ Red returns fire. Check your flagship’s remaining HP.",
+  "⑤ 最後の砲撃が命中し、敵旗艦を撃破しました。": "⑤ The final salvo hits and destroys the enemy flagship.",
+  "実演完了。敵の旗艦をすべて撃破した青軍の勝利です。": "Demo complete. Blue wins by destroying all enemy flagships.",
+  "青軍旗艦を選択": "Blue flagship selected.",
+  "赤軍は待機。青軍に手番が戻りました。": "Red holds position. Blue has the initiative again.",
+  "青軍勝利 / 遊び方実演完了": "Blue wins / Demo complete",
+  " 攻撃可能": " · Attack available",
+  " 移動可能": " · Move available",
+  " · 攻撃能力 ": " · Firepower ",
+  " ／ 苦手 ": " · Weak against: ",
+  "青軍旗艦の操作と赤軍の反撃を実演します。": "Watch the Blue flagship maneuver and Red return fire.",
+  "味方ユニットを選択してください。1ターンにつき移動か攻撃を1回行えます。": "Select a friendly unit. You can move or attack once per turn.",
+  "実演完了 / 青軍勝利": "Demo complete / Blue wins",
+  "作戦勝利 / VICTORY": "VICTORY",
+  "作戦敗北 / DEFEAT": "DEFEAT",
+  " / 味方の手番": " / Your turn",
+  "[ALERT] 旗艦被弾": "[ALERT] Flagship hit!",
+  "航路上の接触を検知。移動停止。": "Contact detected along route. Movement halted.",
+  "作戦勝利": "Mission won",
+  "作戦敗北": "Mission lost",
+  "TRAINING / 戦術実演": "TRAINING / DEMO",
+  "遊び方実演開始": "Demo started",
+  " 戦艦 → ": " Battleship → ",
+  " 戦闘機 → ": " Fighter → ",
+  " 潜水艦 → ": " Submarine → ",
+  " 戦艦": " Battleship",
+  " 戦闘機 ＋ ": " Fighter + ",
+  " ドローン → ": " Drone → ",
+  " 潜水艦": " Submarine",
+  "プレイヤー勝利数・AI勝利数・累計戦果をすべて消去しますか？": "Clear all player wins, AI wins and points?",
+  "🏠 ホーム": "🏠 Home",
+  "作戦コントロール": "Mission controls",
+  "戦術盤面": "Tactical grid",
+  "電脳海戦 - CYBER NAVAL WARFARE": "Cyber Naval Warfare",
+  "電脳海戦は、レーダー盤面で艦隊を指揮する無料のターン制ブラウザゲーム。戦艦・戦闘機・潜水艦・ドローンを操り、3段階のAIに挑めます。": "Command battleships, fighters, submarines and drones on a radar grid in this free turn-based browser game. Face three levels of AI opposition.",
+  "艦隊を指揮し、敵旗艦を撃破せよ。3つの海域と3段階のAIで遊べるターン制ブラウザゲーム。": "Command your fleet and destroy enemy flagships in three battle zones against three levels of AI."
+};
+const tr=ja=>lang==="en"?english[ja]??ja:ja;
+
+// Bind static labels once, after building the manual but before starting the demo.
+const labels=[];
+function bindLabels(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(Object.hasOwn(english,node.data)) labels.push([node,node.data]);
+  }
+  for(const el of root.querySelectorAll("[aria-label],meta[content]")){
+    const attr=el.getAttributeNode("aria-label")||el.getAttributeNode("content");
+    if(Object.hasOwn(english,attr.value)) labels.push([attr,attr.value]);
+  }
+}
+function updateLanguage(){
+  document.documentElement.lang=lang;
+  for(const [node,ja] of labels) node.nodeValue=tr(ja);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  const headings=document.querySelectorAll(".spec-table thead th");
+  for(const row of $("manual-specs").rows){
+    for(const cell of row.querySelectorAll("td")) cell.dataset.label=headings[cell.cellIndex].textContent;
+  }
+  showScore();
+}
+document.querySelectorAll("[data-lang]").forEach(button=>button.onclick=()=>{
+  lang=button.dataset.lang;
+  try { localStorage.setItem("pockeme_lang",lang); } catch {}
+  updateLanguage();
+  const history=$("log"),atEnd=history.scrollHeight-history.scrollTop-history.clientHeight<3;
+  for(const line of history.children) line.textContent=line.dataset[lang];
+  if(atEnd) history.scrollTop=history.scrollHeight;
+  render();
+});
 const types = {
   BB:{name:"戦艦（旗艦）",hp:120,damage:32,move:2,min:2,max:3,bonus:"FA",weak:"SS",
     movement:"前後左右 1〜2マス",attackRange:"前後左右 2〜3マス先（隣1マスは攻撃不可）",traits:"戦闘機に強い"},
@@ -249,7 +438,9 @@ try {
 } catch {}
 function victoryShareUrl(difficulty){
   const url=new URL("https://x.com/intent/tweet");
-  url.searchParams.set("text","『電脳海戦』でAI（難易度："+difficultyNames[difficulty]+"）に勝利しました！ #電脳海戦 #Webゲーム");
+  url.searchParams.set("text",lang==="en"?
+    "I defeated the "+english[difficultyNames[difficulty]]+" AI in Cyber Naval Warfare! #CyberNavalWarfare #WebGames":
+    "『電脳海戦』でAI（難易度："+difficultyNames[difficulty]+"）に勝利しました！ #電脳海戦 #Webゲーム");
   url.searchParams.set("url","https://pockeme.com");
   return url.href;
 }
@@ -261,11 +452,11 @@ function updateShare(){
   if(lastWinLevel){
     footerLink.href=victoryShareUrl(lastWinLevel);
     footerLink.removeAttribute("aria-disabled");
-    footerLink.title="直近の勝利をXでシェア";
+    footerLink.title=tr("直近の勝利をXでシェア");
   }else{
     footerLink.removeAttribute("href");
     footerLink.setAttribute("aria-disabled","true");
-    footerLink.title="AIとの対戦で勝利するとシェアできます";
+    footerLink.title=tr("AIとの対戦で勝利するとシェアできます");
   }
 }
 function trackGame(event){
@@ -273,51 +464,211 @@ function trackGame(event){
   try { window.gtag("event",event,{board_size:size,difficulty:level}); } catch {}
 }
 function showScore(){
-  $("score").textContent="プレイヤー勝利 "+score.player+" / AI勝利 "+score.ai+" / 累計戦果 "+score.total;
+  $("score").textContent=tr("プレイヤー勝利 ")+score.player+tr(" / AI勝利 ")+score.ai+tr(" / 累計戦果 ")+score.total;
 }
 function saveScore(){
   showScore();
   try { localStorage.setItem("deep-sea-cic-score",JSON.stringify({...score,lastWinLevel})); } catch {}
   updateShare();
 }
+// Synthesis only: separate effects and music buses feed one peak-controlled mix.
+let effectsBus,musicBus,duck,noiseBuffer,musicTimer,nextBeat,beatIndex=0;
+let musicEnabled=true,pageHidden=false;
+const audible=()=>context && !muted && !pageHidden && !document.hidden;
+const inMission=()=>!demo || tutorialAudio;
+const musicActive=()=>audible() && musicEnabled && inMission() && !done;
+const voices=new Map();
+
 function initAudio(){
-  if(muted || !audioType) return;
-  if(!context){
-    context=new audioType();
-    volume=context.createGain();
-    volume.gain.value=.27;
-    volume.connect(context.destination);
-  }
-  if(context.state==="suspended") context.resume().catch(()=>{});
+  if(!audioType || muted || document.hidden) return;
+  try{
+    if(!context){
+      context=new audioType();
+      volume=context.createGain();
+      effectsBus=context.createGain();
+      musicBus=context.createGain();
+      duck=context.createGain();
+      effectsBus.gain.value=1.25;
+      musicBus.gain.value=0;
+      volume.gain.value=.85;
+      const compressor=context.createDynamicsCompressor();
+      compressor.threshold.value=-15;
+      compressor.knee.value=10;
+      compressor.ratio.value=7;
+      compressor.attack.value=.003;
+      compressor.release.value=.19;
+      const limiter=context.createWaveShaper();
+      limiter.curve=Float32Array.from({length:4097},(_,i)=>.94*Math.tanh(1.45*(i/2048-1)));
+      effectsBus.connect(compressor);
+      musicBus.connect(duck).connect(compressor);
+      compressor.connect(volume).connect(limiter).connect(context.destination);
+      noiseBuffer=context.createBuffer(1,context.sampleRate*2,context.sampleRate);
+      const samples=noiseBuffer.getChannelData(0);
+      for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
+      // Start a silent buffer inside the unlocking gesture for mobile Safari.
+      const unlock=context.createBufferSource();
+      unlock.buffer=context.createBuffer(1,1,context.sampleRate);
+      unlock.connect(volume);
+      unlock.start();
+      context.onstatechange=syncAudio;
+    }
+    if(context.state!=="running") context.resume().catch(()=>{});
+  }catch{ return; }
 }
+for(const event of ["touchend","pointerup","keydown","click"]){
+  document.addEventListener(event,()=>{
+    if(!context || context.state!=="running") initAudio();
+  },{capture:true,passive:true});
+}
+
+function voice(bus,at,duration,peak,wave,from,to,cutoff,endCutoff,attack=.005){
+  const end=at+duration,amp=context.createGain();
+  const noise=wave==="noise";
+  const src=noise?context.createBufferSource():context.createOscillator();
+  if(noise) src.buffer=noiseBuffer;
+  else{
+    src.type=wave;
+    src.frequency.setValueAtTime(from,at);
+    if(to!==from) src.frequency.exponentialRampToValueAtTime(to,end);
+  }
+  if(cutoff){
+    const filter=context.createBiquadFilter();
+    filter.type=noise && from?"bandpass":"lowpass";
+    filter.Q.value=noise?1.1:2;
+    filter.frequency.setValueAtTime(cutoff,at);
+    filter.frequency.exponentialRampToValueAtTime(endCutoff,end);
+    src.connect(filter).connect(amp);
+  }else src.connect(amp);
+  amp.gain.setValueAtTime(0,at);
+  amp.gain.linearRampToValueAtTime(peak,at+attack);
+  amp.gain.exponentialRampToValueAtTime(peak*(bus===musicBus ? .62:.12),at+duration*.65);
+  amp.gain.exponentialRampToValueAtTime(.0001,end);
+  amp.connect(bus);
+  voices.set(src,bus);
+  src.onended=()=>{voices.delete(src);amp.disconnect();};
+  if(noise) src.start(at,Math.random()*.35);
+  else src.start(at);
+  src.stop(end+.01);
+}
+
 function sound(effect){
-  if((demo && !tutorialAudio) || muted || !context) return;
-  const now=context.currentTime;
-  const patterns={select:[[860,620,0,.07]],move:[[120,290,0,.17]],attack:[[120,43,0,.24]],blast:[[85,29,0,.44]],
-    detect:[[660,1040,0,.09],[660,1040,.13,.09]],
-    win:[[440,440,0,.13],[554,554,.14,.13],[660,880,.28,.24]],
-    lose:[[440,440,0,.14],[330,330,.15,.14],[220,110,.3,.24]]};
-  for(const [from,to,delay,length] of patterns[effect]){
-    const at=now+delay,osc=context.createOscillator(),gain=context.createGain();
-    osc.type=effect==="move"?"triangle":"sine";
-    osc.frequency.setValueAtTime(from,at);
-    osc.frequency.exponentialRampToValueAtTime(to,at+length);
-    gain.gain.setValueAtTime(.42,at);
-    gain.gain.exponentialRampToValueAtTime(.001,at+length);
-    osc.connect(gain).connect(volume);
-    osc.start(at);
-    osc.stop(at+length);
-  }
+  if(!audible() || !inMission()) return;
+  const now=context.currentTime+.006;
+  const fx=(delay,...args)=>voice(effectsBus,now+delay,...args);
   if(effect==="attack" || effect==="blast"){
-    const length=Math.ceil(context.sampleRate*(effect==="blast"?.48:.26)),buffer=context.createBuffer(1,length,context.sampleRate);
-    const samples=buffer.getChannelData(0);
-    for(let i=0;i<length;i++) samples[i]=(Math.random()*2-1)*(1-i/length)**2;
-    const noise=context.createBufferSource();
-    noise.buffer=buffer;
-    noise.connect(volume);
-    noise.start(now);
+    const kill=effect==="blast",tail=kill?1.55:.76;
+    const t=context.currentTime;
+    duck.gain.cancelScheduledValues(t);
+    duck.gain.setTargetAtTime(.36,t,.015);
+    duck.gain.setTargetAtTime(1,t+(kill ? .77:.48),.18);
+    // Muzzle pressure, shell whine and the initial crack.
+    fx(0,.13,.85,"sine",175,52);
+    fx(.025,.58,.67,"sine",67,34);
+    fx(0,.24,.32,"sawtooth",1040,105,4300,360);
+    fx(0,.16,.62,"noise",0,0,9600,850);
+    // Impact follows the tracer; a sinking ship gets a second detonation.
+    fx(.19,tail,.96,"noise",0,0,7200,110);
+    fx(.19,.31,.72,"sine",148,41);
+    fx(.2,tail,.48,"triangle",92,32);
+    fx(.21,.29,.29,"square",285,78,1300,160);
+    if(kill){
+      fx(.43,1.12,.95,"noise",0,0,3500,80);
+      fx(.42,.93,.8,"sine",83,29);
+      fx(.49,.69,.38,"sawtooth",147,43,740,95);
+    }
+  }else if(effect==="move"){
+    fx(0,.26,.44,"noise",1,0,480,4700);
+    fx(0,.2,.24,"triangle",165,890);
+    fx(.18,.14,.38,"noise",0,0,4800,300);
+    fx(.19,.13,.36,"sine",245,85);
+  }else if(effect==="select"){
+    fx(0,.085,.24,"sine",780,1100);
+    fx(.046,.12,.16,"triangle",1470,1380);
+  }else if(effect==="detect"){
+    for(const offset of [0,.17,.34]){
+      fx(offset,.39,offset===0 ? .31:.13,"sine",1260,1190);
+      fx(offset,.12,.09,"sine",2520,2380);
+    }
+  }else{
+    const notes=effect==="win"?[293.66,369.99,440,587.33]:[329.63,293.66,233.08,146.83];
+    notes.forEach((hz,i)=>fx(.53+i*.155,i===3 ? .72:.29,.26,"sawtooth",hz,hz,2300,450,.024));
   }
 }
+
+// Ride of the Valkyries: six subdivisions per dotted quarter, three beats per bar.
+// Each entry is [bass root, lead, optional short pickup pair].
+const ride=[
+  [35,71,66,71],[42,74],[35,71],
+  [35,74,71,74],[42,78],[35,74],
+  [38,78,74,78],[45,81],[38,69],
+  [38,74,69,74],[45,78],[38,74],
+  [38,78,74,78],[45,81],[38,78],
+  [37,73,69,73],[44,76],[37,73],
+  [30,70,66,70],[37,73],[30,70],
+  [30,73,70,73],[37,78],[30,null,0,66]
+];
+const beatLength=60/126;
+const pitch=n=>440*2**((n-69)/12);
+function scoreBeat(index,at){
+  const [bass,lead,short,pickup]=ride[index],tick=beatLength/6;
+  const play=(time,...args)=>voice(musicBus,at+time*tick,...args);
+  function brass(note,start,length){
+    if(!note) return;
+    const hz=pitch(note),duration=length*tick;
+    play(start,duration,.21,"sawtooth",hz*.994,hz,3200,910,.018);
+    play(start,duration,.16,"sawtooth",hz*.501,hz*.5,1650,480,.024);
+  }
+  brass(lead,0,short?2.9:5.7);
+  brass(short,3,.96);
+  brass(pickup,4,1.9);
+  const root=pitch(bass);
+  play(0,4*tick,index%3===0 ? .41:.32,"sawtooth",root,root,650,145);
+  play(4,1.65*tick,.22,"triangle",root*2,root*2);
+  play(0,.16,.37,"sine",132,45);
+  play(3,.075,.105,"noise",1,0,3600,1200);
+  play(4,.11,.16,"noise",1,0,2500,740);
+}
+function scheduleMusic(){
+  if(!musicActive() || context.state!=="running") return;
+  const now=context.currentTime;
+  if(nextBeat<now) nextBeat=now+.02;
+  while(nextBeat<now+.16){
+    scoreBeat(beatIndex,nextBeat);
+    beatIndex=(beatIndex+1)%ride.length;
+    nextBeat+=beatLength;
+  }
+}
+function syncAudio(){
+  if(!context) return;
+  const now=context.currentTime,enabled=audible() && inMission();
+  const music=musicActive() && context.state==="running";
+  volume.gain.setTargetAtTime(enabled ? .85:0,now,.008);
+  musicBus.gain.setTargetAtTime(music ? .32:0,now,.012);
+  if(!music){
+    clearInterval(musicTimer);
+    musicTimer=null;
+    for(const [src,bus] of voices){
+      if(!enabled || bus===musicBus) src.stop(now+.04);
+    }
+  }else if(!musicTimer){
+    nextBeat=now+.025;
+    scheduleMusic();
+    musicTimer=setInterval(scheduleMusic,60);
+  }
+}
+function pageVisibility(hidden){
+  pageHidden=hidden;
+  if(!context) return;
+  if(hidden){
+    for(const src of voices.keys()) src.stop();
+    volume.gain.cancelScheduledValues(context.currentTime);
+    volume.gain.value=0;
+  }else if(!muted) initAudio();
+  syncAudio();
+}
+document.addEventListener("visibilitychange",()=>pageVisibility(document.hidden));
+window.addEventListener("pagehide",()=>pageVisibility(true));
+window.addEventListener("pageshow",()=>pageVisibility(document.hidden));
 const coordinate=(x,y)=>String.fromCharCode(65+x)+(y+1);
 const range=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
 const occupant=(board,x,y)=>board.find(u=>u.x===x && u.y===y);
@@ -453,7 +804,7 @@ function advanceTutorial(){
   const step=tutorialStep++;
   const blue=fleet.find(u=>u.side==="player"),red=fleet.find(u=>u.side==="ai");
   tutorialHit=undefined;
-  $("tutorial-caption").textContent=tutorialCaptions[step];
+
   if(step===0){
     selected=blue.id;
     effect("tutorial-cursor",blue);
@@ -480,6 +831,7 @@ function advanceTutorial(){
     turn++;
   }else{
     done=outcome(fleet);
+    syncAudio();
     log("青軍勝利 / 遊び方実演完了");
     sound("win");
   }
@@ -514,13 +866,23 @@ function effect(kind,cell,from){
 function sideName(side){
   return side==="player"?(demo?"青軍":"味方"):(demo?"赤軍":"敵");
 }
-function log(message){
+function englishUnit(unit){
+  const side=unit.side==="player"?(demo?"Blue":"Friendly"):(demo?"Red":"Enemy");
+  return side+" "+english[types[unit.kind].name];
+}
+// Store both versions when the event occurs, before units or sides change.
+function log(message,en=english[message]){
   const line=document.createElement("div");
-  line.textContent="[TURN "+String(turn).padStart(2,"0")+"] "+message;
+  const prefix="[TURN "+String(turn).padStart(2,"0")+"] ";
+  line.dataset.ja=prefix+message;
+  line.dataset.en=prefix+en;
+  line.textContent=line.dataset[lang];
   $("log").append(line);
   $("log").scrollTop=$("log").scrollHeight;
 }
 function render(){
+  $("plot-label").textContent=demo?tr("TRAINING / 戦術実演"):"TACTICAL PLOT";
+  if(demo) $("tutorial-caption").textContent=tr(tutorialCaptions[tutorialStep-1]);
   const board=$("grid");
   const choice=fleet.find(u=>u.id===selected);
   const moves=choice?actions(fleet,"player",choice.id):[];
@@ -541,12 +903,12 @@ function render(){
       const drain=tutorialHit?.id===contact.id?' class="hit-drain" style="--before-hit:'+100*tutorialHit.hp/t.hp+'%;width:': ' style="width:';
       cell.innerHTML='<svg'+heading+' viewBox="0 0 48 28" fill="currentColor" aria-hidden="true">'+shapes[contact.kind]+
         '</svg><span class="hp" aria-hidden="true"><i'+drain+100*contact.hp/t.hp+'%"></i></span>';
-      label+=" "+(contact.side==="ai"?"敵":"味方")+t.name+" HP "+contact.hp+"/"+t.hp;
+      label+=" "+(lang==="en"?englishUnit(contact):(contact.side==="ai"?"敵":"味方")+t.name)+" HP "+contact.hp+"/"+t.hp;
     }
     if(move){
       const attack=move.target!==undefined;
       cell.classList.add(attack?"attack":"move");
-      label+=attack?" 攻撃可能":" 移動可能";
+      label+=attack?tr(" 攻撃可能"):tr(" 移動可能");
     }
     cell.setAttribute("aria-label",label);
     cell.title=label;
@@ -556,24 +918,24 @@ function render(){
   if(choice){
     const specs=document.createElement("dl");
     specs.className="unit-specs";
-    for(const [label,value] of [["移動範囲",t.movement],["攻撃射程",t.attackRange]]){
+    for(const [label,value] of [[tr("移動範囲"),t.movement],[tr("攻撃射程"),t.attackRange]]){
       const row=document.createElement("div"),term=document.createElement("dt"),description=document.createElement("dd");
       term.textContent=label;
-      description.textContent=value;
+      description.textContent=tr(value);
       row.append(term,description);
       specs.append(row);
     }
     const summary=document.createElement("p"),traits=document.createElement("p");
-    summary.textContent=t.name+" · "+choice.kind+" · HP "+choice.hp+"/"+t.hp+(demo?" · 攻撃能力 "+tutorialPower(choice):"");
-    traits.textContent=t.traits+(t.weak?" ／ 苦手 "+types[t.weak].name:"");
+    summary.textContent=tr(t.name)+" · "+choice.kind+" · HP "+choice.hp+"/"+t.hp+(demo?tr(" · 攻撃能力 ")+tutorialPower(choice):"");
+    traits.textContent=tr(t.traits)+(t.weak?tr(" ／ 苦手 ")+tr(types[t.weak].name):"");
     $("unit").replaceChildren(summary,specs,traits);
   }else{
-    $("unit").textContent=demo?"青軍旗艦の操作と赤軍の反撃を実演します。":
-      "味方ユニットを選択してください。1ターンにつき移動か攻撃を1回行えます。";
+    $("unit").textContent=demo?tr("青軍旗艦の操作と赤軍の反撃を実演します。"):
+      tr("味方ユニットを選択してください。1ターンにつき移動か攻撃を1回行えます。");
   }
-  $("phase").textContent=demo?(done?"実演完了 / 青軍勝利":"TUTORIAL / STEP "+Math.min(tutorialStep,5)+" / 5"):
-    done?(done==="player"?"作戦勝利 / VICTORY":"作戦敗北 / DEFEAT"):
-    active==="ai"?"AI ANALYZING...":"TURN "+String(turn).padStart(2,"0")+" / 味方の手番";
+  $("phase").textContent=demo?(done?tr("実演完了 / 青軍勝利"):"TUTORIAL / STEP "+Math.min(tutorialStep,5)+" / 5"):
+    done?(done==="player"?tr("作戦勝利 / VICTORY"):tr("作戦敗北 / DEFEAT")):
+    active==="ai"?"AI ANALYZING...":"TURN "+String(turn).padStart(2,"0")+tr(" / 味方の手番");
   $("pass").hidden=demo;
   $("pass").disabled=demo || !!done || active!=="player";
   $("tutorial-actions").hidden=!demo || !done;
@@ -590,28 +952,30 @@ function resolveMove(move){
   if(target){
     const hit=types[target.kind].name;
     log((showActor?sideName(actor.side)+types[actor.kind].name:"未確認接触")+
-      " → "+sideName(target.side)+hit+" (-"+move.damage+" HP)");
+      " → "+sideName(target.side)+hit+" (-"+move.damage+" HP)",
+      (showActor?englishUnit(actor):"Unknown contact")+" → "+englishUnit(target)+" (-"+move.damage+" HP)");
     if(showActor) effect("trace",target,actor);
     effect(target.hp<=move.damage?"blast":"impact",target);
-    sound(demo && target.hp<=move.damage?"blast":"attack");
+    sound(target.hp<=move.damage?"blast":"attack");
     if(target.kind==="BB" && target.side==="player") log("[ALERT] 旗艦被弾");
     if(target.hp<=move.damage){
-      log(hit+"を撃破");
+      log(hit+"を撃破",englishUnit(target)+" destroyed.");
     }
   }else if(actor){
     const arrived=fleet.find(u=>u.id===actor.id);
     if(showActor || visible(fleet,arrived,"player")){
-      log(sideName(actor.side)+types[actor.kind].name+" → "+coordinate(arrived.x,arrived.y));
+      log(sideName(actor.side)+types[actor.kind].name+" → "+coordinate(arrived.x,arrived.y),englishUnit(actor)+" → "+coordinate(arrived.x,arrived.y));
       effect("move-pulse",arrived);
       if(arrived.x!==move.x || arrived.y!==move.y) log("航路上の接触を検知。移動停止。");
       sound("move");
     }
-  }else log(sideName(active)+"は手番を終了");
+  }else log(sideName(active)+"は手番を終了",active==="player"?"You passed the turn.":"Enemy passed the turn.");
   for(const u of fleet){
     if(u.side==="ai" && u.kind==="SS" && !before.has(u.id) &&
        (visible(fleet,u,"player") || u.contactBy==="player")){
       const observer=fleet.find(v=>v.side==="player" && range(u,v)<=(v.kind==="FA" || v.kind==="UAV"?2:1));
-      log("[ALERT] "+(observer?sideName(observer.side)+types[observer.kind].name+"が":"航路上で")+sideName(u.side)+"潜水艦を探知 "+coordinate(u.x,u.y));
+      log("[ALERT] "+(observer?sideName(observer.side)+types[observer.kind].name+"が":"航路上で")+sideName(u.side)+"潜水艦を探知 "+coordinate(u.x,u.y),
+        "[ALERT] "+(observer?englishUnit(observer)+" detected an enemy submarine":"Enemy submarine detected along route")+" at "+coordinate(u.x,u.y));
       sound("detect");
     }
   }
@@ -621,6 +985,7 @@ function play(move){
   selected=undefined;
   done=outcome(fleet);
   if(done){
+    syncAudio();
     score[done]++;
     if(done==="player"){
       score.total+=100*level+10*(formations[size].length-fleet.filter(u=>u.side==="ai").length);
@@ -639,12 +1004,21 @@ function play(move){
   schedule();
 }
 function start(){
+  if(context){
+    for(const src of voices.keys()) src.stop();
+    clearInterval(musicTimer);
+    musicTimer=null;
+    duck.gain.cancelScheduledValues(context.currentTime);
+    duck.gain.value=1;
+  }
+  beatIndex=0;
   clearTimeout(timer);
   tutorialStep=0;
   tutorialHit=undefined;
   turn=1;
   active="player";
   done=selected=undefined;
+  syncAudio();
   fleet=demo?[
     {id:0,side:"player",kind:"BB",x:4,y:6,hp:120},
     {id:20,side:"ai",kind:"BB",x:4,y:2,hp:72}
@@ -653,7 +1027,7 @@ function start(){
   })));
   $("battle").hidden=false;
   $("abort").disabled=$("retry").disabled=demo;
-  $("plot-label").textContent=demo?"TRAINING / 戦術実演":"TACTICAL PLOT";
+
   $("tutorial-guide").hidden=!demo;
   $("spectate").hidden=!demo;
   $("effects").replaceChildren();
@@ -682,7 +1056,7 @@ function start(){
     return;
   }
   trackGame("game_start");
-  log("作戦開始 "+size+"×"+size+" / AI LV "+level);
+  log("作戦開始 "+size+"×"+size+" / AI LV "+level,"Mission started: "+size+"×"+size+" / AI LV "+level);
   render();
   schedule();
 }
@@ -695,7 +1069,6 @@ function enterDemo(){
   demo=true;
   tutorialAudio=false;
   size=9;
-  if(volume) volume.gain.value=0;
   showMenu(true);
   start();
 }
@@ -703,7 +1076,6 @@ function deploy(){
   initAudio();
   demo=false;
   tutorialAudio=false;
-  if(volume) volume.gain.value=muted?0:.27;
   size=+$("size").value;
   level=+$("level").value;
   showMenu(false);
@@ -713,7 +1085,6 @@ function deploy(){
 function watchTutorial(){
   tutorialAudio=true;
   initAudio();
-  if(volume) volume.gain.value=muted?0:.27;
   showMenu(false);
   start();
   $("demo-back").focus();
@@ -768,7 +1139,7 @@ for(const kind of ["BB","FA","SS","UAV"]){
   $("manual-specs").append(row);
 }
 $("reset").onclick=()=>{
-  if(confirm("プレイヤー勝利数・AI勝利数・累計戦果をすべて消去しますか？")){
+  if(confirm(tr("プレイヤー勝利数・AI勝利数・累計戦果をすべて消去しますか？"))){
     score={player:0,ai:0,total:0};
     lastWinLevel=null;
     saveScore();
@@ -776,15 +1147,25 @@ $("reset").onclick=()=>{
 };
 $("sound").onclick=()=>{
   muted=!muted;
-  if(!muted && (!demo || tutorialAudio)) initAudio();
-  if(volume) volume.gain.value=muted || (demo && !tutorialAudio)?0:.27;
+  if(!muted) initAudio();
+  syncAudio();
+  if(!muted) sound("select");
   $("sound").textContent=muted?"SOUND OFF":"SOUND ON";
   $("sound").setAttribute("aria-pressed",String(!muted));
+};
+$("bgm").onclick=()=>{
+  musicEnabled=!musicEnabled;
+  $("bgm").textContent=musicEnabled?"BGM ON":"BGM OFF";
+  $("bgm").setAttribute("aria-pressed",String(musicEnabled));
+  if(musicEnabled) initAudio();
+  syncAudio();
 };
 $("pass").onclick=()=>{
   if(!demo && active==="player" && !done){initAudio();play(null);}
 };
-showScore();
+bindLabels(document.head);
+bindLabels(document.querySelector("main"));
+updateLanguage();
 enterDemo();
 </script>
 </body>
