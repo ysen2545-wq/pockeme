@@ -643,7 +643,7 @@ function syncAudio(){
   const now=context.currentTime,enabled=audible() && inMission();
   const music=musicActive() && context.state==="running";
   volume.gain.setTargetAtTime(enabled ? .85:0,now,.008);
-  musicBus.gain.setTargetAtTime(music ? .32:0,now,.012);
+  musicBus.gain.setTargetAtTime(music ? .20:0,now,.012);
   if(!music){
     clearInterval(musicTimer);
     musicTimer=null;
