@@ -12,7 +12,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>猫マージパズル</title>
+<title data-en="Cat Merge">猫マージパズル</title>
 <style>
 :root{color-scheme:light;font-family:system-ui,sans-serif;color:#422b27;background:#fbefe3;--ink:#422b27;--paper:#fffbf5;--line:#e9ceba;--berry:#843e47}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#ffdfd1,transparent 55%),radial-gradient(ellipse at 90% 65%,#f3e6bf,transparent 55%)}
@@ -44,32 +44,64 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}li{display:flex;align
   header h1{font-size:clamp(16px,5vw,19px)}
   #mute{padding-inline:6px;white-space:nowrap}
 }
+.lang-switch{display:flex;align-items:center;gap:1px;padding:3px;border:1px solid var(--line);border-radius:2rem;background:var(--paper);font:800 12px system-ui;color:var(--berry)}
+.lang-switch button{min-width:34px;min-height:32px;border:0;border-radius:2rem;padding:0;background:transparent;touch-action:manipulation}
+.lang-switch button[aria-pressed="true"]{background:#6ee7b7;color:#10151e}
+header h1{flex:1;text-align:center}
+#mute{white-space:nowrap}
+.layout>*,.stats>*,aside>*,.next>div,#levels li,#levels span{min-width:0;overflow-wrap:anywhere}
+.speeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.speeds label{min-width:0;justify-content:center;padding:6px 2px;min-height:40px;font-size:12px}
+.speeds input{margin:0 2px}
+#shuffle{min-height:44px;padding:8px 4px;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:650px){
+  main{padding-top:12px}
+  header{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-bottom:10px}
+  .portal-home{justify-self:start}
+  header h1{grid-row:2;grid-column:1/-1;font-size:22px}
+  #mute{font-size:13px;padding:8px}
+  .stats{gap:4px;grid-template-columns:1fr 1fr 1.55fr}
+  .tile{padding:6px 4px}
+  .tile strong{font-size:clamp(15px,4.5vw,21px)}
+  .next canvas{width:clamp(30px,9vw,44px);height:auto}
+  #levels{column-gap:8px}
+}
+@media(max-width:380px){
+  .tile small{font-size:11px}
+  #levels{grid-template-columns:1fr}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
 </head>
 <body>
 <main>
-<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1>猫マージパズル</h1><button type="button" id="mute" aria-pressed="false">🔊 ON</button></header>
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a><h1 data-en="Cat Merge">猫マージパズル</h1>
+<div class="lang-switch" role="group" aria-label="言語 / Language">
+  <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+</div>
+<button type="button" id="mute" aria-pressed="false">🔊 ON</button></header>
 <div class="layout">
 <section aria-label="ゲーム">
 <div class="stats">
-<div class="tile"><small>スコア</small><strong id="score">0</strong></div>
-<div class="tile"><small>ハイスコア</small><strong id="best">0</strong></div>
+<div class="tile"><small data-en="Score">スコア</small><strong id="score">0</strong></div>
+<div class="tile"><small data-en="High Score">ハイスコア</small><strong id="best">0</strong></div>
 <div class="tile next"><canvas id="nextIcon" width="48" height="44" aria-hidden="true"></canvas><div><small>NEXT</small><span id="nextName"></span></div></div>
 </div>
 <div class="board">
 <canvas id="game" width="440" height="540" tabindex="0" aria-label="猫を落とす箱" aria-describedby="hint"></canvas>
-<div class="overlay" id="overlay" hidden><div class="panel"><h2 id="result"></h2><p id="resultDetail"></p><button type="button" id="restart">もう一度遊ぶ</button></div></div>
+<div class="overlay" id="overlay" hidden><div class="panel"><h2 id="result"></h2><p id="resultDetail"></p><button type="button" id="restart" data-en="Play Again">もう一度遊ぶ</button></div></div>
 </div>
-<p class="hint" id="hint">マウス・← →・タッチで位置を調整。クリック・スペース・指を離す操作でドロップ。</p>
+<p class="hint" id="hint" data-en="Move with mouse, ← → keys, or touch. Click, press Space, or release to drop.">マウス・← →・タッチで位置を調整。クリック・スペース・指を離す操作でドロップ。</p>
 </section>
 <aside>
 <section class="panel controls" aria-label="ゲーム設定">
-<fieldset><legend>スピード</legend><div class="speeds"><label><input type="radio" name="speed" value="1" checked>ふつう（1.0x）</label><label><input type="radio" name="speed" value="1.5">はやい（1.5x）</label></div></fieldset>
+<fieldset><legend data-en="Speed">スピード</legend><div class="speeds"><label><input type="radio" name="speed" value="1" checked><span data-en="Normal (1.0x)">ふつう（1.0x）</span></label><label><input type="radio" name="speed" value="1.5"><span data-en="Fast (1.5x)">はやい（1.5x）</span></label></div></fieldset>
 <button type="button" id="shuffle">シャッフル（またたび風） 残り2回</button>
 </section>
-<section class="panel"><h2>進化の順番</h2><ol id="levels"></ol></section>
-<section class="panel"><h2>毛玉と黒猫ボム</h2><p>10ドロップ・500点の節目に毛玉が降ります。近くで合体させると消せます。</p><p>黒猫ボムは着地や衝突の1.5秒後に、近くの猫と毛玉を消します。</p></section>
+<section class="panel"><h2 data-en="Evolution Order">進化の順番</h2><ol id="levels"></ol></section>
+<section class="panel"><h2 data-en="Hairballs &amp; Black Cat Bombs">毛玉と黒猫ボム</h2><p data-en="Hairballs drop every 10 drops or 500 points. Merge cats nearby to clear them.">10ドロップ・500点の節目に毛玉が降ります。近くで合体させると消せます。</p><p data-en="Black Cat Bombs explode 1.5s after landing or colliding, clearing nearby cats and hairballs.">黒猫ボムは着地や衝突の1.5秒後に、近くの猫と毛玉を消します。</p></section>
 </aside>
 </div>
 </main>
@@ -77,19 +109,67 @@ ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}li{display:flex;align
 "use strict";
 const $ = id => document.getElementById(id);
 const cats = [
-  ["子猫の肉球",13,"#f7c1ae","#ca6c77"],
-  ["マンチカン",19,"#f3bc80","#a85f43"],
-  ["アメリカンショートヘア",25,"#bcbccc","#75768f"],
-  ["スコティッシュフォールド",32,"#f6d297","#b67d58"],
-  ["ロシアンブルー",39,"#929dbd","#65718d"],
-  ["三毛猫",47,"#fff2dc","#d88757"],
-  ["シャム猫",55,"#f6dfbd","#8d6259"],
-  ["ベンガル",64,"#e7a35d","#915136"],
-  ["ノルウェージャンフォレストキャット",74,"#e5d9b8","#947e6b"],
-  ["メインクーン",85,"#d89979","#9d6655"],
-  ["ライオン猫",98,"#ffcf76","#c17b3f"]
+  ["子猫の肉球",13,"#f7c1ae","#ca6c77","Kitten Paw"],
+  ["マンチカン",19,"#f3bc80","#a85f43","Munchkin"],
+  ["アメリカンショートヘア",25,"#bcbccc","#75768f","American Shorthair"],
+  ["スコティッシュフォールド",32,"#f6d297","#b67d58","Scottish Fold"],
+  ["ロシアンブルー",39,"#929dbd","#65718d","Russian Blue"],
+  ["三毛猫",47,"#fff2dc","#d88757","Calico"],
+  ["シャム猫",55,"#f6dfbd","#8d6259","Siamese"],
+  ["ベンガル",64,"#e7a35d","#915136","Bengal"],
+  ["ノルウェージャンフォレストキャット",74,"#e5d9b8","#947e6b","Norwegian Forest Cat"],
+  ["メインクーン",85,"#d89979","#9d6655","Maine Coon"],
+  ["ライオン猫",98,"#ffcf76","#c17b3f","Lion Cat"]
 ];
 const BOMB = -1, YARN = -2;
+const languageKey = "pockeme_lang";
+let language;
+try { language = localStorage.getItem(languageKey); } catch {}
+if (language !== "ja" && language !== "en") {
+  language = /^ja(?:-|$)/i.test(navigator.language) ? "ja" : "en";
+}
+const tr = (ja,en) => language === "en" ? en : ja;
+const texts = document.querySelectorAll("[data-en]");
+for (const el of texts) el.dataset.ja = el.textContent;
+const languageButtons = document.querySelectorAll("[data-lang]");
+const noticesEN = {
+  "ミャー！":"Meow!", "ニャオン♪":"Mew ♪", "ミャーん":"Meeow!",
+  "ボン！":"Boom!", "またたび風":"Catnip Shuffle"
+};
+function pieceName(kind) {
+  if (kind === BOMB) return tr("黒猫ボム","Black Cat Bomb");
+  if (kind === YARN) return tr("毛玉","Hairball");
+  return tr(cats[kind][0],cats[kind][4]);
+}
+function shuffleText(count) {
+  return tr("シャッフル（またたび風） 残り"+count+"回","Catnip Shuffle ("+count+" left)");
+}
+function applyLanguage() {
+  document.documentElement.lang = language;
+  for (const el of texts) el.textContent = el.dataset[language];
+  for (const button of languageButtons) button.setAttribute("aria-pressed",button.dataset.lang === language);
+  document.querySelector(".portal-home").setAttribute("aria-label",tr("Pockemeのトップへ戻る","Back to Pockeme home"));
+  $("game").closest("section").setAttribute("aria-label",tr("ゲーム","Game"));
+  document.querySelector(".controls").setAttribute("aria-label",tr("ゲーム設定","Game settings"));
+  $("game").setAttribute("aria-label",tr("猫を落とす箱","Cat drop area"));
+  $("mute").setAttribute("aria-label",tr("消音","Mute sound"));
+  document.querySelectorAll("#levels li span").forEach((el,i)=>el.textContent=pieceName(i));
+  if (!window.Matter) {
+    $("shuffle").textContent=shuffleText(2);
+    $("result").textContent=tr("物理エンジンを読み込めませんでした","Could not load the physics engine");
+    $("resultDetail").textContent=tr("インターネット接続を確認してから再読み込みしてください。","Check your internet connection and reload the page.");
+    $("restart").textContent=tr("再読み込み","Reload");
+  }
+  document.dispatchEvent(new Event("cat-language"));
+}
+for (const button of languageButtons) {
+  button.addEventListener("click",event=>{
+    language=button.dataset.lang;
+    try { localStorage.setItem(languageKey,language); } catch {}
+    applyLanguage();
+    if (event.detail) button.blur();
+  });
+}
 const W = 440, H = 540, LINE = 105, SPAWN = 44, STEP = 1000 / 120;
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 const random = (min, max) => min + Math.random() * (max - min);
@@ -294,13 +374,13 @@ function explosionSound() {
 
 if (!window.Matter) {
   $("overlay").hidden=false;
-  $("result").textContent="物理エンジンを読み込めませんでした";
-  $("resultDetail").textContent="インターネット接続を確認してから再読み込みしてください。";
-  $("restart").textContent="再読み込み";
+  $("shuffle").disabled=true;
   $("restart").onclick=()=>location.reload();
 } else {
   startGame();
 }
+
+applyLanguage();
 
 function startGame() {
   const {Engine,Bodies,Body,Composite,Events}=Matter;
@@ -322,14 +402,14 @@ function startGame() {
   const roll=()=>Math.random()<.1?BOMB:Math.floor(random(0,5));
   function setAim(x) { aim=clamp(x,radius(current)+2,W-radius(current)-2); }
   function updateNext() {
-    $("nextName").textContent=cats[next]?.[0] ?? "黒猫ボム";
+    $("nextName").textContent=pieceName(next);
     const icon=$("nextIcon"), g=icon.getContext("2d");
     g.clearRect(0,0,icon.width,icon.height);
     drawPiece(g,next,24,23,17);
   }
   function updateScore() {
-    $("score").textContent=score.toLocaleString("ja-JP");
-    $("best").textContent=best.toLocaleString("ja-JP");
+    $("score").textContent=score.toLocaleString(tr("ja-JP","en-US"));
+    $("best").textContent=best.toLocaleString(tr("ja-JP","en-US"));
   }
   function queueYarn() {
     if(!yarnQueue) yarnAt=gameTime+720;
@@ -345,7 +425,7 @@ function startGame() {
     const r=radius(kind);
     const body=Bodies.circle(clamp(x,r,W-r),y,r,{
       restitution:.15,friction:.16,frictionStatic:.35,frictionAir:.009,
-      slop:.035,label:cats[kind]?.[0] ?? (kind===BOMB?"黒猫ボム":"毛玉")
+      slop:.035,label:pieceName(kind)
     });
     body.piece={kind,r,eligibleAt:gameTime+grace,overflowAt:null,fuse:Infinity};
     items.add(body);
@@ -422,7 +502,7 @@ function startGame() {
 
   function updateShuffle() {
     $("shuffle").disabled=stopped || shuffles===0;
-    $("shuffle").textContent="シャッフル（またたび風） 残り"+shuffles+"回";
+    $("shuffle").textContent=shuffleText(shuffles);
   }
   $("shuffle").addEventListener("click",()=>{
     if(stopped || !shuffles || ![...items].some(body=>body.piece.kind>=0)) return;
@@ -455,10 +535,20 @@ function startGame() {
     updateNext(); updateScore(); updateShuffle();
     if(focus) canvas.focus({preventScroll:true});
   }
+  function updateResult() {
+    $("result").textContent=tr("ゲームオーバー","Game Over");
+    $("resultDetail").textContent=tr("スコア ","Score ")+$("score").textContent;
+  }
+  document.addEventListener("cat-language",()=>{
+    updateNext();
+    updateScore();
+    updateShuffle();
+    for (const body of items) body.label=pieceName(body.piece.kind);
+    if (stopped) updateResult();
+  });
   function finish() {
     stopped=true; arrows.clear();
-    $("result").textContent="ゲームオーバー";
-    $("resultDetail").textContent="スコア "+score.toLocaleString("ja-JP");
+    updateResult();
     $("overlay").hidden=false;
     updateShuffle();
     $("restart").focus({preventScroll:true});
@@ -542,7 +632,7 @@ function startGame() {
     path(ctx,[[0,LINE],[W,LINE]],"#bb4957",1.7);
     ctx.restore();
     ctx.font="600 11px system-ui";
-    ctx.fillStyle="#873947";ctx.fillText("デッドライン",9,LINE-7);
+    ctx.fillStyle="#873947";ctx.fillText(tr("デッドライン","Limit"),9,LINE-7);
     if(!stopped) {
       ctx.save();
       ctx.globalAlpha=gameTime < dropAt ? .35 : 1;
@@ -590,8 +680,9 @@ function startGame() {
       ctx.save();ctx.globalAlpha=Math.min(1,(1-progress)*3);
       ctx.font="800 16px system-ui";ctx.textAlign="center";ctx.lineJoin="round";ctx.lineWidth=5;
       const y=n.y-33*progress;
-      ctx.strokeStyle="#fff7e6";ctx.strokeText(n.label,n.x,y);
-      ctx.fillStyle="#813b48";ctx.fillText(n.label,n.x,y);ctx.restore();
+      const label=tr(n.label,noticesEN[n.label] ?? n.label);
+      ctx.strokeStyle="#fff7e6";ctx.strokeText(label,n.x,y);
+      ctx.fillStyle="#813b48";ctx.fillText(label,n.x,y);ctx.restore();
     }
   }
 
