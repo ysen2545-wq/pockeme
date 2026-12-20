@@ -12,7 +12,7 @@
 </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>お知らせ | Pockeme（ポケミー）</title>
+  <title data-en="News | Pockeme">お知らせ | Pockeme（ポケミー）</title>
   <meta name="description" content="Pockemeのゲーム公開やサイトの変更に関するお知らせです。">
   <link rel="canonical" href="https://pockeme.com/news/">
   <meta property="og:type" content="website">
@@ -29,102 +29,28 @@
   <meta name="theme-color" content="#e2f8ed">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/news.css">
+  <script defer src="../assets/js/news-data.js"></script>
+  <script defer src="../assets/js/news.js"></script>
   <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
+<a class="skip" href="#main" data-en="Skip to content">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
-  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="../index.html">トップ</a><a href="../index.html#games">ゲーム一覧</a><a href="../blog/index.html">開発ブログ</a><a href="/news/" aria-current="page">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="../about.html">運営者情報</a></nav>
+  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu"><a href="../index.html" data-en="Home">トップ</a><a href="../index.html#games" data-en="Games">ゲーム一覧</a><a href="../blog/index.html" data-en="Dev Blog">開発ブログ</a><a href="/news/" aria-current="page" data-en="News">お知らせ</a><a href="/reviews/" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="../about.html" data-en="About">運営者情報</a></nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main id="main" tabindex="-1">
   <div class="shell article-wrap block">
-    <nav aria-label="パンくずリスト"><ol class="crumb"><li><a href="/">トップ</a></li><li aria-current="page">お知らせ</li></ol></nav>
-    <header class="article-head"><h1 class="page-title">お知らせ</h1></header>
-    <ol class="news-list">
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-16">2026.12.16</time>
-          <h2>クロスワード専用ページを公開し、第1弾『Vol.1 かな日和』を追加しました</h2>
-          <p>7×7マスのカタカナクロスワードを全5ステージ楽しめます。<a href="../crossword/index.html">クロスワード集へ</a></p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-15">2026.12.15</time>
-          <h2>Vol.10「Achichi」を公開しました</h2>
-          <p>小さな「胚」を育てて成長を見守る生物観察ゲームです。1日2回のエサやりと環境選びで、4種類のうちどの生き物に進化するかが決まります。<a href="/games/achichi/">「Achichi」で遊ぶ</a></p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-13">2026.12.13</time>
-          <h2>ゲームURLの統合とデータ引き継ぎに関するお知らせ</h2>
-          <p>サイト内の快適性向上のため、Vol.1〜Vol.6のゲームURLを pockeme.com 内に統合しました。仕様上、旧URLで保存されていたハイスコアや進行データは新しいURLへ引き継がれませんので、あらかじめご了承ください。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-11">2026.12.11</time>
-          <h2>Vol.8「絶叫！うんちブリブリ」を公開しました</h2>
-          <p>恐怖BGMの中、左右に揺れながら落ちるウンチをよけるスリル満点の回避アクションゲームを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-09">2026.12.9</time>
-          <h2>Vol.7「光路 / GRID DUEL」を公開しました</h2>
-          <p>光の軌跡でAIの進路をふさぐ陣取り対戦アクションゲームを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-06">2026.12.6</time>
-          <h2>Vol.6「Cat-marge（猫マージパズル）」を公開しました</h2>
-          <p>同じ猫を合体させて次の猫を見つけていく合体パズルゲームを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-05">2026.12.5</time>
-          <h2>Vol.5「マージパズル（2048）」を公開しました</h2>
-          <p>同じ数字のタイルを合体させて2048を目指す数字合体パズルを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-04">2026.12.4</time>
-          <h2>Vol.4「stack-shift（ブロック重ね）」を公開しました</h2>
-          <p>タイミングよくブロックを重ねて高さを競うブロック積みパズルを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-03">2026.12.03</time>
-          <h2>Vol.3「果実ドロップ（果実落とし）」を公開しました</h2>
-          <p>同じフルーツをぶつけて大きく進化させる物理演算パズルゲームを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-01">2026.12.01</time>
-          <h2>Vol.2「宵闇の迷宮（3×3ローグライト）」を公開しました</h2>
-          <p>3×3マスのダンジョンを突き進む手軽な本格ローグライトRPGを追加しました。</p>
-        </article>
-      </li>
-      <li class="card post">
-        <article>
-          <time datetime="2026-12-01">2026.12.01</time>
-          <h2>Vol.1「クイックリバーシ」＆Pockeme（ポケミー）を公開しました</h2>
-          <p>スキマ時間にサッと遊べる無料ブラウザゲーム集「Pockeme（ポケミー）」と、1分決着のスピードリバーシを公開しました。</p>
-        </article>
-      </li>
-    </ol>
+    <nav aria-label="パンくずリスト" data-label="Breadcrumb"><ol class="crumb"><li><a href="/" data-en="Home">トップ</a></li><li aria-current="page" data-en="News">お知らせ</li></ol></nav>
+    <header class="article-head"><h1 class="page-title" data-en="News">お知らせ</h1></header>
+    <ol class="news-list" data-news="all"></ol>
   </div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
-  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="/reviews/">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="../about.html">運営者情報</a><a href="../privacy.html">プライバシーポリシー</a><a href="../contact.html">お問い合わせ</a></nav>
+  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu"><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="../about.html" data-en="About">運営者情報</a><a href="../privacy.html" data-en="Privacy Policy">プライバシーポリシー</a><a href="../contact.html" data-en="Contact">お問い合わせ</a></nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
 </body>

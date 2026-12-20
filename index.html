@@ -30,18 +30,12 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/news.css">
+  <script defer src="assets/js/news-data.js"></script>
+  <script defer src="assets/js/news.js"></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/hero-game-bg.js" defer></script>
 <style>
-.header-inner .nav { margin-left:auto; gap:.2rem .45rem }
-.lang-switch { display:flex; align-items:center; border:1px solid var(--line); border-radius:2rem; padding:3px; color:#a4b4ca; font-size:.78rem; }
-.lang-switch button { border:0; background:transparent; color:#e2eaf5; border-radius:2rem; font:inherit; font-weight:800; min-width:36px; min-height:34px; cursor:pointer }
-.lang-switch button[aria-pressed=true] { background:#6ee7b7; color:#10151e }
-.lang-switch button:focus-visible { outline:2px solid white; outline-offset:2px }
-@media(max-width:1199px){
-  .header-inner .nav { order:1; flex-basis:100%; margin:0 }
-  .lang-switch { margin-left:auto }
-}
 html:lang(en) .hero h1 { font-size:clamp(1.6rem, 6vw, 3.7rem); line-height:1.12 }
 html:lang(en) :is(.hero-copy,.latest-news a,.latest-news span,.portal-content,.portal-content > *, .portal-actions a,.post) {
   min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal;
@@ -66,22 +60,8 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
 </section>
 <section class="shell latest-news" aria-labelledby="latest-news-title">
   <h2 id="latest-news-title">お知らせ</h2>
-  <div style="display:grid;gap:.4rem;flex:1 1 32rem;min-width:0">
-  <a href="./games/keyopen/">
-    <time datetime="2026-12-18">2026.12.18</time>
-    <strong style="background:#F59E0B;color:#102538;border-radius:1em;padding:.1em .65em;font-size:.75rem">NEW</strong>
-    <span>新作ゲーム『カギを開けろ』を公開しました！</span>
-  </a>
-  <a href="./crossword/vol2/index.html">
-    <time datetime="2026-12-17">2026.12.17</time>
-    <strong style="background:#F59E0B;color:#102538;border-radius:1em;padding:.1em .65em;font-size:.75rem">NEW</strong>
-    <span>新作『Vol.2 ひらめきクロス｜なぞなぞパズル』を公開しました！やわらかい頭で解く言葉遊びクロスワードです。</span>
-  </a>
-  <a href="/news/" data-latest-news>
-    <time datetime="2026-12-16">2026.12.16</time>
-    <span>クロスワード専用ページを公開し、第1弾『Vol.1 かな日和』を追加しました</span>
-  </a>
-  </div>
+  <ol class="news-preview" data-news="latest"></ol>
+  <a class="all-news" href="/news/" data-en="View all news →">すべてのお知らせを見る →</a>
 </section>
 <p class="shell column-promo"><a href="/column/short-game-effects/">特集コラム『5分のゲーム休憩で、気分はどう変わる？』<span aria-hidden="true"> →</span></a></p>
 <section id="games" class="shell block" aria-labelledby="games-title">
@@ -314,7 +294,6 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
 </div></footer>
 <script>
 (() => {
-  const key = 'pockeme_lang';
   const english = new Map(Object.entries({
     "完走記録":"Leaderboard", "ワンタップ・ジャンプ":"One-Tap Jump", "アクション / マラソン":"Action / Marathon",
     "42.195km完走を目指すハイスピード・ワンタップアクション！途中の距離は自動保存され、トータル完走タイムを競います。":"Race through 42.195 km in this high-speed one-tap platformer! Your distance is saved automatically. Compete for the fastest total finish time.",
@@ -332,11 +311,8 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
     "通勤時間や待ち時間に、サッと遊べるポケットゲーム集。インストール不要のブラウザゲームを、その日の気分で。": "On the train or waiting in line? Pick a game to suit your mood and play right in your browser. No download needed.",
     "ゲームを選ぶ": "Browse games",
     "背景を一時停止": "Pause background",
-    "新作『Vol.2 ひらめきクロス｜なぞなぞパズル』を公開しました！やわらかい頭で解く言葉遊びクロスワードです。": "New in Vol. 2: Riddle Crosswords! Think sideways to solve these Japanese word puzzles.",
-    "クロスワード専用ページを公開し、第1弾『Vol.1 かな日和』を追加しました": "Our crossword collection is live, starting with Vol. 1: Kana Days.",
     "特集コラム『5分のゲーム休憩で、気分はどう変わる？』": "Feature: How does a five-minute gaming break affect your mood?",
     "パズルやローグライト、陣取り対戦など、公開中の12本。": "Explore 12 games, from puzzles and roguelites to territory battles.",
-    "新作ゲーム『カギを開けろ』を公開しました！": "New game: Unlock the Vault is here!",
     "カギを開けろ": "Unlock the Vault",
     "タイミング / 1タップアクション": "Timing / One-tap action",
     "回る光の針を点の上で止めて錠前を解除！タップするたび逆回転＆加速する、単純なのにハマる1タップ金庫破りアクション。": "Tap when the glowing hand reaches the dot to crack the safe. Each hit reverses the hand and speeds it up!",
@@ -403,10 +379,8 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
     "メインメニュー": "Main menu",
     "フッターメニュー": "Footer menu"
 }));
-  const buttons = document.querySelectorAll('.lang-switch button');
   const title = document.title;
   const motion = document.querySelector('.hero-motion');
-  const news = document.querySelector('[data-latest-news] span');
   const texts = [];
   const labels = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -414,7 +388,7 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
     const node = walker.currentNode;
     const original = node.data;
     const phrase = original.trim();
-    if (node.parentElement === motion || node.parentElement === news) continue;
+    if (node.parentElement === motion) continue;
     if (english.has(phrase)) texts.push([node, original, original.replace(phrase, english.get(phrase))]);
   }
   for (const el of document.querySelectorAll('[aria-label]')) {
@@ -430,8 +404,8 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
     if (translated) labels.push([el, original, translated]);
   }
 
-  // Shared scripts update these two elements after the initial render.
-  const dynamic = new Map([[motion, motion.textContent], [news, news.textContent]]);
+  // The background script updates the motion button after the initial render.
+  const dynamic = new Map([[motion, motion.textContent]]);
   function updateDynamic() {
     for (const [el, original] of dynamic) {
       const translated = english.get(original);
@@ -450,18 +424,9 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
     document.title = en ? 'Free Browser Games for Short Breaks | Pockeme' : title;
     for (const [node, ja, translation] of texts) node.data = en ? translation : ja;
     for (const [el, ja, translation] of labels) el.setAttribute('aria-label', en ? translation : ja);
-    for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.lang === lang);
     updateDynamic();
   }
-  let saved;
-  try { saved = localStorage.getItem(key); } catch {}
-  const fallback = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
-  render(saved === 'ja' || saved === 'en' ? saved : fallback);
-  for (const button of buttons) button.addEventListener('click', () => {
-    const lang = button.dataset.lang;
-    render(lang);
-    try { localStorage.setItem(key, lang); } catch {}
-  });
+  document.addEventListener('pockeme-language', event => render(event.detail));
 })();
 </script>
 </body>
