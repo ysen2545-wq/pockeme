@@ -52,11 +52,28 @@ nav{z-index:2}
  #go,#register,#back,#erase{padding:.65em .75em}
  #rank{margin-top:.7em}
 }
+
+#language{white-space:nowrap}
+:lang(ja) #jp,:lang(en) #en{color:#ceff45;text-decoration:underline;text-underline-offset:3px}
+#tag{letter-spacing:.07em}
+section.complete h1{font-size:3.35cqw}
+nav{gap:.35em}
+nav button{padding:.5em .55em}
+@container (max-width:780px){
+ nav{font-size:clamp(10px,1.55cqw,12px)}
+ nav button{padding:.4em}
+}
+@media(max-aspect-ratio:1/1){
+ nav{font-size:3cqw;right:2%;gap:.32em}
+ nav button{padding:.45em}
+ section.complete h1{font-size:5.05cqw}
+ #register,#back{font-size:.92em}
+}
 </style>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main><canvas aria-label="タップかスペースでジャンプ"></canvas>
-<nav><button id="home" title="ポケメのホームへ移動">⌂ ホーム</button><button id="titleBtn" hidden>タイトルへ</button><button id="reset" hidden>↻ 再開</button><button id="sound" aria-label="音の切り替え">♫ ON</button></nav>
+<nav><button id="home" title="ポケメのホームへ移動">⌂ ホーム</button><button id="titleBtn" hidden>タイトルへ</button><button id="reset" hidden>↻ 再開</button><button id="sound" aria-label="音の切り替え">♫ ON</button><button id="language"><span id="jp">JP</span> / <span id="en">EN</span></button></nav>
 <section>
 <small id="tag">▲ ▲　 ONE TAP JUMP</small>
 <h1>ワンタップ<b>・ジャンプ</b></h1>
@@ -119,22 +136,62 @@ function select(i){
  Array.from(levels.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  ui()
 }
+let lang='ja';
+try{if(localStorage.getItem('pockeme_lang')==='en')lang='en'}catch{}
+const tr=(ja,en)=>lang==='en'?en:ja;
+const difficulty=m=>tr(m.name,m.id.toUpperCase());
+const bestTime=()=>p.bestClearTimeMs===null?tr('未完走','No finish yet'):format(p.bestClearTimeMs);
+const instructions=()=>tr('クリック / タップ / スペースでジャンプ','Click / Tap / Space to Jump');
+const jumpHelp=()=>tr('（長押しで高く・2段ジャンプ可）','(Hold for higher, Double Jump)');
+function updateSound(){
+ sound.textContent=enabled?'♫ ON':'♫ OFF';
+ sound.setAttribute('aria-label',enabled?tr('音を消す','Mute'):tr('音を出す','Unmute'))
+}
 function ui(){
  const title=state==='title',over=state==='over',clear=state==='clear';
  panel.hidden=!title&&!over&&!clear;
  $('#titleBtn').hidden=resetBtn.hidden=state!=='play';
  levels.hidden=erase.hidden=$('#rank').hidden=!title;
  register.hidden=!clear;go.hidden=clear;back.hidden=result.hidden=title;
- $('h1').innerHTML=title?'ワンタップ<b>・ジャンプ</b>':clear?'完走おめでとう！':'GAME <b>OVER</b>';
- $('#tag').textContent=title?'42.195 KM　 /　 MARATHON':clear?mode.name+'　｜　最終完走タイム':mode.name+'　｜　衝突ペナルティ ＋3秒';
- $('#tag').style.fontSize=clear?'1.5em':'1em';
- go.textContent=over?'リトライ ▶':score>=GOAL?'完走結果を見る':score?'続きから ▶':'スタート ▶';
+ document.documentElement.lang=lang;
+ document.title=tr('ワンタップ・ジャンプ','ONE-TAP JUMP');
+ canvas.setAttribute('aria-label',instructions()+' '+jumpHelp());
+ $('#language').setAttribute('aria-label',tr('英語に切り替え','Switch to Japanese'));
+ homeBtn.textContent=tr('⌂ ホーム','⌂ HOME');
+ homeBtn.title=tr('サイトのホームへ移動','Go to site home');
+ $('#titleBtn').textContent=back.textContent=tr('タイトルへ','TITLE');
+ resetBtn.textContent=tr('↻ 再開','↻ RESUME');
+ updateSound();
+ modes.forEach((m,i)=>levels.children[i].textContent=difficulty(m));
+ erase.textContent=tr('記録リセット','RESET PROGRESS');
+ register.textContent=tr('ホームページに記録を登録する','REGISTER RECORD ON SITE');
+ $('#rank').textContent=tr('みんなの記録を見る','VIEW LEADERBOARD');
+ $('#notice').textContent=tr('保存できません。ブラウザの保存設定をご確認ください。','Unable to save. Check your browser storage settings.');
+ panel.classList.toggle('complete',clear);
+ $('h1').innerHTML=title?tr('ワンタップ<b>・ジャンプ</b>','ONE-TAP <b>JUMP</b>'):clear?tr('42.195km <b>完走おめでとう！</b>','42.195km <b>MARATHON COMPLETE!</b>'):'GAME <b>OVER</b>';
+ $('#tag').textContent=title?tr('42.195km マラソンタイムアタック','42.195km Marathon Time Attack'):
+ difficulty(mode)+' | '+(clear?tr('最終完走タイム','FINISH TIME'):tr('衝突ペナルティ ＋3秒','COLLISION PENALTY +3s'));
+ $('#tag').style.fontSize=clear?'1.25em':'1em';
+ go.textContent=over?tr('リトライ','RETRY'):score>=GOAL?tr('完走結果を見る','VIEW RESULT'):score?tr('続きから走る','CONTINUE'):tr('スタート','START');
  result.textContent=format(p.totalTimeMs);
- const best=p.bestClearTimeMs===null?'未完走':format(p.bestClearTimeMs);
  record.className=clear&&high?'new':'';
- record.textContent=(clear&&high?'★ 自己ベスト更新！　':'')+distance()+'\n'+
- (title?'累計 '+format(p.totalTimeMs)+'　':'')+'最速 '+best
+ record.textContent=(clear&&high?tr('★ 自己ベスト更新！　','★ NEW BEST!  '):'')+tr('距離 ','DIST ')+distance()+'\n'+
+ (title?tr('タイム ','TIME ')+format(p.totalTimeMs)+'　':'')+tr('最速記録 ','BEST ')+bestTime()
 }
+function switchLanguage(next){
+ lang=next;
+ ui();draw()
+}
+button($('#language'),()=>{
+ switchLanguage(tr('en','ja'));
+ try{localStorage.setItem('pockeme_lang',lang)}catch{$('#notice').hidden=false}
+});
+window.addEventListener('storage',e=>{
+ if(e.key==='pockeme_lang')switchLanguage(e.newValue==='en'?'en':'ja')
+});
+window.addEventListener('pageshow',e=>{
+ if(e.persisted)try{switchLanguage(localStorage.getItem('pockeme_lang')==='en'?'en':'ja')}catch{}
+});
 function button(b,action){
  b.onpointerdown=e=>e.stopPropagation();
  b.onclick=e=>{e.stopPropagation();b.blur();unlock();tone(600,960,.09);action()}
@@ -148,13 +205,13 @@ select(1);
 button(homeBtn,()=>{
  if(state==='play'){
  pause();
- if(!confirm('ゲームを中断してサイトのホームに戻りますか？')){resume();return}
+ if(!confirm(tr('ゲームを中断してサイトのホームに戻りますか？','Leave the game and return to the site home page?'))){resume();return}
  }
  location.href='../'
 });
 button($('#titleBtn'),titleScreen);button(back,titleScreen);button(resetBtn,start);button(go,start);
 button(erase,()=>{
- if(!confirm(mode.name+'の累計距離とタイムをリセットし、最初から挑戦しますか？ 最速完走タイムは残ります。'))return;
+ if(!confirm(tr(mode.name+'の累計距離とタイムをリセットし、最初から挑戦しますか？ 最速完走タイムは残ります。','Reset distance and time for '+difficulty(mode)+'? Your best finish time will be kept.')))return;
  Object.assign(p,fresh(),{bestClearTimeMs:p.bestClearTimeMs});score=0;high=false;save();ui()
 });
 button(register,()=>{
@@ -185,7 +242,7 @@ function tone(a,b,d,type='sine',delay=0){
  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.13,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);
  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)
 }
-button(sound,()=>{enabled=!enabled;sound.textContent=enabled?'♫ ON':'♫ OFF';if(enabled)tone(520,840,.1)});
+button(sound,()=>{enabled=!enabled;updateSound();if(enabled)tone(520,840,.1)});
 function start(){
  if(state==='play')pause();
  if(p.totalDistance>=GOAL){state='clear';finishAge=3;ui();return}
@@ -375,18 +432,18 @@ function draw(){
 
  if(state==='title'||state==='over'||state==='clear'){
  if(state!=='title')rect(0,0,W,H,state==='clear'?'#0b082775':'#0b0827c9');
- label(state==='clear'?'FINISH   /   42.195 km':'タップ・クリック・スペースでジャンプ',W/2,565,21,white,'center');
- label(state==='clear'?'記録リセットで次の挑戦へ':'長押しで高く  ／  空中でもう一度で２段ジャンプ',W/2,601,Math.min(18,W/28),'#d7b9ff','center')
+ label(state==='clear'?tr('完走   /   42.195 km','FINISH   /   42.195 km'):instructions(),W/2,565,21,white,'center');
+ label(state==='clear'?tr('記録リセットで次の挑戦へ','Reset progress to run again'):jumpHelp(),W/2,601,Math.min(18,W/28),'#d7b9ff','center')
  }else{
  c.save();
  if(W<700)c.translate(0,72);
  rect(12,12,400,124,'#0b082799');
- label(distance(),26,46,29);
+ label(tr("距離 ","DIST ")+distance(),26,46,26);
  rect(26,58,370,8,'#ffffff44');rect(26,58,370*score/GOAL,8,lime);
- label(mode.name+'　累計 '+format(p.totalTimeMs),26,98,23,lime);
+ label(difficulty(mode)+tr('　タイム ','   TIME ')+format(p.totalTimeMs),26,98,21,lime);
  for(let i=0;i<2;i++)rect(26+i*41,114,36,6,i<2-jumps?lime:'#ffffff33');
- label('最速 '+(p.bestClearTimeMs===null?'未完走':format(p.bestClearTimeMs)),145,124,16);
- if(state==='hit')label('＋3 秒',W/2,300,52,white,'center');
+ label(tr('最速記録 ','BEST ')+bestTime(),145,124,16);
+ if(state==='hit')label(tr('＋3 秒','+3 s'),W/2,300,52,white,'center');
  c.restore();
  }
 }
