@@ -2,8 +2,8 @@
   'use strict';
   const key = 'pockeme_lang';
   const feed = document.querySelector('[data-news]');
-  const preview = feed.dataset.news === 'latest';
-  const sorted = [...pockemeNews].sort((a, b) => b.date.localeCompare(a.date));
+  const preview = feed?.dataset.news === 'latest';
+  const sorted = feed ? [...pockemeNews].sort((a, b) => b.date.localeCompare(a.date)) : [];
   const entries = preview ? sorted.slice(0, 3) : sorted;
   const categories = {
     game: {ja: '新作公開', en: 'NEW GAME'},
@@ -60,7 +60,7 @@
     for (const el of texts) el.textContent = el.dataset[lang];
     for (const el of labels) el.setAttribute('aria-label', lang === 'en' ? el.dataset.label : el.dataset.originalLabel);
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.lang === lang);
-    feed.replaceChildren(...entries.map(entry => article(entry, lang)));
+    feed?.replaceChildren(...entries.map(entry => article(entry, lang)));
     document.dispatchEvent(new CustomEvent('pockeme-language', {detail: lang}));
   }
 
