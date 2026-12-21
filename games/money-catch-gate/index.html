@@ -276,7 +276,7 @@ function refresh(){
  $('#meter').value=next?(bank.total-levels[i])/(next-levels[i]):1
  $('#meter').setAttribute('aria-label',labels.goal)
  document.querySelectorAll('.bank').forEach(b=>b.textContent=L('マイ貯金箱','My Savings'))
- for(let [id,text] of [['home',L('タイトルへ戻る','Return to title')],['help',L('遊び方','How to play')],['prev',L('前へ','Previous')],['next',L('次へ','Next')]]){
+ for(let [id,text] of [['home',L('ポケメトップへ戻る','Pockeme home')],['help',L('遊び方','How to play')],['prev',L('前へ','Previous')],['next',L('次へ','Next')]]){
  $('#'+id).setAttribute('aria-label',text);$('#'+id).title=text
  }
  audioLabels();choose(rank)
@@ -327,7 +327,8 @@ $('#closeHelp').onclick=()=>modal.close()
 modal.onclose=()=>last=performance.now()
 document.onvisibilitychange=()=>{last=performance.now();clearInput();silence()}
 window.onblur=clearInput
-$('#home').onclick=$('#back').onclick=()=>{
+$('#home').onclick=()=>location.assign($('#portal').href)
+$('#back').onclick=()=>{
  silence();state='menu';dock.hidden=true;clearInput();choose(rank);$('#menu').hidden=false;$('#result').hidden=true
 }
 $('#start').onclick=$('#again').onclick=()=>{
