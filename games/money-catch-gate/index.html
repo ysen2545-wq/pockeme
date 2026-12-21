@@ -88,6 +88,7 @@ header button{min-width:32px}
 .lang-switch button{width:clamp(32px,8dvh,42px);height:auto;border:0;border-radius:50%;box-shadow:none;background:transparent;color:#e2eaf5}
 .lang-switch button[aria-pressed=true]{background:#6ee7b7;color:#10151e}
 .lang-switch button:focus-visible{outline:2px solid white;outline-offset:1px}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
 #music[aria-pressed=false],#sound[aria-pressed=false]{color:#ff819a;border-color:#b84c75}
 #music[aria-pressed=false]{text-decoration:line-through}
 section{padding:1em;width:25em;left:min(75%,calc(100% - 13em - env(safe-area-inset-right)))}
@@ -120,7 +121,11 @@ dialog{max-height:88dvh;font-size:min(3.45dvh,2vw,20px);text-align:center;overfl
 <canvas aria-label="MONEY CATCH GATE"></canvas>
 <header>
 <button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M2 11L12 2 22 11M5 9V21H10V14H14V21H19V9"/></svg></button>
-<button id="sound">FX</button><button id="music">♫</button><button id="help">?</button><div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+<button id="sound" aria-label="効果音" aria-pressed="true">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5l5-5v16l-5-5H2Z"/>
+<path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/>
+<path class="mute" d="M16 9l6 6m0-6-6 6"/></svg>
+</button><button id="music">♫</button><button id="help">?</button><div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 <span id="clockLabel" style="margin-left:auto"></span><b id="time">60</b><span id="moneyLabel"></span><b id="total">¥0</b></header>
 <div id="dock" hidden><div id="rail"><div id="knob">‹ ||| ›</div></div></div>
 <section id="menu">
