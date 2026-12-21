@@ -72,7 +72,7 @@ th{color:#a3b9d6}th:first-child,td:first-child{text-align:left}
 <table><thead><tr><th data-en="Difficulty">難易度</th><th data-en="Best">最高記録</th><th data-en="Total">累計金額</th></tr></thead><tbody id="ranks"></tbody></table></article>
 <article><h2 data-en="Items and bomb hits">獲得アイテムと爆弾</h2><div id="items"></div></article>
 <article><h2 data-en="Last 30 rounds">直近30回の履歴</h2><table><thead><tr><th data-en="Local time">日時</th><th data-en="Difficulty">難易度</th><th data-en="Earnings">獲得金額</th></tr></thead><tbody id="history"></tbody></table><p id="empty" data-en="Finish a round to start your history.">60秒完走すると、ここに記録が残ります。</p></article>
-<p data-en="Records are stored only in this browser on this device. Clearing site data removes them. Virtual yen cannot be exchanged for cash.">記録はこの端末の同じブラウザにのみ保存されます。サイトデータの削除で記録も消えます。ゲーム内のお金は換金できません。</p>
+<p data-en="Records are stored only in this browser on this device. Clearing site data removes them. Game currency ($1 = ¥100) cannot be exchanged for cash.">記録はこの端末の同じブラウザにのみ保存されます。サイトデータの削除で記録も消えます。ゲーム内のお金は換金できません。</p>
 <button id="reset" data-en="Reset records">記録をリセット</button><p id="status" role="status"></p>
 </div>
 </main>
@@ -89,7 +89,7 @@ let volatile=false
 function read(key){try{return localStorage.getItem(key)}catch{volatile=true;return null}}
 function write(key,value){try{localStorage.setItem(key,value)}catch{volatile=true}}
 let en=(read('pockeme_lang')||(/^ja/i.test(navigator.language)?'ja':'en'))==='en'
-const L=(ja,eng)=>en?eng:ja,money=n=>'¥'+fmt(n)
+const L=(ja,eng)=>en?eng:ja,money=n=>en?'$'+fmt(n/100):'¥'+fmt(n)
 const levels=[0,100000,500000,1000000,10000000,100000000]
 const titleAt=i=>L(['貯金初心者','コツコツ貯金家','貯金上手','ミリオネア','大富豪','伝説の億万長者'],['New Saver','Steady Saver','Smart Saver','Millionaire','Tycoon','Legendary Billionaire'])[i]
 const mode=i=>L(modes[i][0],['Easy','Normal','Hard'][i])

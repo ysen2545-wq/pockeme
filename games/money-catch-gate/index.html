@@ -142,7 +142,7 @@ function txt(s,x,y,size,color='white',align='center'){
  g.font='900 '+size+'px monospace';g.textAlign=align;g.fillStyle=color;g.fillText(s,x,y)
 }
 
-const modes=[['初級',3.1,.09,.18,'#43f0bf',1.13],['中級',2.25,.16,.147,'#ffd550',.79],['上級',1.65,.25,.117,'#ff6488',.56]]
+const modes=[['初級',3.1,.09,.162,'#43f0bf',1.13],['中級',2.25,.16,.1323,'#ffd550',.79],['上級',1.65,.25,.1053,'#ff6488',.56]]
 let rank=0,state='menu',points=0,t=0,items=[],gates=[],fx=[],shake=0,next=0,last=0
 const keys=new Set(), fmt=n=>n.toLocaleString('en-US')
 
@@ -151,7 +151,7 @@ let volatile=false
 function read(key){try{return localStorage.getItem(key)}catch{volatile=true;return null}}
 function write(key,value){try{localStorage.setItem(key,value)}catch{volatile=true}}
 let en=(read('pockeme_lang')||(/^ja/i.test(navigator.language)?'ja':'en'))==='en'
-const L=(ja,eng)=>en?eng:ja,money=n=>'¥'+fmt(n)
+const L=(ja,eng)=>en?eng:ja,money=n=>en?'$'+fmt(n/100):'¥'+fmt(n)
 const levels=[0,100000,500000,1000000,10000000,100000000]
 const titleAt=i=>L(['貯金初心者','コツコツ貯金家','貯金上手','ミリオネア','大富豪','伝説の億万長者'],['New Saver','Steady Saver','Smart Saver','Millionaire','Tycoon','Legendary Billionaire'])[i]
 const mode=i=>L(modes[i][0],['Easy','Normal','Hard'][i])
@@ -259,7 +259,7 @@ function refresh(){
  summary:L('累計 ','Saved ')+money(bank.total)+' · '+titleAt(i),
  goal:next?L('次の称号「'+titleAt(i+1)+'」まで '+money(next-bank.total),money(next-bank.total)+' to '+titleAt(i+1)):L('最高称号達成！','Top title reached!'),
  again:L('もう一度遊ぶ','Play again'),back:L('難易度選択','Difficulty'),
- legal:L('ゲーム内の仮想通貨です。現金への交換はできません。','Virtual yen only. No cash value or redemption.'),
+ legal:L('ゲーム内の仮想通貨です。現金への交換はできません。','Game currency only ($1 = ¥100). No cash value.'),
  closeHelp:L('閉じる','Close')}
  for(let id in labels)set(id,labels[id])
  $('#meter').value=next?(bank.total-levels[i])/(next-levels[i]):1
@@ -302,7 +302,7 @@ function openPanel(stats){
  $('#stats').hidden=!stats;$('#info').hidden=stats
  $('#info').innerHTML=L(
  '下のバーをドラッグ、または ← → / A D で両ゲートを移動。お金の中心を光る線に通そう！<p>銅貨 ¥100　銀貨 ¥300　金貨 ¥500　紙幣 ¥1,000<br>宝石・金の延べ棒 ¥3,000</p>爆弾は当たったゲートを縮小。WIDE は狭い方を回復。両方最大なら ¥500。60秒完走で貯金に加算。',
- 'Drag the bar or use ← → / A D to move both gates. Catch money on the glowing lines.<p>Copper ¥100 · Silver ¥300 · Gold ¥500 · Bills ¥1,000<br>Gems and gold bars ¥3,000</p>Bombs shrink one gate. WIDE repairs the narrower gate or pays ¥500 at full width. Finish 60 seconds to save earnings.')
+ 'Drag the bar or use ← → / A D to move both gates. Catch money on the glowing lines.<p>Copper $1 · Silver $3 · Gold $5 · Bills $10<br>Gems and gold bars $30</p>Bombs shrink one gate. WIDE repairs the narrower gate or pays $5 at full width. Finish 60 seconds to save earnings.')
  set('notice',volatile?L('保存できないため、この画面を閉じるまでの記録です。','Storage unavailable. Records last only until reload.'):L('記録はこのブラウザに保存されます。','Records are stored in this browser.'))
  if(stats){page=0;showPage()}
  modal.showModal()
@@ -329,26 +329,33 @@ function finish(){
  $('#result').hidden=false
 }
 const clamp=(x,l,r)=>Math.min(r,Math.max(l,x)),dock=$('#dock'),rail=$('#rail'),portrait=matchMedia('(orientation:portrait)')
-let W,H,Y,topY,scale,offset=0,pointer=null,background,sideSky,grab=0
+let W,H,Y,topY,scale,offset=0,pointer=null,background,sideSky,lastX=0
+const spacing=.45
+function limits(){
+ const range=W*(1-spacing)/2
+ return [-range+gates[0].w/2+5,range-gates[1].w/2-5]
+}
 function move(x){
  const [a,b]=gates
  for(let gate of gates)gate.w=W*modes[rank][3]*(1-gate.damage*.2)
- const lo=-W/4+a.w/2+5,hi=W/4-b.w/2-5
+ const [lo,hi]=limits()
  offset=clamp(x,lo,hi)
- a.x=W/4+offset;b.x=a.x+W/2
+ a.x=W*(1-spacing)/2+offset;b.x=a.x+W*spacing
  $('#knob').style.left=100*(offset-lo)/(hi-lo)+'%'
-}
-function jog(e){
- let r=rail.getBoundingClientRect(),a=gates[0].w/2+5,b=gates[1].w/2+5
- move(a-W/4+clamp((e.clientX-grab-r.left)/r.width,0,1)*(W/2-a-b))
 }
 dock.onpointerdown=e=>{
  if(pointer!==null||portrait.matches)return
- let box=$('#knob').getBoundingClientRect()
- grab=e.target.id==='knob'?e.clientX-box.left-box.width/2:0
- pointer=e.pointerId;dock.setPointerCapture(pointer);jog(e)
+ pointer=e.pointerId;dock.setPointerCapture(pointer);lastX=e.clientX
+ if(e.target.id==='knob')return
+ const r=rail.getBoundingClientRect(),[lo,hi]=limits()
+ move(lo+(hi-lo)*(lastX-r.left)/r.width)
 }
-dock.onpointermove=e=>{if(pointer===e.pointerId)jog(e)}
+dock.onpointermove=e=>{
+ if(pointer!==e.pointerId)return
+ const [lo,hi]=limits()
+ move(offset+(e.clientX-lastX)*1.12*(hi-lo)/rail.getBoundingClientRect().width)
+ lastX=e.clientX
+}
 dock.onlostpointercapture=dock.onpointercancel=dock.onpointerup=e=>{if(e.pointerId===pointer)pointer=null}
 window.onkeydown=e=>{if(state==='game'&&!modal.open&&!portrait.matches&&['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}}
 window.onkeyup=e=>keys.delete(e.code)
@@ -369,7 +376,7 @@ function step(dt){
  if(old<0&&Math.floor(old)!==Math.floor(t))play([t>=0?1100:550],.3)
 
  let dir=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'))
- if(dir)move(offset+dir*W*.69*dt)
+ if(dir)move(offset+dir*W*.92*dt)
  if(t<0)return
  shake=Math.max(0,shake-dt);gates.forEach(a=>a.flash-=dt)
  const [,duration,p,,,interval]=modes[rank],distance=Y-topY+25*scale
@@ -379,8 +386,8 @@ function step(dt){
  // Sample in reachable areas, even with unequal gate widths.
  do{
  let side=rand()<.5?0:1
- let left=side*W/2+Math.max(24*scale,8+(gates[0].w-gates[side].w)/2)
- let right=(side+1)*W/2-Math.max(24*scale,8+(gates[1].w-gates[side].w)/2)
+ let left=side*W*spacing+Math.max(24*scale,8+(gates[0].w-gates[side].w)/2)
+ let right=W*(1-spacing+side*spacing)-Math.max(24*scale,8+(gates[1].w-gates[side].w)/2)
  x=left+rand()*(right-left)
  }while(prev&&Math.abs(x-prev.x)<W*.2)
  items.push({k,x,y:topY-25*scale})
