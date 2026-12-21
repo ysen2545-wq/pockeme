@@ -29,59 +29,87 @@
   <meta name="theme-color" content="#e2f8ed">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/news.css">
+  <style>
+    .lang-switch { flex: none; }
+    .contact-field { min-width: 0; }
+    .contact-field select { width: 100%; min-width: 0; }
+    .lang-switch button { min-width: 44px; min-height: 44px; }
+  </style>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
+<a class="skip" href="#main" data-en="Skip to main content">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
-  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="index.html">トップ</a><a href="index.html#games">ゲーム一覧</a><a href="blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="about.html">運営者情報</a></nav>
+  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu">
+    <a href="index.html" data-en="Top">トップ</a>
+    <a href="index.html#games" data-en="Games">ゲーム一覧</a>
+    <a href="./records/" data-en="Records">完走記録</a>
+    <a href="./crossword/index.html" data-en="Crossword">クロスワード</a>
+    <a href="blog/index.html" data-en="Dev Blog">開発ブログ</a>
+    <a href="/news/" data-en="News">お知らせ</a>
+    <a href="/reviews/" data-en="Reviews">レビュー</a>
+    <a href="/column/short-game-effects/" data-en="Columns">特集コラム</a>
+    <a href="about.html" data-en="About">運営者情報</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language">
+    <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
 </div></header>
 <main id="main" tabindex="-1">
 <div class="shell article-wrap">
-<nav aria-label="パンくずリスト"><ol class="crumb"><li><a href="index.html">トップ</a></li><li aria-current="page">お問い合わせ</li></ol></nav>
+<nav aria-label="パンくずリスト" data-label="Breadcrumb"><ol class="crumb"><li><a href="index.html" data-en="Top">トップ</a></li><li aria-current="page" data-en="Contact">お問い合わせ</li></ol></nav>
 <article>
-<header class="article-head"><h1 class="page-title">お問い合わせ</h1><p>ゲームの不具合やご感想、記事に関するご質問をお送りください。</p></header>
+<header class="article-head"><h1 class="page-title" data-en="Contact">お問い合わせ</h1><p data-en="Report a game bug, share feedback, or ask a question about an article.">ゲームの不具合やご感想、記事に関するご質問をお送りください。</p></header>
 <form class="contact-form" action="https://formspree.io/f/xzegzaol" method="POST">
   <div class="contact-field">
-    <label for="contact-name">お名前（ニックネーム可） <span class="tag">必須</span></label>
+    <label for="contact-name"><span data-en="Name (a nickname is fine)">お名前（ニックネーム可） </span><span class="tag" data-en="Required">必須</span></label>
     <input id="contact-name" type="text" name="name" required>
   </div>
   <div class="contact-field">
-    <label for="contact-email">メールアドレス <span class="tag">必須</span></label>
+    <label for="contact-email"><span data-en="Email Address">メールアドレス </span><span class="tag" data-en="Required">必須</span></label>
     <input id="contact-email" type="email" name="email" autocomplete="email" aria-describedby="contact-email-help" required>
-    <p id="contact-email-help" class="contact-help">返信が必要な場合に使用します。</p>
+    <p id="contact-email-help" class="contact-help" data-en="We’ll use this address if we need to reply.">返信が必要な場合に使用します。</p>
   </div>
   <div class="contact-field">
-    <label for="contact-category">お問い合わせ種別</label>
+    <label for="contact-category"><span data-en="Category">お問い合わせ種別</span></label>
     <select id="contact-category" name="category">
-      <option>ゲームの不具合・バグ報告</option>
-      <option>ゲームへのご感想・応援メッセージ</option>
-      <option>記事内容・サイトに関するご質問</option>
-      <option>その他</option>
+      <option value="ゲームの不具合・バグ報告" data-en="Game bug report">ゲームの不具合・バグ報告</option>
+      <option value="ゲームへのご感想・応援メッセージ" data-en="Game feedback or encouragement">ゲームへのご感想・応援メッセージ</option>
+      <option value="記事内容・サイトに関するご質問" data-en="Question about an article or the site">記事内容・サイトに関するご質問</option>
+      <option value="その他" data-en="Other">その他</option>
     </select>
   </div>
   <div class="contact-field">
-    <label for="contact-message">お問い合わせ内容 <span class="tag">必須</span></label>
+    <label for="contact-message"><span data-en="Message">お問い合わせ内容 </span><span class="tag" data-en="Required">必須</span></label>
     <textarea id="contact-message" name="message" rows="6" aria-describedby="contact-message-help" required></textarea>
-    <p id="contact-message-help" class="contact-help">不具合のご報告には、ゲーム名、端末とブラウザ、問題が起きる直前の操作を分かる範囲で添えてください。</p>
+    <p id="contact-message-help" class="contact-help" data-en="When reporting a bug, please include the game name, your device and browser, and what you were doing just before the issue occurred, if you can.">不具合のご報告には、ゲーム名、端末とブラウザ、問題が起きる直前の操作を分かる範囲で添えてください。</p>
   </div>
-  <p class="contact-help">入力内容はFormspreeを通じて運営に送信されます。情報の取り扱いは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
-  <button class="button contact-submit" type="submit">送信する</button>
+  <p class="contact-help"><span data-en="Your message is sent to the Pockeme team through Formspree. For details on how we handle your information, see our ">入力内容はFormspreeを通じて運営に送信されます。情報の取り扱いは</span><a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a><span data-en=".">をご覧ください。</span></p>
+  <button class="button contact-submit" type="submit" data-en="Send Message">送信する</button>
 </form>
 <section class="contact-direct" aria-labelledby="contact-direct-title">
-  <h2 id="contact-direct-title">直接メールで送る場合</h2>
+  <h2 id="contact-direct-title" data-en="Contact Us by Email">直接メールで送る場合</h2>
   <div class="contact-email-row">
     <span id="contact-address">contact@pockeme.com</span>
-    <button class="button secondary contact-copy" id="contact-copy" type="button" hidden>アドレスをコピー</button>
+    <button class="button secondary contact-copy" id="contact-copy" type="button" hidden data-en="Copy Email Address">アドレスをコピー</button>
   </div>
   <p class="contact-help" id="contact-copy-status" role="status"></p>
 </section>
 </article></div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
-  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
+  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu">
+    <a href="/news/" data-en="News">お知らせ</a>
+    <a href="/reviews/" data-en="Reviews">レビュー</a>
+    <a href="/column/short-game-effects/" data-en="Columns">特集コラム</a>
+    <a href="about.html" data-en="About">運営者情報</a>
+    <a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+    <a href="contact.html" aria-current="page" data-en="Contact">お問い合わせ</a>
+  </nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
 <script>
@@ -89,21 +117,55 @@
   const address = document.getElementById('contact-address');
   const copyStatus = document.getElementById('contact-copy-status');
 
+  const copyMessages = {
+    copied: {ja: 'アドレスをコピーしました。', en: 'Email address copied.'},
+    selected: {ja: 'アドレスを選択しました。手動でコピーしてください。', en: 'Email address selected. Please copy it manually.'}
+  };
+  let copyState;
+  function renderCopyStatus() {
+    copyStatus.textContent = copyMessages[copyState]?.[document.documentElement.lang] ?? '';
+  }
+  document.addEventListener('pockeme-language', renderCopyStatus);
+
   copyButton.hidden = false;
   copyButton.addEventListener('click', async () => {
-    copyStatus.textContent = '';
+    copyState = undefined;
+    renderCopyStatus();
     try {
       await navigator.clipboard.writeText(address.textContent.trim());
-      copyStatus.textContent = 'アドレスをコピーしました。';
+      copyState = 'copied';
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(address);
       selection.removeAllRanges();
       selection.addRange(range);
-      copyStatus.textContent = 'アドレスを選択しました。手動でコピーしてください。';
+      copyState = 'selected';
     }
+    renderCopyStatus();
   });
+</script>
+<script>
+(() => {
+  const title = document.title;
+  const englishTitle = 'Contact | Pockeme';
+  const description = 'Contact Pockeme to report game bugs, share feedback, or ask questions about our articles.';
+  const metadata = [
+    ['meta[name="description"]', description],
+    ['meta[property="og:description"]', description],
+    ['meta[property="og:title"]', englishTitle],
+    ['meta[property="og:site_name"]', 'Pockeme'],
+    ['meta[property="og:locale"]', 'en_US'],
+    ['meta[property="og:image:alt"]', 'Pockeme logo with a handheld console on a mint background']
+  ].map(([selector, en]) => {
+    const el = document.querySelector(selector);
+    return [el, el.content, en];
+  });
+  document.addEventListener('pockeme-language', ({detail}) => {
+    document.title = detail === 'en' ? englishTitle : title;
+    for (const [el, ja, en] of metadata) el.content = detail === 'en' ? en : ja;
+  });
+})();
 </script>
 </body>
 </html>

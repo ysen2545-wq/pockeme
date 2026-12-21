@@ -29,39 +29,90 @@
   <meta name="theme-color" content="#e2f8ed">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/news.css">
+  <style>
+    .lang-switch { flex: none; }
+    .lang-switch button { min-width: 44px; min-height: 44px; }
+  </style>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
+<a class="skip" href="#main" data-en="Skip to main content">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
-  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="index.html">トップ</a><a href="index.html#games">ゲーム一覧</a><a href="blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="about.html">運営者情報</a></nav>
+  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu">
+    <a href="index.html" data-en="Top">トップ</a>
+    <a href="index.html#games" data-en="Games">ゲーム一覧</a>
+    <a href="./records/" data-en="Records">完走記録</a>
+    <a href="./crossword/index.html" data-en="Crossword">クロスワード</a>
+    <a href="blog/index.html" data-en="Dev Blog">開発ブログ</a>
+    <a href="/news/" data-en="News">お知らせ</a>
+    <a href="/reviews/" data-en="Reviews">レビュー</a>
+    <a href="/column/short-game-effects/" data-en="Columns">特集コラム</a>
+    <a href="about.html" data-en="About">運営者情報</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language">
+    <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
 </div></header>
 <main id="main" tabindex="-1">
 <div class="shell article-wrap">
-<nav aria-label="パンくずリスト"><ol class="crumb"><li><a href="index.html">トップ</a></li><li aria-current="page">プライバシーポリシー</li></ol></nav>
+<nav aria-label="パンくずリスト" data-label="Breadcrumb"><ol class="crumb"><li><a href="index.html" data-en="Top">トップ</a></li><li aria-current="page" data-en="Privacy Policy">プライバシーポリシー</li></ol></nav>
 <article>
-<header class="article-head"><h1 class="page-title">プライバシーポリシー</h1><p>Pockemeにおけるお問い合わせ情報、広告、アクセス解析および外部サービスの取り扱いについて説明します。</p></header>
-<div class="article-copy"><section><h2>お問い合わせでお預かりする情報</h2>
-<p>メールで受け取った送信元アドレスや本文は、返信、不具合の確認、サービスの改善に利用します。法令に基づく場合を除き、ご本人の同意なしに第三者へ提供することはありません。お問い合わせの際は、パスワードや決済情報など、確認に不要な情報の記載をお控えください。</p></section>
-<section><h2>広告配信とCookie</h2>
-<p>当サイトでは将来、第三者配信の広告サービスGoogle AdSenseを導入することがあります。導入時には、Googleやその他の第三者配信事業者がCookieなどを用いて、当サイトや他のサイトへの過去のアクセスに基づくパーソナライズ広告を配信する場合があります。パーソナライズ広告は<a href="https://myadcenter.google.com/">Googleのマイ アド センター</a>で設定でき、対象となる他の広告事業者の設定は<a href="https://optout.aboutads.info/">WebChoices</a>から確認できます。Cookieの保存は、お使いのブラウザの設定からも制御できます。</p></section>
+<header class="article-head"><h1 class="page-title" data-en="Privacy Policy">プライバシーポリシー</h1><p data-en="This policy explains how Pockeme handles information from inquiries, advertising, analytics, and third-party services.">Pockemeにおけるお問い合わせ情報、広告、アクセス解析および外部サービスの取り扱いについて説明します。</p></header>
+<div class="article-copy"><section><h2 data-en="Information You Provide When Contacting Us">お問い合わせでお預かりする情報</h2>
+<p data-en="We use the sender’s email address and message to reply, investigate issues, and improve the service. We do not disclose this information to third parties without your consent unless required by law. Please omit passwords, payment information, and other details that are unnecessary for your inquiry.">メールで受け取った送信元アドレスや本文は、返信、不具合の確認、サービスの改善に利用します。法令に基づく場合を除き、ご本人の同意なしに第三者へ提供することはありません。お問い合わせの際は、パスワードや決済情報など、確認に不要な情報の記載をお控えください。</p></section>
+<section><h2 data-en="Advertising and Cookies">広告配信とCookie</h2>
+<p><span data-en="Pockeme may use Google AdSense, a third-party advertising service, in the future. If enabled, Google and other third-party vendors may use cookies or similar technologies to serve personalized ads based on your past visits to this and other websites. To manage or opt out of Google’s personalized ads, visit ">当サイトでは将来、第三者配信の広告サービスGoogle AdSenseを導入することがあります。導入時には、Googleやその他の第三者配信事業者がCookieなどを用いて、当サイトや他のサイトへの過去のアクセスに基づくパーソナライズ広告を配信する場合があります。パーソナライズ広告は</span><a href="https://myadcenter.google.com/" data-en="Google My Ad Center">Googleのマイ アド センター</a><span data-en=". You can review your choices for participating third-party advertising vendors at ">で設定でき、対象となる他の広告事業者の設定は</span><a href="https://optout.aboutads.info/">WebChoices</a><span data-en=". You can also control how cookies are stored in your browser settings.">から確認できます。Cookieの保存は、お使いのブラウザの設定からも制御できます。</span></p></section>
 
-<section><h2>アクセス解析</h2>
-<p>利用状況を把握し、ページや案内を改善するために、Google Analytics等のアクセス解析を導入することがあります。導入時には、閲覧ページや利用環境、参照元などの情報の計測に、Cookieや同様の技術が使われる場合があります。Googleの広告・解析サービスにおける情報の取り扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleサービスを使用するサイトやアプリから収集した情報の使用</a>をご覧ください。</p></section>
-<section><h2>外部ゲームとセーブデータ</h2>
-<p>「マネーキャッチ・ゲート」は、ゲーム内の貯金額や獲得アイテム、直近30回のプレイ履歴、言語・音声設定などをお使いのブラウザのローカルストレージに保存します。プレイ記録は「マイ貯金箱」からリセットできます。</p>
-<p>一部のゲームへのリンクは外部の配信先へ移動します。リンク先での情報の取り扱いは、各サービスの案内をご確認ください。ゲームの稼働や特定の環境での動作、セーブや記録の保持は保証できません。セーブがブラウザに保存される場合、サイトデータの削除、プライベートブラウズ、端末やブラウザの変更などで、以前のデータを利用できなくなることがあります。</p></section>
-<section><h2>ポリシーの見直し</h2>
-<p>利用するサービスや運用の変更に応じて、このページの記載を更新します。個人情報の取り扱いに関するご連絡は、<a href="contact.html">お問い合わせ</a>からお願いします。</p></section></div>
+<section><h2 data-en="Analytics">アクセス解析</h2>
+<p><span data-en="We may use tools such as Google Analytics to understand how visitors use Pockeme and improve our pages and guides. If enabled, these tools may use cookies or similar technologies to measure information such as pages viewed, device or browser environment, and referral sources. To learn how Google handles information in its advertising and analytics services, see ">利用状況を把握し、ページや案内を改善するために、Google Analytics等のアクセス解析を導入することがあります。導入時には、閲覧ページや利用環境、参照元などの情報の計測に、Cookieや同様の技術が使われる場合があります。Googleの広告・解析サービスにおける情報の取り扱いは、</span><a data-google-policy href="https://policies.google.com/technologies/partner-sites?hl=ja" data-en="How Google uses information from sites or apps that use its services">Googleサービスを使用するサイトやアプリから収集した情報の使用</a><span data-en=".">をご覧ください。</span></p>
+<p data-en="Pockeme uses Google Tag Manager to manage site tags. The data collected depends on which tags are enabled.">Pockemeでは、サイトのタグを管理するためにGoogle Tag Managerを使用しています。収集されるデータは、有効になっているタグによって異なります。</p></section>
+<section><h2 data-en="External Games and Saved Data">外部ゲームとセーブデータ</h2>
+<p data-en="Money Catch Gate uses your browser’s local storage to save your in-game savings, earned items, the last 30 play sessions, and preferences such as language and sound. You can reset your play history from the in-game piggy bank.">「マネーキャッチ・ゲート」は、ゲーム内の貯金額や獲得アイテム、直近30回のプレイ履歴、言語・音声設定などをお使いのブラウザのローカルストレージに保存します。プレイ記録は「マイ貯金箱」からリセットできます。</p>
+<p data-en="Some game links take you to third-party hosting sites. Check each service’s policy for details on how it handles information. We cannot guarantee that games will remain available, work in a particular environment, or retain saves and records. If a game saves data in your browser, clearing site data, using private browsing, or switching devices or browsers may prevent you from accessing earlier saves.">一部のゲームへのリンクは外部の配信先へ移動します。リンク先での情報の取り扱いは、各サービスの案内をご確認ください。ゲームの稼働や特定の環境での動作、セーブや記録の保持は保証できません。セーブがブラウザに保存される場合、サイトデータの削除、プライベートブラウズ、端末やブラウザの変更などで、以前のデータを利用できなくなることがあります。</p></section>
+<section><h2 data-en="Changes to This Policy">ポリシーの見直し</h2>
+<p><span data-en="We update this page when the services we use or the way we operate changes. If you have questions about how we handle personal information, please ">利用するサービスや運用の変更に応じて、このページの記載を更新します。個人情報の取り扱いに関するご連絡は、</span><a href="contact.html" data-en="contact us">お問い合わせ</a><span data-en=".">からお願いします。</span></p></section></div>
 
 
 </article></div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
-  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
+  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu">
+    <a href="/news/" data-en="News">お知らせ</a>
+    <a href="/reviews/" data-en="Reviews">レビュー</a>
+    <a href="/column/short-game-effects/" data-en="Columns">特集コラム</a>
+    <a href="about.html" data-en="About">運営者情報</a>
+    <a href="privacy.html" aria-current="page" data-en="Privacy Policy">プライバシーポリシー</a>
+    <a href="contact.html" data-en="Contact">お問い合わせ</a>
+  </nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
+<script>
+(() => {
+  const title = document.title;
+  const englishTitle = 'Privacy Policy | Pockeme';
+  const description = 'How Pockeme handles inquiries, advertising, analytics, and saved data for games.';
+  const metadata = [
+    ['meta[name="description"]', description],
+    ['meta[property="og:description"]', description],
+    ['meta[property="og:title"]', englishTitle],
+    ['meta[property="og:site_name"]', 'Pockeme'],
+    ['meta[property="og:locale"]', 'en_US'],
+    ['meta[property="og:image:alt"]', 'Pockeme logo with a handheld console on a mint background']
+  ].map(([selector, en]) => {
+    const el = document.querySelector(selector);
+    return [el, el.content, en];
+  });
+  const googlePolicy = document.querySelector('[data-google-policy]');
+  document.addEventListener('pockeme-language', ({detail}) => {
+    googlePolicy.href = 'https://policies.google.com/technologies/partner-sites?hl=' + detail;
+    document.title = detail === 'en' ? englishTitle : title;
+    for (const [el, ja, en] of metadata) el.content = detail === 'en' ? en : ja;
+  });
+})();
+</script>
 </body>
 </html>
