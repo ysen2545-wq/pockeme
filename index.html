@@ -44,7 +44,7 @@ html:lang(en) .portal-actions { grid-template-columns:minmax(0,1fr) }
 html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.4; padding-block:.55rem }
 </style>
 </head>
-<body class="home">
+<body class="home" id="top">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
   <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
@@ -65,7 +65,17 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
 </section>
 <p class="shell column-promo"><a href="/column/short-game-effects/">特集コラム『5分のゲーム休憩で、気分はどう変わる？』<span aria-hidden="true"> →</span></a></p>
 <section id="games" class="shell block" aria-labelledby="games-title">
-  <div class="section-head"><div><h2 id="games-title">ゲーム一覧</h2><p>パズルやローグライト、陣取り対戦など、公開中の13本。</p></div></div>
+  <div class="section-head">
+    <div><h2 id="games-title">ゲーム一覧</h2><p>パズルやローグライト、陣取り対戦など、公開中の13本。</p></div>
+    <div class="games-actions">
+      <a class="games-top" href="#top">↑ トップへ</a>
+      <div class="lang-switch" role="group" aria-label="言語 / Language">
+        <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </div>
   <div class="portal-games">
     <!-- 公開日の新しい順。新作のカードはこの直下に追加してください。 -->
     <article class="portal-card" aria-labelledby="portal-title-13" style="--accent:#53f7d5;--cover-light:#813395;--cover-dark:#160f35">
@@ -315,6 +325,7 @@ html:lang(en) .portal-actions a { height:auto; text-align:center; line-height:1.
     "本文へ移動": "Skip to content",
     "トップ": "Home",
     "ゲーム一覧": "Games",
+    "↑ トップへ": "↑ Top",
     "クロスワード": "Crosswords",
     "開発ブログ": "Dev Blog",
     "お知らせ": "News",

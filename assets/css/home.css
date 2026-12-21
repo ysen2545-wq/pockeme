@@ -10,6 +10,31 @@
   background: radial-gradient(ellipse at 50% 0, #202b43 0, #141b29 24rem, var(--paper) 48rem);
 }
 .home a:hover { color: #c4fae6; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#top:target) { scroll-behavior: smooth; }
+}
+.games-actions { display: flex; align-items: center; gap: 12px; }
+.games-actions .games-top, .games-actions .lang-switch {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+}
+.games-top {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  color: white;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.games-actions .lang-switch { margin: 0; padding: 1px 3px; background: var(--paper); }
+.games-actions .lang-switch button { min-width: 40px; }
+@media (max-width: 768px) {
+  .games-actions { flex-basis: 100%; }
+}
 .home :focus-visible { outline-color: #b6e9ff; }
 .home .skip { background: var(--home-panel); }
 .home .site-header { background: #0f1420c9; }
