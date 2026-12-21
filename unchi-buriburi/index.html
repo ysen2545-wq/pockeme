@@ -30,9 +30,12 @@
     .scores { gap: 14px; }
     .readout { display: grid; color: #dbc2b2; font-size: 10px; white-space: nowrap; }
     .readout strong { color: #ffdb80; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    header button, footer button { border: 1px solid #634750; background: #33242a; border-radius: 8px; padding: 5px 7px; }
+    header button { border: 1px solid #634750; background: #33242a; border-radius: 8px; padding: 5px 7px; }
     header button { font-size: 12px; min-height: 34px; }
-    header button[aria-pressed="true"], footer button:active { background: #ffd477; color: #291921; border-color: #ffd477; }
+    .speeds button[aria-pressed="true"] { background: #ffd477; color: #291921; border-color: #ffd477; }
+    #language { display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; padding: 3px; white-space: nowrap; }
+    #language span { padding: 3px 5px; border-radius: 999px; }
+    html[lang="ja"] #language .jp, html[lang="en"] #language .en { background: #ffd477; color: #291921; }
     #mute { min-width: 36px; }
     .stage { position: relative; min-height: 0; overflow: hidden; background: #21151c; }
     canvas { width: 100%; height: 100%; display: block; }
@@ -41,15 +44,27 @@
       border: 1px solid #a96055; border-radius: 18px; background: #241820f5; box-shadow: 0 14px 48px #100a10b0; }
     h1, h2 { margin: 0; line-height: .98; font-weight: 1000; font-size: clamp(30px, 8.5vw, 56px); color: #ffde85; }
     h1 span { display: block; color: #ff957d; text-shadow: 0 3px #813c48; }
+    h1 b { font-weight: inherit; }
     .card p { margin: clamp(5px, 1.4dvh, 16px) 0; font-size: clamp(11px, 3.2vw, 14px); line-height: 1.45; color: #f2d7c4; }
     .action { border: 0; border-radius: 9px; background: #ffda81; color: #271922; padding: 8px 28px; font-weight: 900; }
-    footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 7px 10px; }
-    footer button { min-height: 38px; }
+    footer { display: grid; place-items: center; padding: 6px 10px; }
+    #stick { position: relative; display: grid; place-items: center; width: 108px; height: 94px;
+      border: 1px solid #946b6d; border-radius: 50%; background: #946b6d32;
+      cursor: grab; touch-action: none; user-select: none; }
+    #stick.dragging { cursor: grabbing; }
+    .stick-guide { position: absolute; top: 50%; translate: 0 -50%; color: #d9aaa0; font-size: 10px; }
+    .stick-guide:first-child { left: 5px; }
+    .stick-guide:nth-child(2) { right: 5px; }
+    .stick-knob { width: 46px; height: 46px; border-radius: 50%; pointer-events: none;
+      border: 1px solid #ffe0a1; background: linear-gradient(#ffdb8e, #d99257); box-shadow: 0 3px 8px #140e15a0;
+      transform: translateX(var(--stick-x, 0px)); transition: transform 230ms cubic-bezier(.18, .86, .32, 1.16); }
+    .dragging .stick-knob { transition: none; }
+    @media (prefers-reduced-motion: reduce) { .stick-knob { transition: none; } }
     @media (max-height: 440px) {
       h1, h2 { font-size: clamp(23px, 8.2dvh, 38px); }
       .card { padding: 6px 12px; }
       header, footer { padding-block: 4px; }
-      footer button { min-height: 30px; }
+      #stick { height: 54px; border-radius: 999px; }
     }
 
 .portal-home {
@@ -64,40 +79,46 @@
 <body>
 <main>
   <header>
-    <div class="scores"><a class="portal-home" href="../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a>
-      <div class="readout">スコア<strong id="score">0</strong></div>
-      <div class="readout">ハイスコア<strong id="best">0</strong></div>
+    <div class="scores"><a class="portal-home" href="../" data-en="🏠 Home" aria-label="Pockemeのトップへ戻る" data-en-label="Back to Pockeme home">🏠 ホーム</a>
+      <div class="readout"><span data-en="SCORE">スコア</span><strong id="score">0</strong></div>
+      <div class="readout"><span data-en="BEST">ハイスコア</span><strong id="best">0</strong></div>
     </div>
     <div class="settings">
-      <div class="speeds" role="group" aria-label="スピード選択">
-        <button type="button" data-speed="slow" aria-pressed="false">遅い</button>
-        <button type="button" data-speed="normal" aria-pressed="true">普通</button>
-        <button type="button" data-speed="fast" aria-pressed="false">速い</button>
+      <div class="speeds" role="group" aria-label="スピード選択" data-en-label="Speed selection">
+        <button type="button" data-speed="slow" aria-pressed="false" data-en="Slow">遅い</button>
+        <button type="button" data-speed="normal" aria-pressed="true" data-en="Normal">普通</button>
+        <button type="button" data-speed="fast" aria-pressed="false" data-en="Fast">速い</button>
       </div>
       <button type="button" id="mute" aria-label="ミュート" aria-pressed="false">🔊</button>
+      <button type="button" id="language" aria-label="英語に切り替え" aria-pressed="false">
+        <span class="jp">JP</span><b aria-hidden="true">/</b><span class="en">EN</span>
+      </button>
     </div>
   </header>
-  <section class="stage" aria-label="ゲーム画面">
-    <canvas id="field" aria-label="落ちてくるウンチをよけるゲーム"></canvas>
+  <section class="stage" aria-label="ゲーム画面" data-en-label="Game area">
+    <canvas id="field" aria-label="落ちてくるウンチをよけるゲーム" data-en-label="Dodge the falling poops"></canvas>
     <div id="intro" class="overlay">
       <div class="card">
-        <h1><span>絶叫！</span>うんちブリブリ</h1>
-        <p>左右に揺れながら落ちてくるウンチをよけろ！<br>下のボタンを長押し、または ← → / A D で移動。</p>
-        <button type="button" id="start" class="action">スタート</button>
+        <h1><span data-en="SCREAM!">絶叫！</span><b data-en="POOP DODGE">うんちブリブリ</b></h1>
+        <p><span data-en="Dodge the swaying falling poops!">左右に揺れながら落ちてくるウンチをよけろ！</span><br><span data-en="Slide the stick below left/right, or use ← → / A D to move.">下のスティックを左右にスライド、または ← → / A D で移動。</span></p>
+        <button type="button" id="start" class="action" data-en="START">スタート</button>
       </div>
     </div>
     <div id="ending" class="overlay" hidden>
       <div class="card">
-        <h2>ゲームオーバー</h2>
+        <h2 data-en="GAME OVER">ゲームオーバー</h2>
         <p id="result"></p>
-        <p>左右ボタン、← → / A D で落下物をよけよう。</p>
-        <button type="button" id="retry" class="action">リトライ</button>
+        <p data-en="Use the stick below or ← → / A D to dodge falling poops.">下のスティック、または ← → / A D で落下物をよけよう。</p>
+        <button type="button" id="retry" class="action" data-en="RETRY">リトライ</button>
       </div>
     </div>
   </section>
-  <footer aria-label="移動操作">
-    <button type="button" data-dir="-1">◀ 左</button>
-    <button type="button" data-dir="1">右 ▶</button>
+  <footer>
+    <div id="stick" role="group" aria-label="左右移動スティック" data-en-label="Left/right movement stick">
+      <span class="stick-guide" aria-hidden="true">◀</span>
+      <span class="stick-guide" aria-hidden="true">▶</span>
+      <span class="stick-knob" aria-hidden="true"></span>
+    </div>
   </footer>
 </main>
 <script>
@@ -108,7 +129,8 @@
   const speedButtons = document.querySelectorAll('[data-speed]');
   const speeds = { slow: .72, normal: 1, fast: 1.34 };
   const keys = new Set();
-  const pointers = new Map();
+  const stick = byId('stick');
+  let stickPointer = null, stickAxis = 0;
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   const random = (min, max) => min + Math.random() * (max - min);
   const storageKey = 'unchi-buriburi-high-score';
@@ -118,6 +140,60 @@
   let playerX = .5, facing = 1, stride = 0, moving = false, drops = [];
   try { best = Math.max(0, Number(localStorage.getItem(storageKey)) || 0); } catch {}
   byId('best').textContent = best;
+
+  const languageKey = 'pockeme_lang';
+  const languageButton = byId('language');
+  const muteButton = byId('mute');
+  const translations = Array.from(document.querySelectorAll('[data-en], [data-en-label]'), element => ({
+    element,
+    text: element.dataset.en === undefined ? null : element.textContent,
+    label: element.getAttribute('aria-label')
+  }));
+  const messages = {
+    ja: {
+      title: '絶叫！うんちブリブリ', switchLanguage: '英語に切り替え', mute: 'ミュート', scream: 'ギャー！',
+      result: (points, count, seconds) => `スコア ${points} ／ ${count} 個回避 ／ ${seconds} 秒`
+    },
+    en: {
+      title: 'SCREAM! POOP DODGE', switchLanguage: 'Switch to Japanese', mute: 'Mute', scream: 'AAAH!',
+      result: (points, count, seconds) => `SCORE ${points} / ${count} dodged / ${seconds} s`
+    }
+  };
+  let language = 'ja';
+
+  function renderResult() {
+    byId('result').textContent = messages[language].result(score, dodged, elapsed.toFixed(1));
+  }
+
+  function applyLanguage(value) {
+    language = String(value).toLowerCase() === 'en' ? 'en' : 'ja';
+    const english = language === 'en';
+    const copy = messages[language];
+    document.documentElement.lang = language;
+    document.title = copy.title;
+    for (const { element, text, label } of translations) {
+      if (text !== null) element.textContent = english ? element.dataset.en : text;
+      if (element.dataset.enLabel !== undefined) element.setAttribute('aria-label', english ? element.dataset.enLabel : label);
+    }
+    languageButton.setAttribute('aria-label', copy.switchLanguage);
+    languageButton.setAttribute('aria-pressed', english);
+    muteButton.setAttribute('aria-label', copy.mute);
+    if (state === 'over') renderResult();
+  }
+
+  function syncLanguage() {
+    try { applyLanguage(localStorage.getItem(languageKey)); } catch {}
+  }
+  syncLanguage();
+  window.addEventListener('pageshow', syncLanguage);
+  window.addEventListener('storage', event => {
+    if (event.storageArea === localStorage && (event.key === languageKey || event.key === null)) syncLanguage();
+  });
+  languageButton.addEventListener('click', () => {
+    unlockAudio();
+    applyLanguage(language === 'ja' ? 'en' : 'ja');
+    try { localStorage.setItem(languageKey, language); } catch {}
+  });
 
   function track(event, params) {
     try {
@@ -129,8 +205,15 @@
     } catch {}
   }
 
-  let audio, master, noise, music, nextNote, noteIndex;
-  const notes = [48, 49, 46, 47, 42, 43, 45, 44, 48, 47, 43, 44, 41, 42, 47, 46];
+  let audio, master, noise, music;
+  // E, F, B-flat and B form the recurring chromatic motif. Each entry gives MIDI notes and beats.
+  const suspensePhrase = [
+    { notes: [52], beats: 1 }, { notes: [53], beats: 1.5 },
+    { notes: [58], beats: 1 }, { notes: [52, 59], beats: 2 },
+    { notes: [], beats: .5 }, { notes: [55], beats: 1 },
+    { notes: [53, 59], beats: 1.5 }, { notes: [52], beats: 2 }
+  ];
+  const startingPulse = { slow: 52, normal: 62, fast: 74 };
 
   function unlockAudio() {
     try {
@@ -145,7 +228,7 @@
         const samples = noise.getChannelData(0);
         for (let i = 0; i < samples.length; i++) samples[i] = random(-1, 1);
       }
-      if (audio.state === 'suspended') audio.resume().catch(() => {});
+      if (audio.state !== 'running' && audio.state !== 'closed') audio.resume().catch(() => {});
     } catch {}
   }
 
@@ -190,44 +273,70 @@
   }
 
   function startMusic() {
-    if (!master || music) return;
+    const now = audio.currentTime;
     const bus = audio.createGain();
-    bus.gain.value = .65;
+    bus.gain.value = .55;
     bus.connect(master);
-    const drones = [43.65, 46.25, 65.41].map((hz, index) => {
+
+    const filter = audio.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 138;
+    filter.Q.value = .8;
+    const rumble = audio.createGain();
+    rumble.gain.setValueAtTime(0, now);
+    rumble.gain.linearRampToValueAtTime(.11, now + .35);
+    filter.connect(rumble).connect(bus);
+
+    const sweep = audio.createOscillator();
+    const sweepDepth = audio.createGain();
+    sweep.frequency.value = .21;
+    sweepDepth.gain.value = 32;
+    sweep.connect(sweepDepth).connect(filter.frequency);
+    sweep.start(now);
+
+    const drones = [[55, 'triangle', .75], [58.27, 'sawtooth', .34], [82.41, 'triangle', .25]].map(([hz, type, level]) => {
       const osc = audio.createOscillator();
       const gain = audio.createGain();
-      osc.type = index === 0 ? 'triangle' : 'sine';
+      osc.type = type;
       osc.frequency.value = hz;
-      gain.gain.value = index === 0 ? .12 : .045;
-      osc.connect(gain).connect(bus);
-      osc.start();
+      gain.gain.value = level;
+      osc.connect(gain).connect(filter);
+      osc.start(now);
       return osc;
     });
-    music = { bus, drones };
-    nextNote = audio.currentTime;
-    noteIndex = 0;
+    music = { bus, oscillators: [sweep, ...drones], nextNote: now, nextPulse: now, phraseIndex: 0 };
   }
 
   function tickMusic() {
-    if (!audio || audio.state !== 'running') return;
-    startMusic();
-    if (!music) return;
+    if (!master || audio.state !== 'running') return;
+    if (!music) startMusic();
     const now = audio.currentTime;
-    if (nextNote < now - .2) nextNote = now;
-    while (nextNote < now + .12) {
-      const hz = 440 * 2 ** ((notes[noteIndex % notes.length] - 69) / 12);
-      const interval = noteIndex % 4 === 3 ? .55 : .32;
-      tone(music.bus, Math.max(now, nextNote), interval + .075, hz, hz * .992, .10, 'triangle');
-      nextNote += interval;
-      noteIndex++;
+    const beat = 60 / (startingPulse[mode] + Math.min(score / 9, 32));
+    // Reschedule from the current audio clock after a stalled animation frame.
+    music.nextNote = Math.max(now, music.nextNote);
+    music.nextPulse = Math.max(now, music.nextPulse);
+    if (music.nextNote < now + .10) {
+      const step = suspensePhrase[music.phraseIndex];
+      const duration = step.beats * beat;
+      for (const note of step.notes) {
+        const hz = 440 * 2 ** ((note - 69) / 12);
+        tone(music.bus, music.nextNote, duration * .91, hz, hz, .073, 'sine');
+        tone(music.bus, music.nextNote, duration * .57, hz * 2.01, hz * 2.01, .027, 'triangle');
+      }
+      music.nextNote += duration;
+      music.phraseIndex = (music.phraseIndex + 1) % suspensePhrase.length;
+    }
+    if (music.nextPulse < now + .10) {
+      tone(music.bus, music.nextPulse, .17, 78, 43, .15, 'sine');
+      tone(music.bus, music.nextPulse + beat * .24, .12, 69, 39, .10, 'sine');
+      music.nextPulse += beat;
     }
   }
 
   function stopMusic() {
     if (!music) return;
     music.bus.disconnect();
-    for (const osc of music.drones) osc.stop();
+    for (const osc of music.oscillators) osc.stop();
     music = null;
   }
 
@@ -268,21 +377,42 @@
     if (state === 'playing') keys.add(event.code);
   });
   window.addEventListener('keyup', event => keys.delete(event.code));
-  for (const button of document.querySelectorAll('[data-dir]')) {
-    button.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
-      unlockAudio();
-      if (state !== 'playing') return;
-      button.setPointerCapture(event.pointerId);
-      pointers.set(event.pointerId, Number(button.dataset.dir));
-    });
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      button.addEventListener(type, event => pointers.delete(event.pointerId));
-    }
+  function moveStick(event) {
+    if (event.pointerId !== stickPointer) return;
+    const { left, width: baseWidth } = stick.getBoundingClientRect();
+    const travel = (baseWidth - stick.lastElementChild.offsetWidth) / 2 - 3;
+    const offset = clamp(event.clientX - left - baseWidth / 2, -travel, travel);
+    const ratio = offset / travel;
+    stickAxis = Math.sign(ratio) * Math.max(0, (Math.abs(ratio) - .1) / .9);
+    stick.style.setProperty('--stick-x', `${offset}px`);
   }
+
+  function resetStick() {
+    const pointer = stickPointer;
+    stickPointer = null;
+    stickAxis = 0;
+    stick.classList.remove('dragging');
+    stick.style.removeProperty('--stick-x');
+    if (pointer !== null && stick.hasPointerCapture(pointer)) stick.releasePointerCapture(pointer);
+  }
+
+  stick.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || stickPointer !== null || state !== 'playing') return;
+    stick.setPointerCapture(event.pointerId);
+    stickPointer = event.pointerId;
+    stick.classList.add('dragging');
+    moveStick(event);
+  });
+  stick.addEventListener('pointermove', moveStick);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    stick.addEventListener(type, event => {
+      if (event.pointerId === stickPointer) resetStick();
+    });
+  }
+
   function clearInput() {
     keys.clear();
-    pointers.clear();
+    resetStick();
   }
   window.addEventListener('blur', clearInput);
   document.addEventListener('visibilitychange', () => {
@@ -363,7 +493,7 @@
       fallTime += dt;
       if (fallTime >= .88) {
         state = 'over';
-        byId('result').textContent = `スコア ${score} ／ ${dodged} 個回避 ／ ${elapsed.toFixed(1)} 秒`;
+        renderResult();
         byId('ending').hidden = false;
         for (const option of speedButtons) option.disabled = false;
         byId('retry').focus({ preventScroll: true });
@@ -373,13 +503,14 @@
     if (state !== 'playing' || !width || !height) return;
     tickMusic();
     elapsed += dt;
-    const directions = [...pointers.values(), ...Array.from(keys, key => keyDirections.get(key))];
-    const direction = Number(directions.includes(1)) - Number(directions.includes(-1));
+    const directions = Array.from(keys, key => keyDirections.get(key));
+    const keyboardAxis = Number(directions.includes(1)) - Number(directions.includes(-1));
+    const direction = keys.size ? keyboardAxis : stickAxis;
     const margin = 19 * unit / width;
     const oldX = playerX;
     playerX = clamp(playerX + direction * Math.max(width * .61, 225 * unit) * dt / width, margin, 1 - margin);
     moving = playerX !== oldX;
-    if (direction) facing = direction;
+    if (direction) facing = Math.sign(direction);
     if (moving) stride += dt * 22;
     nextDrop -= dt;
     if (nextDrop <= 0) {
@@ -481,9 +612,10 @@
       ctx.textAlign = 'center';
       ctx.lineWidth = 5 * unit;
       ctx.strokeStyle = '#601c35';
-      ctx.strokeText('ギャー！', 0, 0);
+      const scream = messages[language].scream;
+      ctx.strokeText(scream, 0, 0);
       ctx.fillStyle = '#ffe497';
-      ctx.fillText('ギャー！', 0, 0);
+      ctx.fillText(scream, 0, 0);
       ctx.restore();
     }
   }
