@@ -1,0 +1,9 @@
+.site-header .lang-switch button { min-width: 40px; min-height: 38px; }
+@media (max-width: 22rem) {
+  .header-inner { column-gap: .4rem; }
+  .site-header .brand { font-size: 1.15rem; }
+}
+html:lang(en) main { overflow-wrap: anywhere; }
+html:lang(en) main :is(h1, h2) { line-height: 1.3; text-wrap: balance; }
+html:lang(en) main p { line-height: 1.7; }
+html:lang(en) .crumb li { min-width: 0; }
