@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>マネーキャッチ・ゲート | MONEY CATCH GATE</title>
+<meta name="description" content="2つのゲートを操って、降ってくるお金をキャッチ！爆弾をかわしながら、60秒で大金持ちを目指そう。遊ぶたびに貯金が増えるぞ！">
+<link rel="canonical" href="https://pockeme.com/games/money-catch-gate/">
+<link rel="icon" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pockeme">
+<meta property="og:title" content="マネーキャッチ・ゲート | Pockeme">
+<meta property="og:description" content="2つのゲートを操って、降ってくるお金をキャッチ！爆弾をかわしながら、60秒で大金持ちを目指そう。遊ぶたびに貯金が増えるぞ！">
+<meta property="og:url" content="https://pockeme.com/games/money-catch-gate/">
+<meta property="og:image" content="https://pockeme.com/games/money-catch-gate/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Money Catch Gate">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "マネーキャッチ・ゲート",
+  "alternateName": "Money Catch Gate",
+  "url": "https://pockeme.com/games/money-catch-gate/",
+  "description": "2つのゲートを操って、降ってくるお金をキャッチ！爆弾をかわしながら、60秒で大金持ちを目指そう。遊ぶたびに貯金が増えるぞ！",
+  "image": "https://pockeme.com/games/money-catch-gate/share.png",
+  "datePublished": "2026-12-21",
+  "inLanguage": [
+    "ja",
+    "en"
+  ],
+  "gamePlatform": "Web browser",
+  "genre": "Action",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "JPY"
+  }
+}
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body,main{margin:0;width:100dvw;height:100dvh;overflow:hidden;color:#fff;background:#110d29;font:800 clamp(13px,3.8dvh,21px) system-ui,sans-serif}
+main{--bar:clamp(42px,10dvh,62px);--pad:clamp(54px,15dvh,100px);--unit:min(1dvw,1.7dvh,13px);position:relative}
+[hidden],#rotate{display:none!important}
+canvas{position:absolute;width:100%;height:100%}
+header{position:absolute;inset:0 0 auto;height:var(--bar);padding:0 max(2vw,env(safe-area-inset-right)) 0 max(2vw,env(safe-area-inset-left));display:flex;align-items:center;gap:1.3vw;background:#130e2bf5;border-bottom:1px solid #544078}
+button{font:inherit;color:white;cursor:pointer;background:#2b2153;border:2px solid #7863ad;border-radius:.6em;display:flex;align-items:center;justify-content:center;box-shadow:0 .2em #100925}
+button:hover{filter:brightness(1.18)}button:active{transform:translateY(2px)}
+header button{height:78%;aspect-ratio:1;padding:0;border-width:1px}
+svg{width:62%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+header span{font:bold .82em monospace;color:#c4bbf7}
+#time,#total{font:bold 1.35em monospace;color:#5bf7de}
+#total{color:#ffdb55;min-width:7ch;text-align:right}
+section{position:absolute;left:76%;top:calc(50% + var(--bar)/2 - env(safe-area-inset-bottom)/2);transform:translate(-50%,-50%);width:23em;padding:1.45em;background:#170f36f5;border:2px solid #7453af;box-shadow:0 .45em #110828;border-radius:1.25em;font-size:calc(var(--unit)*1.55);text-align:center}
+h2{margin:0 0 .85em;font-size:1.15em;letter-spacing:.14em}
+.rank{width:100%;height:3.05em;margin:.66em 0;padding:0 1em;gap:1em;font-size:1.08em}
+.rank[aria-pressed=true]{border-color:#ffdf55;background:#473154;color:#ffdf55}
+small{margin-left:auto;color:#c9c0ee;font:bold .78em monospace}
+strong{font-size:1.4em;color:white}
+i{display:flex;align-items:end;gap:.18em}
+i b{width:.35em;height:.5em;background:var(--tone)}i b+b{height:.85em}i b:last-child{height:1.2em}
+.action,#back{width:100%;height:2.8em;margin-top:1em}
+.action{font-size:1.22em;background:#53f7d5;color:#141838;border-color:#adfff1;box-shadow:0 .24em #148a89;letter-spacing:.08em}
+#score{font:bold 3em monospace;color:#ffda50}
+dialog{background:#211741;color:white;border:2px solid #987dd7;border-radius:1em;width:min(90vw,42em);font-size:clamp(11px,3.6dvh,19px);line-height:1.5;padding:1.2em}
+dialog::backdrop{background:#100923cc}em{color:#5af3d2;font-style:normal}
+#dock{position:absolute;bottom:0;width:100%;height:calc(var(--pad) + env(safe-area-inset-bottom));padding:0 8vw env(safe-area-inset-bottom);display:flex;align-items:center;background:#15102eee;border-top:1px solid #645090;cursor:ew-resize}
+#rail{width:100%;height:8px;background:#403369;border-radius:9px;position:relative;box-shadow:0 1px #8674ba,inset 0 2px #080420}
+#rail:before{content:"";position:absolute;left:50%;top:-6px;height:20px;width:2px;background:#b1a1ea}
+#knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(70px,12vw,152px);height:calc(var(--pad)*.65);display:grid;place-items:center;border-radius:50px;color:#173457;background:linear-gradient(#aafff1,#44dbce);box-shadow:0 4px #177888,0 0 19px #47ebcd45;font:bold 1.15em monospace}
+@media(orientation:portrait){#rotate{display:grid!important;position:fixed;inset:0;background:#160e32;place-content:center;justify-items:center;text-align:center;font-size:5vw;gap:6vw}#rotate svg{width:24vw;color:#61fbe0}main{visibility:hidden}}
+
+main{--bar:calc(clamp(42px,10dvh,62px) + env(safe-area-inset-top));--unit:min(1.1vw,calc((100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top)) / 57),15px)}
+header{padding-top:env(safe-area-inset-top);gap:1vw}
+header button{min-width:32px}
+#lang{width:4em;font-size:.85em}
+#music[aria-pressed=false],#sound[aria-pressed=false]{color:#ff819a;border-color:#b84c75}
+#music[aria-pressed=false]{text-decoration:line-through}
+section{padding:1em;width:25em;left:min(75%,calc(100% - 13em - env(safe-area-inset-right)))}
+.rank{height:2.9em;margin:.5em 0}
+h2{margin:0 0 .55em}
+.action,#back{height:2.55em;margin:.6em 0 .35em}
+.row{display:flex;gap:.65em;align-items:center;justify-content:space-between}
+.row>*{flex:1;white-space:nowrap}
+.row button,#back{height:2.8em;margin:0}
+a{color:#c8baff;text-decoration:none}
+.cash{color:#ffe061;font-size:1.13em}
+.wallet{padding:.5em;background:#100d2b;border-radius:.6em;margin-bottom:.7em;color:#6af8d8}
+#score{font-size:2.4em}
+progress{width:100%;accent-color:#52fcd1;height:1em}
+#goal{font-size:.92em}
+.rank{gap:.65em;padding:0 .65em}.wallet{overflow-wrap:anywhere}#notice{color:#ffc079}
+dialog{max-height:88dvh;font-size:min(3.45dvh,2vw,20px);text-align:center;overflow:hidden}
+#info{text-align:left}
+#info p{margin:.5em 0}
+#legal{color:#cec2f9;font-size:.87em;margin:.5em 0}
+#details{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1em;text-align:left}
+#details b{float:right;color:#ffdb55}
+#history{line-height:1.55}
+#up{color:#ffda50;animation:shine .6s infinite alternate}
+@keyframes shine{to{text-shadow:0 0 14px #ffaa22;transform:scale(1.06)}}
+@media(max-width:650px){header{font-size:12px}header span{font-size:10px}}
+@media(max-width:490px){header span{display:none}#time{margin-left:auto}}
+</style>
+<main>
+<canvas aria-label="MONEY CATCH GATE"></canvas>
+<header>
+<button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M2 11L12 2 22 11M5 9V21H10V14H14V21H19V9"/></svg></button>
+<button id="sound">FX</button><button id="music">♫</button><button id="help">?</button><button id="lang"></button>
+<span id="clockLabel" style="margin-left:auto"></span><b id="time">60</b><span id="moneyLabel"></span><b id="total">¥0</b></header>
+<div id="dock" hidden><div id="rail"><div id="knob">‹ ||| ›</div></div></div>
+<section id="menu">
+<div class="wallet row"><div id="balance" class="cash"></div><div id="tier"></div></div>
+<h2 id="difficulty"></h2><div id="ranks"></div>
+<button class="action" id="start"></button>
+<div class="row"><a id="portal" href="/"></a><button class="bank"></button></div></section>
+<section id="result" hidden><h2 id="label"></h2><div id="score"></div><div id="best"></div>
+<div id="up"></div><div id="summary" class="wallet"></div>
+<progress id="meter" max="1"></progress><div id="goal"></div>
+<button class="action" id="again"></button><div class="row"><button id="back"></button><button class="bank"></button></div></section>
+<dialog><h2 id="heading"></h2><div id="info"></div><div id="stats" hidden>
+<div class="row"><button id="prev">◀</button><div id="page"></div><button id="next">▶</button></div>
+<div id="details"></div><div id="history"></div></div>
+<div id="legal"></div><div id="notice"></div><button class="action" id="closeHelp"></button></dialog>
+</main>
+<div id="rotate"><svg viewBox="0 0 64 64"><rect x="7" y="19" width="50" height="28" rx="5"/><path d="M50 29v8M13 12Q30 -3 48 11l-9 1M48 11l-2-8M51 52Q34 67 16 53l9-1M16 53l2 8"/></svg><span id="turn"></span></div>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),modal=$('dialog')
+const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function txt(s,x,y,size,color='white',align='center'){
+ g.font='900 '+size+'px monospace';g.textAlign=align;g.fillStyle=color;g.fillText(s,x,y)
+}
+
+const modes=[['初級',3.1,.09,.18,'#43f0bf',1.13],['中級',2.25,.16,.147,'#ffd550',.79],['上級',1.65,.25,.117,'#ff6488',.56]]
+let rank=0,state='menu',points=0,t=0,items=[],gates=[],fx=[],shake=0,next=0,last=0
+const keys=new Set(), fmt=n=>n.toLocaleString('en-US')
+
+const prefix='pockeme_mcg_v1_',saveKey=prefix+'savings'
+let volatile=false
+function read(key){try{return localStorage.getItem(key)}catch{volatile=true;return null}}
+function write(key,value){try{localStorage.setItem(key,value)}catch{volatile=true}}
+let en=(read('pockeme_lang')||(/^ja/i.test(navigator.language)?'ja':'en'))==='en'
+const L=(ja,eng)=>en?eng:ja,money=n=>'¥'+fmt(n)
+const levels=[0,100000,500000,1000000,10000000,100000000]
+const titleAt=i=>L(['貯金初心者','コツコツ貯金家','貯金上手','ミリオネア','大富豪','伝説の億万長者'],['New Saver','Steady Saver','Smart Saver','Millionaire','Tycoon','Legendary Billionaire'])[i]
+const mode=i=>L(modes[i][0],['Easy','Normal','Hard'][i])
+function loadBank(){
+ let data
+ try{data=JSON.parse(read(saveKey))}catch{}
+ if(data&&Array.isArray(data.history)&&data.counts?.length===8&&data.best?.length===3&&data.totals?.length===3)return data
+ return {total:0,totals:[0,0,0],best:modes.map((_,i)=>Number(read('mcg-wide-'+i))||0),games:0,seconds:0,counts:Array(8).fill(0),history:[]}
+}
+let bank=loadBank(),caught=[],promoted=false,page=0
+const level=()=>levels.filter(n=>bank.total>=n).length-1
+function deposit(){
+ if(!volatile)bank=loadBank()
+ const old=level()
+ bank.games++;bank.seconds+=60;bank.total+=points;bank.totals[rank]+=points
+ bank.best[rank]=Math.max(bank.best[rank],points)
+ caught.forEach((n,i)=>bank.counts[i]+=n)
+ bank.history.unshift({date:Date.now(),rank,points})
+ bank.history.length=Math.min(30,bank.history.length)
+ write(saveKey,JSON.stringify(bank))
+ promoted=level()>old
+}
+function choose(n){
+ rank=n
+ modes.forEach(([name,,,,tone],i)=>{
+ let b=$('#ranks').children[i]
+ b.setAttribute('aria-pressed',i===rank)
+ b.innerHTML='<i style="--tone:'+tone+'">'+[0,1,2].map(k=>'<b style="opacity:'+(k<=i?1:.18)+'"></b>').join('')+'</i>'+mode(i)+'<small>'+L('最高','BEST')+'　<strong>'+money(bank.best[i])+'</strong></small>'
+ })
+}
+modes.forEach((_,i)=>{let b=document.createElement('button');b.className='rank';b.onclick=()=>{choose(i);play([440+i*120])};$('#ranks').append(b)})
+choose(0)
+
+let ac,bus,track,beat=0,due=0,on=read(prefix+'fx')!=='0',music=read(prefix+'music')!=='0'
+function unlock(){
+ try{
+ if(!ac){ac=new AudioContext();bus=ac.createGain();bus.connect(ac.destination)}
+ if(ac.state!=='running')ac.resume().catch(()=>{})
+ }catch{}
+}
+function silence(){
+ if(track){track.disconnect();track=null}
+}
+const melody=[
+ 76,0,79,81,0,79,74,0, 72,76,0,79,0,76,74,0,
+ 69,72,76,0,79,0,76,72, 74,0,71,0,67,0,0,0,
+ 76,79,84,0,83,79,76,0, 81,0,77,76,0,72,69,0,
+ 74,77,81,0,79,0,77,74, 71,0,74,79,0,74,71,0]
+function musicTick(){
+ if(!music||!ac||state!=='game'||modal.open||portrait.matches||document.hidden){silence();return}
+ if(!track){track=ac.createGain();track.connect(ac.destination);due=ac.currentTime+.015}
+ let interval=t>=50?.107:.127
+ due=Math.max(due,ac.currentTime)
+ while(due<ac.currentTime+.16){
+ function note(n,type,volume,len){
+ if(!n)return
+ let o=ac.createOscillator(),v=ac.createGain()
+ o.type=type;o.frequency.value=440*2**((n-69)/12)
+ v.gain.setValueAtTime(0,due);v.gain.linearRampToValueAtTime(volume,due+.009)
+ v.gain.exponentialRampToValueAtTime(.0001,due+len)
+ o.connect(v).connect(track);o.start(due);o.stop(due+len+.01)
+ }
+ note(melody[beat],'square',.022,interval*1.6)
+ let bass=[48,48,45,43,48,41,38,43][beat>>3]
+ if(beat%2===0)note(bass+(beat%4?7:0),'triangle',.066,interval*2)
+ if(t>=50&&beat%4===3)note(bass+24,'triangle',.032,.07)
+ beat=(beat+1)%64;due+=interval
+ }
+}
+function play(notes,d=.1,bang=false){
+ if(!on)return
+ try{
+ unlock()
+ notes.forEach((f,i)=>{
+ let o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+i*.075
+ o.type=bang?'sawtooth':'sine';o.frequency.setValueAtTime(f,s)
+ if(bang)o.frequency.exponentialRampToValueAtTime(30,s+d)
+ v.gain.setValueAtTime(.14,s);v.gain.exponentialRampToValueAtTime(.0001,s+d)
+ o.connect(v).connect(bus);o.start(s);o.stop(s+d)
+ })
+ }catch{}
+}
+
+function audioLabels(){
+ for(let [id,value,label] of [['sound',on,L('効果音','Sound effects')],['music',music,L('音楽','Music')]]){
+ let el=$('#'+id);el.setAttribute('aria-pressed',value)
+ el.title=label+' '+(value?'ON':'OFF');el.setAttribute('aria-label',el.title)
+ }
+}
+$('#sound').onclick=()=>{on=!on;write(prefix+'fx',+on);if(bus)bus.gain.value=+on;audioLabels();play([880])}
+$('#music').onclick=()=>{music=!music;write(prefix+'music',+music);audioLabels();if(music)unlock();else silence()}
+function set(id,value){$('#'+id).textContent=value}
+function refresh(){
+ document.documentElement.lang=en?'en':'ja'
+ document.title=L('マネーキャッチ・ゲート','Money Catch Gate')
+ const i=level(),next=levels[i+1]
+ const labels={
+ lang:L('EN','日本語'),clockLabel:L('残り','TIME'),moneyLabel:L('獲得','EARNED'),
+ turn:L('スマホを横向きにしてプレイしてください','Rotate your phone to landscape to play'),
+ difficulty:L('難易度を選択','Choose difficulty'),start:L('▶　スタート','▶　Play'),
+ portal:L('← ポケメトップ','← Pockeme'),balance:L('貯金 ','Saved ')+money(bank.total),tier:titleAt(i),
+ label:mode(rank)+L('　今回の獲得額',' · Earnings'),score:money(points),
+ best:L('最高記録　','Best　')+money(bank.best[rank]),
+ up:promoted?L('★ 称号アップ！ ★','★ New title! ★'):'',
+ summary:L('累計 ','Saved ')+money(bank.total)+' · '+titleAt(i),
+ goal:next?L('次の称号「'+titleAt(i+1)+'」まで '+money(next-bank.total),money(next-bank.total)+' to '+titleAt(i+1)):L('最高称号達成！','Top title reached!'),
+ again:L('もう一度遊ぶ','Play again'),back:L('難易度選択','Difficulty'),
+ legal:L('ゲーム内の仮想通貨です。現金への交換はできません。','Virtual yen only. No cash value or redemption.'),
+ closeHelp:L('閉じる','Close')}
+ for(let id in labels)set(id,labels[id])
+ $('#meter').value=next?(bank.total-levels[i])/(next-levels[i]):1
+ $('#meter').setAttribute('aria-label',labels.goal)
+ document.querySelectorAll('.bank').forEach(b=>b.textContent=L('マイ貯金箱','My Savings'))
+ for(let [id,text] of [['home',L('タイトルへ戻る','Return to title')],['help',L('遊び方','How to play')],['prev',L('前へ','Previous')],['next',L('次へ','Next')]]){
+ $('#'+id).setAttribute('aria-label',text);$('#'+id).title=text
+ }
+ audioLabels();choose(rank)
+}
+$('#lang').onclick=()=>{en=!en;write('pockeme_lang',en?'en':'ja');refresh()}
+function showPage(){
+ let pages=2+Math.ceil(bank.history.length/5)
+ page=(page+pages)%pages
+ set('page',(page+1)+' / '+pages)
+ set('details','');set('history','')
+ let rows=[]
+ if(page===0){
+ rows=[[L('累計','Saved'),money(bank.total)],[L('称号','Title'),titleAt(level())],[L('完走回数','Games'),bank.games],[L('プレイ時間','Play time'),bank.seconds/60+L('分',' min')]]
+ modes.forEach((_,j)=>rows.push([mode(j)+L(' 累計',' total'),money(bank.totals[j])],[mode(j)+L(' 最高',' best'),money(bank.best[j])]))
+ }else if(page===1){
+ rows=L(['銅貨','銀貨','金貨','紙幣','宝石','金の延べ棒','爆弾ヒット','WIDE獲得'],['Copper','Silver','Gold coins','Bills','Gems','Gold bars','Bomb hits','WIDE']).map((name,j)=>[name,fmt(bank.counts[j])])
+ }else{
+ for(let entry of bank.history.slice((page-2)*5,(page-1)*5)){
+ let el=document.createElement('div')
+ el.textContent=new Date(entry.date).toLocaleString(en?'en-US':'ja-JP')+' · '+mode(entry.rank)+' · '+money(entry.points)
+ $('#history').append(el)
+ }
+ }
+ for(let [name,value] of rows){
+ let el=document.createElement('div'),b=document.createElement('b')
+ b.textContent=value;el.append(b,name);$('#details').append(el)
+ }
+}
+$('#prev').onclick=()=>{page--;showPage()}
+$('#next').onclick=()=>{page++;showPage()}
+function openPanel(stats){
+ clearInput();silence()
+ set('heading',stats?L('マイ貯金箱','My Savings'):L('遊び方','How to play'))
+ $('#stats').hidden=!stats;$('#info').hidden=stats
+ $('#info').innerHTML=L(
+ '下のバーをドラッグ、または ← → / A D で両ゲートを移動。お金の中心を光る線に通そう！<p>銅貨 ¥100　銀貨 ¥300　金貨 ¥500　紙幣 ¥1,000<br>宝石・金の延べ棒 ¥3,000</p>爆弾は当たったゲートを縮小。WIDE は狭い方を回復。両方最大なら ¥500。60秒完走で貯金に加算。',
+ 'Drag the bar or use ← → / A D to move both gates. Catch money on the glowing lines.<p>Copper ¥100 · Silver ¥300 · Gold ¥500 · Bills ¥1,000<br>Gems and gold bars ¥3,000</p>Bombs shrink one gate. WIDE repairs the narrower gate or pays ¥500 at full width. Finish 60 seconds to save earnings.')
+ set('notice',volatile?L('保存できないため、この画面を閉じるまでの記録です。','Storage unavailable. Records last only until reload.'):L('記録はこのブラウザに保存されます。','Records are stored in this browser.'))
+ if(stats){page=0;showPage()}
+ modal.showModal()
+}
+document.querySelectorAll('.bank').forEach(b=>b.onclick=()=>location.assign('./savings/'))
+function clearInput(){pointer=null;keys.clear()}
+$('#help').onclick=()=>openPanel(false)
+$('#closeHelp').onclick=()=>modal.close()
+modal.onclose=()=>last=performance.now()
+document.onvisibilitychange=()=>{last=performance.now();clearInput();silence()}
+window.onblur=clearInput
+$('#home').onclick=$('#back').onclick=()=>{
+ silence();state='menu';dock.hidden=true;clearInput();choose(rank);$('#menu').hidden=false;$('#result').hidden=true
+}
+$('#start').onclick=$('#again').onclick=()=>{
+ $('#menu').hidden=$('#result').hidden=true;clearInput()
+ gates=[0,1].map(()=>({damage:0,flash:0}));move(0);dock.hidden=false
+ silence();unlock();beat=0;caught=Array(8).fill(0);t=-3;points=next=shake=0;fx=[];items=[];state='game';last=performance.now();play([550],.25)
+}
+function finish(){
+ if(state!=='game'||t<60)return
+ state='result';dock.hidden=true;clearInput();silence();deposit();refresh()
+ play(promoted?[784,988,1175,1568,1976]:[1600,1900,1900,1900],.45)
+ $('#result').hidden=false
+}
+const clamp=(x,l,r)=>Math.min(r,Math.max(l,x)),dock=$('#dock'),rail=$('#rail'),portrait=matchMedia('(orientation:portrait)')
+let W,H,Y,topY,scale,offset=0,pointer=null,background,sideSky,grab=0
+function move(x){
+ const [a,b]=gates
+ for(let gate of gates)gate.w=W*modes[rank][3]*(1-gate.damage*.2)
+ const lo=-W/4+a.w/2+5,hi=W/4-b.w/2-5
+ offset=clamp(x,lo,hi)
+ a.x=W/4+offset;b.x=a.x+W/2
+ $('#knob').style.left=100*(offset-lo)/(hi-lo)+'%'
+}
+function jog(e){
+ let r=rail.getBoundingClientRect(),a=gates[0].w/2+5,b=gates[1].w/2+5
+ move(a-W/4+clamp((e.clientX-grab-r.left)/r.width,0,1)*(W/2-a-b))
+}
+dock.onpointerdown=e=>{
+ if(pointer!==null||portrait.matches)return
+ let box=$('#knob').getBoundingClientRect()
+ grab=e.target.id==='knob'?e.clientX-box.left-box.width/2:0
+ pointer=e.pointerId;dock.setPointerCapture(pointer);jog(e)
+}
+dock.onpointermove=e=>{if(pointer===e.pointerId)jog(e)}
+dock.onlostpointercapture=dock.onpointercancel=dock.onpointerup=e=>{if(e.pointerId===pointer)pointer=null}
+window.onkeydown=e=>{if(state==='game'&&!modal.open&&!portrait.matches&&['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}}
+window.onkeyup=e=>keys.delete(e.code)
+const rand=Math.random,values=[100,300,500,1000,3000,3000]
+function hit(o,a){
+ caught[o.k]++
+ let k=o.k,n=values[k]||0,color='#ffe655',s=''
+ if(k===6){a.damage=Math.min(3,a.damage+1);move(offset);shake=.28;a.flash=.32;color='#ff6243';s=L('爆発！','BOOM!');play([175,98],.45,true)}
+ else if(k===7){let target=gates[0].damage>gates[1].damage?gates[0]:gates[1];if(!target.damage)n=500;else target.damage--;move(offset);color='#5fffd1';s=L('拡張！','WIDE!');play([523,784,1047],.3)}
+ else play(n>=1000?[988,1319,1568,1976]:[1250,1750],.22)
+ points+=n
+ fx.push({x:clamp(o.x,50,W-50),y:Y-36,s:n?'+'+money(n):s,color,life:.75,v:0,u:-72})
+ for(let i=0;i<16;i++)fx.push({x:o.x,y:o.y,color:i%3?color:'white',life:.45,v:rand()*300-150,u:-rand()*310})
+}
+function step(dt){
+ let old=t;t+=dt
+ if(t>=60){finish();return}
+ if(old<0&&Math.floor(old)!==Math.floor(t))play([t>=0?1100:550],.3)
+
+ let dir=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'))
+ if(dir)move(offset+dir*W*.69*dt)
+ if(t<0)return
+ shake=Math.max(0,shake-dt);gates.forEach(a=>a.flash-=dt)
+ const [,duration,p,,,interval]=modes[rank],distance=Y-topY+25*scale
+ if(t>=next){
+ let r=rand(),q=rand(),k=r<p?6:r<p+.095?7:q<.33?0:q<.6?1:q<.82?2:q<.975?3:q<.99?4:5
+ let x,prev=items.at(-1)
+ // Sample in reachable areas, even with unequal gate widths.
+ do{
+ let side=rand()<.5?0:1
+ let left=side*W/2+Math.max(24*scale,8+(gates[0].w-gates[side].w)/2)
+ let right=(side+1)*W/2-Math.max(24*scale,8+(gates[1].w-gates[side].w)/2)
+ x=left+rand()*(right-left)
+ }while(prev&&Math.abs(x-prev.x)<W*.2)
+ items.push({k,x,y:topY-25*scale})
+ next=t+Math.max(interval*(1+rand()*.16),duration*(31+36*scale)/distance+.08)
+ }
+ items=items.filter(o=>{
+ let prev=o.y;o.y+=dt*distance/duration
+ for(let a of gates){
+ let dx=Math.abs(o.x-a.x),edge=a.w/2
+ let pillar=Math.hypot(Math.max(0,edge-dx,dx-edge-5),Math.max(Y-26-o.y,o.y-Y-2,0))
+ let line=Math.hypot(Math.max(0,dx-edge),o.y-Y)
+ if(o.k===6?Math.min(pillar,line)<=16*scale+1:prev<Y&&o.y>=Y&&dx<edge){
+ hit(o,a);return false
+ }
+ }
+ return o.y<Y+28*scale
+ })
+ fx=fx.filter(f=>{f.life-=dt;f.x+=f.v*dt;f.y+=f.u*dt;if(!f.s)f.u+=640*dt;return f.life>0})
+}
+const ink='#140e32'
+function star(x,y,r,color){rect(x-r,y-1,r*2,2,color);rect(x-1,y-r,2,r*2,color);if(r>5)rect(x-2,y-2,4,4,color)}
+function sprite(k,x,y,z=1,angle=0){
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(z,z)
+ const box=(w,h,col)=>rect(-w/2,-h/2,w,h,col)
+ if(k<=2){
+ let [dark,mid,light]=[['#a34133','#f38a4c','#ffc597'],['#615ea5','#b4c8ec','#ffffff'],['#c35a13','#ffbc16','#fff685']][k]
+ for(let [r,col] of [[17,ink],[15,dark],[13,light],[11,mid],[9,dark],[7,mid]]){
+ rect(-r,-r+5,r*2,2*r-10,col);rect(-r+2,-r+2,r*2-4,2*r-4,col);rect(-r+5,-r,r*2-10,r*2,col)
+ }
+ rect(-2,-6,4,12,light);star(-10,-10,4,'white')
+ }else if(k===3){
+ box(44,28,ink);box(40,24,'#73ffac');box(34,18,'#149373');box(29,14,'#50ce88');rect(-7,-9,14,18,'#11665c');txt('$',0,6,16)
+ }else if(k===4){
+ for(let pass=0;pass<2;pass++)for(let i=0;i<12;i++){
+ let w=i<4?13+i*2:20-(i-4)*2.5
+ if(!pass){rect(-w-2,i*3-18,2*w+4,7,ink);continue}
+ rect(-w,i*3-16,2*w,3,i<4?'#95ffff':'#3380ff');rect(-w*.52,i*3-16,w,3,i<4?'white':'#20e3ff')
+ }
+ }else if(k===5){
+ box(44,24,ink);box(40,20,'#f69213');rect(-17,-10,34,8,'#fff587');rect(-15,0,27,6,'#ffcd28');star(14,-9,6,'white')
+ }else if(k===6){
+ rect(-5,-19,12,7,ink);rect(1,-23,9,4,'#ffb74c');star(11,-23,7,'#ff6535');star(11,-23,4,'#fff361')
+ box(26,30,ink);box(32,20,ink);box(22,26,'#403654');box(28,18,'#403654');box(24,14,ink);rect(-9,-11,7,3,'white')
+ for(let i of [-8,3])rect(i,-3,5,7,'#ff4d48')
+ }else{box(46,28,ink);box(42,24,'#53ffd6');txt('WIDE',0,5,15,ink)}
+ g.restore()
+}
+let seed=42
+const rng=()=> (seed=seed*16807%2147483647)/2147483647
+function scenery(title,sun=true){
+ let bg=document.createElement('canvas');bg.width=400;bg.height=740
+ let h=title?394:635,grad=g.createLinearGradient(0,0,0,h)
+ ;['#151039','#402080','#9742b0','#f66a94','#ffb669'].forEach((s,i)=>grad.addColorStop(i/4,s))
+ rect(0,0,400,740,grad)
+ for(let i=0;i<95;i++)star(rng()*400,rng()*h*.8,rng()<.15?4:1,'#ffcffa99')
+ if(sun)for(let j=-96;j<96;j+=3){
+ let r=Math.sqrt(96*96-j*j)
+ if(j>0&&j%15<j/10)continue
+ rect(200-r,h-52+j,r*2,3,j<0?'#ffe689':'#ffba78')
+ }
+ for(let layer=0;layer<3;layer++){
+ for(let x=-4;x<400;){
+ let w=18+Math.floor(rng()*34),y=h+layer*33-35-rng()*86+55*Math.sin(x/127)
+ let col=['#89408d','#442276',ink][layer]
+ rect(x,y,w,760-y,col);rect(x+5,y-8,w/2,10,col);if(rng()<.45)rect(x+9,y-33,2,35,col)
+ for(let a=x+4;a<x+w-5;a+=8)for(let b=y+6;b<h+40;b+=11)if(rng()<.32)rect(a,b,4,5,rng()<.5?'#ffbc76':'#cd69c8')
+ x+=w-1
+ }}
+ rect(0,h+40,400,700,ink)
+ if(!title)rect(0,0,400,740,'#10082955')
+ bg.getContext('2d').drawImage(c,0,0);return bg
+}
+const font={M:'111bd111111111',O:'0e11111111110e',N:'11191513111111',E:'1f10101e10101f',Y:'11110a04040404',C:'0f10101010100f',A:'0e11111f111111',T:'1f040404040404',H:'1111111f111111',G:'0f10101711110f',' ':'00000000000000'}
+function logo(word,y,u,colors){
+ let x=200-(word.length*6-1)*u/2
+ for(let [d,off,color] of [[5,6,ink],[4,0,ink],[0,5,'#ae3964'],[0,0,null]]){
+ ;[...word].forEach((ch,i)=>{
+ for(let j=0;j<7;j++)for(let k=0;k<5;k++)if(parseInt(font[ch].slice(j*2,j*2+2),16)&(16>>k))
+ rect(x+(6*i+k)*u-d,y+j*u+off-d,u+2*d,u+2*d,color||colors[j])
+ })
+ }
+}
+
+function resize(){
+ clearInput();last=performance.now()
+ if(portrait.matches){silence();if(modal.open)modal.close();return}
+ let oldW=W,oldY=Y,oldTop=topY,oldScale=scale
+ W=c.clientWidth;H=c.clientHeight;topY=$('header').offsetHeight
+ dock.hidden=false;Y=dock.offsetTop-24;dock.hidden=state!=='game'
+ scale=clamp(Math.min(H/395,W/710),.64,1.8)
+ if(state==='game'){
+ for(let o of items){
+ o.x*=W/oldW;o.y=Y+(o.y-oldY)*(Y-topY+25*scale)/(oldY-oldTop+25*oldScale)
+ }
+ move(offset*W/oldW);fx=[]
+ }
+ c.width=400;c.height=740;seed=42;background=scenery(true);sideSky=scenery(true,false)
+ let d=Math.min(devicePixelRatio,2)
+ c.width=W*d;c.height=H*d;g.scale(d,d);g.imageSmoothingEnabled=false
+}
+window.onresize=resize;portrait.onchange=resize
+function landscape(game){
+ let h=H-topY,w=h*400/430
+ g.fillStyle='#161033';g.fillRect(0,0,W,H)
+ let center=W*(game?.5:.275)
+ for(let i=-Math.ceil(W/w);i<=Math.ceil(W/w);i++){
+ let x=center+(i-.5)*w
+ if(x>W||x+w<0)continue
+ g.drawImage(i===0?background:sideSky,0,0,400,430,Math.floor(x),topY,Math.ceil(w)+1,h)
+ }
+ if(game)rect(0,topY,W,h,'#10072988')
+}
+function titleScene(s){
+ landscape(false)
+ g.save()
+ let z=Math.min(W*.53/400,(H-topY)/365)
+ g.translate(.275*W-200*z,topY+(H-topY)*.46-206*z);g.scale(z,z)
+ logo('MONEY',99,10,['#fff9af','#ffe65a','#ffdf39','#ffce21','#ffbd10','#ffab0d','#ff9312'])
+ logo('CATCH GATE',188,6,['white','white','white','#effaff','#e1edff','#c5d8ff','#afbaff'])
+ rect(91,249,218,29,ink);txt(L('マネーキャッチ・ゲート','MONEY CATCH GATE'),200,269,16)
+ let b=Math.sin(s*2)*5
+ sprite(2,65,310+b,1.32,-.28);sprite(4,153,355-b,1.1,.15);sprite(6,252,332+b,1.23,.22);sprite(3,345,296-b,1.1,-.32)
+ sprite(2,350,77+b,.69,.2);sprite(2,46,87-b,.62,-.35)
+ for(let [x,y] of [[99,291],[124,370],[308,325],[278,78],[28,182],[372,162]])star(x,y,6+Math.sin(s*4+x)*3,'#fffab3')
+ g.restore()
+}
+function render(s){
+ $('#time').textContent=state==='menu'?60:Math.max(0,Math.ceil(60-Math.max(t,0)))
+ $('#total').textContent=money(state==='menu'?0:points)
+ if(state!=='game'){titleScene(s);return}
+ landscape(true)
+ g.save();g.beginPath();g.rect(0,topY,W,Y+24-topY);g.clip()
+ if(shake)g.translate((rand()-.5)*shake*30,(rand()-.5)*shake*30)
+ for(let o of items){
+ sprite(o.k,o.x,o.y,scale,Math.sin(s*3+o.x)*.13)
+ if(o.k<6)star(o.x+14*scale,o.y-12*scale,5+Math.sin(s*8+o.x)*3,'#fffacf')
+ }
+ gates.forEach((a,i)=>{
+ let x=a.x-a.w/2,color=a.flash>0?'#ff5235':i?'#ff77d0':'#46ffef'
+ g.shadowBlur=9;g.shadowColor=color
+ g.fillStyle=color;g.fillRect(x-5,Y-26,5,28);g.fillRect(x+a.w,Y-26,5,28)
+ g.globalAlpha=.88;g.fillRect(x,Y-1,a.w,2.5);g.globalAlpha=1;g.shadowBlur=0
+ })
+ for(let f of fx){
+ g.globalAlpha=Math.min(1,f.life*5)
+ if(f.s){txt(f.s,f.x,f.y+2,18*scale,ink);txt(f.s,f.x,f.y,18*scale,f.color)}
+ else rect(f.x,f.y,4,4,f.color)
+ }
+ g.restore()
+ if(t<.5){
+ let msg=t<0?Math.ceil(-t):L('開始！','START!'),y=(Y+topY)/2+24*scale
+ txt(msg,W/2,y+5,64*scale,ink);txt(msg,W/2,y,64*scale,'#ffea64')
+ }
+}
+window.addEventListener('pageshow',e=>{
+ if(e.persisted&&!volatile){bank=loadBank();en=(read('pockeme_lang')||document.documentElement.lang)==='en';promoted=false;refresh()}
+})
+refresh();resize()
+function frame(now){
+ let remain=Math.max(0,(now-last)/1000);last=now
+ if(portrait.matches){requestAnimationFrame(frame);return}
+ if(!document.hidden&&!modal.open&&state==='game')while(remain>0&&state==='game'){
+ let d=Math.min(1/90,remain);step(d);remain-=d
+ }
+ musicTick();render(now/1000);requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script>
+</html>

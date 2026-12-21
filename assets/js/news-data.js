@@ -1,6 +1,24 @@
 // 新しいお知らせはこの配列に追加。日付は YYYY-MM-DD。同日は配列の上から順に表示。リンクなしは url: null。
 const pockemeNews = [
   {
+    "date": "2026-12-21",
+    "category": "game",
+    "url": "/games/money-catch-gate/",
+    "related": {
+      "url": "/games/money-catch-gate/savings/",
+      "ja": "マイ貯金箱",
+      "en": "My Savings"
+    },
+    "ja": {
+      "title": "新作ゲーム『マネーキャッチ・ゲート』登場！",
+      "body": "降ってくるコインや紙幣、宝石を集めるアクションゲームが登場！ 2つのゲートを同時に操り、爆弾をかわしながら60秒で最高記録を目指そう。完走するたびに「マイ貯金箱」にお金が貯まるよ。目指せ、伝説の億万長者！"
+    },
+    "en": {
+      "title": "New game: Money Catch Gate!",
+      "body": "Steer two gates to catch coins, bills and gems. Dodge bombs and see how much you can save in 60 seconds! Finish each round to add your earnings to My Savings. Can you earn the Legendary Billionaire title?"
+    }
+  },
+  {
     date: "2026-12-20", category: "game", url: "/ot-jump/",
     related: { url: "/records/", ja: "完走記録ランキング", en: "Leaderboard" },
     ja: {
