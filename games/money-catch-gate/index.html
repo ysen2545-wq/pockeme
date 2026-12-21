@@ -84,7 +84,10 @@ dialog::backdrop{background:#100923cc}em{color:#5af3d2;font-style:normal}
 main{--bar:calc(clamp(42px,10dvh,62px) + env(safe-area-inset-top));--unit:min(1.1vw,calc((100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top)) / 57),15px)}
 header{padding-top:env(safe-area-inset-top);gap:1vw}
 header button{min-width:32px}
-#lang{width:4em;font-size:.85em}
+.lang-switch{display:flex;align-items:center;flex:none;gap:1px;padding:2px;border:1px solid #48516a;border-radius:99px;background:#101521;color:#a4b4ca;font:bold clamp(12px,3dvh,15px) system-ui,sans-serif}
+.lang-switch button{width:clamp(32px,8dvh,42px);height:auto;border:0;border-radius:50%;box-shadow:none;background:transparent;color:#e2eaf5}
+.lang-switch button[aria-pressed=true]{background:#6ee7b7;color:#10151e}
+.lang-switch button:focus-visible{outline:2px solid white;outline-offset:1px}
 #music[aria-pressed=false],#sound[aria-pressed=false]{color:#ff819a;border-color:#b84c75}
 #music[aria-pressed=false]{text-decoration:line-through}
 section{padding:1em;width:25em;left:min(75%,calc(100% - 13em - env(safe-area-inset-right)))}
@@ -117,7 +120,7 @@ dialog{max-height:88dvh;font-size:min(3.45dvh,2vw,20px);text-align:center;overfl
 <canvas aria-label="MONEY CATCH GATE"></canvas>
 <header>
 <button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M2 11L12 2 22 11M5 9V21H10V14H14V21H19V9"/></svg></button>
-<button id="sound">FX</button><button id="music">♫</button><button id="help">?</button><button id="lang"></button>
+<button id="sound">FX</button><button id="music">♫</button><button id="help">?</button><div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 <span id="clockLabel" style="margin-left:auto"></span><b id="time">60</b><span id="moneyLabel"></span><b id="total">¥0</b></header>
 <div id="dock" hidden><div id="rail"><div id="knob">‹ ||| ›</div></div></div>
 <section id="menu">
@@ -246,10 +249,13 @@ $('#music').onclick=()=>{music=!music;write(prefix+'music',+music);audioLabels()
 function set(id,value){$('#'+id).textContent=value}
 function refresh(){
  document.documentElement.lang=en?'en':'ja'
+ for(const button of document.querySelectorAll('.lang-switch button')){
+  button.setAttribute('aria-pressed',button.dataset.lang===document.documentElement.lang)
+ }
  document.title=L('マネーキャッチ・ゲート','Money Catch Gate')
  const i=level(),next=levels[i+1]
  const labels={
- lang:L('EN','日本語'),clockLabel:L('残り','TIME'),moneyLabel:L('獲得','EARNED'),
+ clockLabel:L('残り','TIME'),moneyLabel:L('獲得','EARNED'),
  turn:L('スマホを横向きにしてプレイしてください','Rotate your phone to landscape to play'),
  difficulty:L('難易度を選択','Choose difficulty'),start:L('▶　スタート','▶　Play'),
  portal:L('← ポケメトップ','← Pockeme'),balance:L('貯金 ','Saved ')+money(bank.total),tier:titleAt(i),
@@ -270,7 +276,9 @@ function refresh(){
  }
  audioLabels();choose(rank)
 }
-$('#lang').onclick=()=>{en=!en;write('pockeme_lang',en?'en':'ja');refresh()}
+for(const button of document.querySelectorAll('.lang-switch button')){
+ button.onclick=()=>{en=button.dataset.lang==='en';write('pockeme_lang',button.dataset.lang);refresh()}
+}
 function showPage(){
  let pages=2+Math.ceil(bank.history.length/5)
  page=(page+pages)%pages
