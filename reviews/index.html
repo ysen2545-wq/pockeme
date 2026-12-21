@@ -29,73 +29,76 @@
   <meta name="theme-color" content="#e2f8ed">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/news.css">
   <link rel="stylesheet" href="../assets/css/reviews.css">
   <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/news.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
+<a class="skip" href="#main" data-en="Skip to content">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
-  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="../index.html">トップ</a><a href="../index.html#games">ゲーム一覧</a><a href="../blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="/reviews/" aria-current="page">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="../about.html">運営者情報</a></nav>
+  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu"><a href="../index.html" data-en="Home">トップ</a><a href="../index.html#games" data-en="Games">ゲーム一覧</a><a href="../records/" data-en="Leaderboard">完走記録</a><a href="../crossword/" data-en="Crosswords">クロスワード</a><a href="../blog/index.html" data-en="Dev Blog">開発ブログ</a><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" aria-current="page" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="../about.html" data-en="About">運営者情報</a></nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main id="main" tabindex="-1">
   <div class="shell article-wrap block">
-    <nav aria-label="パンくずリスト"><ol class="crumb"><li><a href="/">トップ</a></li><li aria-current="page">レビュー</li></ol></nav>
+    <nav aria-label="パンくずリスト" data-label="Breadcrumb"><ol class="crumb"><li><a href="/" data-en="Home">トップ</a></li><li aria-current="page" data-en="Reviews">レビュー</li></ol></nav>
     <header class="article-head">
-      <h1 class="page-title">全8タイトル プレイヤー体験アンケート＆本音レビュー</h1>
-      <p>Pockemeの全8タイトルについて、ルールや操作、音と演出を確かめ、楽しかった点と改善してほしい点をモニターアンケート形式にまとめました。</p>
-      <p class="review-note">掲載しているプロフィール・回答・満足度は、ゲームの実装に基づいて作成した架空のモニター例です。</p>
+      <h1 class="page-title" data-en="Player Survey: Candid Reviews of Eight Games">全8タイトル プレイヤー体験アンケート＆本音レビュー</h1>
+      <p data-en="We tried eight Pockeme games, paying close attention to the rules, controls, sound and visual effects. These survey-style reviews cover what was fun and what could use some work.">Pockemeの全8タイトルについて、ルールや操作、音と演出を確かめ、楽しかった点と改善してほしい点をモニターアンケート形式にまとめました。</p>
+      <p class="review-note" data-en="The player profiles, responses and satisfaction ratings below are fictional examples based on how the games actually work.">掲載しているプロフィール・回答・満足度は、ゲームの実装に基づいて作成した架空のモニター例です。</p>
     </header>
     <nav class="card post review-index" aria-labelledby="review-index-title">
-      <h2 id="review-index-title">8タイトルのレビュー目次</h2>
+      <h2 id="review-index-title" data-en="Reviews of all eight games">8タイトルのレビュー目次</h2>
       <ul class="grid">
-        <li><a href="#game-quick-reversi">クイックリバーシ</a></li>
-        <li><a href="#game-yoiyami-dungeon">宵闇の迷宮</a></li>
-        <li><a href="#game-fruit-drop">果実ドロップ</a></li>
+        <li><a href="#game-quick-reversi" data-en="Quick Reversi">クイックリバーシ</a></li>
+        <li><a href="#game-yoiyami-dungeon" data-en="Twilight Labyrinth">宵闇の迷宮</a></li>
+        <li><a href="#game-fruit-drop" data-en="Fruit Drop">果実ドロップ</a></li>
         <li><a href="#game-stack-shift">STACK SHIFT</a></li>
-        <li><a href="#game-merge-puzzle">ひとつ上へ（マージパズル）</a></li>
-        <li><a href="#game-cat-merge">Cat-marge（猫マージパズル）</a></li>
-        <li><a href="#game-grid-duel">光路 / GRID DUEL</a></li>
-        <li><a href="#game-unchi-buriburi">絶叫！うんちブリブリ</a></li>
+        <li><a href="#game-merge-puzzle" data-en="One Step Up (Merge Puzzle)">ひとつ上へ（マージパズル）</a></li>
+        <li><a href="#game-cat-merge" data-en="Cat Merge (Cat Puzzle)">Cat-marge（猫マージパズル）</a></li>
+        <li><a href="#game-grid-duel" data-en="Grid Duel">光路 / GRID DUEL</a></li>
+        <li><a href="#game-unchi-buriburi" data-en="Poop Panic!">絶叫！うんちブリブリ</a></li>
       </ul>
     </nav>
     <div class="grid review-list">
       <article class="card review-game" id="game-quick-reversi">
         <header class="review-game-head">
-          <h2>クイックリバーシ</h2>
-          <p>6×6か8×8を選び、縦・横・斜めに相手の石を挟んで返すAI対局。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★★</span> <span>5 / 5</span></p>
-          <p class="tag">おすすめ · 休憩中にAIと一局</p>
-          <div class="actions"><a class="button" href="/games/quick-reversi/" aria-label="クイックリバーシを遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="Quick Reversi">クイックリバーシ</h2>
+          <p data-en="Take on the AI on a 6×6 or 8×8 board. Trap opposing discs between yours in a row, column or diagonal to flip them.">6×6か8×8を選び、縦・横・斜めに相手の石を挟んで返すAI対局。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★★</span> <span>5 / 5</span></p>
+          <p class="tag" data-en="Best for · A quick match against the AI on a break">おすすめ · 休憩中にAIと一局</p>
+          <div class="actions"><a class="button" href="/games/quick-reversi/" aria-label="クイックリバーシを遊ぶ" data-label="Play Quick Reversi"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・会社員（通勤中）</p>
-                <p>置けるマスに点が出るし、AIが直前に置いた石にも印が付くので、盤面を見失いにくかった。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 20s · Commuting">20代・会社員（通勤中）</span></p>
+                <p data-en="Dots show where I can play, and there’s a marker on the AI’s last move. That made it easy to keep track of the board.">置けるマスに点が出るし、AIが直前に置いた石にも印が付くので、盤面を見失いにくかった。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・ボードゲーム好き</p>
-                <p>一気に挟んだ石が近い順に返るのが気持ちいい。レトロ音だと返るたびに音が上がって、つい大きく返したくなる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Board game fan in their 30s">30代・ボードゲーム好き</span></p>
+                <p data-en="I love watching a whole line of discs flip, starting with the closest one. With the retro sounds on, the pitch goes up with every flip. It makes me want to go for a huge capture.">一気に挟んだ石が近い順に返るのが気持ちいい。レトロ音だと返るたびに音が上がって、つい大きく返したくなる。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・会社員（昼休み）</p>
-                <p>時間がないときは6×6、じっくり角を取り合いたいときは8×8。AIの強さも別に選べるのがいい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 40s · Lunch break">40代・会社員（昼休み）</span></p>
+                <p data-en="I pick 6×6 when I’m short on time and 8×8 when I want a proper battle for the corners. I like being able to set the AI difficulty separately.">時間がないときは6×6、じっくり角を取り合いたいときは8×8。AIの強さも別に選べるのがいい。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・リバーシ経験者</p>
-                <p>一度にたくさん返すと、反転が終わるまで次の操作を待つことになる。慣れたら演出を短くできると嬉しい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Experienced Reversi player in their 30s">30代・リバーシ経験者</span></p>
+                <p data-en="Flip a lot of discs at once and you have to wait for the animation to finish before you can move on. I’d love a faster option once you know the game.">一度にたくさん返すと、反転が終わるまで次の操作を待つことになる。慣れたら演出を短くできると嬉しい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・学生（電車内）</p>
-                <p>音はミュートにできるけど、対応端末では石を置くときや返すときの振動が残る。電車では振動も切りたい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Student in their 20s · On the train">20代・学生（電車内）</span></p>
+                <p data-en="I can mute the sound, but phones with haptic feedback still buzz when I place or flip a disc. On the train, I’d like to turn that off too.">音はミュートにできるけど、対応端末では石を置くときや返すときの振動が残る。電車では振動も切りたい。</p>
               </li>
             </ul>
           </section>
@@ -103,40 +106,40 @@
       </article>
       <article class="card review-game" id="game-yoiyami-dungeon">
         <header class="review-game-head">
-          <h2>宵闇の迷宮</h2>
-          <p>3×3の盤面で隣のカードへタップ・スワイプ・矢印キーで移動し、HPを残して地下100階を目指す。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
-          <p class="tag">おすすめ · 移動の合間に数階ずつ探索</p>
-          <div class="actions"><a class="button" href="/games/yoiyami-dungeon/" aria-label="宵闇の迷宮を遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="Twilight Labyrinth">宵闇の迷宮</h2>
+          <p data-en="Tap, swipe or use the arrow keys to move to an adjacent card on a 3×3 grid. Keep your HP above zero as you descend to floor 100.">3×3の盤面で隣のカードへタップ・スワイプ・矢印キーで移動し、HPを残して地下100階を目指す。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
+          <p class="tag" data-en="Best for · Exploring a few floors at a time on the go">おすすめ · 移動の合間に数階ずつ探索</p>
+          <div class="actions"><a class="button" href="/games/yoiyami-dungeon/" aria-label="宵闇の迷宮を遊ぶ" data-label="Play Twilight Labyrinth"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・学生（移動中）</p>
-                <p>金枠を見れば次に行ける場所がわかる。今すぐ回復するか、武器を取って先の戦闘に備えるか、毎歩ちょっと悩む。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Student in their 20s · On the go">20代・学生（移動中）</span></p>
+                <p data-en="Gold borders show where I can go next. Every step gives me a little dilemma. Do I heal now or grab a weapon for the next fight?">金枠を見れば次に行ける場所がわかる。今すぐ回復するか、武器を取って先の戦闘に備えるか、毎歩ちょっと悩む。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・RPG好き</p>
-                <p>武器が敵の攻撃を受け止めてくれるので、強い敵に踏み込めたときが嬉しい。剣の音や敵の捨て台詞にも手応えがある。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="RPG fan in their 30s">30代・RPG好き</span></p>
+                <p data-en="Weapons absorb enemy hits, so it feels great when I can finally take on a tough opponent. The clash of swords and the enemies’ parting shots give fights a real punch.">武器が敵の攻撃を受け止めてくれるので、強い敵に踏み込めたときが嬉しい。剣の音や敵の捨て台詞にも手応えがある。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・会社員（休憩中）</p>
-                <p>100階と聞くと身構えたけど、保存してホームに戻れるので、途中で区切って続きから遊びやすい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 40s · Taking a break">40代・会社員（休憩中）</span></p>
+                <p data-en="A hundred floors sounded daunting. Then I found out I could save and go back to the home screen. It’s easy to stop halfway and pick up where I left off.">100階と聞くと身構えたけど、保存してホームに戻れるので、途中で区切って続きから遊びやすい。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・ローグライト初心者</p>
-                <p>武器カードの数字が耐久で、その残りを超えた攻撃がHPに来ると知るまで、敵に入ったあとの残りHPを計算しづらかった。移動前に予測が出ると助かる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Roguelite newcomer in their 20s">20代・ローグライト初心者</span></p>
+                <p data-en="I struggled to work out how much HP I’d have left after moving onto an enemy. It took me a while to realize the number on a weapon is its durability and only damage beyond that hits my HP. A preview before I move would help.">武器カードの数字が耐久で、その残りを超えた攻撃がHPに来ると知るまで、敵に入ったあとの残りHPを計算しづらかった。移動前に予測が出ると助かる。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・高難度好き</p>
-                <p>上級編はHPが少なく敵も強いので、回復が欲しいときの数歩がかなり厳しい。最初の数手だけでも、選び方を教える練習があると入りやすそう。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Challenge seeker in their 30s">30代・高難度好き</span></p>
+                <p data-en="On Advanced, you have less HP and enemies hit harder. Those few steps when you’re desperate for healing can be brutal. A practice session that walks you through even the first few decisions would make it easier to get started.">上級編はHPが少なく敵も強いので、回復が欲しいときの数歩がかなり厳しい。最初の数手だけでも、選び方を教える練習があると入りやすそう。</p>
               </li>
             </ul>
           </section>
@@ -144,40 +147,40 @@
       </article>
       <article class="card review-game" id="game-fruit-drop">
         <header class="review-game-head">
-          <h2>果実ドロップ</h2>
-          <p>果実の落下位置を合わせ、同じ果実同士をぶつけて進化させる物理パズル。タッチでは指を離して落とす。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
-          <p class="tag">おすすめ · 片手で狙って連鎖を楽しむ</p>
-          <div class="actions"><a class="button" href="/games/fruit-drop/" aria-label="果実ドロップを遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="Fruit Drop">果実ドロップ</h2>
+          <p data-en="Line up your drop and make matching fruit collide to grow into bigger fruit in this physics puzzle. On a touchscreen, lift your finger to drop.">果実の落下位置を合わせ、同じ果実同士をぶつけて進化させる物理パズル。タッチでは指を離して落とす。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
+          <p class="tag" data-en="Best for · Lining up chain reactions with one hand">おすすめ · 片手で狙って連鎖を楽しむ</p>
+          <div class="actions"><a class="button" href="/games/fruit-drop/" aria-label="果実ドロップを遊ぶ" data-label="Play Fruit Drop"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・学生（片手操作）</p>
-                <p>NEXTを見て、次の果実のためにくぼみを残すのが面白い。落とすだけなのに、置き方でけっこう差が出る。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Student in their 20s · Playing one-handed">20代・学生（片手操作）</span></p>
+                <p data-en="I like checking NEXT and leaving a little pocket for the fruit that’s coming up. All you do is drop fruit, but where you put it makes a surprising difference.">NEXTを見て、次の果実のためにくぼみを残すのが面白い。落とすだけなのに、置き方でけっこう差が出る。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・パズル好き</p>
-                <p>狙った果実が斜面を転がって別の合体まで起こすと嬉しい。得点がポンと出て、合体音も重なるので見ていて飽きない。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Puzzle fan in their 30s">30代・パズル好き</span></p>
+                <p data-en="It’s such a treat when the fruit I aimed for rolls down a slope and sets off another merge. With points popping up and merge sounds layering over each other, I could watch it all day.">狙った果実が斜面を転がって別の合体まで起こすと嬉しい。得点がポンと出て、合体音も重なるので見ていて飽きない。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・会社員（休憩中）</p>
-                <p>大きな果実が警戒ラインを越えてもすぐには終わらず、転がって下がってくれたときは思わずほっとする。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 40s · Taking a break">40代・会社員（休憩中）</span></p>
+                <p data-en="A big piece of fruit can cross the warning line without ending the game right away. I always breathe a sigh of relief when it rolls back down.">大きな果実が警戒ラインを越えてもすぐには終わらず、転がって下がってくれたときは思わずほっとする。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・スマホでプレイ</p>
-                <p>片手で落とす位置を詰めると、指で盤面の上側が隠れることがある。狙いだけ決めて別の場所で落とす操作も選べるといい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Phone player in their 30s">30代・スマホでプレイ</span></p>
+                <p data-en="When I’m fine-tuning a drop with one hand, my finger sometimes blocks the top of the board. I’d like an option to aim first and then tap somewhere else to drop.">片手で落とす位置を詰めると、指で盤面の上側が隠れることがある。狙いだけ決めて別の場所で落とす操作も選べるといい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・落ちもの初心者</p>
-                <p>合体で山が崩れると、思った場所に果実が残らないこともある。慣れるまでは合体後の動きを見ながら練習できるモードが欲しい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="New to falling-block puzzles · 20s">20代・落ちもの初心者</span></p>
+                <p data-en="When a merge brings the pile down, the fruit doesn’t always end up where I expected. I’d love a practice mode where I could watch how everything moves after a merge until I get the hang of it.">合体で山が崩れると、思った場所に果実が残らないこともある。慣れるまでは合体後の動きを見ながら練習できるモードが欲しい。</p>
               </li>
             </ul>
           </section>
@@ -186,39 +189,39 @@
       <article class="card review-game" id="game-stack-shift">
         <header class="review-game-head">
           <h2>STACK SHIFT</h2>
-          <p>横に往復するブロックを盤面のタップ・クリックやスペースキーで止め、重なった部分を積み上げる。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★★</span> <span>5 / 5</span></p>
-          <p class="tag">おすすめ · 短い休憩にタイミング勝負</p>
-          <div class="actions"><a class="button" href="/games/stack-shift/" aria-label="STACK SHIFTを遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <p data-en="Tap or click the board, or press Space, to stop a block as it slides back and forth. Only the part that overlaps the stack stays on top.">横に往復するブロックを盤面のタップ・クリックやスペースキーで止め、重なった部分を積み上げる。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★★</span> <span>5 / 5</span></p>
+          <p class="tag" data-en="Best for · Testing your timing on a short break">おすすめ · 短い休憩にタイミング勝負</p>
+          <div class="actions"><a class="button" href="/games/stack-shift/" aria-label="STACK SHIFTを遊ぶ" data-label="Play STACK SHIFT"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・会社員（昼休み）</p>
-                <p>タップ一回で積めるから、説明を読んだらすぐ遊べた。ずれた端が落ちるので、どっちに外したかもわかりやすい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 20s · Lunch break">20代・会社員（昼休み）</span></p>
+                <p data-en="One tap stacks a block, so I was ready to play as soon as I’d read the instructions. The overhang falls away, making it easy to see which side I missed on.">タップ一回で積めるから、説明を読んだらすぐ遊べた。ずれた端が落ちるので、どっちに外したかもわかりやすい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・音ありでプレイ</p>
-                <p>Perfectが続くと音が上がって、削れた幅も少し戻る。細くなってから立て直せると、きれいに積む以上に嬉しい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Playing with sound on · 30s">30代・音ありでプレイ</span></p>
+                <p data-en="Chain a few Perfect drops and the pitch climbs while you regain a bit of lost width. Making a comeback from a sliver feels even better than building a flawless stack.">Perfectが続くと音が上がって、削れた幅も少し戻る。細くなってから立て直せると、きれいに積む以上に嬉しい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・スコアアタック好き</p>
-                <p>初級・中級・上級で記録が分かれているので、まず初級の自己ベストを伸ばすだけでも楽しめる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="High score chaser in their 40s">40代・スコアアタック好き</span></p>
+                <p data-en="Beginner, Intermediate and Advanced each track their own records. I’ve had plenty of fun just trying to beat my best on Beginner.">初級・中級・上級で記録が分かれているので、まず初級の自己ベストを伸ばすだけでも楽しめる。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・タイミングゲーム初心者</p>
-                <p>積むほど速くなるうえに、ずれが続くと幅も細くなる。幅と速さを固定してタイミングを練習できたら上達しやすそう。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="New to timing games · 20s">20代・タイミングゲーム初心者</span></p>
+                <p data-en="The blocks speed up as the stack grows, and a string of misses makes them narrower too. I think I’d learn faster if I could practice with a fixed width and speed.">積むほど速くなるうえに、ずれが続くと幅も細くなる。幅と速さを固定してタイミングを練習できたら上達しやすそう。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・上級に挑戦</p>
-                <p>重なりゼロでその回が終わるので、終盤に一度外すと惜しい。結果でどのくらいずれたか振り返れると、次の挑戦に生かせる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Taking on Advanced · 30s">30代・上級に挑戦</span></p>
+                <p data-en="Miss the stack completely and the run ends. That really stings late in a run. If the results showed how far off I was, I could use that on my next attempt.">重なりゼロでその回が終わるので、終盤に一度外すと惜しい。結果でどのくらいずれたか振り返れると、次の挑戦に生かせる。</p>
               </li>
             </ul>
           </section>
@@ -226,40 +229,40 @@
       </article>
       <article class="card review-game" id="game-merge-puzzle">
         <header class="review-game-head">
-          <h2>ひとつ上へ（マージパズル）</h2>
-          <p>スワイプ・矢印キー・WASDで全タイルを同じ方向へ滑らせ、同じ数字を合体させて2048または4096を目指す。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★★</span> <span>5 / 5</span></p>
-          <p class="tag">おすすめ · 落ち着いて先の手を考えたいとき</p>
-          <div class="actions"><a class="button" href="/games/merge-puzzle/" aria-label="ひとつ上へ（マージパズル）を遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="One Step Up (Merge Puzzle)">ひとつ上へ（マージパズル）</h2>
+          <p data-en="Swipe or use the arrow keys or WASD to slide all the tiles in one direction. Merge matching numbers to reach 2048 or 4096.">スワイプ・矢印キー・WASDで全タイルを同じ方向へ滑らせ、同じ数字を合体させて2048または4096を目指す。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★★</span> <span>5 / 5</span></p>
+          <p class="tag" data-en="Best for · Taking your time to plan ahead">おすすめ · 落ち着いて先の手を考えたいとき</p>
+          <div class="actions"><a class="button" href="/games/merge-puzzle/" aria-label="ひとつ上へ（マージパズル）を遊ぶ" data-label="Play One Step Up (Merge Puzzle)"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・パズル好き</p>
-                <p>時間に追われず、どの方向に滑らせるか考えられる。スワイプ一回で盤面が一気に動くのも気持ちいい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Puzzle fan in their 30s">30代・パズル好き</span></p>
+                <p data-en="There’s no clock rushing me while I decide which way to slide. And it’s so satisfying to see the whole board shift with a single swipe.">時間に追われず、どの方向に滑らせるか考えられる。スワイプ一回で盤面が一気に動くのも気持ちいい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・学生（スワイプ操作）</p>
-                <p>1手戻るがあるから、違う方向に滑らせて詰まりそうになったときにやり直せる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Student in their 20s · Swipe controls">20代・学生（スワイプ操作）</span></p>
+                <p data-en="If I swipe the wrong way and nearly box myself in, I can undo my last move and try again.">1手戻るがあるから、違う方向に滑らせて詰まりそうになったときにやり直せる。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・2048経験者</p>
-                <p>大きい数字ができたときの合体音が気持ちいい。目標達成の紙吹雪を見たあと、そのまま記録を伸ばせるのも好き。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Experienced 2048 player in their 40s">40代・2048経験者</span></p>
+                <p data-en="I love the sound a merge makes when I get a big number. Once the confetti falls for hitting my target, I can keep playing to beat my record.">大きい数字ができたときの合体音が気持ちいい。目標達成の紙吹雪を見たあと、そのまま記録を伸ばせるのも好き。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・パズル初心者</p>
-                <p>1手戻るを使うと、その前の手まではさかのぼれない。数手かけて並びを崩したと気づいたときは、練習用にもう少し戻りたい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Puzzle newcomer in their 20s">20代・パズル初心者</span></p>
+                <p data-en="Undo only goes back one move. Sometimes it takes me a few turns to realize I’ve messed up my layout. I’d like to rewind a little further when I’m practicing.">1手戻るを使うと、その前の手まではさかのぼれない。数手かけて並びを崩したと気づいたときは、練習用にもう少し戻りたい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・盤面サイズを比較</p>
-                <p>盤面サイズや目標を変えると、確認後に新しい盤面から始まる。設定別に途中の盤面を取っておけたら、気軽に試せそう。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Comparing board sizes · 30s">30代・盤面サイズを比較</span></p>
+                <p data-en="Changing the board size or target starts a fresh board once you confirm. I’d be more inclined to experiment if each setup saved my game separately.">盤面サイズや目標を変えると、確認後に新しい盤面から始まる。設定別に途中の盤面を取っておけたら、気軽に試せそう。</p>
               </li>
             </ul>
           </section>
@@ -267,40 +270,40 @@
       </article>
       <article class="card review-game" id="game-cat-merge">
         <header class="review-game-head">
-          <h2>Cat-marge（猫マージパズル）</h2>
-          <p>同じ猫を落として合体。タッチでは位置をずらして指を離し、マウスやキーボードでも狙える。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
-          <p class="tag">おすすめ · 猫の鳴き声と盤面の変化を楽しむ</p>
-          <div class="actions"><a class="button" href="/games/cat-merge/" aria-label="Cat-marge（猫マージパズル）を遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="Cat Merge (Cat Puzzle)">Cat-marge（猫マージパズル）</h2>
+          <p data-en="Drop matching cats together to merge them. On touchscreens, drag to aim and lift your finger to drop. You can also aim with a mouse or keyboard.">同じ猫を落として合体。タッチでは位置をずらして指を離し、マウスやキーボードでも狙える。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
+          <p class="tag" data-en="Best for · Hearing the meows and watching the board change">おすすめ · 猫の鳴き声と盤面の変化を楽しむ</p>
+          <div class="actions"><a class="button" href="/games/cat-merge/" aria-label="Cat-marge（猫マージパズル）を遊ぶ" data-label="Play Cat Merge (Cat Puzzle)"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・猫好き</p>
-                <p>肉球からだんだん大きい猫になるのがかわいい。合体すると「ミャー！」が出て、鳴き声も変わるから次の猫を見たくなる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Cat lover in their 20s">20代・猫好き</span></p>
+                <p data-en="It’s adorable how you start with a paw print and work your way up to bigger and bigger cats. A “Meow!” pops up with each merge, and the sound changes too. I always want to see the next cat.">肉球からだんだん大きい猫になるのがかわいい。合体すると「ミャー！」が出て、鳴き声も変わるから次の猫を見たくなる。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・落ちものパズル好き</p>
-                <p>毛玉も近くで合体させれば消せるので、邪魔な場所に来たら、そこを狙って猫を並べる楽しさがある。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Falling-block puzzle fan in their 30s">30代・落ちものパズル好き</span></p>
+                <p data-en="Merging cats near a hairball clears it. When one lands in an awkward spot, it’s fun to line up cats right next to it.">毛玉も近くで合体させれば消せるので、邪魔な場所に来たら、そこを狙って猫を並べる楽しさがある。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・会社員（夜の休憩）</p>
-                <p>詰まったら黒猫ボムや2回までの「またたび風」で盤面を動かせる。崩れた山から合体がつながると嬉しい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 40s · Evening break">40代・会社員（夜の休憩）</span></p>
+                <p data-en="When I’m stuck, I can shake things up with a Black Cat Bomb or use Catnip Breeze up to twice. I love it when the pile tumbles and sets off a string of merges.">詰まったら黒猫ボムや2回までの「またたび風」で盤面を動かせる。崩れた山から合体がつながると嬉しい。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・初見プレイ</p>
-                <p>10ドロップごとと500点ごとの両方で毛玉が来るから、合体に夢中だと次の落下にびっくりする。盤面に予告があると作戦を立てやすい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="First-time player in their 20s">20代・初見プレイ</span></p>
+                <p data-en="Hairballs drop every 10 drops and every 500 points. When I’m focused on merging, the next one can catch me by surprise. A warning on the board would help me plan.">10ドロップごとと500点ごとの両方で毛玉が来るから、合体に夢中だと次の落下にびっくりする。盤面に予告があると作戦を立てやすい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・スコアアタック好き</p>
-                <p>黒猫ボムは周りの猫も消すので、育てた大きな猫を巻き込むとへこむ。落とす前に爆発の目安が見えると使いやすそう。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="High score chaser in their 30s">30代・スコアアタック好き</span></p>
+                <p data-en="The Black Cat Bomb clears nearby cats too. It’s a real letdown when it takes out a big cat I worked hard to grow. I’d use it more confidently if I could see the blast radius before dropping it.">黒猫ボムは周りの猫も消すので、育てた大きな猫を巻き込むとへこむ。落とす前に爆発の目安が見えると使いやすそう。</p>
               </li>
             </ul>
           </section>
@@ -308,40 +311,40 @@
       </article>
       <article class="card review-game" id="game-grid-duel">
         <header class="review-game-head">
-          <h2>光路 / GRID DUEL</h2>
-          <p>自動で進む光の軌跡でAIを追い詰める。スマホはスワイプか十字ボタン、PCは矢印キーかWASDで方向転換。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
-          <p class="tag">おすすめ · 短い対戦を何度も重ねたいとき</p>
-          <div class="actions"><a class="button" href="/games/grid-duel/" aria-label="光路 / GRID DUELを遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="Grid Duel">光路 / GRID DUEL</h2>
+          <p data-en="Your trail of light moves forward automatically. Steer to box in the AI. Swipe or use the directional pad on mobile, or turn with the arrow keys or WASD on a computer.">自動で進む光の軌跡でAIを追い詰める。スマホはスワイプか十字ボタン、PCは矢印キーかWASDで方向転換。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
+          <p class="tag" data-en="Best for · Quick matches and instant rematches">おすすめ · 短い対戦を何度も重ねたいとき</p>
+          <div class="actions"><a class="button" href="/games/grid-duel/" aria-label="光路 / GRID DUELを遊ぶ" data-label="Play Grid Duel"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・対戦ゲーム好き</p>
-                <p>自分が通った線が壁になるので、相手を囲ったつもりが自分の逃げ道もなくなる。狭い盤面での読み合いが面白い。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Competitive game fan in their 30s">30代・対戦ゲーム好き</span></p>
+                <p data-en="My trail turns into a wall. Just when I think I’ve trapped my opponent, I realize I’ve cut off my own escape. Trying to outguess each other in such a tight space is a blast.">自分が通った線が壁になるので、相手を囲ったつもりが自分の逃げ道もなくなる。狭い盤面での読み合いが面白い。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・アクション初心者</p>
-                <p>速度、AIの強さ、障害物の配置を別々に変えられる。遅めの設定で曲がる練習をして、慣れたら迷路風を試せるのがいい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="New to action games · 20s">20代・アクション初心者</span></p>
+                <p data-en="Speed, AI difficulty and obstacle layout all have separate settings. I like being able to practice turns at a slower speed, then try a maze once I’m comfortable.">速度、AIの強さ、障害物の配置を別々に変えられる。遅めの設定で曲がる練習をして、慣れたら迷路風を試せるのがいい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・会社員（短時間プレイ）</p>
-                <p>カウントダウン中に最初の曲がり方を入れられるので、スタートで慌てにくい。勝ったときの効果音と紙吹雪も、もう一戦のきっかけになる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 40s · Short sessions">40代・会社員（短時間プレイ）</span></p>
+                <p data-en="I can queue up my first turn during the countdown, so I don’t have to scramble at the start. The victory sound and shower of confetti always tempt me into one more match.">カウントダウン中に最初の曲がり方を入れられるので、スタートで慌てにくい。勝ったときの効果音と紙吹雪も、もう一戦のきっかけになる。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・スマホで片手プレイ</p>
-                <p>速い設定だと、片手で十字ボタンの反対側に親指を移す間にも進んでしまう。ボタンの位置や大きさを選べると助かる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Playing one-handed on a phone · 20s">20代・スマホで片手プレイ</span></p>
+                <p data-en="At higher speeds, I’m still moving forward while my thumb crosses the directional pad. It would help if I could adjust the size and position of the controls.">速い設定だと、片手で十字ボタンの反対側に親指を移す間にも進んでしまう。ボタンの位置や大きさを選べると助かる。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・高速設定で対戦</p>
-                <p>互いに同じマスへ向かって引き分けたとき、一瞬で終わってどこでぶつかったのか見落とすことがある。衝突したマスに印が欲しい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Playing at high speed · 30s">30代・高速設定で対戦</span></p>
+                <p data-en="When we head for the same square and draw, it’s over so fast I sometimes miss where we collided. I’d like a marker on that square.">互いに同じマスへ向かって引き分けたとき、一瞬で終わってどこでぶつかったのか見落とすことがある。衝突したマスに印が欲しい。</p>
               </li>
             </ul>
           </section>
@@ -349,40 +352,40 @@
       </article>
       <article class="card review-game" id="game-unchi-buriburi">
         <header class="review-game-head">
-          <h2>絶叫！うんちブリブリ</h2>
-          <p>左右ボタンの長押し、または矢印キー・A/Dで移動し、揺れながら落ちてくる障害物を避ける。</p>
-          <p class="review-rating"><strong>想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
-          <p class="tag">おすすめ · 反射神経を試したい短い休憩</p>
-          <div class="actions"><a class="button" href="/unchi-buriburi/" aria-label="絶叫！うんちブリブリを遊ぶ">このゲームを遊ぶ <span aria-hidden="true">→</span></a></div>
+          <h2 data-en="Poop Panic!">絶叫！うんちブリブリ</h2>
+          <p data-en="Hold the left or right button, or use the arrow keys or A/D, to dodge obstacles that sway from side to side as they fall.">左右ボタンの長押し、または矢印キー・A/Dで移動し、揺れながら落ちてくる障害物を避ける。</p>
+          <p class="review-rating"><strong data-en="Sample satisfaction rating">想定満足度</strong> <span class="review-stars" aria-hidden="true">★★★★☆</span> <span>4 / 5</span></p>
+          <p class="tag" data-en="Best for · A quick reflex test on your break">おすすめ · 反射神経を試したい短い休憩</p>
+          <div class="actions"><a class="button" href="/unchi-buriburi/" aria-label="絶叫！うんちブリブリを遊ぶ" data-label="Play Poop Panic!"><span data-en="Play now">このゲームを遊ぶ</span> <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid review-answers">
           <section>
-            <h3><span class="tag" lang="en">Good</span> モニター回答・良かった点</h3>
+            <h3><span class="tag" lang="en">Good</span> <span data-en="What players liked">モニター回答・良かった点</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・学生（音ありでプレイ）</p>
-                <p>ルールは左右によけるだけ。怖いBGMと落ちてくるものの組み合わせが妙におかしくて、ぶつかったときの派手な音にも笑った。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Student in their 20s · Sound on">20代・学生（音ありでプレイ）</span></p>
+                <p data-en="All you have to do is dodge left and right. There’s something hilarious about the spooky music paired with what’s falling from the sky. The over-the-top crash sound made me laugh too.">ルールは左右によけるだけ。怖いBGMと落ちてくるものの組み合わせが妙におかしくて、ぶつかったときの派手な音にも笑った。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・アクション好き</p>
-                <p>落下物が横に揺れるので、真下からずれるだけでは安心できない。後半に落下間隔が詰まってくると、目が離せなくなる。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Action game fan in their 30s">30代・アクション好き</span></p>
+                <p data-en="The falling objects sway sideways, so stepping out from directly underneath one doesn’t mean you’re safe. Later on, the gaps between drops get shorter and I can’t look away.">落下物が横に揺れるので、真下からずれるだけでは安心できない。後半に落下間隔が詰まってくると、目が離せなくなる。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 40代・会社員（休憩中）</p>
-                <p>結果でスコアと回避数と生存時間が見られるから、「次はあと1個よけよう」と自分で目標を決めやすい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Office worker in their 40s · Taking a break">40代・会社員（休憩中）</span></p>
+                <p data-en="The results show my score, how many objects I dodged and how long I survived. That makes it easy to set a goal like “Next time I’ll dodge one more.”">結果でスコアと回避数と生存時間が見られるから、「次はあと1個よけよう」と自分で目標を決めやすい。</p>
               </li>
             </ul>
           </section>
           <section>
-            <h3><span class="tag" lang="en">Bad</span> モニター回答・気になった点と改善要望</h3>
+            <h3><span class="tag" lang="en">Bad</span> <span data-en="What players would change">モニター回答・気になった点と改善要望</span></h3>
             <ul>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 20代・大画面スマホでプレイ</p>
-                <p>スマホは左右のボタンを押し続ける操作なので、画面が広い端末だと片手で切り返しづらい。ボタンを片側に寄せられるといい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Playing on a large phone · 20s">20代・大画面スマホでプレイ</span></p>
+                <p data-en="On mobile you have to hold down the left and right buttons. On a wide screen it’s tricky to switch directions with one hand. I’d like to move both buttons to one side.">スマホは左右のボタンを押し続ける操作なので、画面が広い端末だと片手で切り返しづらい。ボタンを片側に寄せられるといい。</p>
               </li>
               <li>
-                <p class="review-profile"><span aria-hidden="true">👤</span> 30代・最速モードに挑戦</p>
-                <p>速度を変えてもベスト表示が共通なので、速い設定だけでどこまで伸びたか比べにくい。速度ごとの記録も見てみたい。</p>
+                <p class="review-profile"><span aria-hidden="true">👤</span> <span data-en="Trying the fastest mode · 30s">30代・最速モードに挑戦</span></p>
+                <p data-en="The same personal best shows up at every speed, so it’s hard to tell how much I’ve improved on the faster settings. I’d like to see a record for each speed too.">速度を変えてもベスト表示が共通なので、速い設定だけでどこまで伸びたか比べにくい。速度ごとの記録も見てみたい。</p>
               </li>
             </ul>
           </section>
@@ -390,17 +393,39 @@
       </article>
     </div>
     <section class="card post review-summary" aria-labelledby="review-summary-title">
-      <h2 id="review-summary-title">8本を振り返って</h2>
-      <p>短い休憩なら、狙った瞬間に止めるSTACK SHIFTや、すぐ次の対戦に入れる光路。急かされずに遊びたいなら、ひとつ上へで一手を考えたり、宵闇の迷宮を数階ずつ進めたり。果実や猫が予想外に転がる面白さ、リバーシで石が順に返る手応え、絶叫！うんちブリブリの落下音といった演出も、それぞれの一手に味を出しています。</p>
-      <p>今後は、小さな画面でも狙いやすい操作と、失敗した理由がひと目でわかる表示が増えると、もう一度遊びたくなりそうです。</p>
-      <div class="actions"><a class="button" href="../index.html#games">ゲーム一覧へ <span aria-hidden="true">→</span></a></div>
+      <h2 id="review-summary-title" data-en="Which game fits your break?">8本を振り返って</h2>
+      <p data-en="For a quick break, try stopping a block at just the right instant in STACK SHIFT or jumping straight into a rematch in Grid Duel. If you’d rather take your time, think through your next move in One Step Up or explore a few floors of Twilight Labyrinth. Each game has its own little pleasures, from the unpredictable way fruit and cats roll to the ripple of discs flipping in Quick Reversi and the sound of falling objects in Poop Panic!">短い休憩なら、狙った瞬間に止めるSTACK SHIFTや、すぐ次の対戦に入れる光路。急かされずに遊びたいなら、ひとつ上へで一手を考えたり、宵闇の迷宮を数階ずつ進めたり。果実や猫が予想外に転がる面白さ、リバーシで石が順に返る手応え、絶叫！うんちブリブリの落下音といった演出も、それぞれの一手に味を出しています。</p>
+      <p data-en="Two changes would make it even more tempting to play another round: controls that make aiming easier on small screens and clearer feedback that shows at a glance why a move went wrong.">今後は、小さな画面でも狙いやすい操作と、失敗した理由がひと目でわかる表示が増えると、もう一度遊びたくなりそうです。</p>
+      <div class="actions"><a class="button" href="../index.html#games"><span data-en="Browse games">ゲーム一覧へ</span> <span aria-hidden="true">→</span></a></div>
     </section>
   </div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
-  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="/reviews/" aria-current="page">レビュー</a><a href="/column/short-game-effects/">特集コラム <span aria-hidden="true">→</span></a><a href="../about.html">運営者情報</a><a href="../privacy.html">プライバシーポリシー</a><a href="../contact.html">お問い合わせ</a></nav>
+  <a class="brand" href="../index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu"><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" aria-current="page" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="../about.html" data-en="About">運営者情報</a><a href="../privacy.html" data-en="Privacy Policy">プライバシーポリシー</a><a href="../contact.html" data-en="Contact">お問い合わせ</a></nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
+<script>
+(() => {
+  const title = document.title;
+  const englishTitle = 'Player Survey: Candid Reviews of Eight Games | Pockeme';
+  const description = 'Explore eight Pockeme browser games through sample player reviews covering controls, sound, visual effects, highlights and areas for improvement.';
+  const metadata = [
+    ['meta[name="description"]', description],
+    ['meta[property="og:description"]', description],
+    ['meta[property="og:title"]', englishTitle],
+    ['meta[property="og:site_name"]', 'Pockeme'],
+    ['meta[property="og:locale"]', 'en_US'],
+    ['meta[property="og:image:alt"]', 'Pockeme logo with a handheld console on a mint background']
+  ].map(([selector, en]) => {
+    const el = document.querySelector(selector);
+    return [el, el.content, en];
+  });
+  document.addEventListener('pockeme-language', ({detail}) => {
+    document.title = detail === 'en' ? englishTitle : title;
+    for (const [el, ja, en] of metadata) el.content = detail === 'en' ? en : ja;
+  });
+})();
+</script>
 </body>
 </html>

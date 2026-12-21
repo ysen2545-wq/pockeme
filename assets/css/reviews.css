@@ -1,3 +1,10 @@
+.site-header .lang-switch button { min-width: 40px; min-height: 38px; }
+@media (max-width: 22rem) {
+  .header-inner { column-gap: .4rem; }
+  .site-header .brand { font-size: 1.15rem; }
+}
+html:lang(en) .review-game-head .tag { border-radius: .85rem; padding-block: .35rem; }
+html:lang(en) .review-list { overflow-wrap: anywhere; }
 .review-note { font-size: .85rem; }
 .review-index { margin-bottom: 1.5rem; }
 .review-index ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 .75rem; margin: 0; padding: 0; list-style: none; }
