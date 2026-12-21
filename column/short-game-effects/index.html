@@ -29,91 +29,128 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/news.css">
+  <style>
+    .site-header .lang-switch button { min-width: 40px; min-height: 38px; }
+    @media (max-width: 22rem) {
+      .header-inner { column-gap: .4rem; }
+      .site-header .brand { font-size: 1.15rem; }
+    }
+    .column-cards .post h3 span[data-en] { color: inherit; margin: 0; }
+    html:lang(en) .article-wrap :is(h1,h2,h3) { line-height: 1.25; text-wrap: balance; }
+    html:lang(en) .article-wrap p { line-height: 1.7; }
+    html:lang(en) .column-cards { grid-template-columns: 1fr; }
+    html:lang(en) .column-cards .post { gap: .65rem; }
+  </style>
+  <script src="/assets/js/news.js" defer></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<a class="skip" href="#main">本文へ移動</a>
+<a class="skip" data-en="Skip to content" href="#main">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
-  <a class="brand" href="/" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="/">トップ</a><a href="/#games">ゲーム一覧</a><a href="/blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="/column/short-game-effects/" aria-current="page">特集コラム</a><a href="/about.html">運営者情報</a></nav>
+  <a class="brand" href="/" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu"><a href="/" data-en="Home">トップ</a><a href="/#games" data-en="Games">ゲーム一覧</a><a href="/records/" data-en="Leaderboard">完走記録</a><a href="/crossword/" data-en="Crosswords">クロスワード</a><a href="/blog/index.html" data-en="Dev Blog">開発ブログ</a><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/" aria-current="page"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="/about.html" data-en="About">運営者情報</a></nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main id="main" tabindex="-1">
   <article class="shell article-wrap">
-    <nav aria-label="パンくずリスト"><ol class="crumb"><li><a href="/">トップ</a></li><li aria-current="page">特集コラム</li></ol></nav>
+    <nav aria-label="パンくずリスト" data-label="Breadcrumb"><ol class="crumb"><li><a href="/" data-en="Home">トップ</a></li><li aria-current="page" data-en="Features">特集コラム</li></ol></nav>
     <header class="article-head">
-      <h1 class="page-title">短時間のゲームには凄い効果が！<span class="column-title-detail">脳科学と研究でわかったリフレッシュの秘密</span></h1>
-      <p><strong>勉強や仕事の合間の「たった5分」が、脳をリセットして集中力を取り戻すきっかけに。</strong></p>
-      <p>同じ画面を見続けて、頭がいっぱい。そんなとき、休憩中にスマホで少しだけゲームをすると、気分を切り替えられることがあります。実際に、5分間のゲームで気分が持ち直したという研究も。何がわかっていて、どんな遊び方なら作業に戻りやすいのか、見ていきましょう。</p>
+      <h1 class="page-title"><span data-en="Can five minutes of gaming lift your mood?">短時間のゲームには凄い効果が！</span><span class="column-title-detail" data-en="What neuroscience and psychology tell us about feeling refreshed">脳科学と研究でわかったリフレッシュの秘密</span></h1>
+      <p><strong data-en="A five-minute pause in the middle of work or study might be enough to clear your head and help you refocus.">勉強や仕事の合間の「たった5分」が、脳をリセットして集中力を取り戻すきっかけに。</strong></p>
+      <p data-en="You’ve been staring at the same screen for so long that you can barely think. Sometimes, a quick game on your phone can change how you feel. In one study, players reported a lift in mood after just five minutes. So what do we know about those few minutes of play? And how do you make it easy to get back to the task at hand?">同じ画面を見続けて、頭がいっぱい。そんなとき、休憩中にスマホで少しだけゲームをすると、気分を切り替えられることがあります。実際に、5分間のゲームで気分が持ち直したという研究も。何がわかっていて、どんな遊び方なら作業に戻りやすいのか、見ていきましょう。</p>
     </header>
     <div class="article-copy column-copy">
       <section aria-labelledby="brain">
-        <h2 id="brain">脳と体の反応を知る3つの手がかり</h2>
+        <h2 id="brain" data-en="Three clues from the brain and body">脳と体の反応を知る3つの手がかり</h2>
         <div class="grid column-cards">
           <div class="card post">
-            <h3><span aria-hidden="true">✦</span> ドーパミンと小さな達成感</h3>
-            <p>「クリアできた」「記録が伸びた」という小さな達成は、もう少しやってみようと思うきっかけになります。ドーパミンは報酬や意欲に関わる脳内の伝達物質で、特定のゲームを遊んでいる最中に放出が観察されました。<sup><a href="#ref-dopamine" aria-label="参考文献1">[1]</a></sup></p>
+            <h3><span aria-hidden="true">✦</span> <span data-en="Dopamine and small wins">ドーパミンと小さな達成感</span></h3>
+            <p><span data-en="Clearing a level or beating your best score can give you just enough encouragement to keep going. Dopamine is a chemical messenger in the brain involved in reward and motivation. Researchers have observed its release while people played a particular video game.">「クリアできた」「記録が伸びた」という小さな達成は、もう少しやってみようと思うきっかけになります。ドーパミンは報酬や意欲に関わる脳内の伝達物質で、特定のゲームを遊んでいる最中に放出が観察されました。</span><sup><a href="#ref-dopamine" aria-label="参考文献1" data-label="Reference 1">[1]</a></sup></p>
           </div>
           <div class="card post">
-            <h3><span aria-hidden="true">◉</span> コルチゾールと緊張の変化</h3>
-            <p>コルチゾールは、ストレスに反応して量が変わるホルモンです。ゲームのあとに値が下がった研究も、上がった研究もあります。複数の研究をまとめた報告では、ゲームの種類や参加者によって反応が異なりました。<sup><a href="#ref-cortisol" aria-label="参考文献2">[2]</a></sup></p>
+            <h3><span aria-hidden="true">◉</span> <span data-en="Cortisol and stress">コルチゾールと緊張の変化</span></h3>
+            <p><span data-en="Cortisol is a hormone whose levels change in response to stress. Some studies have found lower levels after a game, others higher. A review of several studies found that the response varied with the type of game and the people playing it.">コルチゾールは、ストレスに反応して量が変わるホルモンです。ゲームのあとに値が下がった研究も、上がった研究もあります。複数の研究をまとめた報告では、ゲームの種類や参加者によって反応が異なりました。</span><sup><a href="#ref-cortisol" aria-label="参考文献2" data-label="Reference 2">[2]</a></sup></p>
           </div>
           <div class="card post">
-            <h3><span aria-hidden="true">≈</span> アルファ波と気分の変化</h3>
-            <p>アルファ波は、目を閉じて静かに休んでいるときなどに見られる脳波の一種です。イーストカロライナ大学の研究では、カジュアルゲームで気分の改善が報告され、アルファ波の変化のパターンはゲームによって異なりました。<sup><a href="#ref-eeg" aria-label="参考文献3">[3]</a></sup></p>
+            <h3><span aria-hidden="true">≈</span> <span data-en="Alpha waves and mood">アルファ波と気分の変化</span></h3>
+            <p><span data-en="Alpha waves are a type of brain activity you might see when someone rests quietly with their eyes closed. In a study at East Carolina University, people reported feeling better after playing casual games. The pattern of changes in alpha waves varied from game to game.">アルファ波は、目を閉じて静かに休んでいるときなどに見られる脳波の一種です。イーストカロライナ大学の研究では、カジュアルゲームで気分の改善が報告され、アルファ波の変化のパターンはゲームによって異なりました。</span><sup><a href="#ref-eeg" aria-label="参考文献3" data-label="Reference 3">[3]</a></sup></p>
           </div>
         </div>
       </section>
       <section aria-labelledby="research">
-        <h2 id="research">仕事や勉強の合間に。研究でわかった気分の回復</h2>
+        <h2 id="research" data-en="A break from work or study: what the research says about mood">仕事や勉強の合間に。研究でわかった気分の回復</h2>
         <div class="grid column-cards">
           <div class="card post">
-            <h3>5分のゲームで気分が持ち直した</h3>
-            <p>セントラルフロリダ大学の研究チームは、66人が疲れを感じる課題を終えたあと、ゲームをする、ガイド付きでリラックスする、静かに座るという3種類の5分休憩を比べました。休憩後に気分が良くなったと報告したのはゲーム群です。この実験で明確だったのは、気分の改善でした。<sup><a href="#ref-rupp" aria-label="参考文献4">[4]</a></sup></p>
+            <h3 data-en="A lift after five minutes of play">5分のゲームで気分が持ち直した</h3>
+            <p><span data-en="Researchers at the University of Central Florida asked 66 people to complete a tiring task, then compared three ways to spend a five-minute break. Participants played a game, followed a guided relaxation exercise or sat quietly. It was the players who reported feeling better afterward. The clearest benefit in this experiment was the change in mood.">セントラルフロリダ大学の研究チームは、66人が疲れを感じる課題を終えたあと、ゲームをする、ガイド付きでリラックスする、静かに座るという3種類の5分休憩を比べました。休憩後に気分が良くなったと報告したのはゲーム群です。この実験で明確だったのは、気分の改善でした。</span><sup><a href="#ref-rupp" aria-label="参考文献4" data-label="Reference 4">[4]</a></sup></p>
           </div>
           <div class="card post">
-            <h3>悩み事から、いったん頭を離す</h3>
-            <p>休憩中に仕事や勉強のことを考えるのをいったんやめることを「心理的ディタッチメント」と呼びます。UCLなどの研究では、帰宅後に図形パズルを5日間遊んだグループで、仕事を忘れられたか、くつろげたかなどをまとめた回復感のスコアが日を追って上がりました。<sup><a href="#ref-collins" aria-label="参考文献5">[5]</a></sup></p>
+            <h3 data-en="Putting worries aside for a while">悩み事から、いったん頭を離す</h3>
+            <p><span data-en="There’s a term for taking your mind off work or school during a break: psychological detachment. In a study by researchers at University College London and colleagues, one group played a shape puzzle after coming home from work for five days. Their recovery scores rose as the week went on. The scores reflected how well they could switch off from work, relax and unwind, among other things.">休憩中に仕事や勉強のことを考えるのをいったんやめることを「心理的ディタッチメント」と呼びます。UCLなどの研究では、帰宅後に図形パズルを5日間遊んだグループで、仕事を忘れられたか、くつろげたかなどをまとめた回復感のスコアが日を追って上がりました。</span><sup><a href="#ref-collins" aria-label="参考文献5" data-label="Reference 5">[5]</a></sup></p>
           </div>
           <div class="card post">
-            <h3>瞑想アプリと比べると？</h3>
-            <p>同じチームの実験室での比較では、計算課題のあと、瞑想アプリ群に比べて図形パズル群で活力の自己評価が上がりました。リラックスなどを含む回復感の評価では、グループ間に明確な差は見られませんでした。2021年の研究レビューでも、短いゲームでストレスが軽くなった例が紹介されています。<sup><a href="#ref-collins" aria-label="参考文献5">[5]</a></sup> <sup><a href="#ref-review" aria-label="参考文献6">[6]</a></sup></p>
+            <h3 data-en="How does a meditation app compare?">瞑想アプリと比べると？</h3>
+            <p><span data-en="In a lab experiment, the same team asked people to do an arithmetic task. Those who then played a shape puzzle reported a bigger boost in energy than those who used a meditation app. The researchers found no clear difference between the groups on a broader measure of recovery that included relaxation. A 2021 review also highlighted studies in which short gaming sessions eased stress.">同じチームの実験室での比較では、計算課題のあと、瞑想アプリ群に比べて図形パズル群で活力の自己評価が上がりました。リラックスなどを含む回復感の評価では、グループ間に明確な差は見られませんでした。2021年の研究レビューでも、短いゲームでストレスが軽くなった例が紹介されています。</span><sup><a href="#ref-collins" aria-label="参考文献5" data-label="Reference 5">[5]</a></sup> <sup><a href="#ref-review" aria-label="参考文献6" data-label="Reference 6">[6]</a></sup></p>
           </div>
         </div>
       </section>
       <section aria-labelledby="japan-research">
-        <h2 id="japan-research">日本でも、学習の合間のゲームを研究</h2>
-        <p>広島市立大学の研究チームは、学習の休憩中にテンポの速いゲームをする場合、ゆったりしたゲームをする場合、何もしない場合を比べ、休憩後の計算問題やアンケートから違いを調べました。「どんな遊び方なら自分は気分を切り替えやすいか」を考えるときのヒントになります。<sup><a href="#ref-kaken" aria-label="参考文献7">[7]</a></sup></p>
+        <h2 id="japan-research" data-en="How researchers in Japan put study breaks to the test">日本でも、学習の合間のゲームを研究</h2>
+        <p><span data-en="A team at Hiroshima City University compared three kinds of study breaks. Participants played a fast-paced game, played a slower game or did nothing. Afterward, the researchers used arithmetic problems and questionnaires to look for differences. It’s a useful question to ask yourself, too: what pace of play helps you switch gears?">広島市立大学の研究チームは、学習の休憩中にテンポの速いゲームをする場合、ゆったりしたゲームをする場合、何もしない場合を比べ、休憩後の計算問題やアンケートから違いを調べました。「どんな遊び方なら自分は気分を切り替えやすいか」を考えるときのヒントになります。</span><sup><a href="#ref-kaken" aria-label="参考文献7" data-label="Reference 7">[7]</a></sup></p>
       </section>
       <section aria-labelledby="tips">
-        <h2 id="tips">賢いゲーム休憩のコツ</h2>
-        <p><strong>5〜15分を目安に、始める前に終わりを決める。</strong> 「1局だけ」「アラームが鳴ったらおしまい」と決めておくと、もう1回を重ねず、作業に戻る時間を確保できます。</p>
-        <p><strong>落ち着いて遊べるパズルやボードゲームを選ぶ。</strong> 対戦で熱くなりやすい日は、自分のペースで遊べるものが向いています。夜に長時間、刺激の強いゲームを遊んだ実験では、翌朝の記憶テストの成績が下がった例があります。<sup><a href="#ref-sleep" aria-label="参考文献8">[8]</a></sup></p>
-        <p><strong>数分で区切れる1プレイから。</strong> Pockemeのゲームはすべてインストール不要。1分決着モードのクイックリバーシや、短い挑戦に区切りやすいブロック重ねなど、休憩の長さに合わせてブラウザで遊べます。</p>
+        <h2 id="tips" data-en="How to make the most of a gaming break">賢いゲーム休憩のコツ</h2>
+        <p><strong data-en="Aim for 5 to 15 minutes and decide when to stop before you start.">5〜15分を目安に、始める前に終わりを決める。</strong> <span data-en="Try “just one match” or “I’ll stop when the alarm goes off.” A clear stopping point helps you resist the pull of one more round and leaves time to get back to work.">「1局だけ」「アラームが鳴ったらおしまい」と決めておくと、もう1回を重ねず、作業に戻る時間を確保できます。</span></p>
+        <p><strong data-en="Pick a puzzle or board game you can enjoy at a relaxed pace.">落ち着いて遊べるパズルやボードゲームを選ぶ。</strong> <span data-en="On days when competition gets you wound up, try something you can play at your own speed. In one experiment, people who spent a long evening playing a highly stimulating game scored lower on a memory test the next morning.">対戦で熱くなりやすい日は、自分のペースで遊べるものが向いています。夜に長時間、刺激の強いゲームを遊んだ実験では、翌朝の記憶テストの成績が下がった例があります。</span><sup><a href="#ref-sleep" aria-label="参考文献8" data-label="Reference 8">[8]</a></sup></p>
+        <p><strong data-en="Start with a round you can finish in a few minutes.">数分で区切れる1プレイから。</strong> <span data-en="Every Pockeme game runs in your browser with nothing to install. Try the one-minute mode in Quick Reversi or stack blocks in short bursts in STACK SHIFT. Pick a game that fits the time you have.">Pockemeのゲームはすべてインストール不要。1分決着モードのクイックリバーシや、短い挑戦に区切りやすいブロック重ねなど、休憩の長さに合わせてブラウザで遊べます。</span></p>
       </section>
       <section class="article-head column-cta" aria-labelledby="try">
-        <h2 id="try">さっそく5分リフレッシュしてみる</h2>
-        <a class="button" href="/#games">ゲーム一覧へ <span aria-hidden="true">→</span></a>
+        <h2 id="try" data-en="Ready for a five-minute break?">さっそく5分リフレッシュしてみる</h2>
+        <a class="button" href="/#games"><span data-en="Browse games">ゲーム一覧へ</span> <span aria-hidden="true">→</span></a>
       </section>
       <section class="column-references" aria-labelledby="references">
-        <h2 id="references">参考文献・出典</h2>
+        <h2 id="references" data-en="References and sources">参考文献・出典</h2>
         <ol>
-          <li id="ref-dopamine"><a href="https://www.nature.com/articles/30498">Koepp et al. (1998), Nature — ゲーム中のドーパミン放出</a></li>
-          <li id="ref-cortisol"><a href="https://pubmed.ncbi.nlm.nih.gov/40888207/">Cognitive virtual games and cortisol — ゲームとコルチゾールの系統的レビュー</a></li>
-          <li id="ref-eeg"><a href="https://interactivemediainstitute.com/wp-content/uploads/2019/04/JCR-21.pdf#page=53">Russoniello et al. (2009), East Carolina University — カジュアルゲームと気分・脳波</a></li>
-          <li id="ref-rupp"><a href="https://doi.org/10.1177/0018720817715360">Rupp et al. (2017), University of Central Florida — 5分間の休憩と気分の回復</a></li>
-          <li id="ref-collins"><a href="https://mental.jmir.org/2019/7/e12853">Collins et al. (2019), JMIR Mental Health — ゲームと瞑想アプリの比較</a></li>
-          <li id="ref-review"><a href="https://mental.jmir.org/2021/8/e28150">Pallavicini et al. (2021), JMIR Mental Health — ゲームとストレス・不安の系統的レビュー</a></li>
-          <li id="ref-kaken"><a href="https://cir.nii.ac.jp/crid/1571417127821696768">竹植ほか (2014)「学習の休憩時間におけるゲームの効用に関する基礎実験」</a>（<a href="https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-24501141/">関連科研費課題 24501141</a>）</li>
-          <li id="ref-sleep"><a href="https://doi.org/10.1371/journal.pone.0224893">Hartmann et al. (2019), PLOS ONE — 夜間の長時間プレイと睡眠・記憶</a></li>
+          <li id="ref-dopamine"><a href="https://www.nature.com/articles/30498" data-en="Koepp et al. (1998), Nature — Dopamine release during video game play">Koepp et al. (1998), Nature — ゲーム中のドーパミン放出</a></li>
+          <li id="ref-cortisol"><a href="https://pubmed.ncbi.nlm.nih.gov/40888207/" data-en="Cognitive virtual games and cortisol — A systematic review of gaming and cortisol">Cognitive virtual games and cortisol — ゲームとコルチゾールの系統的レビュー</a></li>
+          <li id="ref-eeg"><a href="https://interactivemediainstitute.com/wp-content/uploads/2019/04/JCR-21.pdf#page=53" data-en="Russoniello et al. (2009), East Carolina University — Casual games, mood and brain activity">Russoniello et al. (2009), East Carolina University — カジュアルゲームと気分・脳波</a></li>
+          <li id="ref-rupp"><a href="https://doi.org/10.1177/0018720817715360" data-en="Rupp et al. (2017), University of Central Florida — Five-minute breaks and mood recovery">Rupp et al. (2017), University of Central Florida — 5分間の休憩と気分の回復</a></li>
+          <li id="ref-collins"><a href="https://mental.jmir.org/2019/7/e12853" data-en="Collins et al. (2019), JMIR Mental Health — Comparing games and meditation apps">Collins et al. (2019), JMIR Mental Health — ゲームと瞑想アプリの比較</a></li>
+          <li id="ref-review"><a href="https://mental.jmir.org/2021/8/e28150" data-en="Pallavicini et al. (2021), JMIR Mental Health — A systematic review of games, stress and anxiety">Pallavicini et al. (2021), JMIR Mental Health — ゲームとストレス・不安の系統的レビュー</a></li>
+          <li id="ref-kaken"><a href="https://cir.nii.ac.jp/crid/1571417127821696768" data-en="Takeue et al. (2014), Fundamental Experiments on Effects of Games in Rest Time between Learning">竹植ほか (2014)「学習の休憩時間におけるゲームの効用に関する基礎実験」</a><span data-en=" (">（</span><a href="https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-24501141/" data-en="Related KAKEN project 24501141">関連科研費課題 24501141</a><span data-en=")">）</span></li>
+          <li id="ref-sleep"><a href="https://doi.org/10.1371/journal.pone.0224893" data-en="Hartmann et al. (2019), PLOS ONE — Extended nighttime gaming, sleep and memory">Hartmann et al. (2019), PLOS ONE — 夜間の長時間プレイと睡眠・記憶</a></li>
         </ol>
       </section>
     </div>
   </article>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
-  <a class="brand" href="/" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="/column/short-game-effects/" aria-current="page">特集コラム</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a></nav>
+  <a class="brand" href="/" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu"><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/" aria-current="page"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="/about.html" data-en="About">運営者情報</a><a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a><a href="/contact.html" data-en="Contact">お問い合わせ</a></nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
+<script>
+(() => {
+  const title = document.title;
+  const englishTitle = 'Can five minutes of gaming lift your mood?';
+  const description = 'How does a five-minute game affect your mood during work or study? Explore research in neuroscience and psychology and get practical tips for a short gaming break.';
+  const metadata = [
+    ['meta[name="description"]', description],
+    ['meta[property="og:description"]', description],
+    ['meta[property="og:title"]', englishTitle],
+    ['meta[property="og:site_name"]', 'Pockeme'],
+    ['meta[property="og:locale"]', 'en_US'],
+    ['meta[property="og:image:alt"]', 'Pockeme logo with a handheld console on a mint background']
+  ].map(([selector, en]) => {
+    const el = document.querySelector(selector);
+    return [el, el.content, en];
+  });
+  document.addEventListener('pockeme-language', ({detail}) => {
+    document.title = detail === 'en' ? englishTitle + " | Pockeme" : title;
+    for (const [el, ja, en] of metadata) el.content = detail === 'en' ? en : ja;
+  });
+})();
+</script>
 </body>
 </html>
