@@ -29,34 +29,82 @@
   <meta name="theme-color" content="#e2f8ed">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/news.css">
+  <style>
+    .lang-switch { flex: none; }
+    .lang-switch button { min-width: 44px; min-height: 44px; }
+  </style>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">本文へ移動</a>
+<a class="skip" href="#main" data-en="Skip to main content">本文へ移動</a>
 <header class="site-header"><div class="shell header-inner">
-  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="メインメニュー"><a href="index.html">トップ</a><a href="index.html#games">ゲーム一覧</a><a href="blog/index.html">開発ブログ</a><a href="/news/">お知らせ</a><a href="about.html" aria-current="page">運営者情報</a></nav>
+  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu">
+    <a href="index.html" data-en="Top">トップ</a>
+    <a href="index.html#games" data-en="Games">ゲーム一覧</a>
+    <a href="./records/" data-en="Records">完走記録</a>
+    <a href="./crossword/index.html" data-en="Crossword">クロスワード</a>
+    <a href="blog/index.html" data-en="Dev Blog">開発ブログ</a>
+    <a href="/news/" data-en="News">お知らせ</a>
+    <a href="/reviews/" data-en="Reviews">レビュー</a>
+    <a href="/column/short-game-effects/" data-en="Columns">特集コラム</a>
+    <a href="about.html" aria-current="page" data-en="About">運営者情報</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language">
+    <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
 </div></header>
 <main id="main" tabindex="-1">
 <div class="shell article-wrap">
-<nav aria-label="パンくずリスト"><ol class="crumb"><li><a href="index.html">トップ</a></li><li aria-current="page">運営者情報</li></ol></nav>
+<nav aria-label="パンくずリスト" data-label="Breadcrumb"><ol class="crumb"><li><a href="index.html" data-en="Top">トップ</a></li><li aria-current="page" data-en="About">運営者情報</li></ol></nav>
 <article>
-<header class="article-head"><h1 class="page-title">運営者情報</h1><p>Pockeme（ポケミー）は、日常の合間にブラウザで遊べる小さなゲームを紹介するポータルです。</p></header>
-<div class="article-copy"><section><h2>サイト概要</h2>
-<p>運営サイト名はPockeme（ポケミー）です。公式サイトは <a href="https://pockeme.com/">https://pockeme.com/</a> です。Pockeme運営は、ゲームの紹介ページ、操作ガイド、攻略記事、開発ブログの制作と更新を行います。</p></section>
-<section><h2>日常のすきまに、ホッとひと息</h2>
-<p>通勤・通学の移動時間や、病院・銀行で順番を待つ時間には、数分だけ自分のために使えることがあります。その数分で準備に時間をかけず、終わるときにも気持ちよく手を止められる遊びを届けたい。そんな思いで、インストール不要で始められるゲームを集めました。いつもの休憩に、数字を一手だけ動かしたり、リバーシを一局打ったりできる場所を目指しています。</p></section>
+<header class="article-head"><h1 class="page-title" data-en="About Pockeme">運営者情報</h1><p data-en="Pockeme is a portal for bite-sized browser games you can play whenever you have a few minutes to spare.">Pockeme（ポケミー）は、日常の合間にブラウザで遊べる小さなゲームを紹介するポータルです。</p></header>
+<div class="article-copy"><section><h2 data-en="Site Overview">サイト概要</h2>
+<p><span data-en="This site is called Pockeme. Its official address is">運営サイト名はPockeme（ポケミー）です。公式サイトは</span> <a href="https://pockeme.com/">https://pockeme.com/</a><span data-en=". The Pockeme team creates and updates game overviews, controls guides, strategy articles, and the development blog."> です。Pockeme運営は、ゲームの紹介ページ、操作ガイド、攻略記事、開発ブログの制作と更新を行います。</span></p></section>
+<section><h2 data-en="A Little Breather in Your Day">日常のすきまに、ホッとひと息</h2>
+<p data-en="On the way to work or school, or while waiting your turn at a clinic or bank, you might find a few minutes to yourself. We wanted to make those minutes more enjoyable with games that are quick to start and easy to put down. That is why we brought together games you can play without installing anything. Our goal is to give you a place to make a single move in a number puzzle or play a round of Reversi on your next break.">通勤・通学の移動時間や、病院・銀行で順番を待つ時間には、数分だけ自分のために使えることがあります。その数分で準備に時間をかけず、終わるときにも気持ちよく手を止められる遊びを届けたい。そんな思いで、インストール不要で始められるゲームを集めました。いつもの休憩に、数字を一手だけ動かしたり、リバーシを一局打ったりできる場所を目指しています。</p></section>
 
-<section><h2>遊ぶ前と、もう一度遊ぶときのために</h2>
-<p>紹介ページでは基本操作と、繰り返し遊んで試せる攻略の両方を案内します。ゲームはこのサイト内で遊べます。セーブ機能や端末ごとの動作の違いも、遊ぶ前に確認できるよう記事に反映します。操作説明の分かりにくい箇所や不具合に気づいたら、どの画面で起きたかをお知らせください。</p></section></div>
+<section><h2 data-en="Before You Play and When You Come Back">遊ぶ前と、もう一度遊ぶときのために</h2>
+<p data-en="Our game pages explain the basic controls and offer strategies to try on later runs. You can play the games right here on the site. Our articles also cover how progress is saved and what may work differently across devices, so you know what to expect before you start. If the instructions are unclear or you find a bug, please let us know which screen you were on.">紹介ページでは基本操作と、繰り返し遊んで試せる攻略の両方を案内します。ゲームはこのサイト内で遊べます。セーブ機能や端末ごとの動作の違いも、遊ぶ前に確認できるよう記事に反映します。操作説明の分かりにくい箇所や不具合に気づいたら、どの画面で起きたかをお知らせください。</p></section></div>
 
-<div class="end-note"><a href="contact.html">お問い合わせ</a></div>
+<div class="end-note"><a href="contact.html" data-en="Contact us">お問い合わせ</a></div>
 </article></div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
-  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
-  <nav class="nav" aria-label="フッターメニュー"><a href="/news/">お知らせ</a><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a></nav>
+  <a class="brand" href="index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu">
+    <a href="/news/" data-en="News">お知らせ</a>
+    <a href="/reviews/" data-en="Reviews">レビュー</a>
+    <a href="/column/short-game-effects/" data-en="Columns">特集コラム</a>
+    <a href="about.html" aria-current="page" data-en="About">運営者情報</a>
+    <a href="privacy.html" data-en="Privacy Policy">プライバシーポリシー</a>
+    <a href="contact.html" data-en="Contact">お問い合わせ</a>
+  </nav>
   <small>© <span data-copyright-year>2026</span> Pockeme</small>
 </div></footer>
+<script>
+(() => {
+  const title = document.title;
+  const englishTitle = 'About Pockeme | Pockeme';
+  const description = 'Learn who runs Pockeme and how we create and share browser games for short breaks.';
+  const metadata = [
+    ['meta[name="description"]', description],
+    ['meta[property="og:description"]', description],
+    ['meta[property="og:title"]', englishTitle],
+    ['meta[property="og:site_name"]', 'Pockeme'],
+    ['meta[property="og:locale"]', 'en_US'],
+    ['meta[property="og:image:alt"]', 'Pockeme logo with a handheld console on a mint background']
+  ].map(([selector, en]) => {
+    const el = document.querySelector(selector);
+    return [el, el.content, en];
+  });
+  document.addEventListener('pockeme-language', ({detail}) => {
+    document.title = detail === 'en' ? englishTitle : title;
+    for (const [el, ja, en] of metadata) el.content = detail === 'en' ? en : ja;
+  });
+})();
+</script>
 </body>
 </html>
