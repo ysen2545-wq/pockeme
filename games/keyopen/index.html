@@ -55,14 +55,19 @@ body.fail:after{animation:flash .4s}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @media(max-height:650px){figure{width:min(106%,43svh)}footer small,header small{display:none}footer{gap:6px}main{padding-block:8px}nav button{height:36px}}
 nav button{padding:0 9px;white-space:nowrap}
-dialog{width:min(368px,92vw);max-height:90svh;padding:24px;color:#eef7ff;background:linear-gradient(145deg,#13263b,#080f1d);border:1px solid #397078;border-radius:20px;box-shadow:0 18px 72px #0009}
-dialog::backdrop{background:#020611dc;backdrop-filter:blur(5px)}
-h2{margin:0;font-size:22px}
-dl{margin:18px 0 22px}
-dt{color:var(--ice);margin:14px 0 4px}
-dt:last-of-type{color:#ff8296}
-dd{margin:0;color:#d0deef;font-weight:500;line-height:1.65}
-#back{width:100%;background:var(--ice);color:#05242b;height:48px}
+nav{justify-content:space-between}
+nav #home,nav #reset,nav #sound{width:40px;padding:0;justify-content:center;margin:0}
+.languages{display:flex;gap:2px}
+.languages button{width:34px;padding:0;justify-content:center}
+.play figure,.play footer{touch-action:none}
+.game-guide{display:block;width:min(680px,calc(100% - 28px));margin:28px auto max(48px,env(safe-area-inset-bottom));padding:clamp(18px,5vw,34px);background:linear-gradient(145deg,#13263b,#080f1d);border:1px solid #397078;border-radius:20px;color:#d0deef;font:400 16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+.game-guide h2{margin:0;font-size:clamp(20px,5vw,25px);line-height:1.45;color:#fff;text-wrap:balance}
+.game-guide h3{color:var(--ice);margin:22px 0 6px;font-size:18px}
+.game-guide ul{margin:0;padding-left:1.3em}
+.game-guide li+li{margin-top:10px}
+.game-guide li::marker{color:var(--gold)}
+#back{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:22px;color:var(--ice);font:bold 14px system-ui;text-underline-offset:4px}
 @media(max-width:380px){
  main{padding-inline:12px}nav{gap:4px;font-size:11px}
  nav button{padding:0 5px;gap:3px}#sound{width:36px}
@@ -75,18 +80,19 @@ dd{margin:0;color:#d0deef;font-weight:500;line-height:1.65}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<main>
+<main id="game">
 <nav>
-<button id="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>ホーム</button>
-<button id="help" aria-haspopup="dialog" aria-controls="rules">？ 遊び方</button>
-<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 5V11H10M4 11A8 8 0 1 1 6 18"/></svg>リセット</button>
+<button id="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg></button>
+<button id="help" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
+<div class="languages" role="group" aria-label="言語 / Language"><button lang="ja">JP</button><button lang="en">EN</button></div>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 5V11H10M4 11A8 8 0 1 1 6 18"/></svg></button>
 <button id="sound" aria-label="サウンド切替"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button>
 </nav>
-<header><h1>カギを<em>開けろ</em></h1></header>
+<header><h1><span data-en="KEY ">カギを</span><em data-en="OPEN">開けろ</em></h1></header>
 <section aria-label="難易度">
-<button>SLOW<span>初級</span></button><button>NORMAL<span>中級</span></button><button>FAST<span>上級</span></button>
+<button>SLOW<span data-en="Easy">初級</span></button><button>NORMAL<span data-en="Medium">中級</span></button><button>FAST<span data-en="Hard">上級</span></button>
 </section>
-<aside><div>LEVEL <strong id="level"></strong></div><div>連続 <strong id="score"></strong></div><div>BEST <strong id="best"></strong></div></aside>
+<aside><div>LEVEL <strong id="level"></strong></div><div><span data-en="STREAK">連続</span> <strong id="score"></strong></div><div>BEST <strong id="best"></strong></div></aside>
 <figure>
 <canvas width="900" height="900"></canvas>
 <article>
@@ -96,24 +102,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </figure>
 <footer><div id="hint" role="status"></div><button id="action"></button><small>TAP / CLICK / SPACE</small></footer>
 </main>
-<dialog id="rules" aria-labelledby="rulesTitle">
-<h2 id="rulesTitle">遊び方</h2>
-<dl>
-<dt>基本操作</dt>
-<dd>回転する「光の針」が、丸い「ターゲット」と重なる瞬間に画面をタップ（PCはクリックまたはSpaceキー）。</dd>
-<dt>逆回転ギミック</dt>
-<dd>成功すると針の回転方向が逆になり、少しずつスピードが上がります。</dd>
-<dt>クリア条件</dt>
-<dd>中央の数字が「0」になるまで連続で成功すると開錠クリア！</dd>
-<dt>失敗条件</dt>
-<dd>ターゲット以外でタップするか、通り過ぎてしまうと失敗です。</dd>
-</dl>
-<button id="back" autofocus>閉じる</button>
-</dialog>
+<section id="game-guide" class="game-guide" tabindex="-1">
+<div lang="ja">
+<h2>カギを開けろ（KEY OPEN）の遊び方・攻略のコツ</h2>
+<p>「カギを開けろ」は、回転するダイヤルのバーがターゲット（金色のピン）に重なる瞬間にタップして錠前を解除していく、インストール不要・無料のワンタップ反射神経パズルゲームです。スマホやPCブラウザで、ちょっとした空き時間にサクッと遊べます。</p>
+<h3>基本の操作方法</h3>
+<ul>
+<li>回転するバーがターゲットのマーカーに重なったタイミングで、画面をタップ（PCはクリックまたはスペースキー）します。</li>
+<li>成功すると次のターゲットへ進み、すべてのカギを外すとステージクリアです。</li>
+<li>タイミングがずれて外すとミス（ゲームオーバー）になります。</li>
+</ul>
+<h3>高得点を狙う攻略のコツ</h3>
+<ul>
+<li><b>反転のリズムをつかむ：</b>成功するたびにバーが反転します。金色のピンを通り過ぎると失敗になるので、次のピンに視線を移し、最初に重なる瞬間にタップしましょう。</li>
+<li><b>スピードレベルを使い分ける：</b>まずは低速モードで正確な目押しに慣れ、徐々に速いスピードで連続クリアを目指しましょう。</li>
+</ul>
+</div>
+<div lang="en">
+<h2>How to Play &amp; Tips for KEY OPEN</h2>
+<p>KEY OPEN is a free, no-download one-tap reflex puzzle game where you stop a rotating dial bar right on the target pin to unlock the padlock. Playable on both mobile and desktop browsers anytime.</p>
+<h3>Controls &amp; Rules</h3>
+<ul>
+<li>Tap the screen (or click / press Space on PC) the instant the rotating bar overlaps the target marker.</li>
+<li>Each successful hit advances to the next pin; clear all pins to unlock the stage.</li>
+<li>Tapping too early or too late ends the run.</li>
+</ul>
+<h3>Tips for High Scores</h3>
+<ul>
+<li><b>Watch for the reversal:</b> The bar changes direction after each hit. Look at the next gold pin and tap on the first pass. Letting the bar go past the pin ends the run.</li>
+<li><b>Master each speed level:</b> Start on the slower speed to build muscle memory, then challenge faster modes for higher streaks.</li>
+</ul>
+</div>
+<a id="back" href="#game" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 <script>
 'use strict';
 const HOME_URL = "../../index.html";
-const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('section button')];
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('main section button')];
 const tau=2*Math.PI, ice='#53ffde', gold='#ffbf48', red='#ff4768';
 const ctx=document.querySelector('canvas').getContext('2d');
 ctx.translate(450,450);ctx.scale(2,2);
@@ -121,6 +146,31 @@ let mode=1, state, level, left, score, best, angle, goal, dir, last, effect, par
 const speed=[1.45,2.35,3.55], tolerance=[.194,.151,.123];
 const key=()=> 'vaultShift.streak.'+mode;
 const pad=n=>String(n).padStart(2,'0');
+
+let language=navigator.language.startsWith('ja')?'ja':'en';
+try{
+ const saved=localStorage.getItem('pockeme_lang');
+ if(saved==='ja'||saved==='en')language=saved;
+}catch{}
+const tr=(ja,en)=>language==='ja'?ja:en;
+const texts=document.querySelectorAll('[data-en]');
+for(const el of texts)el.dataset.ja=el.textContent;
+const languages=document.querySelectorAll('.languages button');
+function translate(){
+ document.documentElement.lang=language;
+ for(const el of texts)el.textContent=el.dataset[language];
+ for(const button of languages)button.setAttribute('aria-pressed',button.lang===language);
+ document.querySelector('main section').setAttribute('aria-label',tr('難易度','Difficulty'));
+ for(const [id,label] of [['home',tr('ホーム','Home')],['reset',tr('リセット','Reset')],['sound',muted?tr('音をオン','Unmute'):tr('音をオフ','Mute')]]){
+  $(id).title=label;$(id).setAttribute('aria-label',label);
+ }
+ display();
+}
+for(const button of languages)button.onclick=e=>{
+ e.stopPropagation();language=button.lang;
+ try{localStorage.setItem('pockeme_lang',language)}catch{}
+ translate();
+};
 
 // 最初の操作で音声を有効化。短い減衰音を重ねて金属音を作る
 let audio, master, muted=false;
@@ -146,7 +196,7 @@ function stopMusic(){
  sources[0].onended=()=>bus.disconnect();
 }
 function playMusic(){
- if(music||!master||muted||state!=='play'||rules.open||document.hidden)return;
+ if(music||!master||muted||state!=='play'||pausedAt!==null||document.hidden)return;
  const t=audio.currentTime, root=146.83*2**((mode-1)/12);
  const rate=[.32,.38,.44][mode];
  const bus=audio.createGain(),filter=audio.createBiquadFilter(),sources=[];
@@ -198,7 +248,12 @@ function display(){
  $('level').textContent=pad(level);$('score').textContent=pad(score);$('best').textContent=pad(best);
  $('count').textContent=left;
  document.body.className=state;
- const [label,hint,action]={
+ const [label,hint,action]=language==='en'?{
+ ready:['REMAINING','Tap when the needle meets the gold dot.','▶ Start'],
+ play:['REMAINING','Tap as the needle crosses the dot.','Tap!'],
+ fail:['GAME OVER','Streak '+score+' · Best '+best,'↻ Retry'],
+ win:['UNLOCKED','Unlocked! Streak '+score,'Next level ›']
+ }[state]:{
  ready:['REMAINING','光る点に針が重なったら画面をタップ！','▶ スタート'],
  play:['REMAINING','重なった瞬間に、画面のどこでもタップ','タップ！'],
  fail:['GAME OVER','解除失敗　連続 '+score+' 回 ｜ ベスト '+best+' 回','↻ リトライ'],
@@ -226,7 +281,7 @@ function move(t){
  if((goal-angle)*dir < -tolerance[mode])fail();
 }
 function tap(){
- if(rules.open)return;
+ if(pausedAt!==null)return;
  if(state!=='play'){clickSound();start(false,state==='win');return}
  const t=performance.now(); move(t);
  if(state!=='play')return;
@@ -243,31 +298,48 @@ function tap(){
  display();
 }
 // 説明中は描画も止め、再開時に停止時間を判定と演出から除外する
-const rules=$('rules');
-let pausedAt=0;
-$('help').onclick=()=>{
- unlock();clickSound();
- pausedAt=performance.now();
- $('back').textContent=state==='play'?'ゲームに戻る':'閉じる';
- rules.showModal();stopMusic();
-};
-function resumeGame(){
- const now=performance.now(),elapsed=now-pausedAt;
- last=now;effect+=elapsed;
- for(const p of particles)p.born+=elapsed;
- rules.close();clickSound();playMusic();
+let pausedAt=null;
+function pauseGame(){
+ if(pausedAt!==null||state!=='play')return;
+ pausedAt=performance.now();stopMusic();
 }
-$('back').onclick=resumeGame;
-rules.oncancel=e=>{e.preventDefault();resumeGame()};
-document.addEventListener('pointerdown',e=>{
- if(rules.open||!e.isPrimary||e.button!==0)return;
- unlock();if(!e.target.closest('nav,section'))tap();
+function resumeGame(){
+ if(pausedAt===null)return;
+ const now=performance.now(),elapsed=now-pausedAt;
+ pausedAt=null;last=now;effect+=elapsed;
+ for(const p of particles)p.born+=elapsed;
+ playMusic();
+}
+window.addEventListener('scroll',()=>{
+ if(scrollY>1)pauseGame();else resumeGame();
+},{passive:true});
+$('help').onclick=e=>{
+ e.stopPropagation();unlock();clickSound();pauseGame();
+ $('game-guide').focus({preventScroll:true});
+ $('game-guide').scrollIntoView({behavior:'smooth'});
+};
+$('back').onclick=e=>{
+ e.preventDefault();e.stopPropagation();clickSound();
+ $('action').focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+const game=$('game');
+game.addEventListener('click',e=>{
+ if(e.detail&&e.target.closest('nav button'))e.target.closest('button').blur();
+},true);
+let pendingTap=false;
+game.addEventListener('pointerdown',e=>{
+ pendingTap=false;
+ if(!e.isPrimary||e.button!==0||e.target.closest('nav,section')||pausedAt!==null)return;
+ if(e.pointerType==='touch'&&state!=='play'){pendingTap=true;return}
+ unlock();tap();
+});
+game.addEventListener('click',e=>{
+ if(pendingTap&&e.detail&&!e.target.closest('nav,section')){pendingTap=false;unlock();tap()}
 });
 document.addEventListener('keydown',e=>{
- if(e.code!=='Space')return;
- if(e.repeat){e.preventDefault();return}
- if(rules.open)return;
- e.preventDefault();unlock();tap();
+ if(e.code!=='Space'||pausedAt!==null||scrollY>1||e.target.closest('#help, #game-guide, .languages'))return;
+ e.preventDefault();if(!e.repeat){unlock();tap()}
 });
 $('action').onclick=e=>{if(!e.detail){unlock();tap()}};
 tabs.forEach((b,i)=>b.onclick=()=>{unlock();clickSound();choose(i)});
@@ -277,7 +349,7 @@ $('sound').onclick=()=>{
  unlock();muted=!muted;if(master)master.gain.value=muted?0:1;
  if(muted)stopMusic();else playMusic();
  $('waves').setAttribute('d',muted?'M16 9L22 15M22 9L16 15':'M16 9Q19 12 16 15M19 6Q25 12 19 18');
- $('sound').setAttribute('aria-label',muted?'音をオン':'音をオフ');clickSound();
+ translate();clickSound();
 };
 document.addEventListener('visibilitychange',()=>{
  last=performance.now();
@@ -295,7 +367,7 @@ function dot(x,y,r,c,blur=0){
  ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=blur*2;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.shadowBlur=0;
 }
 function draw(t){
- if(rules.open){requestAnimationFrame(draw);return}
+ if(pausedAt!==null){requestAnimationFrame(draw);return}
  if(!document.hidden)move(t);
  ctx.clearRect(-225,-225,450,450);
  const age=t-effect,urgent=state==='play'&&left<=3;
@@ -341,7 +413,7 @@ function draw(t){
  }
  ctx.globalAlpha=1;requestAnimationFrame(draw);
 }
-choose(1);requestAnimationFrame(draw);
+choose(1);translate();requestAnimationFrame(draw);
 </script>
 </body>
 </html>
