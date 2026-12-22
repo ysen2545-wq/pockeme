@@ -17,8 +17,8 @@
 <title>Reversi（リバーシ）</title>
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{color-scheme:dark;font:16px system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top,var(--glow),var(--bg) 72%);
+html,body{width:100%;margin:0;overscroll-behavior:none}
+body{color-scheme:dark;font:16px system-ui,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(ellipse at top,var(--glow),var(--bg) 72%) no-repeat;background-size:100% 100dvh;
 --bg:#101a16;--glow:#263e33;--ink:#f4f6ec;--muted:#c2d0c6;--panel:#1c2d26;--line:#536f60;--board:#246047;--grid:#143c2d;--accent:#d7ec9f;--on:#182512;
 --black:radial-gradient(circle at 32% 24%,#596365,#151a19 59%,#070908);--white:radial-gradient(circle at 32% 24%,#fff,#e9ecdf 65%,#a9b6a8)}
 body[data-theme=neon]{--bg:#0d0a16;--glow:#2a1740;--ink:#fff1ff;--muted:#e3c7ec;--panel:#21182e;--line:#694a79;--board:#211830;--grid:#493055;--accent:#8df8fa;--on:#101b29;
@@ -31,9 +31,12 @@ button:disabled{cursor:default}
 button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 .app{height:100vh;height:100dvh;max-width:600px;margin:auto;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(4px,1.4dvh,14px)}
-header{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:5px 8px}
-.header-controls{display:flex;gap:6px;flex:none}
-#sound{white-space:nowrap;padding-inline:8px;font-size:clamp(12px,3.5vw,14px)}
+header{text-align:center}
+.game-bar,.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+.game-bar{margin-top:6px}
+.game-bar .control,.dialog-bar .control,.portal-home{min-height:40px;font-size:12px;padding-inline:7px}
+.game-bar .control,.dialog-bar .control{font-weight:650}
+#sound{min-width:36px}
 h1{font:700 clamp(17px,5.4vw,32px)/1 Georgia,serif;margin:0;letter-spacing:-.035em}
 .control,select{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .control:disabled{opacity:.58}
@@ -96,36 +99,49 @@ select{width:100%;min-width:0;color:var(--ink);font-size:14px}
 
 .portal-home {
   display:inline-flex; align-items:center; justify-content:center; flex:none;
-  min-height:34px; padding:0 8px; border-radius:10px;
+  min-height:40px; padding:0 7px; border-radius:10px;
   background:var(--panel); color:var(--ink); border:1px solid var(--line);
   font:700 12px/1.3 system-ui,sans-serif; white-space:nowrap; text-decoration:none;
 }
 #settings h2{min-height:34px}
 
-header h1{text-align:center}
-.header-controls{grid-column:1/-1;justify-content:flex-end}
-.dialog-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dialog-bar{margin-bottom:10px}
 .lang-switch{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:2rem;color:var(--muted);font:800 12px system-ui}
 .lang-switch button{border:0;background:transparent;border-radius:2rem;min-width:34px;height:32px;padding:0}
 .lang-switch button[aria-pressed=true]{background:#6ee7b7;color:#10151e}
 #result .lang-switch{margin-bottom:12px}
-details{font-size:14px;line-height:1.55;color:var(--muted)}
-summary{cursor:pointer;font-weight:700;color:var(--ink)}
-details p{margin:6px 0}
+.game-guide{
+  width:min(680px,calc(100% - 28px));margin:28px auto max(48px,env(safe-area-inset-bottom));
+  padding:clamp(18px,5vw,36px);border:1px solid var(--line);border-radius:20px;
+  background:var(--panel);color:var(--muted);line-height:1.8;overflow-wrap:anywhere;
+}
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+.game-guide h2{margin:0;color:var(--ink);font-size:clamp(20px,5vw,26px);line-height:1.45;text-wrap:balance}
+.game-guide h3{margin:24px 0 8px;border-top:1px solid var(--line);padding-top:18px;color:var(--accent);font-size:18px}
+.game-guide ul{padding-left:1.3em;margin:0}
+.game-guide li+li{margin-top:10px}
+.game-guide strong{color:var(--ink)}
+.game-guide li::marker{color:var(--accent)}
+#backToGame{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:22px;font-size:14px;font-weight:700;color:var(--accent);text-underline-offset:4px}
+@media(max-width:520px){
+  #sound span{display:none}
+  .game-bar .control,.dialog-bar .control,.portal-home{font-size:11px;padding-inline:4px}
+}
 label,.actions button{min-width:0}
 .actions button{padding-inline:5px;font-size:14px}
 @media(max-width:360px){
   dialog{padding:12px}
-  header{gap:4px}
+  .app{padding-inline:6px}
+  .game-bar{gap:2px}
+  .lang-switch button{min-width:28px}
+  .game-bar .control{padding-inline:3px}
+  #sound{min-width:30px}
   .portal-home{padding-inline:4px}
   select{padding-inline:5px}
 }
-@media(max-height:480px) and (min-width:540px){
-  header{grid-template-columns:auto 1fr auto auto}
-  header h1{font-size:19px}
-  .header-controls{grid-row:1;grid-column:3}
-  header .lang-switch{grid-column:4;grid-row:1}
-  .header-controls button{min-height:34px;font-size:12px}
+@media(max-height:480px){
+  header h1{font-size:17px}
+  .game-bar{margin-top:2px}
 }
 </style>
 </head>
@@ -137,9 +153,17 @@ label,.actions button{min-width:0}
     <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
   </div>
 </template>
-<main class="app">
-<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a><h1 data-en="Quick Reversi">クイックリバーシ</h1>
-<div class="language-slot"></div><div class="header-controls"><button id="sound" class="control" type="button">🔊 通常（コンッ）</button><button id="menu" class="control" type="button" data-en="Settings">設定</button></div></header>
+<main class="app" id="reversi">
+<header>
+<h1 data-en="Quick Reversi">クイックリバーシ</h1>
+<div class="game-bar">
+<a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
+<button class="control help" type="button" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
+<div class="language-slot"></div>
+<button id="sound" class="control" type="button"></button>
+<button id="menu" class="control" type="button" data-en="Settings">設定</button>
+</div>
+</header>
 <section class="scoreboard" aria-label="石の数">
 <div class="score" id="yourCard"><span class="sample black" id="yourStone" aria-hidden="true"></span><span data-en="You">あなた</span><strong id="yourScore">2</strong></div>
 <div class="score" id="aiCard"><span class="sample white" id="aiStone" aria-hidden="true"></span>AI<strong id="aiScore">2</strong></div>
@@ -147,9 +171,47 @@ label,.actions button{min-width:0}
 <div class="stage"><div id="board" class="board" role="group" aria-label="盤面"></div></div>
 <footer aria-live="polite" aria-atomic="true"><div id="turn" data-en="Game settings">対局設定</div><div id="notice"></div></footer>
 </main>
+<section id="game-guide" class="game-guide" tabindex="-1">
+  <div lang="ja">
+    <h2>クイックリバーシの遊び方・攻略のコツ</h2>
+    <p>「クイックリバーシ」は、アプリ不要・無料でブラウザからすぐにCPUと対戦できる定番ボードゲーム（オセロ形式の戦略パズル）です。通勤・通学の合間や休憩時間にテンポよく対局を楽しめます。</p>
+    <h3>基本の操作方法</h3>
+    <p>黒が先攻です。石を置けるマスには印が付き、置けるマスがないときは自動でパスします。</p>
+    <ul>
+      <li>自分の石で相手の石を縦・横・斜めのいずれかで挟めるマスをタップ（クリック）して石を置きます。</li>
+      <li>挟まれた相手の石はすべて自分の色にひっくり返ります。</li>
+      <li>お互いに石を置ける場所がなくなったら対局終了となり、最終的に盤面の石が多い方が勝利です。</li>
+    </ul>
+    <h3>勝利するための攻略のコツ</h3>
+    <ul>
+      <li><strong>四隅（角）を最優先で狙う：</strong>角に置いた石は絶対にひっくり返されないため、角を取れるチャンスを逃さないようにしましょう。</li>
+      <li><strong>角のすぐ隣のマス（X打ち・C打ち）を避ける：</strong>序盤〜中盤に角の斜め隣や真横に石を置くと、相手に角を奪われやすくなります。</li>
+      <li><strong>序盤は石を取りすぎない：</strong>一度にたくさん裏返すよりも、自分が次に置ける場所（着手可能数）を多く残すのが勝利への近道です。</li>
+    </ul>
+  </div>
+  <div lang="en">
+    <h2>How to Play &amp; Tips for Quick Reversi</h2>
+    <p>Quick Reversi is a free, no-download browser board game where you can jump straight into a fast-paced match against the CPU. Ideal for quick strategy sessions on mobile or desktop.</p>
+    <h3>Controls &amp; Rules</h3>
+    <p>Black goes first. Markers show legal moves. If you have no legal moves, you pass automatically.</p>
+    <ul>
+      <li>Tap or click a valid square to place your disc so that it traps one or more opponent discs horizontally, vertically, or diagonally.</li>
+      <li>All trapped opponent discs flip to your color.</li>
+      <li>When neither player can make a legal move, the game ends and the player with more discs on the board wins.</li>
+    </ul>
+    <h3>Tips for Winning</h3>
+    <ul>
+      <li><strong>Prioritize the four corners:</strong> Corner discs can never be flipped, making them the strongest positions on the board.</li>
+      <li><strong>Avoid squares adjacent to empty corners:</strong> Placing discs diagonally or orthogonally next to an open corner often gives your opponent an easy corner capture.</li>
+      <li><strong>Keep your move options open early on:</strong> Flipping fewer discs in the opening and midgame helps restrict your opponent's legal moves.</li>
+    </ul>
+  </div>
+  <a id="backToGame" href="#reversi" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 <dialog id="settings" aria-labelledby="settingsTitle">
 <div class="dialog-bar">
 <a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
+<button class="control help" type="button" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
 <div class="language-slot"></div></div>
 <h2 id="settingsTitle" data-en="Game settings">対局設定</h2>
 <form id="config">
@@ -157,11 +219,6 @@ label,.actions button{min-width:0}
 <label><span data-en="AI difficulty">AIの強さ</span><select id="level"><option value="easy" data-en="Easy (Random moves)">初級（ランダム）</option><option value="medium" selected data-en="Medium (Favors corners)">中級（角を優先）</option><option value="hard" data-en="Hard (3–4 moves ahead)">上級（3〜4手先読み）</option></select></label>
 <label><span data-en="Turn order">手番</span><select id="order"><option value="black" data-en="Go first (Black)">先攻（黒）</option><option value="white" data-en="Go second (White)">後攻（白）</option><option value="random" data-en="Random">ランダム</option></select></label>
 <label><span data-en="Theme">テーマ</span><select id="theme"><option value="classic" data-en="Classic">クラシック</option><option value="neon" data-en="Dark Neon">ダーク・ネオン</option><option value="wood" data-en="Café Wood">カフェ・ウッド</option></select></label>
-<details>
-  <summary data-en="How to Play">遊び方</summary>
-  <p data-en="Black goes first. Tap a marked square to trap enemy discs between your discs in a straight line, including diagonals. Trapped discs flip to your color.">黒が先攻です。印のあるマスをタップして、縦・横・斜めに相手の石を挟むと、自分の色に変わります。</p>
-  <p data-en="If you have no legal moves, you pass automatically. When neither side can move, the player with more discs wins.">置けるマスがないときは自動でパスします。両者とも置けなくなったら、石の多い方が勝ちです。</p>
-</details>
 <div class="actions"><button type="button" class="control" id="resume" hidden data-en="Resume">対局に戻る</button><button class="control primary" id="start">対局開始</button></div>
 </form>
 </dialog>
@@ -194,7 +251,7 @@ function applyLanguage() {
   }
   document.querySelector('.scoreboard').setAttribute('aria-label', tr('石の数', 'Disc counts'));
   board.setAttribute('aria-label', tr('盤面', 'Reversi board'));
-  sound.textContent = soundModes[soundMode]();
+  renderSound();
   updateStartLabel();
   render();
   if (result.open) updateResult();
@@ -211,6 +268,14 @@ const soundModes = [
   () => tr('👾 レトロ（ピコッ）', '👾 Retro'),
   () => tr('🔇 ミュート（無音）', '🔇 Muted')
 ];
+function renderSound() {
+  const label = soundModes[soundMode]();
+  const text = document.createElement('span');
+  text.textContent = label.slice(label.indexOf(' '));
+  sound.replaceChildren(label.split(' ')[0], text);
+  sound.title = label;
+  sound.setAttribute('aria-label', label);
+}
 const scale = [0, 2, 4, 5, 7, 9, 11];
 let soundMode = 0, audio, volume, activeStrike;
 const flipInterval = 80;
@@ -387,7 +452,7 @@ function schedule(action, delay) {
   resumeTimer();
 }
 function resumeTimer() {
-  if (!pending || settings.open) return;
+  if (!pending || settings.open || guideSource) return;
   timer = setTimeout(() => {
     const {action} = pending;
     pending = null;
@@ -588,6 +653,38 @@ get('config').addEventListener('submit', event => {
   order = get('order').value;
   startGame();
 });
+// Keep the current settings and any pending CPU turn while the guide is open.
+let guideSource = null;
+const guide = get('game-guide');
+for (const button of document.querySelectorAll('.help')) {
+  button.addEventListener('click', event => {
+    event.stopPropagation();
+    guideSource = button;
+    clearTimeout(timer);
+    if (settings.open) settings.close();
+    get('reversi').inert = true;
+    guide.focus({preventScroll:true});
+    guide.scrollIntoView({behavior:'smooth'});
+  });
+}
+function restoreGame() {
+  if (!guideSource) return;
+  const source = guideSource;
+  guideSource = null;
+  get('reversi').inert = false;
+  if (settings.contains(source)) settings.showModal();
+  else resumeTimer();
+  source.focus({preventScroll:true});
+}
+window.addEventListener('scroll', () => {
+  if (window.scrollY === 0) restoreGame();
+}, {passive:true});
+get('backToGame').addEventListener('click', event => {
+  event.preventDefault();
+  event.stopPropagation();
+  if (window.scrollY === 0) restoreGame();
+  else window.scrollTo({top:0,behavior:'smooth'});
+});
 get('menu').addEventListener('click', openSettings);
 get('resume').addEventListener('click', () => settings.close());
 settings.addEventListener('close', () => {
@@ -603,7 +700,7 @@ get('again').addEventListener('click', () => {
 });
 sound.addEventListener('click', () => {
   soundMode = (soundMode + 1) % soundModes.length;
-  sound.textContent = soundModes[soundMode]();
+  renderSound();
   if (volume) volume.gain.value = soundMode === 2 ? 0 : 1;
   if (soundMode === 2) activeStrike?.stop();
   else unlockAudio();
