@@ -20,10 +20,14 @@
 <style>
   :root { color-scheme: dark; font-family: system-ui, sans-serif; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+  html, body { margin: 0; overscroll-behavior: none; }
   body {
-    display: grid; place-items: center; height: 100vh; height: 100dvh;
-    color: #f4f8ff; background: radial-gradient(ellipse at 50% 20%, #212f4e, #080a14 70%);
+    display: grid; place-items: center; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 100vh auto; grid-template-rows: 100dvh auto;
+    color: #f4f8ff; background: #080a14 radial-gradient(ellipse at 50% 20%, #212f4e, #080a14 70%) no-repeat;
+    background-size: 100% 100vh; background-size: 100% 100dvh;
+  }
+  #game {
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   }
   main {
@@ -50,7 +54,7 @@
     position: absolute; inset: 0; display: grid; place-items: safe center;
     padding: calc(max(16px, env(safe-area-inset-top)) + 52px) max(16px, env(safe-area-inset-right))
       max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-    background: #080a1459; overflow: auto; overscroll-behavior: none;
+    background: #080a1459; overflow: auto;
   }
   [hidden] { display: none !important; }
   .card {
@@ -122,6 +126,28 @@ dialog.card { overflow-y: auto; max-height: calc(100dvh - 32px); }
 @media (max-width: 320px) {
   .portal-home { padding-inline: 4px; }
 }
+html[lang="ja"] .game-guide > [lang="en"],
+html[lang="en"] .game-guide > [lang="ja"] { display: none; }
+.game-guide {
+  width: min(680px, calc(100% - 32px)); margin: 28px auto max(48px, env(safe-area-inset-bottom));
+  padding: clamp(18px, 5vw, 36px); border: 1px solid #8aabdb55; border-radius: 24px;
+  background: #11172d; color: #c6d1eb; line-height: 1.8; overflow-wrap: anywhere;
+}
+.game-guide h2 { color: #f4f8ff; font-size: clamp(1.25rem, 4vw, 1.55rem); line-height: 1.45; text-wrap: balance; }
+.game-guide p { line-height: inherit; }
+.game-guide h3 { margin: 24px 0 8px; color: #aaffdf; font-size: 1.1rem; }
+.game-guide ul { margin: 0; padding-inline-start: 1.3em; }
+.game-guide li::marker { color: #aaffdf; }
+.game-guide li + li { margin-top: 10px; }
+.game-guide strong { color: #f4f8ff; }
+.help-actions { display: flex; gap: 8px; }
+.help-actions button { padding: 0 4px; font-size: clamp(12px, 3.6vw, 14px); white-space: nowrap; }
+#open-guide { color: #aaffdf; }
+.back-to-game {
+  display: flex; align-items: center; width: fit-content; min-height: 44px;
+  margin: 20px auto 0; padding: 0 12px; color: #aaffdf; font-size: .875rem;
+  font-weight: 700; text-underline-offset: 4px;
+}
 </style>
 </head>
 <body>
@@ -148,7 +174,10 @@ dialog.card { overflow-y: auto; max-height: calc(100dvh - 32px); }
       </div>
       <p class="record" id="title-best" aria-live="polite"></p>
       <button id="start" type="button" data-en="Start">スタート</button>
-      <button id="help" class="secondary" type="button" data-en="? How to Play &amp; Tips">？ 遊び方・コツ</button>
+      <div class="help-actions">
+        <button id="open-guide" class="secondary" type="button" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
+        <button id="help" class="secondary" type="button" aria-haspopup="dialog" data-en="Quick Rules">ルール早見表</button>
+      </div>
     </div>
   </section>
   <section class="screen" id="result" aria-labelledby="result-text" hidden>
@@ -175,6 +204,41 @@ dialog.card { overflow-y: auto; max-height: calc(100dvh - 32px); }
     <form method="dialog"><button autofocus data-en="Close">閉じる</button></form>
   </dialog>
 </main>
+<section class="game-guide" id="game-guide" tabindex="-1">
+  <div lang="ja">
+    <h2>STACK SHIFT（スタックシフト）の遊び方・攻略のコツ</h2>
+    <p>「STACK SHIFT」は、左右に動くブロックをタイミングよくタップして高く積み上げていく、インストール不要・無料のワンタップタイミングパズルゲームです。スマホの縦画面やPCブラウザで、通勤・通学の合間やちょっとした暇つぶしにサクッと遊べます。</p>
+    <h3>基本の操作方法</h3>
+    <ul>
+      <li>画面をタップ（PCの場合はクリックまたはスペースキー）すると、動いているブロックがその位置でストップします。</li>
+      <li>下のブロックと重なった部分だけが残り、はみ出した部分はカットされて次のブロックが小さくなります。</li>
+      <li>ブロックを完全に外して落とすとゲームオーバーです。</li>
+    </ul>
+    <h3>高得点を狙う攻略のコツ</h3>
+    <ul>
+      <li><strong>同じリズムでタップする：</strong>ブロックの移動速度に合わせて一定のリズムを刻むと、ズレを最小限に抑えられます。</li>
+      <li><strong>ジャストタイミング（パーフェクト）を狙う：</strong>下のブロックとぴったり重なるとブロックが削れず、連続で成功すると有利に進められます。</li>
+      <li><strong>難易度を使い分ける：</strong>まずは「EASY」で感覚をつかみ、慣れてきたらスピードの速い「MEDIUM」「HARD」でハイスコア更新に挑戦しましょう。</li>
+    </ul>
+  </div>
+  <div lang="en">
+    <h2>How to Play &amp; Tips for STACK SHIFT</h2>
+    <p>STACK SHIFT is a free, no-download one-tap timing puzzle game where you stack moving blocks as high as possible. Designed for quick play on both mobile portrait screens and desktop browsers, it is perfect for short breaks or daily commutes.</p>
+    <h3>Controls &amp; Rules</h3>
+    <ul>
+      <li>Tap the screen (or click / press Space on PC) to stop the moving block in place.</li>
+      <li>Only the overlapping area remains, while any overhanging part is sliced off, making the next block narrower.</li>
+      <li>Missing the stack completely ends the game.</li>
+    </ul>
+    <h3>Tips for High Scores</h3>
+    <ul>
+      <li><strong>Keep a steady rhythm:</strong> Tapping in sync with the block's speed helps minimize alignment errors.</li>
+      <li><strong>Aim for Perfect placements:</strong> Aligning the block precisely prevents it from shrinking and helps maintain your streak.</li>
+      <li><strong>Try all difficulty levels:</strong> Start on EASY to master the timing, then challenge MEDIUM and HARD for higher speeds and new records.</li>
+    </ul>
+  </div>
+  <a class="back-to-game" href="#game" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 <script>
 'use strict';
 
@@ -634,6 +698,18 @@ get('return').addEventListener('click', () => {
   get('start').focus({ preventScroll: true });
 });
 get('help').addEventListener('click', () => guide.showModal());
+get('open-guide').addEventListener('click', event => {
+  event.stopPropagation();
+  const section = get('game-guide');
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ behavior: 'smooth' });
+});
+document.querySelector('.back-to-game').addEventListener('click', event => {
+  event.preventDefault();
+  event.stopPropagation();
+  get('open-guide').focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 for (const button of levelButtons) {
   button.addEventListener('click', () => selectDifficulty(button.dataset.level));
 }
