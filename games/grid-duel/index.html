@@ -31,7 +31,7 @@
   font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 * { box-sizing:border-box }
-html,body { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none }
+html,body { margin:0; width:100%; overscroll-behavior:none }
 body { background:var(--base); color:var(--ink); user-select:none; -webkit-user-select:none }
 button { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
 button:focus-visible { outline:2px solid var(--p); outline-offset:2px }
@@ -169,13 +169,28 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
 .scrim { overflow:auto; grid-template-columns:minmax(0,1fr); align-items:safe center }
 .choice { min-width:0; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
 .theme-name { white-space:normal; line-height:1.15 }
+#help { color:var(--p); font-weight:700 }
+.game-guide {
+  width:min(680px,calc(100% - 28px)); margin:24px auto max(48px,env(safe-area-inset-bottom));
+  padding:clamp(18px,5vw,36px); border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(145deg,#18253e,var(--panel) 48%); box-shadow:inset 0 2px var(--p);
+  color:#d3def0; line-height:1.8; user-select:text; -webkit-user-select:text; overflow-wrap:anywhere;
+}
+.game-guide h2 { margin:0; font-size:clamp(20px,5vw,26px); color:var(--ink); line-height:1.45; text-wrap:balance }
+.game-guide h3 { margin:24px 0 10px; border-top:1px solid var(--line); padding-top:16px; color:var(--p); font-size:18px }
+.game-guide ul { padding-left:1.3em; margin:0 }
+.game-guide li+li { margin-top:10px }
+.game-guide li::marker { color:var(--a) }
+.game-guide strong { color:var(--ink) }
+#backToGame { display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:20px; color:var(--p); font-weight:700; text-underline-offset:4px }
 @media(max-width:540px) {
-  .top { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
-  .actions { display:contents }
-  .brand { grid-area:1/1/2/3; letter-spacing:.06em }
-  .brand small { display:inline }
-  .top .lang-switch { grid-area:1/3; justify-self:end }
-  .top .chip { min-width:0; padding:3px; justify-content:center; white-space:normal }
+  .top,.actions { gap:4px }
+  .brand { font-size:clamp(12px,3.6vw,16px); letter-spacing:0 }
+  .top .chip { padding:3px 5px; justify-content:center }
+  .home-link,#sound { font-size:0; min-width:34px }
+  .home-link::before { content:"🏠"; font-size:15px }
+  #sound::before { content:"🔊"; font-size:15px }
+  #sound[aria-pressed="false"]::before { content:"🔇" }
   header { gap:4px }
   .scores strong { white-space:normal }
   #setup { padding:9px }
@@ -183,6 +198,11 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
   #themes { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-flow:row }
   #themes .choice { display:flex; align-items:center; gap:5px; min-height:28px }
   .theme-name { margin:0; font-size:10px }
+}
+@media(max-width:360px) {
+  .top .lang-switch button { min-width:27px }
+  .top,.actions { gap:3px }
+  .top .chip { padding-inline:3px }
 }
 @media(max-height:650px) and (orientation:portrait) {
   .app { gap:4px; padding-block:5px }
@@ -227,14 +247,14 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="duel">
   <header>
     <div class="top">
       <h1 class="brand"><span data-copy="ja">光路 <small>GRID DUEL</small></span><span data-copy="en">GRID DUEL</span></h1>
       <div class="actions">
         <a class="chip home-link" href="../../" aria-label="Pockemeのトップへ戻る" data-label="Back to Pockeme home" data-en="🏠 Home">🏠 ホーム</a>
         <button id="sound" class="chip" type="button" aria-pressed="true">サウンド ON</button>
-        <button id="help" class="chip" type="button" aria-label="遊び方" data-label="How to Play" data-en="How to Play ?">遊び方 ？</button>
+        <button id="help" class="chip" type="button" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
         <div class="lang-switch" role="group" aria-label="言語 / Language">
           <button type="button" lang="ja" data-lang="ja" aria-label="日本語">JP</button>
           <span aria-hidden="true">/</span>
@@ -309,20 +329,47 @@ html:lang(en) [data-copy="ja"], html:lang(ja) [data-copy="en"] { display:none }
 </div>
 <canvas id="confetti" aria-hidden="true" hidden></canvas>
 
-<dialog id="helpDialog">
-  <h2 data-en="How to Play">遊び方</h2>
-  <p data-copy="ja">自分の通った跡や壁を使って、<strong>AIの進む道を封じ込めて動けなくすれば勝ち</strong>です！逆に自分が閉じ込められたり、壁や軌跡・ブロックにぶつかると負けになります。</p>
-  <p data-copy="en"><strong>Trap the AI using your trail and walls so it has nowhere left to move!</strong> If you get boxed in or hit a wall, trail, or block, you lose.</p>
-  <p data-copy="ja">マス目を縦・横の4方向に進み続けます（斜め移動や真後ろへのUターンはできません）。自分とAIは毎ターン同時に1マス進み、通ったマスに軌跡を残します。両者が同じマスに進んだ場合や、同じターンに衝突した場合は引き分けです。</p>
-  <p data-copy="en">Move continuously in 4 directions (up, down, left, right—no diagonals or 180-degree U-turns). You and the AI advance 1 tile per turn simultaneously, leaving a trail behind. If both enter the same tile or collide on the same turn, it's a draw.</p>
-  <p data-copy="ja">スマホは盤面をスワイプするか、下の円形ジョイスティックの中心から上下左右へ指をずらして曲がります。指を離さずになぞって連続で方向転換できます。PCは矢印キー / WASDキーで操作できます。カウントダウン中から方向を入力できます。</p>
-  <p data-copy="en">On mobile, swipe the board or drag the circular joystick from its center in any cardinal direction. Slide without lifting your finger to turn continuously. On PC, use Arrow keys or WASD. You can buffer your initial direction during the countdown.</p>
-  <p data-copy="ja"><b>ノーマル</b>は障害物なし。<b>ブロック配置</b>は点対称の固定障害物。<b>ランダム迷路風</b>は試合ごとに壁の位置が変わります。</p>
-  <p data-copy="en"><b>Plain</b> has no obstacles. <b>Blocks</b> features symmetric fixed barriers. <b>Random Maze</b> generates a new wall layout every match.</p>
-  <p data-copy="ja">AIは強さに応じて、空きマスの広さや数手先の進路を考えて動きます。対戦中にこの画面を開くと一時停止します。</p>
-  <p data-copy="en">Stronger AI evaluates open space and thinks several moves ahead. Opening this screen during a match pauses the game.</p>
-  <form method="dialog"><button class="chip" autofocus data-en="Close">閉じる</button></form>
-</dialog>
+<section id="game-guide" class="game-guide" tabindex="-1">
+  <div data-copy="ja" lang="ja">
+    <h2>GRID DUEL（光路）の遊び方・攻略のコツ</h2>
+    <p>「GRID DUEL（光路）」は、ネオンに輝く42×42のグリッドに光の軌跡を描き、AIと進路を奪い合う無料の対戦アクションパズルです。インストール不要で、スマホのバーチャルジョイスティックやPCのキーボードで遊べます。</p>
+    <h3>基本の操作方法</h3>
+    <ul>
+      <li>スマホでは盤面をスワイプするか、画面下のジョイスティックの中心から上下左右に指を動かします。指を離さずに続けて曲がれます。PCでは矢印キーまたはWASDキーを使います。</li>
+      <li>自分とAIは毎ターン同時に1マスずつ進み、通ったマスに光路が残ります。斜め移動と真後ろへのUターンはできません。カウントダウン中から方向を入力できます。</li>
+      <li>自分やAIの光路、外周の壁、障害物にぶつかるとクラッシュします。AIだけが先にクラッシュすれば勝利、自分だけなら敗北です。同じマスに進んだ場合や同じターンに両者が衝突した場合は引き分けです。</li>
+    </ul>
+    <h3>対戦設定と戦績</h3>
+    <p>スピードとAIの強さはそれぞれ3段階です。「ノーマル」は障害物なし、「ブロック配置」は点対称の固定障害物があり、「ランダム迷路風」は対戦ごとに壁の配置が変わります。</p>
+    <p>対戦中に遊び方を開くと一時停止し、盤面に戻ると再開します。勝ち・負け・引き分けは「今回」と「通算」に分けて表示され、通算戦績はこのブラウザに保存されます。</p>
+    <h3>勝利するための攻略のコツ</h3>
+    <ul>
+      <li><strong>広いスペースを確保する：</strong>序盤は中央へ進み、AIが使える空間を狭めましょう。迷路では中央にこだわらず、広い区画への入口を先に押さえるのが有効です。</li>
+      <li><strong>逃げ道を残す：</strong>曲がる前に、次に抜けられる方向を確認しましょう。狭い場所で何度も折り返すと、自分の光路に囲まれてしまいます。</li>
+      <li><strong>AIの一歩先を読む：</strong>並走中は相手より先に通れるマスを狙い、光路で進路を塞ぎましょう。同じターンに同じマスへ入ると引き分けです。</li>
+    </ul>
+  </div>
+  <div data-copy="en" lang="en">
+    <h2>How to Play &amp; Tips for GRID DUEL</h2>
+    <p>GRID DUEL is a free, no-download action puzzle game where you outmaneuver an AI opponent by leaving trails of light across a 42×42 neon grid. Play on mobile with a virtual joystick or on a desktop keyboard.</p>
+    <h3>Controls &amp; Rules</h3>
+    <ul>
+      <li>On mobile, swipe the board or drag from the center of the joystick up, down, left or right. Keep your finger down to make consecutive turns. On PC, use the arrow keys or WASD.</li>
+      <li>You and the AI move one cell at the same time each turn, leaving solid trails behind. You can steer during the countdown. Diagonal moves and U-turns are not allowed.</li>
+      <li>Hitting either trail, the arena border or an obstacle causes a crash. You win if the AI crashes first and lose if you crash first. Entering the same cell or crashing on the same turn results in a draw.</li>
+    </ul>
+    <h3>Match Settings &amp; Records</h3>
+    <p>Choose from three speeds and three AI levels. Plain has no obstacles, Blocks has fixed, symmetric barriers, and Random Maze generates a new wall layout for each match.</p>
+    <p>Opening this guide pauses the match. Return to the board to resume. Session and Total track wins, losses and draws separately. Your browser saves the totals.</p>
+    <h3>Tips for Winning</h3>
+    <ul>
+      <li><strong>Claim open space:</strong> Move toward the center early to limit the AI’s options. In a maze, securing the entrance to a large open area can be more valuable than reaching the center.</li>
+      <li><strong>Keep an escape route open:</strong> Check where you can turn next. Tight turns in a small area can trap you inside your own trail.</li>
+      <li><strong>Cut off the AI’s path:</strong> When racing side by side, cross into a lane you can reach before the AI. Arriving at the same cell together only earns a draw.</li>
+    </ul>
+  </div>
+  <a id="backToGame" href="#duel" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 
 <dialog id="resetDialog">
   <h2 data-en="Reset match records?">戦績をリセットしますか？</h2>
@@ -1004,7 +1051,7 @@ $("back").addEventListener("click", () => {
 
 function syncPause() {
   if (phase !== "play" && phase !== "countdown") return;
-  const shouldPause = document.hidden || $("helpDialog").open || $("resetDialog").open;
+  const shouldPause = document.hidden || readingGuide || $("resetDialog").open;
   if (shouldPause && pausedAt === null) {
     pausedAt = performance.now();
     swipe = null;
@@ -1022,11 +1069,26 @@ function syncPause() {
   }
 }
 document.addEventListener("visibilitychange", syncPause);
-$("help").addEventListener("click", () => {
-  $("helpDialog").showModal();
+let readingGuide = false;
+$("help").addEventListener("click", event => {
+  event.stopPropagation();
+  readingGuide = true;
   syncPause();
+  $("game-guide").focus({preventScroll:true});
+  $("game-guide").scrollIntoView({behavior:"smooth"});
 });
-$("helpDialog").addEventListener("close", syncPause);
+$("backToGame").addEventListener("click", event => {
+  event.preventDefault();
+  event.stopPropagation();
+  $("help").focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+window.addEventListener("scroll", () => {
+  const away = window.scrollY > 1;
+  if (readingGuide === away) return;
+  readingGuide = away;
+  syncPause();
+}, {passive:true});
 $("reset").addEventListener("click", () => {
   $("resetDialog").returnValue = "";
   $("resetDialog").showModal();
@@ -1140,7 +1202,7 @@ for (const eventName of ["pointercancel", "lostpointercapture"]) {
 }
 
 const switcher = document.querySelector(".lang-switch");
-for (const dialog of [$("helpDialog"), $("resetDialog")]) dialog.prepend(switcher.cloneNode(true));
+$("resetDialog").prepend(switcher.cloneNode(true));
 const languageButtons = document.querySelectorAll("[data-lang]");
 const texts = document.querySelectorAll("[data-en]");
 const labels = document.querySelectorAll("[data-label]");
