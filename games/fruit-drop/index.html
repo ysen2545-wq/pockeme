@@ -17,11 +17,12 @@
 <style>
   :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #fff6e2; background: #171923; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100dvh; overflow: hidden; }
-  body { background: radial-gradient(ellipse at top, #373044, transparent 65%); }
+  html, body { margin: 0; }
+  body { background: radial-gradient(ellipse at top, #373044, transparent 65%) no-repeat; background-size: 100% 100dvh; }
   main {
     position: relative;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
     margin-inline: auto;
     padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
       max(56px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
@@ -34,11 +35,11 @@
   header {
     grid-area: home;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr auto auto;
     align-items: center;
     gap: 4px;
   }
-  h1 { margin: 0; font-size: clamp(16px, 4.6vw, 21px); text-align: center; }
+  h1 { margin: 0; font-size: clamp(13px, 4.4vw, 21px); text-align: center; white-space: nowrap; }
   .portal-home { justify-self: start; }
   .lang-switch {
     display: flex; align-items: center; justify-self: end;
@@ -101,9 +102,6 @@
     footer { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; }
     footer span { white-space: normal; }
   }
-  @media (pointer: coarse), (max-width: 768px) {
-    .keyboard-help { display: none; }
-  }
 
 .portal-home {
   display:inline-flex; align-items:center; justify-content:center; flex:none;
@@ -123,13 +121,40 @@
       grid-template-rows: repeat(4, auto) minmax(0, 1fr); }
     .scores, .actions { justify-content: center; }
   }
+  #help { min-height: 40px; background: #342b42; border: 1px solid #675675; color: #ffd28b; font-size: 12px; font-weight: 700; }
+  @media (max-width: 370px) {
+    .portal-home, #help { padding-inline: 4px; font-size: 11px; }
+    .lang-switch button { min-width: 28px; }
+  }
+  @media (max-width: 300px) {
+    header { gap: 2px; }
+    h1 { font-size: 11px; }
+    .lang-switch button { min-width: 24px; }
+  }
+  html[lang="ja"] .game-guide [lang="en"], html[lang="en"] .game-guide [lang="ja"] { display: none; }
+  .game-guide {
+    width: min(680px, calc(100% - 28px)); margin: 24px auto max(48px, env(safe-area-inset-bottom));
+    padding: clamp(18px, 5vw, 36px); border-radius: 20px; border: 1px solid #675675;
+    background: linear-gradient(145deg, #332940, #211e2e 55%); color: #e4dcea;
+    font: 400 16px/1.8 system-ui, sans-serif; overflow-wrap: anywhere;
+  }
+  .game-guide h2 { color: #fff6e2; font-size: clamp(20px, 5vw, 26px); line-height: 1.45; text-wrap: balance; }
+  .game-guide h3 { margin: 24px 0 8px; color: #ffd28b; font-size: 18px; }
+  .game-guide p { margin-top: 12px; }
+  .game-guide ul { margin: 0; padding-left: 1.3em; }
+  .game-guide li + li { margin-top: 10px; }
+  .game-guide li::marker { color: #ff9eaf; }
+  .game-guide strong { color: #fff6e2; }
+  .evolution { padding: 14px; background: #191623; border-radius: 12px; line-height: 2; }
+  #backToGame { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 20px; color: #ffd28b; font-weight: 700; text-underline-offset: 4px; }
 </style>
 </head>
 <body>
-<main>
+<main id="fruit-game">
   <header>
     <a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
     <h1 data-en="Fruit Drop">果実ドロップ</h1>
+    <button type="button" id="help" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
     <div class="lang-switch" role="group" aria-label="言語 / Language">
       <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
       <span aria-hidden="true">/</span>
@@ -148,7 +173,7 @@
         <button id="sound" type="button" aria-label="サウンド" aria-pressed="true" title="音 ON">🔊</button>
       </div>
     </div>
-    <footer id="controls"><span data-en="Click or tap to drop">クリック・タップで落下</span><span class="keyboard-help" data-en="← → to move / Space to drop">← → で移動 / Space で落下</span></footer>
+    <footer id="controls"><span data-en="Drag to aim, release to drop">ドラッグで狙って、離すと落下</span></footer>
   </div>
   <div class="play">
     <div class="board">
@@ -161,6 +186,47 @@
     </div>
   </div>
 </main>
+<section id="game-guide" class="game-guide" tabindex="-1">
+  <div lang="ja">
+    <h2>果実ドロップの遊び方・攻略のコツ</h2>
+    <p>「果実ドロップ」は、上から果物を落として同じ種類の果物同士をくっつけ、より大きな果物へと進化させていく、インストール不要・無料の落ちもの物理パズルゲームです。スマホの縦画面やPCブラウザで、ちょっとした空き時間にサクッと遊べます。</p>
+    <h3>基本の操作方法</h3>
+    <ul>
+      <li>落としたい位置をタップまたはクリックします。左右にドラッグしてから離しても落とせます。PCでは盤面にフォーカスを合わせ、左右の矢印キーで移動、スペースキーまたはEnterキーで落下できます。</li>
+      <li>同じ種類の果物同士がぶつかると合体して、1段階大きな果物に進化し、できた果物に応じてスコアが加算されます。</li>
+      <li>同じ果物の上端が赤い点線「LIMIT」を2秒間超え続けるとゲームオーバーです。一瞬跳ね上がっても、時間内に線の下に戻れば続けられます。</li>
+    </ul>
+    <h3>果物の進化順と合体得点</h3>
+    <p class="evolution">さくらんぼ → ブルーベリー（2点）→ いちご（5点）→ ぶどう（9点）→ みかん（14点）→ りんご（20点）→ なし（27点）→ もも（35点）→ パイナップル（44点）→ メロン（54点）→ すいか（65点）</p>
+    <p>全部で11段階。最大の果物「すいか」が2つ合体すると、両方が消えて<strong>150点</strong>入ります。</p>
+    <h3>高得点を狙う攻略のコツ</h3>
+    <ul>
+      <li><strong>進化の順番を意識して端から並べる：</strong>大きい果物を片方の端に寄せ、その隣に1段階小さい果物を順に並べると連鎖合体しやすくなります。</li>
+      <li><strong>「NEXT（次の果物）」を確認する：</strong>落とせるのはさくらんぼからみかんまでの5種類です。次の果物の置き場も確保し、小さな果物が大きな果物の下に埋まるのを防ぎましょう。</li>
+      <li><strong>転がりや跳ね返りを計算に入れる：</strong>果物を隙間に落とし込むと、周りの果物を押して同じ種類のペアを近づけられます。</li>
+    </ul>
+  </div>
+  <div lang="en">
+    <h2>How to Play &amp; Tips for Fruit Drop</h2>
+    <p>Fruit Drop is a free, no-download physics merge puzzle game where you drop fruits into a container and combine matching pairs to evolve them into larger fruits. Optimized for quick sessions on both mobile and desktop browsers.</p>
+    <h3>Controls &amp; Rules</h3>
+    <ul>
+      <li>Tap or click to drop a fruit, or drag sideways and release. With the board focused, use the left and right arrow keys to aim and press Space or Enter to drop.</li>
+      <li>When two identical fruits touch, they merge into the next larger fruit. The new fruit determines how many points you earn.</li>
+      <li>The game ends if the top of the same fruit stays above the red dashed LIMIT line for 2 seconds. A brief bounce above the line is safe.</li>
+    </ul>
+    <h3>Fruit Evolution &amp; Merge Points</h3>
+    <p class="evolution">Cherry → Blueberry (2) → Strawberry (5) → Grapes (9) → Mandarin orange (14) → Apple (20) → Pear (27) → Peach (35) → Pineapple (44) → Melon (54) → Watermelon (65)</p>
+    <p>There are 11 stages. When two watermelons merge, both disappear and you earn <strong>150 points</strong>.</p>
+    <h3>Tips for High Scores</h3>
+    <ul>
+      <li><strong>Keep large fruits on one side:</strong> Arrange fruits in size order from one corner toward the other to trigger smooth chain merges.</li>
+      <li><strong>Always check the NEXT preview:</strong> Only the first five fruits, from cherry to mandarin orange, appear as drops. Leave room for the next fruit so it won’t get trapped under larger ones.</li>
+      <li><strong>Use physics and momentum:</strong> Take advantage of rolling and bouncing fruits to nudge matching pairs together.</li>
+    </ul>
+  </div>
+  <a id="backToGame" href="#fruit-game" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 (() => {
@@ -173,6 +239,24 @@
   const result = document.getElementById('result');
   const restart = document.getElementById('restart');
   const again = document.getElementById('again');
+  const help = document.getElementById('help');
+  const guide = document.getElementById('game-guide');
+  let reading = false;
+  help.addEventListener('click', event => {
+    event.stopPropagation();
+    reading = true;
+    guide.focus({ preventScroll: true });
+    guide.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('backToGame').addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    help.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('scroll', () => {
+    reading = window.scrollY > 1;
+  }, { passive: true });
 
   const languageKey = 'pockeme_lang';
   let language;
@@ -322,7 +406,7 @@
 
     for (const event of ['pointerup', 'click', 'keydown']) {
       document.addEventListener(event, gesture => {
-        if (!button.contains(gesture.target) && !gesture.target.closest?.('.lang-switch')) unlock();
+        if (!button.contains(gesture.target) && !gesture.target.closest?.('.lang-switch, #help, #game-guide')) unlock();
       }, true);
     }
     button.disabled = !Audio;
@@ -539,7 +623,7 @@
   }
 
   function drop() {
-    if (gameOver || elapsed() - lastDrop < cooldown) return;
+    if (reading || gameOver || elapsed() - lastDrop < cooldown) return;
     addFruit(current, aim, dropY);
     audio.drop();
     lastDrop = elapsed();
@@ -695,6 +779,11 @@
   let previous = performance.now();
   let accumulator = 0;
   function frame(now) {
+    if (reading) {
+      previous = now;
+      requestAnimationFrame(frame);
+      return;
+    }
     accumulator += clamp(now - previous, 0, step * 4);
     previous = now;
     while (!gameOver && accumulator >= step) {
