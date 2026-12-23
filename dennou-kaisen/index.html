@@ -99,10 +99,7 @@ aside{display:grid;gap:12px;align-content:start}
 .hp i.hit-drain{animation:hp-drain .65s .14s both}
 @keyframes hp-drain{from{width:var(--before-hit)}}
 @keyframes cursor-click{0%{translate:12px 10px}45%{translate:0 0;scale:.83}100%{translate:0 0}}
-dialog{width:min(640px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--ink);padding:24px;border:1px solid var(--green);background:#061410}
-dialog::backdrop{background:#010805dc}
-.manual-head,.diagram{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.manual-head{justify-content:space-between}
+.diagram{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .manual-section{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
 .manual-section p{margin-top:7px}
 .table-scroll{overflow-x:auto;margin-top:10px}
@@ -157,8 +154,6 @@ nav button{overflow-wrap:anywhere}
   #setup{position:static;transform:none;width:100%;margin:14px 0;padding:10px}
   .options{margin:12px 0;gap:8px}
   select{font-size:14px;padding:8px 4px;width:100%}
-  dialog{padding:12px}
-  .manual-head>div:first-child{width:100%}
   .spec-table,.spec-table tbody,.spec-table tr,.spec-table tbody th{display:block;min-width:0;width:100%}
   .spec-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .spec-table tr+tr{margin-top:12px}
@@ -166,23 +161,74 @@ nav button{overflow-wrap:anywhere}
   .spec-table td{display:grid;grid-template-columns:34% minmax(0,1fr);gap:8px;border-top:none}
   .spec-table td::before{content:attr(data-label);color:var(--dim)}
 }
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+.game-guide{width:min(100%,700px);margin:30px auto 0;padding:clamp(16px,4vw,32px);border:1px solid #397454;border-top:2px solid var(--green);background:linear-gradient(150deg,#09251c,#061410 48%);overflow-wrap:anywhere}
+.game-guide h2{font-size:clamp(19px,4vw,25px);color:var(--green);line-height:1.45;letter-spacing:.02em;text-wrap:balance}
+.game-guide h3{margin:20px 0 8px;color:var(--cyan);font-size:17px}
+.manual-section h3{margin-top:0}
+.game-guide p,.game-guide ul{font:400 16px/1.75 system-ui,sans-serif;margin:12px 0}
+.game-guide ul{padding-left:1.25em}
+.game-guide li+li{margin-top:12px}
+.game-guide li::marker,.game-guide strong{color:#9cf6bd}
+#back-game{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:44px;color:var(--cyan);border:1px solid var(--line);text-underline-offset:4px}
+.topbar>*{white-space:nowrap;min-height:38px}
+#manual-open{color:var(--cyan)}
+#log{overscroll-behavior:contain}
+@media(min-width:701px){
+  main:has(#stage:not(.menu)) .masthead{gap:6px;padding-bottom:8px}
+  main:has(#stage:not(.menu)) h1{font-size:clamp(24px,4dvh,40px)}
+  main:has(#stage:not(.menu)) .subtitle{display:none}
+  #stage:not(.menu) .axes{width:min(100%,max(332px,100dvh - 400px));margin:auto}
+}
+@media(max-width:700px){
+  main{padding:6px}
+  .topbar{gap:3px}
+  .topbar button,.home{font-size:11px;padding:4px}
+  #sound,#bgm{min-width:0}
+  .lang-switch{gap:0}
+  .lang-switch button{padding:4px 6px;min-height:30px}
+  .masthead{gap:5px;padding-bottom:5px}
+  .masthead h1,html:lang(en) h1{font-size:19px}
+  .masthead .subtitle{display:none}
+  .metrics{padding:5px 0;font-size:11px}
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  nav button{min-height:34px;font-size:11px;padding:4px 1px}
+  nav button:disabled{display:none}
+  #spectate{grid-column:span 2}
+  #battle{margin-top:6px;gap:8px}
+  #battle>.panel{padding:5px}
+  .scope-head,.scope-foot{font-size:10px;gap:2px}
+  .scope-foot,#phase{margin-top:3px}
+  #phase{font-size:12px}
+  #pass{min-height:34px;font-size:12px;padding:4px 10px}
+  .axes{width:min(100%,max(270px,100dvh - 242px));margin:auto;grid-template-columns:16px minmax(0,1fr);grid-template-rows:16px auto}
+}
+@media(max-width:440px){
+  .home{font-size:0;padding-inline:6px}
+  .home::before{content:"🏠";font-size:15px}
+  .topbar button{padding-inline:3px}
+  #sound{font-size:0;min-width:34px}
+  #sound::before{content:"🔊";font-size:15px}
+  #sound[aria-pressed=false]::before{content:"🔇"}
+}
 </style>
 </head>
 <body>
-<main>
+<main id="naval">
 <header class="masthead">
-<div class="topbar"><a class="home" href="../">🏠 ホーム</a><small class="system">SYS: ONLINE</small><div class="lang-switch" role="group" aria-label="JP / EN"><button type="button" data-lang="ja" lang="ja">JP</button>/<button type="button" data-lang="en" lang="en">EN</button></div></div>
+<div class="topbar"><a class="home" href="../" aria-label="🏠 ホーム">🏠 ホーム</a>
+<button id="manual-open" type="button" aria-controls="game-guide">？ 遊び方</button>
+<button id="sound" aria-pressed="true">SOUND ON</button>
+<button id="bgm" aria-pressed="true">BGM ON</button>
+<div class="lang-switch" role="group" aria-label="JP / EN"><button type="button" data-lang="ja" lang="ja">JP</button>/<button type="button" data-lang="en" lang="en">EN</button></div></div>
 <div><h1>電脳海戦</h1><span class="subtitle">CYBER NAVAL WARFARE</span></div>
 </header>
 <div class="metrics" id="score"></div>
 <nav aria-label="作戦コントロール">
-<button id="manual-open" type="button">作戦マニュアル / HOW TO PLAY</button>
 <button id="spectate" type="button">デモ観戦（遊び方実演）</button>
 <button id="abort" disabled>撤退 / ABORT</button>
 <button id="retry" disabled>再出撃 / RETRY</button>
 <button id="reset">戦績消去 / RESET SCORE</button>
-<button id="sound" aria-pressed="true">SOUND ON</button>
-<button id="bgm" aria-pressed="true">BGM ON</button>
 </nav>
 <button id="demo-back" type="button" hidden>出撃設定に戻る</button>
 <div id="stage" class="menu">
@@ -227,23 +273,54 @@ nav button{overflow-wrap:anywhere}
 </aside>
 </section>
 </div>
+<section id="game-guide" class="game-guide" tabindex="-1">
+<div lang="ja">
+<h2>電脳海戦（CYBER NAVAL WARFARE）の遊び方・攻略のコツ</h2>
+<p>「電脳海戦 CYBER NAVAL WARFARE」は、戦艦・潜水艦・戦闘機・ドローンを指揮してAIと戦う、インストール不要・無料のターン制海戦ストラテジーゲームです。スマホやPCブラウザで、索敵と射程をめぐる駆け引きを楽しめます。</p>
+<h3>基本の操作方法</h3>
+<ul>
+<li><strong>出撃設定：</strong>作戦海域と敵指揮官の強さ（LV 1〜3）を選んで出撃します。各軍は7×7で6機、9×9で9機、11×11で13機。各ユニットは1マスを占め、決まった陣形に自動配置されます。</li>
+<li><strong>移動と攻撃：</strong>水色の味方をタップまたはクリックし、青枠の空きマスを選ぶと移動、赤枠の敵を選ぶと攻撃します。自分の手番にできるのは1機の移動か攻撃を1回です。何もしないときは「手番終了」を押します。</li>
+<li><strong>勝利条件：</strong>攻撃でHPを0以下にすると撃破です。敵の旗艦（戦艦）をすべて撃破すると勝利し、自軍の戦艦をすべて失うと敗北します。7×7と9×9は各軍1隻、11×11は各軍2隻の戦艦を守ります。</li>
+</ul>
+<h3>勝利するための攻略のコツ</h3>
+<ul>
+<li><strong>戦艦の死角を守る：</strong>戦艦の射程は縦横2〜3マスです。隣の敵や斜めの敵には撃てないので、戦闘機を近くに残して潜水艦の接近に備えましょう。</li>
+<li><strong>索敵してから前進する：</strong>潜水艦は探知範囲の外では見えません。ドローンや戦闘機を先に出し、旗艦の周りを確認しましょう。</li>
+<li><strong>戦闘ログで残りHPを読む：</strong>味方の潜水艦は敵戦艦に隣接すると1発45ダメージを与えます。無傷の戦艦はHP120なので、潜水艦だけなら3回の攻撃が必要です。</li>
+</ul>
+</div>
+<div lang="en">
+<h2>How to Play &amp; Tips for CYBER NAVAL WARFARE</h2>
+<p>CYBER NAVAL WARFARE is a free, no-download turn-based naval strategy game. Command battleships, submarines, fighters and drones against the AI on mobile or desktop. Scout for hidden submarines and use each unit’s range to protect your flagships.</p>
+<h3>Controls &amp; Rules</h3>
+<ul>
+<li><strong>Deployment:</strong> Choose a battle zone and an enemy commander from LV 1 to 3, then select Deploy. Each side has 6 units on a 7×7 grid, 9 on a 9×9 grid or 13 on an 11×11 grid. Units deploy automatically in fixed formations, one per square.</li>
+<li><strong>Move or attack:</strong> Tap or click a cyan unit, then choose a blue-outlined empty square to move or a red-outlined enemy to attack. You can move or attack once with one unit per turn. Choose Pass Turn to do neither.</li>
+<li><strong>Victory:</strong> A unit is destroyed when its HP reaches zero or below. Destroy all enemy battleships to win. Lose all of yours and you lose the battle. Each side has one battleship on the 7×7 and 9×9 boards and two on the 11×11 board.</li>
+</ul>
+<h3>Tips for Winning</h3>
+<ul>
+<li><strong>Guard your battleships’ blind spots:</strong> Battleships fire two or three squares horizontally or vertically. Keep a fighter nearby to cover adjacent and diagonal squares against submarines.</li>
+<li><strong>Scout before advancing:</strong> Submarines are hidden outside detection range. Send a drone or fighter ahead to check the waters around your flagship.</li>
+<li><strong>Track damage in the combat log:</strong> An adjacent submarine deals 45 damage per hit to a battleship. A battleship starts with 120 HP, so three submarine attacks can sink it.</li>
+</ul>
+</div>
+<div class="diagram"><span class="sample">青枠　移動</span><span class="sample hit">赤枠　攻撃</span></div>
+<section class="manual-section"><h3>兵器の三すくみ</h3><div class="diagram" id="manual-counter"></div><p>矢印の先にいる兵器にはダメージが1.5倍になります。</p></section>
+<section class="manual-section"><h3>ステルスと索敵</h3><div class="diagram" id="manual-scan"></div><p>潜水艦は敵から周囲1マス以内に接近されると発見されます。戦闘機とドローンは斜めを含め、周囲2マスまで潜水艦を探知します。</p></section>
+<section class="manual-section"><h3>兵器スペック一覧</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="兵器スペック一覧">
+<table class="spec-table"><caption>各兵器の移動範囲・攻撃射程・特性</caption>
+<thead><tr><th scope="col">兵器</th><th scope="col">移動範囲</th><th scope="col">攻撃射程</th><th scope="col">相性・特殊能力</th></tr></thead>
+<tbody id="manual-specs"></tbody></table></div></section>
+<a id="back-game" href="#naval">▲ ゲームに戻る</a>
+</section>
 <footer class="tactical-footer">
 
 <a id="footer-share" class="share-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">Xで戦果をシェア</a>
 <small>© 2026 電脳海戦 PROJECT</small>
 </footer>
-<dialog id="manual" aria-labelledby="manual-title">
-<div class="manual-head"><div><small>CIC / 操作要領</small><h2 id="manual-title">作戦マニュアル / HOW TO PLAY</h2></div><div class="lang-switch" role="group" aria-label="JP / EN"><button type="button" data-lang="ja" lang="ja">JP</button>/<button type="button" data-lang="en" lang="en">EN</button></div><form method="dialog"><button autofocus>閉じる</button></form></div>
-<section class="manual-section"><h2>作戦目的</h2><p>敵旗艦（戦艦）をすべて撃破するか、敵部隊を全滅させれば勝利です。</p></section>
-<section class="manual-section"><h2>基本操作</h2><p>味方ユニットを選び、青枠の空きマスへ移動するか、赤枠の敵を攻撃します。移動も攻撃もしないときは「手番終了」を押します。</p><div class="diagram"><span class="sample">青枠　移動</span><span class="sample hit">赤枠　攻撃</span></div></section>
-<section class="manual-section"><h2>兵器の三すくみ</h2><div class="diagram" id="manual-counter"></div><p>矢印の先にいる兵器にはダメージが1.5倍になります。</p></section>
-<section class="manual-section"><h2>ステルスと索敵</h2><div class="diagram" id="manual-scan"></div><p>潜水艦は敵から周囲1マス以内に接近されると発見されます。戦闘機とドローンは斜めを含め、周囲2マスまで潜水艦を探知します。</p></section>
-<section class="manual-section"><h2>兵器スペック一覧</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="兵器スペック一覧">
-<table class="spec-table"><caption>各兵器の移動範囲・攻撃射程・特性</caption>
-<thead><tr><th scope="col">兵器</th><th scope="col">移動範囲</th><th scope="col">攻撃射程</th><th scope="col">相性・特殊能力</th></tr></thead>
-<tbody id="manual-specs"></tbody></table></div></section>
-</dialog>
 </main>
 <script>
 "use strict";
@@ -253,7 +330,8 @@ try { lang=localStorage.getItem("pockeme_lang"); } catch {}
 if(lang!=="ja" && lang!=="en") lang=/^ja(?:-|$)/i.test(navigator.language)?"ja":"en";
 const english={
   "電脳海戦": "Cyber Naval Warfare",
-  "作戦マニュアル / HOW TO PLAY": "How to Play",
+  "？ 遊び方": "? How to Play",
+  "▲ ゲームに戻る": "▲ Back to Game",
   "デモ観戦（遊び方実演）": "Watch Demo",
   "撤退 / ABORT": "Abort",
   "再出撃 / RETRY": "Retry",
@@ -278,12 +356,6 @@ const english={
   "ユニット情報": "Unit Intel",
   "Xで戦果をシェア": "Share on X",
   "© 2026 電脳海戦 PROJECT": "© 2026 Cyber Naval Warfare Project",
-  "CIC / 操作要領": "CIC / FIELD MANUAL",
-  "閉じる": "Close",
-  "作戦目的": "Mission Objective",
-  "敵旗艦（戦艦）をすべて撃破するか、敵部隊を全滅させれば勝利です。": "Destroy all enemy flagships (battleships) or wipe out the entire enemy fleet to win.",
-  "基本操作": "Controls",
-  "味方ユニットを選び、青枠の空きマスへ移動するか、赤枠の敵を攻撃します。移動も攻撃もしないときは「手番終了」を押します。": "Select a friendly unit. Choose an empty square outlined in blue to move, or an enemy outlined in red to attack. Select Pass Turn to do neither.",
   "青枠　移動": "Blue: Move",
   "赤枠　攻撃": "Red: Attack",
   "兵器の三すくみ": "Unit Matchups",
@@ -473,8 +545,8 @@ function saveScore(){
 }
 // Synthesis only: separate effects and music buses feed one peak-controlled mix.
 let effectsBus,musicBus,duck,noiseBuffer,musicTimer,nextBeat,beatIndex=0;
-let musicEnabled=true,pageHidden=false;
-const audible=()=>context && !muted && !pageHidden && !document.hidden;
+let musicEnabled=true,pageHidden=false,readingGuide=false;
+const audible=()=>context && !readingGuide && !muted && !pageHidden && !document.hidden;
 const inMission=()=>!demo || tutorialAudio;
 const musicActive=()=>audible() && musicEnabled && inMission() && !done;
 const voices=new Map();
@@ -516,7 +588,8 @@ function initAudio(){
   }catch{ return; }
 }
 for(const event of ["touchend","pointerup","keydown","click"]){
-  document.addEventListener(event,()=>{
+  document.addEventListener(event,gesture=>{
+    if(gesture.target.closest?.("#manual-open,#game-guide")) return;
     if(!context || context.state!=="running") initAudio();
   },{capture:true,passive:true});
 }
@@ -840,7 +913,7 @@ function advanceTutorial(){
 }
 function schedule(){
   clearTimeout(timer);
-  if($("manual").open) return;
+  if(readingGuide) return;
   if(demo){
     if(done){
       if(!tutorialAudio) timer=setTimeout(start,6500);
@@ -1080,7 +1153,8 @@ function deploy(){
   level=+$("level").value;
   showMenu(false);
   start();
-  $("pass").focus();
+  $("pass").focus({preventScroll:true});
+  window.scrollTo(0,0);
 }
 function watchTutorial(){
   tutorialAudio=true;
@@ -1118,11 +1192,32 @@ $("spectate").onclick=watchTutorial;
 $("tutorial-replay").onclick=watchTutorial;
 $("tutorial-deploy").onclick=deploy;
 $("demo-back").onclick=()=>{enterDemo();$("spectate").focus();};
-$("manual-open").onclick=()=>{
-  $("manual").showModal();
-  clearTimeout(timer);
+function setReading(value){
+  if(readingGuide===value) return;
+  readingGuide=value;
+  syncAudio();
+  schedule();
+}
+$("manual-open").onclick=event=>{
+  event.stopPropagation();
+  setReading(true);
+  $("game-guide").focus({preventScroll:true});
+  $("game-guide").scrollIntoView({behavior:"smooth"});
 };
-$("manual").addEventListener("close",schedule);
+$("back-game").onclick=event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  $("manual-open").focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+let lastScrollY=window.scrollY;
+window.addEventListener("scroll",()=>{
+  const returning=window.scrollY<lastScrollY;
+  lastScrollY=window.scrollY;
+  if(window.scrollY<=1) setReading(false);
+  else if($("game-guide").getBoundingClientRect().top<innerHeight*.6) setReading(true);
+  else if(returning && $("grid").getBoundingClientRect().bottom>0) setReading(false);
+},{passive:true});
 const icon=kind=>'<svg viewBox="0 0 48 28" fill="currentColor" aria-hidden="true">'+shapes[kind]+'</svg>';
 $("manual-counter").innerHTML=icon("BB")+" 戦艦 → "+icon("FA")+" 戦闘機 → "+icon("SS")+" 潜水艦 → "+icon("BB")+" 戦艦";
 $("manual-scan").innerHTML=icon("FA")+" 戦闘機 ＋ "+icon("UAV")+" ドローン → "+icon("SS")+" 潜水艦";
