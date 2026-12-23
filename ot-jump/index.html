@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ワンタップ・ジャンプ</title>
-<script>
-window.dataLayer=window.dataLayer||[];
-window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFZP5XR5"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#090819;color:white;font:bold 15px Arial,"Yu Gothic",sans-serif;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}
@@ -93,8 +96,12 @@ html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:
  nav button{min-height:clamp(32px,10cqw,44px)}
 }
 </style>
+</head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <main id="jump"><canvas aria-label="タップかスペースでジャンプ"></canvas>
 <nav><button id="home" title="ポケメのホームへ移動">⌂ ホーム</button><button id="titleBtn" hidden>タイトルへ</button><button id="reset" hidden>↻ 再開</button><button id="help" type="button" aria-controls="game-guide">？ 遊び方</button><button id="sound" aria-label="音の切り替え">♫ ON</button><button id="language"><span id="jp">JP</span> / <span id="en">EN</span></button></nav>
 <section>

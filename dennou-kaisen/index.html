@@ -2,6 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>電脳海戦 - CYBER NAVAL WARFARE</title>
 <meta name="description" content="電脳海戦は、レーダー盤面で艦隊を指揮する無料のターン制ブラウザゲーム。戦艦・戦闘機・潜水艦・ドローンを操り、3段階のAIに挑めます。">
@@ -10,21 +17,6 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
-<!-- ここにGoogleアナリティクスの測定IDを入力 -->
-<script>
-(() => {
-  const measurementId = "G-XXXXXXXXXX";
-  if (measurementId === "G-XXXXXXXXXX") return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(){ window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", measurementId);
-  const loader = document.createElement("script");
-  loader.async = true;
-  loader.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-  document.head.append(loader);
-})();
-</script>
 <style>
 :root{color-scheme:dark;--ink:#d4f6e3;--dim:#8bb8a2;--green:#00ff66;--cyan:#00e5ff;--red:#ff5549;--line:#23553d;background:#030a08;color:var(--ink);font:15px/1.45 "Courier New",Consolas,monospace}
 *{box-sizing:border-box}
@@ -214,6 +206,10 @@ html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <main id="naval">
 <header class="masthead">
 <div class="topbar"><a class="home" href="../" aria-label="🏠 ホーム">🏠 ホーム</a>
@@ -532,8 +528,7 @@ function updateShare(){
   }
 }
 function trackGame(event){
-  if(typeof window.gtag!=="function") return;
-  try { window.gtag("event",event,{board_size:size,difficulty:level}); } catch {}
+  try { window.dataLayer.push({event,board_size:size,difficulty:level}); } catch {}
 }
 function showScore(){
   $("score").textContent=tr("プレイヤー勝利 ")+score.player+tr(" / AI勝利 ")+score.ai+tr(" / 累計戦果 ")+score.total;
