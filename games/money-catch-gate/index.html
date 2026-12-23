@@ -49,8 +49,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
 <!-- End Google Tag Manager -->
 <style>
-*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
-body,main{margin:0;width:100dvw;height:100dvh;overflow:hidden;color:#fff;background:#110d29;font:800 clamp(13px,3.8dvh,21px) system-ui,sans-serif}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body,main{margin:0;width:100%;height:100dvh;overflow:hidden;color:#fff;background:#110d29;font:800 clamp(13px,3.8dvh,21px) system-ui,sans-serif}
 main{--bar:clamp(42px,10dvh,62px);--pad:clamp(54px,15dvh,100px);--unit:min(1dvw,1.7dvh,13px);position:relative}
 [hidden],#rotate{display:none!important}
 canvas{position:absolute;width:100%;height:100%}
@@ -62,7 +62,7 @@ svg{width:62%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:rou
 header span{font:bold .82em monospace;color:#c4bbf7}
 #time,#total{font:bold 1.35em monospace;color:#5bf7de}
 #total{color:#ffdb55;min-width:7ch;text-align:right}
-section{position:absolute;left:76%;top:calc(50% + var(--bar)/2 - env(safe-area-inset-bottom)/2);transform:translate(-50%,-50%);width:23em;padding:1.45em;background:#170f36f5;border:2px solid #7453af;box-shadow:0 .45em #110828;border-radius:1.25em;font-size:calc(var(--unit)*1.55);text-align:center}
+main section{position:absolute;left:76%;top:calc(50% + var(--bar)/2 - env(safe-area-inset-bottom)/2);transform:translate(-50%,-50%);width:23em;padding:1.45em;background:#170f36f5;border:2px solid #7453af;box-shadow:0 .45em #110828;border-radius:1.25em;font-size:calc(var(--unit)*1.55);text-align:center}
 h2{margin:0 0 .85em;font-size:1.15em;letter-spacing:.14em}
 .rank{width:100%;height:3.05em;margin:.66em 0;padding:0 1em;gap:1em;font-size:1.08em}
 .rank[aria-pressed=true]{border-color:#ffdf55;background:#473154;color:#ffdf55}
@@ -73,8 +73,6 @@ i b{width:.35em;height:.5em;background:var(--tone)}i b+b{height:.85em}i b:last-c
 .action,#back{width:100%;height:2.8em;margin-top:1em}
 .action{font-size:1.22em;background:#53f7d5;color:#141838;border-color:#adfff1;box-shadow:0 .24em #148a89;letter-spacing:.08em}
 #score{font:bold 3em monospace;color:#ffda50}
-dialog{background:#211741;color:white;border:2px solid #987dd7;border-radius:1em;width:min(90vw,42em);font-size:clamp(11px,3.6dvh,19px);line-height:1.5;padding:1.2em}
-dialog::backdrop{background:#100923cc}em{color:#5af3d2;font-style:normal}
 #dock{position:absolute;bottom:0;width:100%;height:calc(var(--pad) + env(safe-area-inset-bottom));padding:0 8vw env(safe-area-inset-bottom);display:flex;align-items:center;background:#15102eee;border-top:1px solid #645090;cursor:ew-resize}
 #rail{width:100%;height:8px;background:#403369;border-radius:9px;position:relative;box-shadow:0 1px #8674ba,inset 0 2px #080420}
 #rail:before{content:"";position:absolute;left:50%;top:-6px;height:20px;width:2px;background:#b1a1ea}
@@ -91,7 +89,7 @@ header button{min-width:32px}
 #sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
 #music[aria-pressed=false],#sound[aria-pressed=false]{color:#ff819a;border-color:#b84c75}
 #music[aria-pressed=false]{text-decoration:line-through}
-section{padding:1em;width:25em;left:min(75%,calc(100% - 13em - env(safe-area-inset-right)))}
+main section{padding:1em;width:25em;left:min(75%,calc(100% - 13em - env(safe-area-inset-right)))}
 .rank{height:2.9em;margin:.5em 0}
 h2{margin:0 0 .55em}
 .action,#back{height:2.55em;margin:.6em 0 .35em}
@@ -104,20 +102,34 @@ a{color:#c8baff;text-decoration:none}
 #score{font-size:2.4em}
 progress{width:100%;accent-color:#52fcd1;height:1em}
 #goal{font-size:.92em}
-.rank{gap:.65em;padding:0 .65em}.wallet{overflow-wrap:anywhere}#notice{color:#ffc079}
-dialog{max-height:88dvh;font-size:min(3.45dvh,2vw,20px);text-align:center;overflow:hidden}
-#info{text-align:left}
-#info p{margin:.5em 0}
-#legal{color:#cec2f9;font-size:.87em;margin:.5em 0}
-#details{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1em;text-align:left}
-#details b{float:right;color:#ffdb55}
-#history{line-height:1.55}
+.rank{gap:.65em;padding:0 .65em}.wallet{overflow-wrap:anywhere}
 #up{color:#ffda50;animation:shine .6s infinite alternate}
 @keyframes shine{to{text-shadow:0 0 14px #ffaa22;transform:scale(1.06)}}
 @media(max-width:650px){header{font-size:12px}header span{font-size:10px}}
 @media(max-width:490px){header span{display:none}#time{margin-left:auto}}
+#help{aspect-ratio:auto;white-space:nowrap;padding:0 .65em;font-size:clamp(12px,3dvh,16px);color:#6af8d8}
+@media(max-width:740px){
+ header{gap:4px;font-size:12px}
+ header>span{display:none}
+ #time{margin-left:auto}
+ header>button:not(#help){width:32px;height:32px}
+ #help{font-size:12px;padding:0 5px}
+}
+body{height:auto;overflow:visible}
+html,body,main,canvas,header,.game-guide,.game-guide *{touch-action:pan-y}
+#dock{touch-action:none}
+.game-guide{width:min(700px,92%);margin:24px auto 48px;padding:clamp(18px,4vw,36px);background:#1c153c;border:1px solid #7453af;border-radius:20px;color:#e5defb;font:500 16px/1.75 system-ui,sans-serif;scroll-margin-top:16px}
+.game-guide *{user-select:text}
+.game-guide h2{font-size:1.4em;line-height:1.4;letter-spacing:normal;color:#ffdf55}
+.game-guide h3{color:#6af8d8;margin:1.3em 0 .35em}
+.game-guide ul{padding-left:1.3em;margin:0}
+.game-guide li{margin:.55em 0}
+.game-guide li::marker{color:#ff77d0}
+.game-guide a{display:inline-block;padding:.55em 1em;border:1px solid #7863ad;border-radius:.7em;color:white;font-weight:700}
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+@media(orientation:portrait){.game-guide{display:none}}
 </style>
-<main>
+<main id="game" tabindex="-1">
 <canvas aria-label="MONEY CATCH GATE"></canvas>
 <header>
 <button id="home" aria-label="ホーム"><svg viewBox="0 0 24 24"><path d="M2 11L12 2 22 11M5 9V21H10V14H14V21H19V9"/></svg></button>
@@ -125,7 +137,7 @@ dialog{max-height:88dvh;font-size:min(3.45dvh,2vw,20px);text-align:center;overfl
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h5l5-5v16l-5-5H2Z"/>
 <path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/>
 <path class="mute" d="M16 9l6 6m0-6-6 6"/></svg>
-</button><button id="music">♫</button><button id="help">?</button><div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+</button><button id="music">♫</button><button id="help" aria-controls="game-guide">？ 遊び方</button><div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 <span id="clockLabel" style="margin-left:auto"></span><b id="time">60</b><span id="moneyLabel"></span><b id="total">¥0</b></header>
 <div id="dock" hidden><div id="rail"><div id="knob">‹ ||| ›</div></div></div>
 <section id="menu">
@@ -137,14 +149,50 @@ dialog{max-height:88dvh;font-size:min(3.45dvh,2vw,20px);text-align:center;overfl
 <div id="up"></div><div id="summary" class="wallet"></div>
 <progress id="meter" max="1"></progress><div id="goal"></div>
 <button class="action" id="again"></button><div class="row"><button id="back"></button><button class="bank"></button></div></section>
-<dialog><h2 id="heading"></h2><div id="info"></div><div id="stats" hidden>
-<div class="row"><button id="prev">◀</button><div id="page"></div><button id="next">▶</button></div>
-<div id="details"></div><div id="history"></div></div>
-<div id="legal"></div><div id="notice"></div><button class="action" id="closeHelp"></button></dialog>
 </main>
+<section id="game-guide" class="game-guide" tabindex="-1">
+<div lang="ja">
+<h2>マネーキャッチ・ゲートの遊び方・攻略のコツ</h2>
+<p>「マネーキャッチ・ゲート」は、連動する2つのゲートで爆弾を避けながら、60秒間でいくら集められるかに挑む無料の反射神経アクションゲームです。インストール不要で、スマホの横画面やPCブラウザで遊べます。</p>
+<h3>基本の操作方法</h3>
+<ul>
+<li>難易度を選んでスタート。下のバーをタップして位置を決めるか、つまみを左右にドラッグします。PCでは左右の矢印キーやA・Dキーも使えます。</li>
+<li>水色とピンクのゲートは画面中央を挟んで左右に並び、画面幅の45％の間隔を保って動きます。落ちてくるお金の中心を光る線に通しましょう。</li>
+<li>銅貨は100円、銀貨は300円、金貨は500円、紙幣は1,000円。宝石と金の延べ棒はそれぞれ3,000円です。</li>
+<li>爆弾が光る線や柱に触れると、そのゲートだけが元の幅の20％ずつ、最大3段階縮みます。両方が最小になっても時間切れまで遊べます。</li>
+</ul>
+<h3>高得点を狙う攻略のコツ</h3>
+<ul>
+<li><b>両方の進路を見る。</b>片方で宝石を狙う前に、もう片方の柱が爆弾に触れないか確認しましょう。</li>
+<li><b>近い方でWIDEを取る。</b>どちらで取っても狭い方が1段階回復します。両方が最大幅なら500円のボーナスです。</li>
+<li><b>初級で間隔を覚える。</b>中級、上級と進むほど落下が速くなり、爆弾の割合が増え、最初のゲート幅も狭くなります。</li>
+</ul>
+<p>60秒完走で獲得額が貯金に加わります。難易度別の最高記録はこのブラウザに保存されます。ゲーム内通貨は換金できません。効果音とBGMは画面上部で個別に切り替えられます。</p>
+</div>
+<div lang="en">
+<h2>How to Play &amp; Tips for Money Catch Gate</h2>
+<p>Money Catch Gate is a free, no-download reflex game. Steer two gates, dodge bombs and catch as much money as you can in 60 seconds. Play in landscape on your phone or in a desktop browser.</p>
+<h3>Controls &amp; Rules</h3>
+<ul>
+<li>Choose a difficulty and press Play. Tap the bottom bar to jump to a position or drag the knob left and right. On a keyboard, use the arrow keys (← / →) or A and D.</li>
+<li>The cyan and pink gates start on opposite sides of the center. They move together, always 45% of the screen width apart. Catch each item by guiding its center through a glowing line.</li>
+<li>Copper coins pay $1, silver $3, gold $5 and bills $10. Gems and gold bars are worth $30 each.</li>
+<li>A bomb touching a line or post shrinks only that gate by 20% of its original width, up to three times. Even with both gates at minimum width, you play until time runs out.</li>
+</ul>
+<h3>Tips for High Scores</h3>
+<ul>
+<li><b>Watch both paths.</b> Before chasing a gem, check whether the other gate’s posts will clip a bomb.</li>
+<li><b>Catch WIDE with the nearer gate.</b> Either gate can restore one step of width to the narrower gate. If both are at full width, you earn $5 instead.</li>
+<li><b>Learn the spacing on Easy.</b> Normal and Hard bring faster drops, more frequent bombs and narrower starting gates.</li>
+</ul>
+<p>Finish the full minute to add your earnings to My Savings. This browser stores your best score for each difficulty. Game currency has no cash value. Use the speaker and music buttons to toggle effects and music separately.</p>
+</div>
+<p id="notice" hidden></p>
+<a href="#game" id="returnGame"><span lang="ja">▲ ゲームに戻る</span><span lang="en">▲ Back to Game</span></a>
+</section>
 <div id="rotate"><svg viewBox="0 0 64 64"><rect x="7" y="19" width="50" height="28" rx="5"/><path d="M50 29v8M13 12Q30 -3 48 11l-9 1M48 11l-2-8M51 52Q34 67 16 53l9-1M16 53l2 8"/></svg><span id="turn"></span></div>
 <script>
-const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),modal=$('dialog')
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d')
 const rect=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function txt(s,x,y,size,color='white',align='center'){
  g.font='900 '+size+'px monospace';g.textAlign=align;g.fillStyle=color;g.fillText(s,x,y)
@@ -169,7 +217,7 @@ function loadBank(){
  if(data&&Array.isArray(data.history)&&data.counts?.length===8&&data.best?.length===3&&data.totals?.length===3)return data
  return {total:0,totals:[0,0,0],best:modes.map((_,i)=>Number(read('mcg-wide-'+i))||0),games:0,seconds:0,counts:Array(8).fill(0),history:[]}
 }
-let bank=loadBank(),caught=[],promoted=false,page=0
+let bank=loadBank(),caught=[],promoted=false
 const level=()=>levels.filter(n=>bank.total>=n).length-1
 function deposit(){
  if(!volatile)bank=loadBank()
@@ -209,7 +257,7 @@ const melody=[
  76,79,84,0,83,79,76,0, 81,0,77,76,0,72,69,0,
  74,77,81,0,79,0,77,74, 71,0,74,79,0,74,71,0]
 function musicTick(){
- if(!music||!ac||state!=='game'||modal.open||portrait.matches||document.hidden){silence();return}
+ if(!music||!ac||state!=='game'||readingGuide||portrait.matches||document.hidden){silence();return}
  if(!track){track=ac.createGain();track.connect(ac.destination);due=ac.currentTime+.015}
  let interval=t>=50?.107:.127
  due=Math.max(due,ac.currentTime)
@@ -270,61 +318,41 @@ function refresh(){
  summary:L('累計 ','Saved ')+money(bank.total)+' · '+titleAt(i),
  goal:next?L('次の称号「'+titleAt(i+1)+'」まで '+money(next-bank.total),money(next-bank.total)+' to '+titleAt(i+1)):L('最高称号達成！','Top title reached!'),
  again:L('もう一度遊ぶ','Play again'),back:L('難易度選択','Difficulty'),
- legal:L('ゲーム内の仮想通貨です。現金への交換はできません。','Game currency only ($1 = ¥100). No cash value.'),
- closeHelp:L('閉じる','Close')}
+ help:L('？ 遊び方','? How to Play')}
  for(let id in labels)set(id,labels[id])
  $('#meter').value=next?(bank.total-levels[i])/(next-levels[i]):1
  $('#meter').setAttribute('aria-label',labels.goal)
  document.querySelectorAll('.bank').forEach(b=>b.textContent=L('マイ貯金箱','My Savings'))
- for(let [id,text] of [['home',L('ポケメトップへ戻る','Pockeme home')],['help',L('遊び方','How to play')],['prev',L('前へ','Previous')],['next',L('次へ','Next')]]){
+ for(let [id,text] of [['home',L('ポケメトップへ戻る','Pockeme home')]]){
  $('#'+id).setAttribute('aria-label',text);$('#'+id).title=text
  }
+ $('#notice').hidden=!volatile
+ set('notice',L('このブラウザでは保存できません。再読み込みすると記録が消えます。','Storage unavailable. Records last only until reload.'))
  audioLabels();choose(rank)
 }
 for(const button of document.querySelectorAll('.lang-switch button')){
  button.onclick=()=>{en=button.dataset.lang==='en';write('pockeme_lang',button.dataset.lang);refresh()}
 }
-function showPage(){
- let pages=2+Math.ceil(bank.history.length/5)
- page=(page+pages)%pages
- set('page',(page+1)+' / '+pages)
- set('details','');set('history','')
- let rows=[]
- if(page===0){
- rows=[[L('累計','Saved'),money(bank.total)],[L('称号','Title'),titleAt(level())],[L('完走回数','Games'),bank.games],[L('プレイ時間','Play time'),bank.seconds/60+L('分',' min')]]
- modes.forEach((_,j)=>rows.push([mode(j)+L(' 累計',' total'),money(bank.totals[j])],[mode(j)+L(' 最高',' best'),money(bank.best[j])]))
- }else if(page===1){
- rows=L(['銅貨','銀貨','金貨','紙幣','宝石','金の延べ棒','爆弾ヒット','WIDE獲得'],['Copper','Silver','Gold coins','Bills','Gems','Gold bars','Bomb hits','WIDE']).map((name,j)=>[name,fmt(bank.counts[j])])
- }else{
- for(let entry of bank.history.slice((page-2)*5,(page-1)*5)){
- let el=document.createElement('div')
- el.textContent=new Date(entry.date).toLocaleString(en?'en-US':'ja-JP')+' · '+mode(entry.rank)+' · '+money(entry.points)
- $('#history').append(el)
- }
- }
- for(let [name,value] of rows){
- let el=document.createElement('div'),b=document.createElement('b')
- b.textContent=value;el.append(b,name);$('#details').append(el)
- }
-}
-$('#prev').onclick=()=>{page--;showPage()}
-$('#next').onclick=()=>{page++;showPage()}
-function openPanel(stats){
- clearInput();silence()
- set('heading',stats?L('マイ貯金箱','My Savings'):L('遊び方','How to play'))
- $('#stats').hidden=!stats;$('#info').hidden=stats
- $('#info').innerHTML=L(
- '下のバーをドラッグ、または ← → / A D で両ゲートを移動。お金の中心を光る線に通そう！<p>銅貨 ¥100　銀貨 ¥300　金貨 ¥500　紙幣 ¥1,000<br>宝石・金の延べ棒 ¥3,000</p>爆弾は当たったゲートを縮小。WIDE は狭い方を回復。両方最大なら ¥500。60秒完走で貯金に加算。',
- 'Drag the bar or use ← → / A D to move both gates. Catch money on the glowing lines.<p>Copper $1 · Silver $3 · Gold $5 · Bills $10<br>Gems and gold bars $30</p>Bombs shrink one gate. WIDE repairs the narrower gate or pays $5 at full width. Finish 60 seconds to save earnings.')
- set('notice',volatile?L('保存できないため、この画面を閉じるまでの記録です。','Storage unavailable. Records last only until reload.'):L('記録はこのブラウザに保存されます。','Records are stored in this browser.'))
- if(stats){page=0;showPage()}
- modal.showModal()
-}
 document.querySelectorAll('.bank').forEach(b=>b.onclick=()=>location.assign('./savings/'))
 function clearInput(){pointer=null;keys.clear()}
-$('#help').onclick=()=>openPanel(false)
-$('#closeHelp').onclick=()=>modal.close()
-modal.onclose=()=>last=performance.now()
+let readingGuide=false
+function pauseForGuide(paused){
+ if(readingGuide===paused)return
+ readingGuide=paused
+ clearInput()
+ last=performance.now()
+ if(paused)silence()
+}
+window.addEventListener('scroll',()=>pauseForGuide(window.scrollY>0),{passive:true})
+function navigateGuide(event,target){
+ event.preventDefault()
+ event.stopPropagation()
+ if(target==='#game-guide')pauseForGuide(true)
+ $(target).focus({preventScroll:true})
+ $(target).scrollIntoView({behavior:'smooth'})
+}
+$('#help').onclick=event=>navigateGuide(event,'#game-guide')
+$('#returnGame').onclick=event=>navigateGuide(event,'#game')
 document.onvisibilitychange=()=>{last=performance.now();clearInput();silence()}
 window.onblur=clearInput
 $('#home').onclick=()=>location.assign($('#portal').href)
@@ -358,7 +386,7 @@ function move(x){
  $('#knob').style.left=100*(offset-lo)/(hi-lo)+'%'
 }
 dock.onpointerdown=e=>{
- if(pointer!==null||portrait.matches)return
+ if(readingGuide||pointer!==null||portrait.matches)return
  pointer=e.pointerId;dock.setPointerCapture(pointer);lastX=e.clientX
  if(e.target.id==='knob')return
  const r=rail.getBoundingClientRect(),[lo,hi]=limits()
@@ -371,7 +399,7 @@ dock.onpointermove=e=>{
  lastX=e.clientX
 }
 dock.onlostpointercapture=dock.onpointercancel=dock.onpointerup=e=>{if(e.pointerId===pointer)pointer=null}
-window.onkeydown=e=>{if(state==='game'&&!modal.open&&!portrait.matches&&['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}}
+window.onkeydown=e=>{if(state==='game'&&!readingGuide&&!portrait.matches&&['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}}
 window.onkeyup=e=>keys.delete(e.code)
 const rand=Math.random,values=[100,300,500,1000,3000,3000]
 function hit(o,a){
@@ -487,7 +515,7 @@ function logo(word,y,u,colors){
 
 function resize(){
  clearInput();last=performance.now()
- if(portrait.matches){silence();if(modal.open)modal.close();return}
+ if(portrait.matches){silence();return}
  let oldW=W,oldY=Y,oldTop=topY,oldScale=scale
  W=c.clientWidth;H=c.clientHeight;topY=$('header').offsetHeight
  dock.hidden=false;Y=dock.offsetTop-24;dock.hidden=state!=='game'
@@ -563,7 +591,7 @@ refresh();resize()
 function frame(now){
  let remain=Math.max(0,(now-last)/1000);last=now
  if(portrait.matches){requestAnimationFrame(frame);return}
- if(!document.hidden&&!modal.open&&state==='game')while(remain>0&&state==='game'){
+ if(!document.hidden&&!readingGuide&&state==='game')while(remain>0&&state==='game'){
  let d=Math.min(1/90,remain);step(d);remain-=d
  }
  musicTick();render(now/1000);requestAnimationFrame(frame)
