@@ -56,7 +56,7 @@ header h1{flex:1;text-align:center}
 #shuffle{min-height:44px;padding:8px 4px;font-size:14px;overflow-wrap:anywhere}
 @media(max-width:650px){
   main{padding-top:12px}
-  header{display:grid;grid-template-columns:1fr auto auto;gap:6px;margin-bottom:10px}
+  header{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;margin-bottom:10px}
   .portal-home{justify-self:start}
   header h1{grid-row:2;grid-column:1/-1;font-size:22px}
   #mute{font-size:13px;padding:8px}
@@ -144,12 +144,38 @@ header h1{flex:1;text-align:center}
   .overlay .panel { padding: 8px; }
   .overlay h2 { font-size: 17px; }
 }
+main{min-height:100dvh}
+#open-guide{white-space:nowrap;min-height:40px;font-size:13px;color:var(--berry)}
+@media(max-width:740px){
+  header{gap:5px}
+  #open-guide,#mute,.portal-home{font-size:12px;padding-inline:6px}
+}
+@media(max-width:360px){
+  header{gap:3px}
+  #open-guide,#mute,.portal-home{font-size:11px;padding-inline:4px}
+  .lang-switch button{min-width:28px}
+}
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+.game-guide{
+  width:min(680px,calc(100% - 24px));margin:12px auto max(40px,env(safe-area-inset-bottom));
+  padding:clamp(18px,5vw,36px);border:1px solid var(--line);border-radius:24px;
+  background:var(--paper);box-shadow:0 10px 32px #95624514;overflow-wrap:anywhere
+}
+.game-guide h2{color:var(--berry);font-size:clamp(20px,5vw,26px);line-height:1.45;text-wrap:balance}
+.game-guide h3{margin:24px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-size:18px;color:var(--berry)}
+.game-guide ul{padding-left:1.3em;margin:0}
+.game-guide p,.game-guide li{font-size:16px;line-height:1.75}
+.game-guide li{display:list-item}
+.game-guide li+li{margin-top:10px}
+.game-guide li::marker{color:#b95562}
+#back-to-game{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:22px;border-radius:14px;background:#f7eadc;color:var(--berry);font-weight:700;text-underline-offset:4px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
 </head>
 <body>
-<main>
+<main id="cat-game">
 <header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a><h1 data-en="Cat Merge">猫マージパズル</h1>
+<button id="open-guide" type="button" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
 <div class="lang-switch" role="group" aria-label="言語 / Language">
   <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
   <span aria-hidden="true">/</span>
@@ -167,7 +193,7 @@ header h1{flex:1;text-align:center}
 <canvas id="game" width="440" height="540" tabindex="0" aria-label="猫を落とす箱" aria-describedby="hint"></canvas>
 <div class="overlay" id="overlay" hidden><div class="panel"><h2 id="result"></h2><p id="resultDetail"></p><button type="button" id="restart" data-en="Play Again">もう一度遊ぶ</button></div></div>
 </div>
-<p class="hint" id="hint" data-en="Move with mouse, ← → keys, or touch. Click, press Space, or release to drop.">マウス・← →・タッチで位置を調整。クリック・スペース・指を離す操作でドロップ。</p>
+<p class="hint" id="hint" data-en="Drag and release to drop. Or use ← → and Space.">左右に動かして離すと落下。PCは矢印キーとスペースでも操作できます。</p>
 </section>
 <aside>
 <section class="panel controls" aria-label="ゲーム設定">
@@ -175,13 +201,74 @@ header h1{flex:1;text-align:center}
 <button type="button" id="shuffle">シャッフル（またたび風） 残り2回</button>
 </section>
 <section class="panel"><h2 data-en="Evolution Order">進化の順番</h2><ol id="levels"></ol></section>
-<section class="panel"><h2 data-en="Hairballs &amp; Black Cat Bombs">毛玉と黒猫ボム</h2><p data-en="Hairballs drop every 10 drops or 500 points. Merge cats nearby to clear them.">10ドロップ・500点の節目に毛玉が降ります。近くで合体させると消せます。</p><p data-en="Black Cat Bombs explode 1.5s after landing or colliding, clearing nearby cats and hairballs.">黒猫ボムは着地や衝突の1.5秒後に、近くの猫と毛玉を消します。</p></section>
 </aside>
 </div>
 </main>
+<section id="game-guide" class="game-guide" tabindex="-1">
+  <div lang="ja">
+    <h2>猫マージパズルの遊び方・攻略のコツ</h2>
+    <p>「猫マージパズル」は、かわいい猫たちを落として同じ種類の猫同士をくっつけ、どんどん大きな猫へ進化させていく、インストール不要・無料の物理演算マージパズルゲームです。スマホやPCブラウザで、ちょっとした空き時間にサクッと遊べます。</p>
+    <h3>基本の操作方法</h3>
+    <ul>
+      <li>落としたい位置をタップまたはクリックします。左右にドラッグしてから離すこともできます。PCでは左右の矢印キーで位置を調整し、スペースキーで落とせます。</li>
+      <li>同じ種類の猫がぶつかると合体して得点が入り、1段階進化します。「子猫の肉球」から「ライオン猫」まで全11段階。最大のライオン猫同士が合体すると、両方が消えて<strong>1,000点</strong>入ります。</li>
+      <li>落下直後などの猶予時間が過ぎてから、同じ猫・毛玉・ボムの上端が赤い点線「デッドライン」を2秒間超え続けるとゲームオーバーです。</li>
+    </ul>
+    <h3>毛玉と黒猫ボムの使い方</h3>
+    <ul>
+      <li><strong>毛玉：</strong>10回落とすごとに、またスコアが500点増えるごとに毛玉が降ります。近くで猫を合体させると毛玉が消え、1個につき35点が加算されます。</li>
+      <li><strong>黒猫ボム：</strong>次のピースを抽選するときに10％の確率で登場します。最初の衝突から1.5秒後に爆発し、近くの猫と毛玉を消して1個につき40点獲得できます。他のボムは消えません。</li>
+    </ul>
+    <h3>高得点を狙う攻略のコツ</h3>
+    <ul>
+      <li><strong>大きな猫を片側に集める：</strong>育った猫の隣に1段階小さい猫を並べ、連鎖を狙いましょう。NEXTに黒猫ボムが見えたら、大きな猫から離れた毛玉の近くに落とす準備をします。</li>
+      <li><strong>シャッフルは1ゲームに2回：</strong>「またたび風」で猫を跳ね上げ、離れたペアを近づけるチャンスを作れます。毛玉やボムは直接動かせません。山が高くなりすぎる前に使いましょう。</li>
+      <li><strong>速度を使い分ける：</strong>じっくり狙うときは1.0x、テンポよく進めたいときは1.5x。どちらでもボムの爆発までの時間とデッドラインの判定時間は同じです。</li>
+    </ul>
+  </div>
+  <div lang="en">
+    <h2>How to Play &amp; Tips for Cat Merge Puzzle</h2>
+    <p>Cat Merge Puzzle is a free, no-download physics drop puzzle game where you combine matching cats to evolve them into bigger, cuter breeds. Playable anytime on mobile and desktop browsers.</p>
+    <h3>Controls &amp; Rules</h3>
+    <ul>
+      <li>Tap or click to drop a cat, or drag sideways and release. On a computer, use the left and right arrow keys to aim and press Space to drop.</li>
+      <li>Matching cats merge on contact, earning points and advancing one stage. There are 11 stages from Kitten Paw to Lion Cat. Merge two Lion Cats to clear both and earn <strong>1,000 points</strong>.</li>
+      <li>After a short grace period, the game ends if the top of any single cat, hairball or bomb stays above the red dashed Limit line for 2 seconds.</li>
+    </ul>
+    <h3>Hairballs &amp; Black Cat Bombs</h3>
+    <ul>
+      <li><strong>Hairballs:</strong> A hairball falls every 10 drops and at each 500-point milestone. Merge cats nearby to clear hairballs for 35 extra points each.</li>
+      <li><strong>Black Cat Bombs:</strong> Each new piece has a 10% chance of being a bomb. It explodes 1.5 seconds after its first collision, clearing nearby cats and hairballs for 40 points each. Other bombs stay in play.</li>
+    </ul>
+    <h3>Tips for High Scores</h3>
+    <ul>
+      <li><strong>Group large cats on one side:</strong> Line up smaller tiers next to them to trigger chain merges. If NEXT shows a bomb, aim for hairballs away from your largest cats.</li>
+      <li><strong>Use your two Catnip Shuffles wisely:</strong> Shuffle tosses cats into the air, giving separated pairs a chance to meet. It does not directly move hairballs or bombs. Use it while there is still room above the pile.</li>
+      <li><strong>Choose your speed:</strong> Use 1.0x for precise drops or 1.5x for faster play. The bomb fuse and the time allowed above the Limit line stay the same at both speeds.</li>
+    </ul>
+  </div>
+  <a id="back-to-game" href="#cat-game" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+const guide = $("game-guide");
+let readingGuide = false;
+$("open-guide").addEventListener("click",event=>{
+  event.stopPropagation();
+  readingGuide=true;
+  guide.focus({preventScroll:true});
+  guide.scrollIntoView({behavior:"smooth"});
+});
+$("back-to-game").addEventListener("click",event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  $("game").focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+window.addEventListener("scroll",()=>{
+  readingGuide=window.scrollY>1 && guide.getBoundingClientRect().top<innerHeight;
+},{passive:true});
 const cats = [
   ["子猫の肉球",13,"#f7c1ae","#ca6c77","Kitten Paw"],
   ["マンチカン",19,"#f3bc80","#a85f43","Munchkin"],
@@ -511,7 +598,7 @@ function startGame() {
     Composite.remove(engine.world,body);
   }
   function drop() {
-    if(stopped || gameTime<dropAt) return;
+    if(readingGuide || stopped || gameTime<dropAt) return;
     unlockAudio();
     spawn(current,aim,SPAWN);
     dropAt=gameTime+495;
@@ -579,7 +666,7 @@ function startGame() {
     $("shuffle").textContent=shuffleText(shuffles);
   }
   $("shuffle").addEventListener("click",()=>{
-    if(stopped || !shuffles || ![...items].some(body=>body.piece.kind>=0)) return;
+    if(readingGuide || stopped || !shuffles || ![...items].some(body=>body.piece.kind>=0)) return;
     unlockAudio();
     shuffles--; updateShuffle();
     for(const body of items) {
@@ -653,7 +740,7 @@ function startGame() {
     canvas.addEventListener(type,event=>{ if(pointer===event.pointerId) pointer=null; });
   }
   window.addEventListener("keydown",event=>{
-    if(stopped || event.altKey || event.ctrlKey || event.metaKey ||
+    if(readingGuide || stopped || event.altKey || event.ctrlKey || event.metaKey ||
        event.target.closest?.("button,input,select,textarea,[contenteditable]")) return;
     if(event.key==="ArrowLeft" || event.key==="ArrowRight") {
       event.preventDefault();
@@ -764,7 +851,8 @@ function startGame() {
   function frame(now) {
     const elapsed=previousTime===null?0:Math.min(80,now-previousTime);
     previousTime=now;
-    if(!stopped && !document.hidden) {
+    if(readingGuide) { arrows.clear(); pointer=null; }
+    if(!stopped && !document.hidden && !readingGuide) {
       accumulator+=elapsed;
       while(accumulator>=STEP && !stopped) { step(); accumulator-=STEP; }
     } else accumulator=0;
