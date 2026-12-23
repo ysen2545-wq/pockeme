@@ -9,9 +9,9 @@ window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFZP5XR5"></script>
 <style>
-*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#090819;color:white;font:bold 15px Arial,"Yu Gothic",sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
-main{width:min(100vw,166dvh,1440px);position:relative;box-shadow:0 0 80px #55148633}
+*{box-sizing:border-box;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#090819;color:white;font:bold 15px Arial,"Yu Gothic",sans-serif;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}
+main{width:min(100%,166dvh,1440px);position:relative;box-shadow:0 0 80px #55148633}
 canvas{display:block;width:100%;cursor:pointer}
 
 main{container-type:inline-size} @media(max-aspect-ratio:1/1){main{max-width:84dvh}}
@@ -21,7 +21,7 @@ button:hover{border-color:white;filter:brightness(1.18)}
 button:active{translate:0 2px}
 nav{position:absolute;right:3%;top:4%;display:flex;gap:.5em;font-size:clamp(11px,1.45cqw,18px)}
 nav button{min-height:36px;padding:.5em .8em}
-section{position:absolute;top:8%;left:6%;width:56%;font-size:1.6cqw}
+main section{position:absolute;top:8%;left:6%;width:56%;font-size:1.6cqw}
 small{color:#ceff45;letter-spacing:.24em;font:bold 1em Arial}
 h1{font:italic 1000 5.15cqw/1.2 "Yu Gothic",sans-serif;letter-spacing:-.06em;margin:.28em 0 .45em;text-shadow:0 .09em #6123a3;white-space:nowrap}
 h1 b{color:#ceff45}
@@ -35,9 +35,9 @@ em{display:block;font:800 .59em Arial;letter-spacing:.14em;margin-top:.25em}
 #result{font:bold 4em Arial}
 .new{color:#ceff45;animation:pop .55s ease-out infinite alternate}
 @keyframes pop{to{text-shadow:0 0 16px #ceff45;transform:translateY(-3px)}}
-@media(max-aspect-ratio:1/1){section{top:12%;width:88%;font-size:3.35cqw}h1{font-size:8.7cqw}#levels{width:100%}nav{top:2%;font-size:3cqw}#result{font-size:3em}#go{padding:.65em 1.3em}}
+@media(max-aspect-ratio:1/1){main section{top:12%;width:88%;font-size:3.35cqw}h1{font-size:8.7cqw}#levels{width:100%}nav{top:2%;font-size:3cqw}#result{font-size:3em}#go{padding:.65em 1.3em}}
 
-section{top:6%;width:60%;font-size:1.48cqw}
+main section{top:6%;width:60%;font-size:1.48cqw}
 h1{margin:.18em 0 .3em}
 #record{margin:.65em 0;line-height:1.55;white-space:pre-line;font-variant-numeric:tabular-nums}
 #result{font-size:3em}
@@ -47,7 +47,7 @@ h1{margin:.18em 0 .3em}
 #register{background:#ceff45;color:#17122e}
 nav{z-index:2}
 @media(max-aspect-ratio:1/1){
- section{top:12%;width:91%;font-size:3.2cqw}
+ main section{top:12%;width:91%;font-size:3.2cqw}
  #levels{width:97%}
  #go,#register,#back,#erase{padding:.65em .75em}
  #rank{margin-top:.7em}
@@ -69,11 +69,34 @@ nav button{padding:.5em .55em}
  section.complete h1{font-size:5.05cqw}
  #register,#back{font-size:.92em}
 }
+nav button{white-space:nowrap}
+#help{color:#ceff45}
+main.running canvas{touch-action:none}
+main.running + .game-guide{display:none}
+.game-guide{
+ width:min(680px,calc(100% - 28px));margin:24px auto max(48px,env(safe-area-inset-bottom));
+ padding:clamp(18px,5vw,36px);border:1px solid #524275;border-radius:20px;
+ background:linear-gradient(150deg,#21183e,#121027);color:#dcd5ee;font:400 16px/1.8 system-ui,sans-serif;
+ overflow-wrap:anywhere;box-shadow:0 14px 42px #03021366
+}
+.game-guide *{user-select:text}
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+.game-guide h2{margin:0;font-size:clamp(20px,5vw,26px);color:white;line-height:1.45;text-wrap:balance}
+.game-guide h3{color:#ceff45;font-size:18px;margin:24px 0 10px;border-top:1px solid #ffffff24;padding-top:18px}
+.game-guide strong{color:white}
+.game-guide ul{padding-left:1.3em;margin:0}
+.game-guide li+li{margin-top:12px}
+.game-guide li::marker{color:#ceff45}
+#backToGame{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:20px;color:#ceff45;font-weight:700;font-size:14px;text-underline-offset:4px}
+@media(max-aspect-ratio:1/1){
+ nav{font-size:clamp(10px,3cqw,15px)}
+ nav button{min-height:clamp(32px,10cqw,44px)}
+}
 </style>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<main><canvas aria-label="タップかスペースでジャンプ"></canvas>
-<nav><button id="home" title="ポケメのホームへ移動">⌂ ホーム</button><button id="titleBtn" hidden>タイトルへ</button><button id="reset" hidden>↻ 再開</button><button id="sound" aria-label="音の切り替え">♫ ON</button><button id="language"><span id="jp">JP</span> / <span id="en">EN</span></button></nav>
+<main id="jump"><canvas aria-label="タップかスペースでジャンプ"></canvas>
+<nav><button id="home" title="ポケメのホームへ移動">⌂ ホーム</button><button id="titleBtn" hidden>タイトルへ</button><button id="reset" hidden>↻ 再開</button><button id="help" type="button" aria-controls="game-guide">？ 遊び方</button><button id="sound" aria-label="音の切り替え">♫ ON</button><button id="language"><span id="jp">JP</span> / <span id="en">EN</span></button></nav>
 <section>
 <small id="tag">▲ ▲　 ONE TAP JUMP</small>
 <h1>ワンタップ<b>・ジャンプ</b></h1>
@@ -85,6 +108,43 @@ nav button{padding:.5em .55em}
 <button id="register" hidden>ホームページに記録を登録する</button>
 <a id="rank" href="../records/">みんなの記録（ランキング）を見る ↗</a>
 </section><div id="notice" role="alert" hidden>保存できません。ブラウザの保存設定をご確認ください。</div></main>
+<section id="game-guide" class="game-guide" tabindex="-1">
+  <div lang="ja">
+    <h2>ワンタップ・ジャンプの遊び方・攻略のコツ</h2>
+    <p>「ワンタップ・ジャンプ」は、タイミングよくタップして障害物を飛び越え、42.195kmの最速完走を目指す無料のワンタップアクションゲームです。インストール不要で、スマホの縦画面やPCブラウザから遊べます。通勤・通学の合間にも、前回の続きから少しずつ走れます。</p>
+    <h3>基本の操作方法</h3>
+    <ul>
+      <li>初級・中級・上級から難易度を選び、スタートすると自動で走り始めます。走行中に画面をタップ（PCはクリックまたはスペースキー）するとジャンプします。</li>
+      <li>すぐに離すと低く、長押しすると高く跳べます。空中で一度離してからもう一度押すと2段ジャンプ。着地すると再び2回跳べます。</li>
+      <li>地面のトゲや空中の八角形の障害物にぶつかるとゲームオーバーになり、累計タイムに3秒加算されます。リトライすると、走った距離とタイムを引き継いで再開します。</li>
+      <li>累計距離が42.195kmに達すると完走です。距離・タイム・最速完走タイムは難易度別にブラウザに保存されます。「記録リセット」で最速記録を残して最初から挑戦できます。</li>
+    </ul>
+    <h3>最速完走を狙う攻略のコツ</h3>
+    <ul>
+      <li><strong>障害物の高さを見分ける：</strong>トゲは少し手前で踏み切り、低く浮いた八角形は長押しで飛び越えましょう。高く浮いた八角形は、地面を走ったまま下を通れます。</li>
+      <li><strong>2段目を使う位置を選ぶ：</strong>上級ではトゲと低い八角形が続けて現れます。次の障害物まで見て、着地が早すぎそうなら空中でもう一度跳びましょう。</li>
+      <li><strong>加速に合わせて踏み切る：</strong>走った距離に応じて、難易度ごとの上限までスピードが上がります。速くなるほど早めに前方を確認し、衝突による3秒のロスを減らしましょう。</li>
+    </ul>
+  </div>
+  <div lang="en">
+    <h2>How to Play &amp; Tips for One-Tap Jump</h2>
+    <p>One-Tap Jump is a free, no-download action game where you leap over obstacles and race the clock across a 42.195 km marathon. Play in short sessions on mobile or desktop and pick up where you left off.</p>
+    <h3>Controls &amp; Rules</h3>
+    <ul>
+      <li>Choose Easy, Normal or Hard and press Start. Your runner moves automatically. Tap the game screen, click or press Space to jump.</li>
+      <li>Release quickly for a short hop or hold for a higher jump. Release and press again in midair to double-jump. Landing restores both jumps.</li>
+      <li>Hitting a spike or a floating octagon ends the attempt and adds 3 seconds to your total time. Retry to continue with your distance and time intact.</li>
+      <li>Reach a total of 42.195 km to finish. Your browser saves distance, elapsed time and fastest finish separately for each difficulty. Reset Progress starts a fresh marathon and keeps your best time.</li>
+    </ul>
+    <h3>Tips for Faster Finishes</h3>
+    <ul>
+      <li><strong>Check the height:</strong> Take off just before spikes and hold to clear low octagons. Stay on the ground to run under high octagons.</li>
+      <li><strong>Save your second jump:</strong> Hard mode pairs spikes with low octagons. Look ahead and jump again in midair if you’re about to land on the next obstacle.</li>
+      <li><strong>Adjust as you accelerate:</strong> Speed increases with distance until you reach your difficulty’s speed limit. Look farther ahead as the pace picks up to avoid costly 3-second penalties.</li>
+    </ul>
+  </div>
+  <a id="backToGame" href="#jump">▲ ゲームに戻る</a>
+</section>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),go=document.querySelector('#go'),sound=document.querySelector('#sound');
@@ -92,7 +152,7 @@ const lime='#ceff45',pink='#ff3969',white='#fffafa',H=640,G=500;
 let W,X,state='title',score=0,speed=430,road=0,time=0,death=0,held=false,enabled=true,audio;
 let y=G,v=0,jumps=0,stretch=0,dust=0,next=0,obs=[],bits=[],rings=[];
 
-const $=q=>document.querySelector(q),panel=$('section'),levels=$('#levels'),record=$('#record'),result=$('#result'),back=$('#back'),homeBtn=$('#home'),resetBtn=$('#reset');
+const $=q=>document.querySelector(q),panel=$('main section'),levels=$('#levels'),record=$('#record'),result=$('#result'),back=$('#back'),homeBtn=$('#home'),resetBtn=$('#reset');
 const modes=[
  {name:'初級',id:'easy',base:320,cap:540,gain:.24,gap:1.72},
  {name:'中級',id:'normal',base:430,cap:760,gain:.48,gap:1.12},
@@ -154,6 +214,10 @@ function ui(){
  levels.hidden=erase.hidden=$('#rank').hidden=!title;
  register.hidden=!clear;go.hidden=clear;back.hidden=result.hidden=title;
  document.documentElement.lang=lang;
+ $('#jump').classList.toggle('running',state==='play'||state==='hit');
+ $('#help').hidden=panel.hidden;
+ $('#help').textContent=tr('？ 遊び方','? How to Play');
+ $('#backToGame').textContent=tr('▲ ゲームに戻る','▲ Back to Game');
  document.title=tr('ワンタップ・ジャンプ','ONE-TAP JUMP');
  canvas.setAttribute('aria-label',instructions()+' '+jumpHelp());
  $('#language').setAttribute('aria-label',tr('英語に切り替え','Switch to Japanese'));
@@ -202,6 +266,21 @@ modes.forEach((m,i)=>{
  button(levels.children[i],()=>select(i))
 });
 select(1);
+for(const link of [$('#help'),$('#backToGame')]){
+ link.addEventListener('pointerdown',event=>event.stopPropagation());
+ link.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  if(link.id==='help'){
+   const guide=$('#game-guide');
+   guide.focus({preventScroll:true});
+   guide.scrollIntoView({behavior:'smooth'});
+  }else{
+   $('#help').focus({preventScroll:true});
+   window.scrollTo({top:0,behavior:'smooth'});
+  }
+ });
+}
 button(homeBtn,()=>{
  if(state==='play'){
  pause();
@@ -277,7 +356,7 @@ function press(){
 canvas.onpointerdown=e=>{if(state==="play"&&e.button===0&&pointer===null){e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture(pointer);press()}};
 function release(){held=false;if(v<0)v=Math.max(v,-425)}
 canvas.onpointerup=canvas.onpointercancel=e=>{if(pointer===e.pointerId){pointer=null;release()}};
-window.onkeydown=e=>{if(e.code==='Space'&&!e.target.closest?.('button,a')){e.preventDefault();if(!e.repeat)press()}};
+window.onkeydown=e=>{if(e.code==='Space'&&window.scrollY<=1&&!e.target.closest?.('button,a,#game-guide')){e.preventDefault();if(!e.repeat)press()}};
 window.onkeyup=e=>{if(e.code==='Space')release()};
 window.onblur=()=>{pointer=null;release()};
 function crash(){
