@@ -56,6 +56,44 @@
 .home .post { background: var(--home-panel); }
 .home .feature { border-left-color: #6ee7b7; }
 
+.game-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+.game-filters button {
+  min-height: 44px;
+  padding: .4rem 1rem;
+  border: 1px solid var(--home-edge);
+  border-radius: 999px;
+  background: var(--home-panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.game-filters button:hover { border-color: var(--deep); }
+.game-filters button[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--paper);
+}
+.game-count {
+  margin-left: auto;
+  color: var(--text);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .game-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .game-filters button { padding-inline: .15rem; font-size: clamp(.75rem, 3.5vw, .875rem); }
+  .game-count { grid-column: 1 / -1; }
+}
+.portal-card[hidden] { display: none; }
+
 .portal-games {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

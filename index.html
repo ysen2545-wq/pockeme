@@ -78,9 +78,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </div>
+  <div class="game-filters" role="group" aria-label="ジャンル・特徴で絞り込む" data-label="Filter by genre or feature">
+    <button type="button" data-filter="all" aria-pressed="true" data-en="All">すべて</button>
+    <button type="button" data-filter="puzzle" aria-pressed="false" data-en="Puzzle">パズル</button>
+    <button type="button" data-filter="action" aria-pressed="false" data-en="Action">アクション</button>
+    <button type="button" data-filter="ai" aria-pressed="false" data-en="VS AI">AI対戦</button>
+    <button type="button" data-filter="quick" aria-pressed="false" data-en="1-Min Play">1分で決着</button>
+    <button type="button" data-filter="onehand" aria-pressed="false" data-en="One-Handed">片手操作</button>
+    <span class="game-count" role="status" aria-atomic="true"></span>
+  </div>
   <div class="portal-games">
     <!-- 公開日の新しい順。新作のカードはこの直下に追加してください。 -->
-    <article class="portal-card" aria-labelledby="portal-title-13" style="--accent:#53f7d5;--cover-light:#813395;--cover-dark:#160f35">
+    <article class="portal-card" aria-labelledby="portal-title-13" data-tags="action quick" style="--accent:#53f7d5;--cover-light:#813395;--cover-dark:#160f35">
       <div class="portal-cover"><span class="portal-volume">Vol.13</span>
         <div class="portal-art" aria-hidden="true"><img src="/games/money-catch-gate/cover.png" width="240" height="126" style="height:auto;max-height:min(18vw,126px);max-width:100%" alt=""></div>
       </div>
@@ -93,7 +102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a class="portal-guide" href="/games/money-catch-gate/savings/">マイ貯金箱</a></div>
       </div>
     </article>
-    <article class="portal-card" aria-labelledby="portal-title-12" style="--accent:#ceff45;--cover-light:#9a368c;--cover-dark:#19143e">
+    <article class="portal-card" aria-labelledby="portal-title-12" data-tags="action onehand" style="--accent:#ceff45;--cover-light:#9a368c;--cover-dark:#19143e">
       <div class="portal-cover"><span class="portal-volume">Vol.12</span>
         <div class="portal-art" aria-hidden="true"><svg width="164" height="100" viewBox="0 0 164 100">
           <circle cx="116" cy="46" r="39" fill="#ff936b"/>
@@ -112,7 +121,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a class="portal-guide" href="./records/">完走記録</a></div>
       </div>
     </article>
-    <article class="portal-card" aria-labelledby="portal-title-11" style="--accent: #53ffde; --cover-light: #17516b; --cover-dark: #080f1d;">
+    <article class="portal-card" aria-labelledby="portal-title-11" data-tags="action quick onehand" style="--accent: #53ffde; --cover-light: #17516b; --cover-dark: #080f1d;">
       <div class="portal-cover">
         <span class="portal-volume">Vol.11</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">🔐</span></div>
@@ -127,7 +136,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card" aria-labelledby="portal-crossword" style="--accent:#9ce9d0;--cover-light:#237f75;--cover-dark:#11283c">
+    <article class="portal-card" aria-labelledby="portal-crossword" data-tags="puzzle onehand" data-game-count="2" style="--accent:#9ce9d0;--cover-light:#237f75;--cover-dark:#11283c">
       <div class="portal-cover">
         <span class="portal-volume">シリーズ</span>
         <div class="portal-art" aria-hidden="true">
@@ -151,7 +160,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </article>
     <!-- AdSense Slot -->
-    <article class="portal-card" aria-labelledby="portal-title-10" style="--accent: #b5e5a4; --cover-light: #427963; --cover-dark: #193c39;">
+    <article class="portal-card" aria-labelledby="portal-title-10" data-tags="quick onehand" style="--accent: #b5e5a4; --cover-light: #427963; --cover-dark: #193c39;">
       <div class="portal-cover">
         <span class="portal-volume">Vol.10</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">🌱</span></div>
@@ -166,7 +175,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card" aria-labelledby="portal-title-9" style="--accent: #00ff66; --cover-light: #174b38; --cover-dark: #061410;">
+    <article class="portal-card" aria-labelledby="portal-title-9" data-tags="ai" style="--accent: #00ff66; --cover-light: #174b38; --cover-dark: #061410;">
       <div class="portal-cover">
         <span class="portal-volume">Vol.9</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">📡</span></div>
@@ -181,7 +190,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card" aria-labelledby="portal-title-8" style="--accent: #ffda81; --cover-light: #65404c; --cover-dark: #281a28;">
+    <article class="portal-card" aria-labelledby="portal-title-8" data-tags="action quick onehand" style="--accent: #ffda81; --cover-light: #65404c; --cover-dark: #281a28;">
       <div class="portal-cover">
         <span class="portal-volume">Vol.8</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">💩</span></div>
@@ -196,7 +205,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-grid-duel" aria-labelledby="portal-title-7">
+    <article class="portal-card portal-grid-duel" aria-labelledby="portal-title-7" data-tags="action ai quick">
       <div class="portal-cover">
         <span class="portal-volume">Vol.7</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">⚡</span></div>
@@ -211,7 +220,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-cat" aria-labelledby="portal-title-6">
+    <article class="portal-card portal-cat" aria-labelledby="portal-title-6" data-tags="puzzle onehand">
       <div class="portal-cover">
         <span class="portal-volume">Vol.6</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">🐱</span></div>
@@ -227,7 +236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-merge" aria-labelledby="portal-title-5">
+    <article class="portal-card portal-merge" aria-labelledby="portal-title-5" data-tags="puzzle onehand">
       <div class="portal-cover">
         <span class="portal-volume">Vol.5</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-numbers"><i>1</i><i>2</i><i>3</i><i>4</i></span></div>
@@ -243,7 +252,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-stack" aria-labelledby="portal-title-4">
+    <article class="portal-card portal-stack" aria-labelledby="portal-title-4" data-tags="puzzle action quick onehand">
       <div class="portal-cover">
         <span class="portal-volume">Vol.4</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-bricks"><i></i><i></i><i></i></span></div>
@@ -259,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-fruit" aria-labelledby="portal-title-3">
+    <article class="portal-card portal-fruit" aria-labelledby="portal-title-3" data-tags="puzzle onehand">
       <div class="portal-cover">
         <span class="portal-volume">Vol.3</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">🍊🍒</span></div>
@@ -275,7 +284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-dungeon" aria-labelledby="portal-title-2">
+    <article class="portal-card portal-dungeon" aria-labelledby="portal-title-2" data-tags="puzzle onehand">
       <div class="portal-cover">
         <span class="portal-volume">Vol.2</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-gem"></span></div>
@@ -291,7 +300,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="portal-card portal-reversi" aria-labelledby="portal-title-1">
+    <article class="portal-card portal-reversi" aria-labelledby="portal-title-1" data-tags="ai quick onehand">
       <div class="portal-cover">
         <span class="portal-volume">Vol.1</span>
         <div class="portal-art" aria-hidden="true"><span class="portal-discs"><i></i><i></i></span></div>
@@ -461,12 +470,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const observer = new MutationObserver(updateDynamic);
   for (const el of dynamic.keys()) observer.observe(el, {childList:true});
 
+  const filters = document.querySelectorAll('.game-filters button');
+  const count = document.querySelector('.game-count');
+  const cards = Array.from(document.querySelectorAll('.portal-games .portal-card'), el => ({
+    el,
+    tags: el.dataset.tags.split(' '),
+    games: Number(el.dataset.gameCount || 1)
+  }));
+  const total = cards.reduce((sum, card) => sum + card.games, 0);
+  let shown = total;
+
+  function updateCount() {
+    count.textContent = document.documentElement.lang === 'en'
+      ? `Showing ${shown} of ${total} games`
+      : `${total}本中 ${shown}本を表示中`;
+  }
+  for (const button of filters) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      for (const item of filters) item.setAttribute('aria-pressed', item === button);
+      shown = 0;
+      for (const {el, tags, games} of cards) {
+        el.hidden = filter !== 'all' && !tags.includes(filter);
+        if (!el.hidden) shown += games;
+      }
+      updateCount();
+    });
+  }
+
   function render(lang) {
     document.documentElement.lang = lang;
     const en = lang === 'en';
     document.title = en ? 'Free Browser Games for Short Breaks | Pockeme' : title;
     for (const [node, ja, translation] of texts) node.data = en ? translation : ja;
     for (const [el, ja, translation] of labels) el.setAttribute('aria-label', en ? translation : ja);
+    updateCount();
     updateDynamic();
   }
   document.addEventListener('pockeme-language', event => render(event.detail));
