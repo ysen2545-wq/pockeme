@@ -58,6 +58,51 @@
 
 .home .hero-art::before,
 .home .portal-cover::before { pointer-events: none; }
+.game-pick {
+  margin-bottom: 1rem;
+  padding: .8rem;
+  border: 1px solid #66568e;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 95% 0, #493168, transparent 68%), #211e39;
+}
+.pick-bar, .pick-face, .pick-actions {
+  display: flex;
+  align-items: center;
+  gap: .7rem 1rem;
+}
+.pick-bar { flex-wrap: wrap; color: #e4dcff; font-size: .875rem; }
+.game-pick .button { min-height: 46px; color: var(--paper); cursor: pointer; }
+.game-pick .button:hover { background: #c5ffea; }
+#pick-start {
+  background: linear-gradient(105deg, #ffda81, #ffaf9d);
+  font-size: 1rem;
+  box-shadow: 0 3px 0 #ab5865;
+}
+#pick-start:hover { filter: brightness(1.08); }
+#pick-start:disabled { cursor: wait; opacity: .75; }
+#pick-again { color: white; background: transparent; border-color: #ae9eda; }
+#pick-again:hover { background: #47396b; }
+#pick-result { margin-top: .9rem; padding: 1rem; background: #15182b; border-radius: .8rem; }
+.pick-face { min-height: 4.5rem; }
+#pick-icon { font-size: 2rem; line-height: 1; padding: .65rem; background: #322c50; border-radius: 14px; }
+#pick-title { display: block; font-size: 1.15rem; line-height: 1.35; }
+#pick-genre { color: var(--deep); font-size: .82rem; font-weight: 700; }
+#pick-intro { margin: .6rem 0 1rem; color: #e4e8f3; font-size: .92rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #pick-result[aria-busy="false"] { animation: pick-pop .36s ease-out; }
+  @keyframes pick-pop {
+    from { transform: scale(.97); box-shadow: 0 0 0 2px #ffda81; }
+    55% { transform: scale(1.01); }
+  }
+}
+@media (max-width: 640px) {
+  .pick-bar { justify-content: center; font-size: .8rem; }
+  #pick-start { width: 100%; padding-inline: .3rem; }
+  .pick-actions { gap: .5rem; flex-wrap: wrap; }
+  .pick-actions .button { flex: 1 0 auto; padding-inline: .45rem; font-size: .81rem; }
+  #pick-result { padding: .75rem; }
+}
+.game-pick, .game-pick .button,
 .game-filters,
 .game-filters button {
   position: relative;

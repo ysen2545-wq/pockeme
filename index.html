@@ -27,7 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="theme-color" content="#0f1420">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=filters-2">
+  <link rel="stylesheet" href="assets/css/home.css?v=picker-1">
   <link rel="stylesheet" href="assets/css/news.css">
   <script defer src="assets/js/news-data.js"></script>
   <script defer src="assets/js/news.js"></script>
@@ -75,6 +75,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
         <span aria-hidden="true">/</span>
         <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </div>
+  <div class="game-pick">
+    <div class="pick-bar">
+      <button class="button" id="pick-start" type="button" aria-controls="pick-result" aria-expanded="false" data-en="🎲 Pick a Random Game">🎲 今日の1本をガチャで選ぶ</button>
+      <span data-en="Surprise me! Draw from all 15 games.">何が出るかお楽しみ！ 全15本から抽選</span>
+    </div>
+    <div id="pick-result" aria-live="polite" aria-atomic="true" hidden>
+      <div class="pick-face">
+        <span id="pick-icon" aria-hidden="true"></span>
+        <div>
+          <strong id="pick-title"></strong>
+          <span id="pick-genre"></span>
+        </div>
+      </div>
+      <div id="pick-details" hidden>
+        <p id="pick-intro"></p>
+        <div class="pick-actions">
+          <a class="button" id="pick-play" data-en="Play Now →">今すぐ遊ぶ →</a>
+          <button class="button" id="pick-again" type="button" data-en="Spin Again">もう1回まわす</button>
+        </div>
       </div>
     </div>
   </div>
@@ -226,13 +248,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="portal-art" aria-hidden="true"><span class="portal-emoji">🐱</span></div>
       </div>
       <div class="portal-content">
-        <div class="portal-title"><h3 id="portal-title-6">Cat-marge</h3><p>（猫マージパズル）</p></div>
+        <div class="portal-title"><h3 id="portal-title-6">Cat-merge</h3><p>（猫マージパズル）</p></div>
         <p class="portal-genre">合体パズル</p>
         <p class="portal-intro">同じ猫を合体させて、次の猫を見つけよう！</p>
         <div class="portal-actions">
-          <a class="button portal-play" href="/games/cat-merge/" aria-label="今すぐ遊ぶ：Cat-marge">今すぐ遊ぶ <span aria-hidden="true">→</span></a>
-          <a class="portal-guide" href="/games/cat-merge-guide.html" aria-label="ルール・攻略を読む：Cat-marge"><span aria-hidden="true">📖</span> ルール・攻略を読む</a>
-          <a class="portal-review" href="/reviews/#game-cat-merge" aria-label="Cat-marge（猫マージパズル）のレビューを見る">レビューを見る <span aria-hidden="true">→</span></a>
+          <a class="button portal-play" href="/games/cat-merge/" aria-label="今すぐ遊ぶ：Cat-merge">今すぐ遊ぶ <span aria-hidden="true">→</span></a>
+          <a class="portal-guide" href="/games/cat-merge-guide.html" aria-label="ルール・攻略を読む：Cat-merge"><span aria-hidden="true">📖</span> ルール・攻略を読む</a>
+          <a class="portal-review" href="/reviews/#game-cat-merge" aria-label="Cat-merge（猫マージパズル）のレビューを見る">レビューを見る <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
@@ -258,12 +280,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="portal-art" aria-hidden="true"><span class="portal-bricks"><i></i><i></i><i></i></span></div>
       </div>
       <div class="portal-content">
-        <div class="portal-title"><h3 id="portal-title-4">stack-shift</h3><p>（ブロック重ね）</p></div>
+        <div class="portal-title"><h3 id="portal-title-4">STACK SHIFT</h3><p>（ブロック重ね）</p></div>
         <p class="portal-genre">ブロック積みパズル</p>
         <p class="portal-intro">タイミングよくブロックを重ねて、どこまで高く積み上げられるか挑戦しよう！</p>
         <div class="portal-actions">
-          <a class="button portal-play" href="/games/stack-shift/" aria-label="今すぐ遊ぶ：stack-shift">今すぐ遊ぶ <span aria-hidden="true">→</span></a>
-          <a class="portal-guide" href="/games/stack-shift-guide.html" aria-label="ルール・攻略を読む：stack-shift"><span aria-hidden="true">📖</span> ルール・攻略を読む</a>
+          <a class="button portal-play" href="/games/stack-shift/" aria-label="今すぐ遊ぶ：STACK SHIFT">今すぐ遊ぶ <span aria-hidden="true">→</span></a>
+          <a class="portal-guide" href="/games/stack-shift-guide.html" aria-label="ルール・攻略を読む：STACK SHIFT"><span aria-hidden="true">📖</span> ルール・攻略を読む</a>
           <a class="portal-review" href="/reviews/#game-stack-shift" aria-label="STACK SHIFTのレビューを見る">レビューを見る <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -375,14 +397,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     "（果実落とし）": "Drop and merge",
     "落ちもの合体パズル": "Physics puzzle",
     "同じフルーツをぶつけて大きく進化させる物理演算パズル！爽快な連鎖サウンドとBGM付き。ハイスコアに挑戦しよう。": "Drop matching fruit together to grow bigger fruit. Chain merges for a burst of sound and a new high score.",
-    "stack-shift": "Stack Shift",
     "（ブロック重ね）": "Block stacking",
     "ブロック積みパズル": "Timing puzzle",
     "タイミングよくブロックを重ねて、どこまで高く積み上げられるか挑戦しよう！": "Time each drop to line up the blocks. How high can you build your tower?",
     "マージパズル": "Merge Puzzle",
     "数字合体パズル": "Number puzzle",
     "同じ数字のタイルを合体させて、2048を目指そう！": "Slide matching tiles together to make bigger numbers. Can you reach 2048?",
-    "Cat-marge": "Cat Merge",
     "（猫マージパズル）": "A cat puzzle",
     "合体パズル": "Merge puzzle",
     "同じ猫を合体させて、次の猫を見つけよう！": "Pair up identical cats to discover the next cat in the collection.",
@@ -498,6 +518,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   for (const button of filters) button.addEventListener('click', applyFilter);
 
+  // Draw from the whole catalogue, including cards hidden by the filters.
+  const icons = ['','⚪','🏰','🍑','🧱','🔢','🐱','⚡','💩','🚢','🌱','🔐','🏃','💰'];
+  const pool = cards.flatMap(({el}) => {
+    const title = el.querySelector('h3');
+    const url = el.querySelector('.portal-play').getAttribute('href');
+    if (title.id === 'portal-crossword') {
+      return [
+        {url, icon:'📝', names:['かな日和','Kana Days'], descriptions:['身近な言葉をカタカナで埋める、7×7のクロスワード全5面。','Solve five 7×7 crosswords with everyday words in katakana.']},
+        {url, icon:'💡', names:['ひらめきクロス','Riddle Crosswords'], descriptions:['ダジャレやなぞなぞを解きながら、全3面のマスを埋めよう。','Crack Japanese riddles and puns across three crossword puzzles.']}
+      ];
+    }
+    return [{url, icon:icons[title.id.split('-').pop()], title,
+      genre:el.querySelector('.portal-genre'), intro:el.querySelector('.portal-intro')}];
+  });
+  const pick = id => document.getElementById('pick-' + id);
+  const start = pick('start'), result = pick('result'), details = pick('details');
+  let current;
+  function showPick() {
+    if (!current) return;
+    const lang = document.documentElement.lang === 'en' ? 1 : 0;
+    pick('icon').textContent = current.icon;
+    pick('title').textContent = current.names ? current.names[lang] : current.title.textContent;
+    if (details.hidden) {
+      pick('genre').textContent = lang ? 'Shuffling…' : '抽選中…';
+      return;
+    }
+    pick('genre').textContent = current.genre ? current.genre.textContent.replace(/^NEW\s*/, '') : ['パズル / クロスワード','Puzzle / Crossword'][lang];
+    pick('intro').textContent = current.descriptions ? current.descriptions[lang] : current.intro.textContent;
+    pick('play').setAttribute('href', current.url);
+  }
+  function spin() {
+    if (start.disabled) return;
+    start.disabled = true;
+    start.setAttribute('aria-expanded', 'true');
+    result.hidden = false;
+    result.setAttribute('aria-busy', 'true');
+    details.hidden = true;
+    const deck = pool.slice();
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tick() {
+      current = deck.pop();
+      showPick();
+      if (deck.length) setTimeout(tick, 90);
+      else {
+        details.hidden = false;
+        start.disabled = false;
+        showPick();
+        result.setAttribute('aria-busy', 'false');
+      }
+    }
+    if (reduced) deck.length = 1;
+    tick();
+  }
+  start.addEventListener('click', spin);
+  pick('again').addEventListener('click', spin);
+
   function render(lang) {
     document.documentElement.lang = lang;
     const en = lang === 'en';
@@ -505,6 +585,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     for (const [node, ja, translation] of texts) node.data = en ? translation : ja;
     for (const [el, ja, translation] of labels) el.setAttribute('aria-label', en ? translation : ja);
     updateCount();
+    showPick();
     updateDynamic();
   }
   document.addEventListener('pockeme-language', event => render(event.detail));
