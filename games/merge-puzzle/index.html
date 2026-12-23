@@ -25,13 +25,18 @@
     --panel: #222f2c;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; }
+  body { margin: 0; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(100vh, auto) auto; grid-template-rows: minmax(100dvh, auto) auto; }
   main {
     width: min(100% - 32px, 30rem);
     width: min(100% - 32px, 30rem, max(15rem, 100dvh - 16rem));
     padding: 16px 0;
   }
   header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+  .top-actions { display: flex; align-items: center; gap: 6px; grid-column: 1 / -1; }
+  .top-actions .lang-switch { margin-left: auto; }
+  #open-help { padding: 4px 8px; min-height: 40px; color: var(--accent); font-size: 12px; }
+  #sound { grid-column: span 2; }
   .portal-home { justify-self: start; }
   .lang-switch {
     display: flex; align-items: center; justify-self: end; gap: 1px; padding: 3px;
@@ -121,9 +126,20 @@
   #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
   dialog:modal { position: fixed; width: min(100% - 32px, 25rem); max-height: calc(100dvh - 32px); box-shadow: none; }
   dialog::backdrop { background: #131c1bcb; }
-  #help { text-align: left; }
-  #help li { margin-bottom: .65em; color: var(--muted); font-size: .9rem; }
-  #help ul { padding-left: 1.3em; }
+  html[lang="ja"] .game-guide [lang="en"], html[lang="en"] .game-guide [lang="ja"] { display: none; }
+  .game-guide {
+    width: min(680px, calc(100% - 28px)); margin: 24px auto max(48px, env(safe-area-inset-bottom));
+    padding: clamp(18px, 5vw, 36px); border: 1px solid #465e53; border-radius: 18px;
+    background: var(--panel); color: var(--muted); line-height: 1.8; overflow-wrap: anywhere;
+  }
+  .game-guide h2 { color: #f4f1e8; font-size: clamp(20px, 5vw, 26px); line-height: 1.45; text-wrap: balance; }
+  .game-guide p { margin-top: 14px; }
+  .game-guide h3 { margin: 24px 0 10px; border-top: 1px solid #40534c; padding-top: 16px; color: var(--accent); font-size: 18px; }
+  .game-guide ul { padding-left: 1.3em; margin: 0; }
+  .game-guide li + li { margin-top: 10px; }
+  .game-guide li::marker { color: var(--accent); }
+  .game-guide strong { color: #f4f1e8; }
+  #back-to-game { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 20px; color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) {
     .born, .merged { animation: none; }
   }
@@ -136,7 +152,6 @@
 }
   dialog { overflow-y: auto; overflow-wrap: anywhere; }
   #result { max-height: 96%; }
-  #help li { line-height: 1.45; }
   h1 { font-size: clamp(1.15rem, 5.6vw, 1.85rem); }
   @media (max-width: 380px), (max-height: 620px) {
     main { width: min(100% - 16px, 30rem, max(16rem, 100dvh - 14rem)); padding: 6px 0; }
@@ -151,13 +166,16 @@
 </style>
 </head>
 <body>
-<main aria-labelledby="title">
+<main id="puzzle" aria-labelledby="title">
   <header>
-    <a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
-    <div class="lang-switch" role="group" aria-label="言語 / Language">
-      <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
-      <span aria-hidden="true">/</span>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <div class="top-actions">
+      <a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る" data-en="🏠 Home">🏠 ホーム</a>
+      <button id="open-help" class="secondary" type="button" aria-controls="game-guide" data-en="? How to Play">？ 遊び方</button>
+      <div class="lang-switch" role="group" aria-label="言語 / Language">
+        <button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
     </div>
     <h1 id="title" data-en="Merge Puzzle">ひとつ上へ</h1>
     <dl class="scores" aria-label="スコア">
@@ -176,7 +194,6 @@
     <button id="new-game" type="button" data-en="New Game">ニューゲーム</button>
     <button id="undo" class="secondary" type="button" disabled data-en="Undo">1手戻る</button>
     <button id="sound" class="secondary" type="button">効果音 ON</button>
-    <button id="open-help" class="secondary" type="button" data-en="How to Play (?)">遊び方（？）</button>
   </div>
   <div class="board" id="board" role="region" aria-label="4行4列のゲーム盤" aria-describedby="controls" tabindex="0">
     <div class="cells" aria-hidden="true"></div>
@@ -191,16 +208,45 @@
   <p class="controls" id="controls" data-en="Use arrow keys, WASD, or swipe to move">矢印キー・WASD・スワイプで移動</p>
 </main>
 <canvas id="confetti" aria-hidden="true" hidden></canvas>
-<dialog id="help" aria-labelledby="help-title">
-  <h2 id="help-title" data-en="How to Play">遊び方</h2>
-  <ul>
-    <li data-en="Use arrow keys, WASD, or swipe on the board to slide all tiles in one direction.">矢印キー、WASD、または盤面のスワイプで、すべてのタイルを同じ方向に動かします。</li>
-    <li data-en="When two tiles with the same number collide, they merge into double the value and add to your score. Newly merged tiles can merge again on the next move.">同じ数字がぶつかると合体して2倍になり、その数字がスコアに加わります。合体でできたタイルは次の手から合体できます。</li>
-    <li data-en="Tap &quot;Undo&quot; to revert to the board and score right before your last move. Make another move to recharge Undo.">「1手戻る」で直前の移動前の盤面とスコアに戻せます。次にタイルを動かすと、また1手戻せるようになります。</li>
-    <li data-en="Choose between 2048 and 4096 as your goal. Create that tile to clear the stage, or select &quot;Keep Playing&quot; to push your high score further.">ゴールは2048と4096から選べます。選んだ数字のタイルを作るとクリアです。「そのまま記録を伸ばす」で続けられます。</li>
-  </ul>
-  <form method="dialog"><button data-en="Close">閉じる</button></form>
-</dialog>
+<section id="game-guide" class="game-guide" tabindex="-1">
+  <div lang="ja">
+    <h2>マージパズルの遊び方・攻略のコツ</h2>
+    <p>「マージパズル（ひとつ上へ）」は、同じ数字のタイルを合体させ、より大きな数字とハイスコアを目指す、インストール不要・無料の思考型パズルゲームです。スマホの縦画面やPCブラウザで、ちょっとした空き時間に遊べます。</p>
+    <h3>基本の操作方法</h3>
+    <ul>
+      <li>盤面を上下左右にスワイプすると、すべてのタイルがその方向に滑ります。PCでは矢印キーまたはW・A・S・Dキーで操作します。</li>
+      <li>同じ数字のタイルがぶつかると合体し、数字が2倍になります。たとえば「4」と「4」なら「8」ができて8点加算されます。できたタイルは次の手から合体できます。</li>
+      <li>盤面が動くたびに、空きマスに「2」か「4」が1枚現れます。盤面が埋まり、上下左右に同じ数字のペアがなくなるとゲームオーバーです。</li>
+      <li>盤面は3×3から6×6まで、ゴールは2048と4096から選べます。目標のタイルを作るとクリアです。「そのまま記録を伸ばす」で続けられます。</li>
+    </ul>
+    <h3>高得点を狙う攻略のコツ</h3>
+    <ul>
+      <li><strong>最大の数字を角に集める：</strong>左下を使うなら、左と下への移動を中心にします。大きなタイルが角から離れにくくなります。</li>
+      <li><strong>次の手で合体できる順に並べる：</strong>横一列に「8・4・4」が並んだら左へ。まず「8・8」ができ、次に左へ動かすと「16」になります。</li>
+      <li><strong>空きマスを残す：</strong>小さな数字を早めにまとめて動ける方向を確保しましょう。困ったときは「1手戻る」で直前の盤面とスコアに戻せます。次に動かすと再び使えます。</li>
+    </ul>
+    <p>ベストスコアは盤面サイズとゴールの組み合わせごとに、このブラウザに保存されます。</p>
+  </div>
+  <div lang="en">
+    <h2>How to Play &amp; Tips for Merge Puzzle</h2>
+    <p>Merge Puzzle is a free, no-download puzzle game where you slide matching number tiles together to build larger numbers and chase high scores. Play a quick round on a phone in portrait mode or in a desktop browser.</p>
+    <h3>Controls &amp; Rules</h3>
+    <ul>
+      <li>Swipe up, down, left or right on the board to slide all tiles in that direction. On a computer, use the arrow keys or WASD.</li>
+      <li>Two matching tiles merge into one worth twice as much. Two 4s make an 8 and earn 8 points. A newly merged tile can merge again on the next move.</li>
+      <li>Each move that changes the board adds a 2 or a 4 to an empty square. The game ends when the board is full and no matching tiles are side by side or directly above one another.</li>
+      <li>Choose a board size from 3×3 to 6×6 and a goal of 2048 or 4096. Make your target tile to win, then select “Keep Playing” to improve your score.</li>
+    </ul>
+    <h3>Tips for High Scores</h3>
+    <ul>
+      <li><strong>Anchor your largest tile in a corner:</strong> If you choose the bottom left, favor left and down moves to keep your largest tile in place.</li>
+      <li><strong>Plan merges across turns:</strong> Slide a row of 8, 4, 4 to the left. The two 4s form an 8 beside the first 8. Slide left again to make 16.</li>
+      <li><strong>Leave room to move:</strong> Combine small tiles early to keep squares open. Undo restores the board and score from before your last move. Make another move to use it again.</li>
+    </ul>
+    <p>Your browser saves a separate best score for each combination of board size and goal.</p>
+  </div>
+  <a id="back-to-game" href="#puzzle" data-en="▲ Back to Game">▲ ゲームに戻る</a>
+</section>
 <dialog id="settings-confirm" aria-labelledby="settings-title" aria-describedby="settings-message">
   <h2 id="settings-title"></h2>
   <p id="settings-message"></p>
@@ -517,7 +563,7 @@ const sizeSelect = document.querySelector('#size');
 const goalButton = document.querySelector('#goal');
 const settingsConfirm = document.querySelector('#settings-confirm');
 const undoButton = document.querySelector('#undo');
-const help = document.querySelector('#help');
+const guide = document.querySelector('#game-guide');
 const soundButton = document.querySelector('#sound');
 let size = DEFAULT_SIZE;
 let goal = DEFAULT_GOAL;
@@ -533,7 +579,7 @@ const makeTile = value => ({ id: ++tileId, value });
 // 既存のサイズ別記録は、従来のゴール2048の記録として引き継ぐ。
 const bestKey = () => goal === HIGH_GOAL ? `hito-tsu-ue.best.${size}.${goal}`
   : size === DEFAULT_SIZE ? 'hito-tsu-ue.best' : `hito-tsu-ue.best.${size}`;
-const inputBlocked = () => result.open || help.open || settingsConfirm.open;
+const inputBlocked = () => result.open || settingsConfirm.open;
 
 function renderScores() {
   scoreText.textContent = score;
@@ -567,7 +613,7 @@ function start() {
 }
 
 function undo() {
-  if (busy || !history || help.open || settingsConfirm.open) return;
+  if (busy || !history || settingsConfirm.open) return;
   ({ grid, score, cleared } = history);
   history = null;
   confetti.stop();
@@ -592,7 +638,7 @@ function showResult(won) {
   result.show();
   if (won) confetti.launch();
   sound.play(won ? 'win' : 'loss');
-  if (!help.open && !settingsConfirm.open) (won ? continueButton : replay).focus({ preventScroll: true });
+  if (!settingsConfirm.open) (won ? continueButton : replay).focus({ preventScroll: true });
 }
 
 async function move(direction) {
@@ -647,7 +693,7 @@ const keys = new Map([
 document.addEventListener('keydown', event => {
   const direction = keys.get(event.key.toLowerCase());
   if (!direction || event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
-      event.target === sizeSelect || inputBlocked()) return;
+      event.target === sizeSelect || inputBlocked() || guide.getBoundingClientRect().top < innerHeight) return;
   event.preventDefault();
   move(direction);
 });
@@ -680,17 +726,18 @@ soundButton.addEventListener('click', () => {
   sound.toggle();
   updateSoundLabel();
 });
-document.querySelector('#open-help').addEventListener('click', () => {
+document.querySelector('#open-help').addEventListener('click', event => {
+  event.stopPropagation();
   queued = null;
   swipe = null;
-  help.showModal();
+  guide.focus({ preventScroll: true });
+  guide.scrollIntoView({ behavior: 'smooth' });
 });
-help.addEventListener('click', event => {
-  if (event.target !== help) return;
-  const { left, right, top, bottom } = help.getBoundingClientRect();
-  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-    help.close();
-  }
+document.querySelector('#back-to-game').addEventListener('click', event => {
+  event.preventDefault();
+  event.stopPropagation();
+  board.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // サイズとゴールは確認を確定してから適用する。
@@ -748,7 +795,7 @@ continueButton.addEventListener('click', () => {
 const texts = document.querySelectorAll('[data-en]');
 for (const el of texts) el.dataset.ja = el.textContent;
 const switcher = document.querySelector('.lang-switch');
-for (const dialog of [help, settingsConfirm]) dialog.prepend(switcher.cloneNode(true));
+settingsConfirm.prepend(switcher.cloneNode(true));
 const languageButtons = document.querySelectorAll('[data-lang]');
 
 function updateBoardLabel() {
