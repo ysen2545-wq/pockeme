@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>３色つみれ | 3-SHOKU TSUMIRE</title>
+<meta name="description" content="ワンタップでブロックを積む無料ゲーム。3段同色消しで幅を回復し、連鎖でハイスコアを狙おう。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#0f172a;color:#f8fbff;font-family:system-ui,"Yu Gothic",sans-serif;--b:#00d2ff;--r:#ff5e7e;--y:#ffd166}
+body{margin:0}button,a{color:inherit;font:inherit;font-weight:750;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,header a,.share{display:inline-flex;align-items:center;justify-content:center;border:1px solid #33435f;background:#17233b;border-radius:12px;padding:0 10px;height:38px;gap:5px}
+button:active{transform:translateY(2px)}button:hover,header a:hover{border-color:#abc}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+main{height:100svh;min-height:570px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 36%,#1a3050,transparent 57%),radial-gradient(#526a892d 1px,transparent 1.4px) center/23px 23px;overflow:hidden}
+header{display:flex;align-items:center;gap:6px;padding:12px 10px;font-size:12px;width:min(100%,900px);margin:auto}header a:first-child{margin-right:auto}header b{color:var(--b)}.off{color:#8996ae;text-decoration:line-through}#lang span{opacity:.5}
+section{position:relative;flex:1;width:min(100%,470px);margin:auto;min-height:0;user-select:none;text-align:center}
+canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:manipulation}
+[hidden]{display:none!important}
+#menu,#result{position:absolute;inset:0 5%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+section button,section a{pointer-events:auto}
+h1{margin:0;font-size:clamp(36px,min(12vw,6.7svh),56px);line-height:1.2;letter-spacing:.04em;font-weight:1000;text-shadow:0 4px #0003}
+h1 i{font-style:normal;color:var(--r)}h1 em{font-style:normal;color:var(--b)}
+:lang(en) h1{font-size:clamp(24px,7.7vw,36px);letter-spacing:0}
+small,.label{font-size:11px;letter-spacing:.24em;font-weight:800;color:#a9bcd7}
+#sub{margin-top:8px;color:var(--y)}
+#art{position:relative;width:100%;height:clamp(135px,32svh,320px);flex-shrink:1}
+#hint{font-size:14px;font-weight:700;margin:0 0 3svh}
+.label{display:flex;align-items:center;gap:12px;white-space:nowrap;width:100%}.label:before,.label:after{content:"";height:1px;background:#374660;flex:1}
+#levels{display:flex;gap:8px;width:100%;margin:12px 0 2.7svh}
+#levels button{flex:1;flex-direction:column;height:clamp(74px,11svh,98px);gap:4px;padding:0;border-radius:16px;font-size:16px;position:relative}
+#levels button[aria-pressed=true]{color:var(--c);border:2px solid;background:color-mix(in srgb,var(--c) 11%,#111c32)}
+#levels button[aria-pressed=true]:after{content:"✓";position:absolute;top:-7px;right:-4px;background:var(--c);border-radius:50%;width:19px;line-height:19px;color:#0f172a;font-size:12px}
+#levels div{color:#b7c6df;font:700 11px system-ui;letter-spacing:.04em}
+#levels i{width:16px;height:4px;display:block;background:var(--c);border-radius:4px;transform:skew(-24deg);margin-bottom:3px}
+.primary{width:100%;background:var(--b);border:none;box-shadow:0 5px #008eb8,0 10px 30px #00d2ff20;color:#07192f;height:clamp(48px,7svh,64px);border-radius:18px;font-size:19px;font-weight:900;letter-spacing:.08em}
+.primary:before{content:"▶";font-size:15px;margin-right:6px}
+#hud{position:absolute;inset:6px 5% auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;text-align:left}
+#hud strong{display:block;font-size:26px}#hud button{font-size:12px;white-space:nowrap;height:42px}#reset,#back{border-color:#53718d;background:#1c314b}#reset:before,#back:before{content:"←";color:var(--b);font-size:17px}
+#result{background:#101a30f7;border:1px solid #384967;border-radius:26px;inset:auto 5% 50%;transform:translateY(50%);padding:28px;gap:14px}
+#result h2{margin:0;color:var(--r)}#total{font-size:52px;line-height:1}#stats{color:#c5d3ea;margin-bottom:10px;font-size:14px}
+.share{width:100%;background:#090e19;font-size:14px;pointer-events:auto}#back{width:100%;height:44px;font-size:14px}
+article{max-width:700px;margin:auto;padding:48px 24px 80px;line-height:1.95;color:#c0cee4;border-top:1px solid #30405c}article h2{color:white}article h3{color:var(--y);margin:32px 0 0}article a{color:var(--b)}
+@media(max-width:390px){header{gap:4px;font-size:11px}header a,header button{padding:0 6px}header svg{width:15px}}
+</style></head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main id="top"><header>
+<a href="/" id="home"><svg viewBox="0 0 24 24"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg></a>
+<a href="#game-guide" id="help"><b>?</b><span></span></a>
+<button id="music"><svg viewBox="0 0 24 24"><path d="M9 17V5L21 3V15M9 9 21 7"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>BGM</button>
+<button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg>SE</button>
+<button id="lang"></button></header>
+<section><canvas id="board"></canvas>
+<div id="menu"><h1><i>３</i><em>色</em>つみれ</h1><small id="sub">3-SHOKU TSUMIRE</small>
+<canvas id="art" width="840" height="600"></canvas>
+<div id="hint"></div><div class="label" id="choose"></div>
+<div id="levels"><button style="--c:var(--b)"></button><button style="--c:var(--y)"></button><button style="--c:var(--r)"></button></div>
+<button class="primary" id="start"></button></div>
+<div id="hud" hidden><div><small id="scoreLabel"></small><strong id="score"></strong></div><small id="mode"></small><button id="reset">スタートに戻る</button></div>
+<div id="result" hidden><h2></h2><small id="caption"></small><strong id="total"></strong><div id="stats"></div><button class="primary" id="retry"></button><a class="share" target="_blank" rel="noopener" id="share"></a><button id="back"></button></div>
+</section></main>
+<article id="game-guide"></article>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), C=['#ff5e7e','#00d2ff','#ffd166'],navy='#0f172a',cv=$('#board'),g=cv.getContext('2d'),a=$('#art').getContext('2d');
+function read(k){try{return localStorage.getItem(k)}catch{}}
+function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+let en=read('pockeme_lang')==='en',level=1,state='menu',points=0,maxChain=0,stack=[],moving,turn=0,chain=0,particles=[],notice='',ttl=0,delay=0,tick=0,H=600,base,dropY,paused=false;
+const L=(jp,eng)=>en?eng:jp,names=()=>L(['初級','中級','上級'],['EASY','NORMAL','HARD']),key=i=>'tsumire_best_'+i,best=i=>Number(read(key(i)))||0;
+function ui(){
+ document.documentElement.lang=en?'en':'ja';
+ document.title=L('３色つみれ','3-SHOKU TSUMIRE');
+ $('#home').ariaLabel=L('ホーム','Home');$('#help span').textContent=L('遊び方','How to Play');
+ $('#lang').innerHTML=en?'<span>JP /</span> EN':'JP <span>/ EN</span>';
+ $('h1').innerHTML=L('<i>３</i><em>色</em>つみれ','<i>3-</i><em>SHOKU</em> TSUMIRE');$('#sub').textContent=L('3-SHOKU TSUMIRE','３色つみれ');
+ $('#hint').textContent=L('タップで積もう。同じ色が３段で消える！','Tap to stack. Match three to clear!');
+ $('#choose').textContent=L('難易度を選択','DIFFICULTY');
+ Array.from($('#levels').children).forEach((b,i)=>{
+ b.innerHTML='<i style="box-shadow:'+['none','0 -6px currentColor','0 -6px currentColor,0 -12px currentColor'][i]+';color:var(--c);margin-top:12px"></i>'+names()[i]+'<div>'+L('ベスト','BEST')+' '+best(i)+'</div>';b.setAttribute('aria-pressed',level===i);b.onclick=()=>{level=i;ui()}});
+ $('#start').textContent=L('スタート','START');$('#retry').textContent=L('もう一度','RETRY');$('#back').textContent=L('スタートに戻る','Back to Start');$('#reset').textContent=$('#back').textContent;
+ $('#scoreLabel').textContent=L('スコア','SCORE');$('#mode').textContent=names()[level];
+ $('#result h2').textContent=L('ゲームオーバー','GAME OVER');$('#caption').textContent=names()[level]+' · '+$('#scoreLabel').textContent;
+ $('#total').textContent=points;$('#stats').textContent=L('ベスト ','Best ')+best(level)+L('　最大連鎖 ','   /   Max chain ')+maxChain;
+ $('#share').textContent=L('𝕏 でシェア','Share on 𝕏');$('#share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(document.title+' · '+names()[level]+' '+points+L('点',' pts')+' #３色つみれ #Pockeme')+(location.protocol.startsWith('http')?'&url='+encodeURIComponent(location.href.split('#')[0]):'');
+ $('#game-guide').innerHTML=L(
+ '<h2>３色つみれの遊び方・攻略のコツ</h2><h3>狙って、タップで落とす</h3><p>難易度を選び、スタート。左右に動くブロックが土台の真上に来たら、プレイ画面をタップ。PCではクリックかスペースキーでも落とせます。落下中の横移動はできません。右上の「スタートに戻る」を押すとプレイを終了し、難易度を選び直せます。</p><p>着地で10点。はみ出た部分は切り落とされ、重なった幅が次の幅になります。重なりがゼロなら終了です。中心のズレが4以内（画面幅を360としたとき）なら PERFECT！ 幅を保ち、さらに20点。細くなったら点線を目印にしましょう。</p><h3>同色を3段積んで幅を回復</h3><p>同じ色の3段が縦に並ぶと消え、100点を獲得。消すたびに現在の幅が初期幅の15％分、初期幅を上限に回復します。幅が細いほど移動速度も少し下がります。残った段は下に詰まり、最上段が次の足場になります。</p><p>消えたあと、一番上の1段のすぐ下に同色の2段があると、上の1段がその色に染まり、続けて消えます。2連鎖は200点、3連鎖は300点と加算。下から「赤・赤・青・黄・黄・黄」なら黄のあとに赤も消えます。</p><h3>難易度ごとの狙い方</h3><p>初級｜ゆっくり加速。赤と青が交互に登場し、PERFECTなら直下の段の色を引き継ぎます。違う色が来たときこそ中央を狙いましょう。</p><p>中級｜標準速度から徐々に加速。赤・青・黄から毎段ランダムに決まり、落とすまで変わりません。色がそろわない間は幅の維持を優先しましょう。</p><p>上級｜高速で3色ランダム。移動中も1.2秒ごとに別の色へ変わります。直前の白い枠の点滅が合図。タップした瞬間の色で落ちるので、欲しい色を待てます。</p><a href="#top">↑ ゲームに戻る</a>',
+ '<h2>How to play 3-SHOKU TSUMIRE</h2><h3>Line up your drop</h3><p>Choose a difficulty and start. Tap the playfield, click or press Space to drop straight down. You cannot steer after release. Tap “Back to Start” to end the run and choose a difficulty again.</p><p>Earn 10 points per landing. Overhangs are trimmed and only the overlap carries forward. Zero overlap ends the run. Align the centers within 4 units on a 360-unit board for PERFECT, full current width and 20 extra points. Follow the dotted guides as the stack narrows.</p><h3>Match three to regain width</h3><p>Three consecutive blocks of one color disappear for 100 points. Every clear restores 15% of the starting width, capped at the original size. Narrower blocks move more slowly. Remaining blocks settle and the top becomes your new platform.</p><p>After a clear, if the two blocks directly beneath the exposed top match each other, the top takes their color and triggers another clear. The second clear adds 200, the third 300 and so on. Try red, red, blue, yellow, yellow, yellow from the bottom for a double clear.</p><h3>Choosing a difficulty</h3><p>Easy starts slow and gently speeds up. Red and blue alternate. A PERFECT landing copies the color below, so aim for the center when colors differ.</p><p>Normal starts at a moderate pace and gradually accelerates. Each drop gets a random red, blue or yellow block. Focus on accuracy while waiting for a match.</p><p>Hard moves fast. Each block starts with a random color and switches to another every 1.2 seconds. A flashing white outline warns you before the switch. Wait for your color and tap to lock it in.</p><a href="#top">↑ Back to game</a>');
+}
+let audio,bgm=true,se=true,note=0;
+function unlock(){try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}catch{}}
+document.addEventListener('pointerdown',unlock,{once:true});
+let seBus;
+function seOutput(){
+ if(!seBus){
+  seBus=audio.createGain();
+  seBus.connect(audio.destination);
+ }
+ return seBus
+}
+function tone(f,len=.15,vol=.06,wait=0,end=f,music=false,wave='sine',at=audio?.currentTime){
+ if(!audio||!(music?bgm:se))return;
+ const o=audio.createOscillator(),v=audio.createGain(),t=at+wait;
+ o.type=wave;
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+len);
+ v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+(music?.23:.01));v.gain.exponentialRampToValueAtTime(.0001,t+len);
+ o.connect(v).connect(music?audio.destination:seOutput());o.start(t);o.stop(t+len);
+ if(music){pads.add(v);o.onended=()=>pads.delete(v)}
+}
+function playClearSound(count){
+ if(!audio||!se)return;
+ const t=audio.currentTime,rank=Math.min(count-1,6);
+ const root=523.251*2**(rank/6);
+ const steps=[0,4,7,12,16,19,24].slice(0,4+rank);
+ function noteAt(f,start,duration,gain,wave='sine',end=f){
+  tone(f,duration,gain,start,end,false,wave,t)
+ }
+ steps.forEach((step,i)=>{
+  const f=root*2**(step/12),start=i*.04;
+  noteAt(f,start,.36,.062);
+  if(rank){
+   noteAt(f,start,.24,.025,'triangle');
+   noteAt(f*2,start,.16,.012+.001*rank);
+  }
+ });
+ const tail=steps.length*.04;
+ noteAt(root*.5,tail,.32,.052,'sine',root*1.5);
+ noteAt(root*4,tail+.02,.26,.022);
+ noteAt(root*6,tail+.065,.21,.012);
+ if(rank)for(const ratio of [1,2**(4/12),1.5]){
+  noteAt(root*ratio,tail+.08,.34,.018+.002*rank,'triangle');
+ }
+}
+let cutNoise;
+function playCutSound(fraction){
+ if(!audio||!se)return;
+ const amount=Math.min(1,Math.max(0,fraction));
+ if(!cutNoise){
+  cutNoise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.06),audio.sampleRate);
+  const samples=cutNoise.getChannelData(0);
+  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ }
+ const t=audio.currentTime;
+ const noise=audio.createBufferSource(),band=audio.createBiquadFilter(),edge=audio.createGain();
+ noise.buffer=cutNoise;
+ band.type='bandpass';
+ band.frequency.value=2500;
+ band.Q.value=6;
+ edge.gain.setValueAtTime(0,t);
+ edge.gain.linearRampToValueAtTime(.34+.16*amount,t+.002);
+ edge.gain.exponentialRampToValueAtTime(.0001,t+.06);
+ noise.connect(band).connect(edge).connect(seOutput());
+ noise.start(t);
+ noise.stop(t+.06);
+
+ const chip=audio.createOscillator(),body=audio.createGain();
+ chip.type='triangle';
+ chip.frequency.setValueAtTime(600-100*amount,t);
+ chip.frequency.exponentialRampToValueAtTime(180,t+.08);
+ body.gain.setValueAtTime(0,t);
+ body.gain.linearRampToValueAtTime(.048,t+.003);
+ body.gain.exponentialRampToValueAtTime(.0001,t+.08);
+ chip.connect(body).connect(seOutput());
+ chip.start(t);
+ chip.stop(t+.08);
+}
+const pads=new Set();
+function quiet(){for(const v of pads)v.disconnect();pads.clear()}
+setInterval(()=>{if(active()&&!paused&&bgm){
+ tone([294,440,587,659,392,494,440,330][note%8],2,.025,0,undefined,true);
+ if(note%4===0)tone([147,98,110,131][note/4%4],3.6,.04,0,undefined,true);note++;
+}},600);
+function toggle(id,on){$(id).classList.toggle('off',!on);$(id).setAttribute('aria-pressed',on)}
+$('#music').onclick=()=>{unlock();toggle('#music',bgm=!bgm);if(!bgm)quiet()};
+$('#sound').onclick=()=>{
+ unlock();toggle('#sound',se=!se);
+ if(!se&&seBus){seBus.disconnect();seBus=null}
+ tone(700)
+};
+$('#lang').onclick=()=>{en=!en;save('pockeme_lang',en?'en':'ja');ui()};
+$('header').onclick=e=>e.stopPropagation();
+function box(ctx,x,y,w,h,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function circle(ctx,x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function slab(ctx,x,y,w,h,c){
+ ctx.save();ctx.translate(x,y);let r=Math.min(w/3,h*.29);
+ box(ctx,-w/2,-h/2,w,h,r,c);box(ctx,-w/2,-h/2,w,h,r,'#07132755');box(ctx,-w/2,-h/2,w,h*.83,r,c);
+ box(ctx,-w*.43,-h*.44,w*.86,h*.055,r,'#ffffff65');
+ if(w>h*.85){
+ let k=Math.min(h,w*.65);ctx.translate(0,-h*.06);
+ for(let s of [-1,1]){
+ circle(ctx,k*.21*s,-k*.05,k*.048,navy);
+ box(ctx,k*.30*s-k*.065,k*.025,k*.13,k*.064,k*.03,'#fff7')}
+ ctx.strokeStyle=navy;ctx.lineWidth=k*.04;ctx.lineCap='round';ctx.beginPath();ctx.arc(0,0,k*.089,.2,Math.PI-.2);ctx.stroke();
+ }ctx.restore()
+}
+function hero(t){
+ a.setTransform(2,0,0,2,420,300);a.clearRect(-210,-150,420,300);
+ circle(a,0,0,128,'#263d5b');a.save();a.clip();
+ a.lineWidth=1.6;a.strokeStyle='#405875';
+ for(let j=0;j<6;j++)for(let i=-4;i<=4;i++)for(let k=1;k<=4;k++){
+ let x=i*64+j%2*32,y=40+j*20;
+ if(k===1)circle(a,x,y,32,'#263d5b');
+ a.beginPath();a.arc(x,y,k*8,Math.PI,2*Math.PI);a.stroke()}
+ a.restore();
+ for(let s of [-1,1])for(let j=0;j<3;j++)box(a,s*130-48+j*9,s*46+j*9,96-j*17,4,2,'#7393ba77');
+ for(let [x,y,k,c] of [[-128,-67,13,2],[134,-47,10,1],[110,90,9,2],[-152,35,8,0],[-98,108,6,1],[96,-106,5,0]]){
+ a.save();a.translate(x,y);a.rotate(t*.00045);a.fillStyle=C[c];a.beginPath();for(let i=0;i<8;i++){let l=i%2?k*.26:k;a.lineTo(l*Math.cos(i*Math.PI/4),l*Math.sin(i*Math.PI/4))}a.fill();a.restore()}
+ slab(a,0,83,194,64,C[1]);slab(a,-9,20,158,64,C[0]);
+ a.save();a.translate(9,-68+6*Math.sin(t*.003));a.rotate(.1);slab(a,0,0,130,64,C[2]);a.restore();
+ for(let s of [-1,1])box(a,s*51,-27,2,10,1,'#ffffff99')
+}
+const W=156,step=31,active=()=>!['menu','end'].includes(state),topBlock=()=>stack.at(-1)||base;
+function resize(){let d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;H=360*cv.height/cv.width;g.setTransform(cv.width/360,0,0,cv.width/360,0,0)}
+new ResizeObserver(resize).observe(cv);resize();
+function display(){ $('#menu').hidden=state!=='menu';$('#result').hidden=state!=='end';$('#hud').hidden=!active();$('#score').textContent=points;ui();if(!active())quiet()}
+function spawn(){
+ let w=topBlock().w;
+ moving={w,x:turn%2?346-w/2:14+w/2,dir:turn%2?-1:1,c:level?Math.floor(Math.random()*3):turn%2};
+ state='move';tick=chain=0;dropY=105
+}
+const debrisList=[];
+function start(){unlock();stack=[];particles=[];debrisList.length=0;base={x:180,w:W,c:-1};turn=points=maxChain=ttl=0;spawn();display()}
+$('#retry').onclick=$('#start').onclick=start;
+$('#reset').onclick=$('#back').onclick=()=>{state='menu';debrisList.length=0;display()};
+function drop(){if(paused||state!=='move')return;unlock();state='fall';tone(540,.15,.06,0,105)}
+cv.onpointerdown=e=>{if(e.isPrimary&&e.button===0)drop()};
+document.onkeydown=e=>{if(e.code==='Space'&&active()&&!paused){e.preventDefault();if(!e.repeat)drop()}};
+function pauseCheck(){paused=document.hidden||scrollY>innerHeight*.18;if(paused)quiet()}
+addEventListener('scroll',pauseCheck);document.addEventListener('visibilitychange',pauseCheck);
+function floorY(){return H-62-Math.min(stack.length,Math.max(1,Math.floor((H-305)/step)))*step}
+function burst(x,y,c,n){for(let i=0;i<n;i++)particles.push({x,y,c,vx:Math.random()*340-170,vy:-Math.random()*260,life:.4+Math.random()*.4})}
+function triple(){for(let i=stack.length-3;i>=0;i--)if(stack[i].c===stack[i+1].c&&stack[i].c===stack[i+2].c)return i;return -1}
+function land(){
+ let b=topBlock(),m=moving,d=m.x-b.x,perfect=Math.abs(d)<=4;
+ if(Math.abs(d)>=b.w){state='end';[330,247,196,147].forEach((f,i)=>tone(f,.42,.08,i*.12));display();return}
+ if(perfect){m.x=b.x;if(!level&&stack.length)m.c=b.c;points+=20;notice='PERFECT!';ttl=.56;tone(880);tone(1320,.22,.05,.07);burst(m.x,floorY(),C[m.c],12)}
+ else{
+  const cutWidth=Math.abs(d),side=Math.sign(d),y=floorY();
+  const edge=b.x+side*b.w/2;
+  debrisList.push({
+   x:edge+side*cutWidth/2,y,w:cutWidth,h:30,color:C[m.c],
+   sourceWidth:m.w,sourceOffset:-side*(m.w-cutWidth)/2,
+   vx:side*(64+Math.random()*28),vy:-88,
+   rotation:0,angularVelocity:side*(3.8+Math.random()*1.6),alpha:1
+  });
+  playCutSound(cutWidth/m.w);
+  tone(185,.1,.065,0,65);
+  burst(edge,y,C[m.c],8);
+  m.w-=cutWidth;
+  m.x-=d/2;
+ }
+ stack.push(m);turn++;points+=10;state='settle';delay=triple()>=0?.34:.1;record()
+}
+function record(){$('#score').textContent=points;if(points>best(level))save(key(level),points)}
+function settle(){
+ let i=triple();if(i<0){spawn();return}
+ let old=topBlock().w;
+ stack.splice(i,3).forEach((b,j)=>burst(b.x,floorY()-j*step,C[b.c],26));
+ let b=topBlock();b.w=Math.min(W,old+W*.15);
+ chain++;maxChain=Math.max(chain,maxChain);points+=100*chain;record();
+ notice=(chain>1?'CHAIN! ×'+chain:'CLEAR!')+'  +'+100*chain;ttl=.82;
+ playClearSound(chain);
+ if(stack.length>=3&&stack.at(-2).c===stack.at(-3).c)b.c=stack.at(-2).c;
+ delay=.6
+}
+function update(dt){
+ ttl-=dt;
+ for(let i=debrisList.length-1;i>=0;i--){
+  const p=debrisList[i];
+  p.x+=p.vx*dt;
+  p.y+=p.vy*dt+490*dt*dt;
+  p.vy+=980*dt;
+  p.rotation+=p.angularVelocity*dt;
+  if(p.vy>0)p.alpha=Math.max(0,p.alpha-dt*1.25);
+  if(!p.alpha||p.y-Math.hypot(p.w,p.h)/2>H)debrisList.splice(i,1)
+ }
+ for(let p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=640*dt}particles=particles.filter(p=>p.life>0);
+ if(state==='move'){
+ let m=moving,l=14+m.w/2;tick+=dt;
+ if(level===2&&tick>=1.2){tick-=1.2;m.c=(m.c+1+Math.floor(Math.random()*2))%3}
+ let speed=Math.min([190,260,340][level],[92,145,225][level]+turn*[2,3,3][level]);
+ m.x+=m.dir*speed*dt*(.55+.45*m.w/W);
+ if(m.x>360-l||m.x<l){m.x=Math.max(l,Math.min(360-l,m.x));m.dir*=-1}
+ }else if(state==='fall'){dropY+=dt*Math.max(750,(floorY()-105)*4.8);if(dropY>=floorY())land()}
+ else if(state==='settle'&&(delay-=dt)<=0)settle()
+}
+function draw(){
+ let y=floorY(),b=topBlock(),m=moving;
+ g.save();g.beginPath();g.rect(0,75,360,H-75);g.clip();
+ g.strokeStyle='#9ec9ed66';g.setLineDash([4,6]);
+ for(let s of [-1,1]){let x=b.x+s*b.w/2;g.beginPath();g.moveTo(x,126);g.lineTo(x,y+15);g.stroke()}
+ g.setLineDash([]);
+ box(g,base.x-base.w/2,y+step*stack.length+16,base.w,10,5,'#8097b8');
+ stack.forEach((q,i)=>{let py=y+(stack.length-i)*step;if(py<H+16)slab(g,q.x,py,q.w,30,C[q.c])});
+ if(state==='move'||state==='fall'){
+ slab(g,m.x,dropY,m.w,30,C[m.c]);
+ if(level===2&&state==='move'&&tick>.84&&Math.floor(tick*18)%2){g.strokeStyle='white';g.lineWidth=3;g.beginPath();g.roundRect(m.x-m.w/2-3,dropY-18,m.w+6,36,9);g.stroke()}}
+ for(const p of debrisList){
+  g.save();g.translate(p.x,p.y);g.rotate(p.rotation);g.globalAlpha=p.alpha;
+  // Clip the original slab so the severed edge stays flat.
+  g.beginPath();g.rect(-p.w/2,-p.h/2,p.w,p.h);g.clip();
+  slab(g,p.sourceOffset,0,p.sourceWidth,p.h,p.color);
+  g.restore()
+ }
+ for(let p of particles){g.globalAlpha=Math.min(1,p.life*3);box(g,p.x,p.y,5,5,1,p.c)}
+ g.globalAlpha=1;g.textAlign='center';
+ if(ttl>0){g.font='900 23px system-ui';g.fillStyle=C[2];g.fillText(notice,180,y-60+ttl*14)}
+ else if(!turn&&state==='move'){g.font='bold 14px system-ui';g.fillStyle='#d6e5fa';g.fillText(L('タップで落とす','Tap to drop'),180,y-62)}
+ g.restore()
+}
+let last=0;
+function frame(t){let dt=Math.min(.05,(t-last)/1000);last=t;g.clearRect(0,0,360,H);
+ if(state==='menu')hero(t);else{if(active()&&!paused)update(dt);draw()}
+ requestAnimationFrame(frame)}
+display();requestAnimationFrame(frame);
+</script></body></html>
