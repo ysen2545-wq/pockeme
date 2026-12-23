@@ -13,7 +13,7 @@ f.parentNode.insertBefore(j,f);
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Achichi - 育てようミステリー胚</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#283e36;color:#253f34;font:14px system-ui,sans-serif;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;background:#283e36;color:#253f34;font:14px system-ui,sans-serif}
 main{margin:auto;max-width:480px;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:10px;background:#f6f3e7;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 button{cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;font-weight:600;background:#fffcf3;border:1px solid #cccdbb;border-radius:11px;padding:8px;min-height:40px;box-shadow:0 2px 0 #24332610}
 button:active{transform:translateY(2px)}button:disabled{opacity:.55}
@@ -181,7 +181,6 @@ header button{flex-shrink:0}
  header{gap:2px}
  header h1{font-size:14px}
 }
-dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double #bcb79a}
 .guide h2{text-align:center;letter-spacing:.02em;font-size:clamp(16px,4.9vw,19px);margin:3px 0 12px}
 .guide ol{list-style:none;margin:0;padding:0;border-block:1px solid #c9cbb9}
 .guide li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:clamp(8px,1.7dvh,14px) 0;align-items:center}
@@ -191,14 +190,12 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
 .guide li .icon{width:32px;height:32px}
 .guide li b{font-size:15px}
 .guide li p{font-size:13px;margin:3px 0 0;line-height:1.55;color:#495441}
-.guide #closeBtn{margin-top:12px}
 @media(max-height:615px),(max-width:340px){
  dialog.guide{padding:10px}
  .guide li{grid-template-columns:32px 1fr;gap:7px;padding:6px 0}
  .guide li b{font-size:14px}
  .guide li p{font-size:12px;line-height:1.4}
  .guide h2{margin-bottom:7px}
- .guide #closeBtn{margin-top:7px}
 }
 .desk-panel{display:none}
 @media(min-width:1024px){
@@ -208,7 +205,7 @@ dialog.guide{width:min(94%,410px);padding:clamp(12px,4vw,18px);border:4px double
   --board:min(800px,calc(100vw - 16px - 2 * (var(--side) + var(--gap))));
   display:grid;grid-template-columns:var(--side) var(--board) var(--side);
   justify-content:center;align-items:center;
-  column-gap:var(--gap);padding-inline:8px;height:100dvh
+  column-gap:var(--gap);padding-inline:8px;grid-template-rows:minmax(100dvh,auto) auto
  }
  main{grid-area:1/2;width:100%;max-width:none;height:min(100dvh,calc(var(--board) * .68 + 390px));border-radius:18px}
  #field{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
@@ -288,7 +285,7 @@ dialog .portal-home{margin-bottom:6px}
 .lang-switch [aria-pressed=true]{background:#6ee7b7;color:#10271e}
 dialog .lang-switch{float:right}
 #book{width:auto;padding-inline:6px}
-header{gap:4px;flex-wrap:wrap}
+header{gap:4px;flex-wrap:nowrap}
 :lang(en) :is(#dock button,nav button,.catalog button,.desk-panel){min-width:0;overflow-wrap:anywhere;letter-spacing:0}
 html:lang(en) .desk-panel{overflow:auto}
 html:lang(en) #deskGuide li p{line-height:1.32}
@@ -304,21 +301,60 @@ html:lang(en) #tag{font-size:13px;letter-spacing:0}
  html:lang(en) #memo{line-height:1.35;padding:6px 8px}
 }
 @media(max-width:470px){
- header h1{flex:auto;line-height:32px}
- header{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 6px}
- header .lang-switch{grid-column:3/5;justify-self:end}
- #book{grid-area:2/2}
+ header h1{flex:1;line-height:32px}
  header button{min-height:36px}
  main{gap:5px}
  nav button{font-size:12px}
  footer{font-size:11px}
 }
 @media(max-width:1023px) and (max-height:740px){
- body{overflow-y:auto}
  main{height:auto;min-height:100dvh}
- #field{min-height:230px}
+ #field{min-height:clamp(155px,36dvh,230px)}
  #subject{bottom:34%}
 }
+#help{font:700 12px system-ui;white-space:nowrap;padding:4px 7px;background:#e0edd7;color:#284833}
+@media(max-width:1023px){
+ header{gap:3px}
+ header .portal-home,#book{font-size:0;display:grid;place-items:center}
+ header .portal-home:before{content:"🏠";font-size:15px}
+ #book span{display:block}
+ #sound,#book,#settings,header .portal-home{width:36px;min-width:0;min-height:36px;padding:0}
+}
+@media(max-width:420px){
+ header{gap:2px}
+ header h1{font-size:13px}
+ #sound,#book,#settings,header .portal-home{width:30px}
+ header .lang-switch{gap:0;font-size:11px}
+ header .lang-switch button{width:26px}
+ #help{padding-inline:3px;font-size:10px}
+}
+@media(min-width:1024px) and (max-width:1100px){
+ header h1 span,#book span{display:none}
+ header h1{font-size:17px}
+}
+@media(max-height:600px) and (max-width:1023px){
+ main{gap:4px}
+ #dock button{min-height:48px;padding:2px}
+ #dock .icon{height:24px}
+ nav button,#restart{min-height:34px;padding:4px}
+ #field{min-height:160px}
+}
+html[lang=ja] .game-guide [lang=en],html[lang=en] .game-guide [lang=ja]{display:none}
+.game-guide{
+ grid-column:1/-1;width:min(680px,calc(100% - 24px));margin:24px auto max(48px,env(safe-area-inset-bottom));
+ padding:clamp(18px,5vw,36px);border:4px double #bcb79a;border-radius:20px;
+ background:linear-gradient(140deg,#e8efdc,#f8f5e9 32%);box-shadow:0 12px 32px #10271e50;
+ font:400 16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere
+}
+.game-guide *{user-select:text;-webkit-user-select:text}
+.game-guide h2{font-size:clamp(20px,5vw,26px);line-height:1.45;text-wrap:balance}
+.game-guide h3{margin:22px 0 8px;padding-top:14px;border-top:1px dashed #a3b694;font-size:18px;color:#345732}
+.game-guide p{margin:12px 0}
+.game-guide ul{margin:0;padding-left:1.3em}
+.game-guide li+li{margin-top:10px}
+.game-guide li::marker{color:#648245}
+.game-guide .note{padding:12px 16px;border-radius:12px;background:#e7edda;font-size:14px}
+#back-to-game{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:20px;font-weight:700;color:#28513e;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -327,9 +363,9 @@ html:lang(en) #tag{font-size:13px;letter-spacing:0}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <aside class="desk-panel guide" id="deskGuide" aria-label="Achichi 観察ガイド"></aside>
-<main>
-<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1><span data-mark="sprout"></span>Achichi</h1><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ja" lang="ja">JP</button>/<button data-lang="en" lang="en">EN</button></div><button id="sound" aria-label="音声切替"></button><button id="book"><span data-mark="book"></span> 図鑑</button>
-<button id="help" aria-label="遊び方ガイド" title="遊び方ガイド" aria-haspopup="dialog">?</button>
+<main id="observation">
+<header><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><h1><span data-mark="sprout"></span>Achichi</h1><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ja" lang="ja">JP</button>/<button data-lang="en" lang="en">EN</button></div><button id="sound" aria-label="音声切替"></button><button id="book" aria-label="図鑑" title="図鑑"><span data-mark="book"></span> 図鑑</button>
+<button id="help" type="button" aria-controls="game-guide">？ 遊び方</button>
 <button id="settings" aria-label="設定" title="設定" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 3 2 .9 2.7-1.4 2 3.4-2.2 2.1v4l2.2 2.1-2 3.4-2.7-1.4-2 .9-.7 3h-4l-.7-3-2-.9-2.7 1.4-2-3.4L4.8 14v-4L2.6 7.9l2-3.4 2.7 1.4 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg>
 </button></header>
@@ -353,6 +389,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <ol id="dexEntries"></ol>
 </aside>
 <dialog id="modal" aria-labelledby="modalTitle"><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ja" lang="ja">JP</button>/<button data-lang="en" lang="en">EN</button></div><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
+<section id="game-guide" class="game-guide" tabindex="-1">
+ <div lang="ja">
+  <h2>Achichi（育てようミステリー胚）の遊び方・育成のコツ</h2>
+  <p>「Achichi（育てようミステリー胚）」は、小さな胚を観察しながらエサや飼育環境を選び、どんな生き物に育つかを見届ける無料のブラウザ育成シミュレーションゲームです。インストール不要で、スマホやPCから毎日少しずつお世話できます。</p>
+  <p class="note">育成には実時間を使います。このガイドを読んでいる間も、ページを閉じている間も時間が進みます。以下の時間や食事のルールはゲーム独自の設定です。</p>
+  <h3>基本の操作方法</h3>
+  <ul>
+   <li>最初はシャーレの中の胚です。「陸地」か「水場」を選び、画面下のエサをタップまたはクリックします。エサはタンポポの葉、野イチゴ・木の実、アブラムシ・小虫、アカムシ、水草、生肉の6種類です。</li>
+   <li>育成開始から24時間後に、それまでの環境とエサの組み合わせで最も適性が高くなった種類の幼体が生まれます。分岐はカマキリ、カエル、ウサギ、ティラノサウルスの4種類です。</li>
+   <li>「観察メモ」で直近の反応を読み、「特徴を調べる」で体の特徴や食後の経過時間を確認できます。開始から96時間後まで生き延びると成体になり、図鑑に登録されます。</li>
+  </ul>
+  <h3>上手に育てる攻略のコツ</h3>
+  <ul>
+   <li><strong>食事は約12時間おき：</strong>前の食事から6時間以内に与えると消化不良でHPが15減り、食事の時計もリセットされません。最後の食事から24時間、まだ食べていなければ開始から24時間で餓死します。</li>
+   <li><strong>環境とエサを組み合わせる：</strong>陸地では小虫がカマキリ、葉や木の実がウサギ、生肉がティラノサウルスの手がかりです。水場ではアカムシがカエルの手がかりになり、水草はカエルの幼体が好みます。好みに合えばHPが最大100まで20回復します。</li>
+   <li><strong>幼体になったら環境を確認：</strong>陸地と水場を取り違えたままだと6時間ごとにHPが25減ります。エサを嫌がるとHPが10減ることもあります。HPが0になると観察終了です。</li>
+   <li><strong>枯れ葉で天敵に備える：</strong>育成開始から6時間ごとに30％の確率で野鳥かヘビが襲来します。「枯れ葉・隠れ家」を設置しておけば、HP50のダメージを1回だけ防げます。使い切ったらもう一度設置しましょう。</li>
+  </ul>
+  <p>成体になった後や観察終了後に新しい胚を育てても、発見済みの生き物と種類ごとの最長飼育日数は同じブラウザに残ります。</p>
+ </div>
+ <div lang="en">
+  <h2>How to Play &amp; Tips for Achichi (Raise a Mystery Embryo)</h2>
+  <p>Achichi is a free, no-download browser simulation where you care for a tiny mystery embryo, choose its food and habitat, and discover what it grows into. Check in on mobile or desktop throughout the day.</p>
+  <p class="note">Time passes in real time, even while you read this guide or close the page. These feeding and growth rules are specific to the game.</p>
+  <h3>Controls &amp; Rules</h3>
+  <ul>
+   <li>Start with an embryo in a petri dish. Choose land or water, then tap or click a food in the bottom menu. The six choices are dandelion leaves, berries and nuts, small insects, bloodworms, aquatic plants and raw meat.</li>
+   <li>After 24 hours, the embryo becomes the young form of the species with the highest affinity from your food and habitat choices. The four possibilities are a mantis, frog, rabbit and Tyrannosaurus.</li>
+   <li>Read the latest observation note and inspect the creature for clues and time since its last meal. Survive 96 hours from the start to reach adulthood and unlock the species in the Bestiary.</li>
+  </ul>
+  <h3>Tips for Successful Raising</h3>
+  <ul>
+   <li><strong>Feed about every 12 hours:</strong> Feeding again within 6 hours costs 15 HP and does not reset the meal timer. Going 24 hours without food from the start or the last meal ends the run.</li>
+   <li><strong>Pair food with habitat:</strong> On land, try insects for a mantis, leaves or berries and nuts for a rabbit, or raw meat for a Tyrannosaurus. In water, bloodworms favor a frog. Young frogs also like aquatic plants. A good match restores 20 HP, up to 100.</li>
+   <li><strong>Check the habitat after the first day:</strong> Keeping a land creature in water or a frog on land costs 25 HP every 6 hours. Rejected food can cost 10 HP. Observation ends at zero HP.</li>
+   <li><strong>Set up shelter:</strong> Every 6 hours from the start, there is a 30% chance of a bird or snake attack. A shelter of dry leaves blocks one attack worth 50 HP. Replace it after use.</li>
+  </ul>
+  <p>When you start a new embryo after adulthood or the end of a run, this browser keeps your discoveries and the longest time in days you raised each species.</p>
+ </div>
+ <a id="back-to-game" href="#observation">▲ ゲームに戻る</a>
+</section>
 <template id="egg">
 <svg viewBox="0 0 240 240" role="img" aria-label="透明な膜の中で丸まる謎の胚">
 <defs>
@@ -379,7 +456,8 @@ try{lang=localStorage.getItem('pockeme_lang')}catch{}
 if(lang!=='en'&&lang!=='ja')lang=/^ja(?:-|$)/i.test(navigator.language)?'ja':'en'
 const english={
  "図鑑": "Bestiary",
- "遊び方ガイド": "How to Play",
+ "？ 遊び方": "? How to Play",
+ "▲ ゲームに戻る": "▲ Back to Game",
  "設定": "Settings",
  "今日の食事": "Today's Meals",
  "シャーレ": "Petri Dish",
@@ -439,14 +517,14 @@ const english={
  "消音する": "Mute",
  "観察メモ": "Field Notes",
  "謎の胚を育てよう": "Raise a mystery embryo",
- "最初はみんな同じ胚。エサと環境（陸地・水場）の選び方で、4種類の生き物に進化します。": "Every embryo starts out the same. Food and habitat (land or water) determine which of four creatures it becomes.",
+ "24時間で幼体、96時間で成体に。": "Juvenile at 24 hours, adult at 96.",
  "野イチゴ": "Wild Berries",
- "実時間で約12時間おきに、好みのエサをあげよう。6時間以内の食べ過ぎや、24時間の絶食は危険です。": "Offer a favorite food about every 12 real hours. Feeding again within 6 hours or going 24 hours without food is dangerous.",
+ "約12時間おきに食事。": "Aim for a meal every 12 hours.",
  "特徴を調べて推理": "Look for clues",
- "「特徴を調べる」のヒントやエサへの反応から正体を推理し、暮らしやすい環境を整えよう。": "Use Inspect Traits and watch how it reacts to food to work out what it is and where it thrives.",
+ "体の特徴と食後の時間を確認。": "Check its traits and time since feeding.",
  "隠れ家": "Shelter",
  "天敵から守ろう": "Watch for predators",
- "放置中に野鳥やヘビが襲うことも。「枯れ葉・隠れ家」を置くと、1回だけ身を守れます。": "Birds and snakes may attack while you're away. A Leaf Shelter protects against one attack.",
+ "枯れ葉は襲来1回で交換。": "Replace the leaves after each attack.",
  "観察をはじめる": "Start Observing",
  "野イチゴ・実": "Berries & Nuts",
  "アブラムシ": "Aphids",
@@ -499,7 +577,6 @@ const english={
  "シャーレに移した。ここでは成長の手がかりを得にくい。": "Back in the petri dish. Growth clues are scarce here.",
  "陸地に移した。静かに様子を見よう。": "Moved to land. Watch quietly.",
  "水場に移した。静かに様子を見よう。": "Moved to water. Watch quietly.",
- "24時間で幼体、96時間で成体に。食事は12時間おきが目安。6時間以内の追加は消化不良、24時間の絶食は餓死につながる。枯れ葉で天敵を一度防げる。": "It becomes a juvenile at 24 hours and an adult at 96. Feed it about every 12 hours. Feeding again within 6 hours causes indigestion. After 24 hours without food, it starves. A leaf shelter blocks one attack."
 }
 function translate(ja){
  if(lang==='ja')return ja
@@ -541,6 +618,7 @@ function localize(root){
 }
 function applyLanguage(){
  document.documentElement.lang=lang
+ localize($('back-to-game'))
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))
  for(const selector of ['title','header','nav','footer','#restart','#status small','#dock','#hideout','#deskGuide','#deskDex','dialog']){
   localize(document.querySelector(selector))
@@ -997,33 +1075,35 @@ const modal=$('modal')
 const guideKey='embryoDiary.guideRead'
 function guideList(){
  const steps=[
-  [mark('sprout'),'謎の胚を育てよう','最初はみんな同じ胚。エサと環境（陸地・水場）の選び方で、4種類の生き物に進化します。'],
-  [art('food_berry','野イチゴ'),'1日2回の食事ルール','実時間で約12時間おきに、好みのエサをあげよう。6時間以内の食べ過ぎや、24時間の絶食は危険です。'],
-  [mark('search'),'特徴を調べて推理','「特徴を調べる」のヒントやエサへの反応から正体を推理し、暮らしやすい環境を整えよう。'],
-  [art('item_shelter','隠れ家'),'天敵から守ろう','放置中に野鳥やヘビが襲うことも。「枯れ葉・隠れ家」を置くと、1回だけ身を守れます。']
+  [mark('sprout'),'謎の胚を育てよう','24時間で幼体、96時間で成体に。'],
+  [art('food_berry','野イチゴ'),'1日2回の食事ルール','約12時間おきに食事。'],
+  [mark('search'),'特徴を調べて推理','体の特徴と食後の時間を確認。'],
+  [art('item_shelter','隠れ家'),'天敵から守ろう','枯れ葉は襲来1回で交換。']
  ]
  const list=steps.map(([icon,title,body],i)=>'<li><span aria-hidden="true">'+icon+'</span><div><b>'+(i+1)+'. '+title+'</b><p>'+body+'</p></div></li>').join('')
  return '<ol>'+list+'</ol>'
 }
-function openGuide(){
- show('Achichi 遊び方',guideList(),false,true)
+$('help').onclick=event=>{
+ event.stopPropagation()
+ const guide=$('game-guide')
+ guide.focus({preventScroll:true})
+ guide.scrollIntoView({behavior:'smooth'})
 }
-$('help').onclick=openGuide
-function show(title,html,event=false,guide=false){
- modal.classList.toggle('guide',guide)
- $('closeBtn').textContent=guide?'観察をはじめる':'閉じる'
+$('back-to-game').onclick=event=>{
+ event.preventDefault()
+ event.stopPropagation()
+ try{localStorage.setItem(guideKey,'1')}catch{}
+ $('help').focus({preventScroll:true})
+ window.scrollTo({top:0,behavior:'smooth'})
+}
+function show(title,html,event=false){
  modal.dataset.event=event?'1':'0'
  $('content').innerHTML='<h2 id="modalTitle">'+title+'</h2>'+html
  localize(modal)
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
-$('closeBtn').onclick=()=>{
- if(modal.classList.contains('guide')){
-  try{localStorage.setItem(guideKey,'1')}catch{}
- }
- modal.close()
-}
+$('closeBtn').onclick=()=>modal.close()
 modal.onclose=()=>{if(modal.dataset.event==='1')s.events.shift();sync()}
 function sync(action){
  let now=Date.now()
@@ -1068,7 +1148,7 @@ $('sound').onclick=()=>{
 }
 $('inspect').onclick=()=>play(()=>{
  let v=species[s.kind]
- show('特徴を調べる','<p>'+(v?v[adult()?5:4]:'透き通った膜の中に小さな影が見える。まだ体温や皮膚の特徴は分からない。陸地と水場で、エサへの反応を比べてみよう。')+'</p><p>経過 '+Math.floor(s.age/H)+'時間 ／ '+(s.meal===null?'まだ食事なし':'食後 '+Math.floor(elapsed()/H)+'時間')+'</p><p>24時間で幼体、96時間で成体に。食事は12時間おきが目安。6時間以内の追加は消化不良、24時間の絶食は餓死につながる。枯れ葉で天敵を一度防げる。</p><small>育成ルールはゲーム独自の設定です。</small>')
+ show('特徴を調べる','<p>'+(v?v[adult()?5:4]:'透き通った膜の中に小さな影が見える。まだ体温や皮膚の特徴は分からない。陸地と水場で、エサへの反応を比べてみよう。')+'</p><p>経過 '+Math.floor(s.age/H)+'時間 ／ '+(s.meal===null?'まだ食事なし':'食後 '+Math.floor(elapsed()/H)+'時間')+'</p><small>育成ルールはゲーム独自の設定です。</small>')
 })
 // 旧セーブには個体ごとの日数がない。確認できる記録だけを保存する。
 function recordDays(){
@@ -1177,10 +1257,7 @@ function confirmRestart(){
  }
 }
 $('dust').innerHTML=Array.from({length:5},(_,i)=>'<g style="animation-delay:-'+i*3+'s;animation-duration:'+(7+i*2)+'s">'+Array.from({length:17},()=>'<circle cx="'+Math.random()*100+'%" cy="'+Math.random()*100+'%" r="'+(Math.random()**5*9+.6)+'" fill="#fffee4" opacity="'+(.08+Math.random()*.22)+'"/>').join('')+'</g>').join('')
-let guideRead=false
-try{guideRead=localStorage.getItem(guideKey)==='1'}catch{}
 applyLanguage()
-if(!guideRead)openGuide()
 sync()
 setInterval(()=>sync(),1000)
 addEventListener('pagehide',()=>{music.visibility(true);sync()})
