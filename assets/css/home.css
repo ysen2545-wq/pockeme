@@ -56,6 +56,14 @@
 .home .post { background: var(--home-panel); }
 .home .feature { border-left-color: #6ee7b7; }
 
+.home .hero-art::before,
+.home .portal-cover::before { pointer-events: none; }
+.game-filters,
+.game-filters button {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
 .game-filters {
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +100,7 @@
   .game-filters button { padding-inline: .15rem; font-size: clamp(.75rem, 3.5vw, .875rem); }
   .game-count { grid-column: 1 / -1; }
 }
-.portal-card[hidden] { display: none; }
+.portal-games .portal-card[hidden] { display: none !important; }
 
 .portal-games {
   display: grid;

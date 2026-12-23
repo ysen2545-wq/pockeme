@@ -27,7 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="theme-color" content="#0f1420">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/home.css?v=filters-2">
   <link rel="stylesheet" href="assets/css/news.css">
   <script defer src="assets/js/news-data.js"></script>
   <script defer src="assets/js/news.js"></script>
@@ -474,7 +474,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const count = document.querySelector('.game-count');
   const cards = Array.from(document.querySelectorAll('.portal-games .portal-card'), el => ({
     el,
-    tags: el.dataset.tags.split(' '),
+    tags: (el.dataset.tags || '').split(/\s+/),
     games: Number(el.dataset.gameCount || 1)
   }));
   const total = cards.reduce((sum, card) => sum + card.games, 0);
@@ -485,18 +485,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ? `Showing ${shown} of ${total} games`
       : `${total}本中 ${shown}本を表示中`;
   }
-  for (const button of filters) {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      for (const item of filters) item.setAttribute('aria-pressed', item === button);
-      shown = 0;
-      for (const {el, tags, games} of cards) {
-        el.hidden = filter !== 'all' && !tags.includes(filter);
-        if (!el.hidden) shown += games;
-      }
-      updateCount();
-    });
+  function applyFilter(event) {
+    const button = event.currentTarget;
+    const filter = button.dataset.filter;
+    for (const item of filters) item.setAttribute('aria-pressed', item === button);
+    shown = 0;
+    for (const {el, tags, games} of cards) {
+      el.hidden = filter !== 'all' && !tags.includes(filter);
+      if (!el.hidden) shown += games;
+    }
+    updateCount();
   }
+  for (const button of filters) button.addEventListener('click', applyFilter);
 
   function render(lang) {
     document.documentElement.lang = lang;
