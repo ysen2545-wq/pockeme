@@ -4,25 +4,25 @@
   if (!root || root.shadowRoot) return;
 
   // One entry per play link on the portal, including the crossword collection.
-  function game(slug, url, icon, title_ja, title_en, desc_ja, desc_en) {
-    return { slug, url, icon, title_ja, title_en, desc_ja, desc_en };
+  function game(slug, isNew, popularity, url, icon, title_ja, title_en, desc_ja, desc_en) {
+    return { slug, isNew, popularity, url, icon, title_ja, title_en, desc_ja, desc_en };
   }
   const games = [
-    game('3-shoku-tsumire', '/games/3-shoku-tsumire/', '🟩', '３色つみれ', 'Three-Color Tsumire', '同じ色を縦に3つ積もう。', 'Stack three of one color vertically.'),
-    game('money-catch-gate', '/games/money-catch-gate/', '💰', 'マネーキャッチ・ゲート', 'Money Catch Gate', '爆弾を避けてお金を集めよう。', 'Catch cash and dodge bombs.'),
-    game('ot-jump', '/ot-jump/', '🏃', 'ワンタップ・ジャンプ', 'One Tap Jump', 'ジャンプでマラソン完走に挑戦！', 'Jump your way through a marathon.'),
-    game('keyopen', '/games/keyopen/', '🔐', 'カギを開けろ', 'Unlock the Lock', '光の針を点で止めよう。', 'Stop the needle on the dot.'),
-    game('crossword', '/crossword/', '✏️', 'クロスワード集', 'Japanese Crosswords', 'ヒントやなぞなぞで7×7のマスを埋めよう。', 'Solve clues and riddles in Japanese.'),
-    game('achichi', '/games/achichi/', '🌱', 'Achichi', 'Achichi', '小さな胚を育てて進化を見守ろう。', 'Raise a tiny creature and watch it evolve.'),
-    game('dennou-kaisen', '/dennou-kaisen/', '🚢', '電脳海戦', 'Cyber Naval Warfare', 'レーダーで敵を探して艦隊を指揮。', 'Track enemies and command your fleet.'),
-    game('unchi-buriburi', '/unchi-buriburi/', '💩', '絶叫！うんちブリブリ', 'Poop Panic!', '左右に揺れるうんちをよけよう！', 'Dodge the wobbling poop!'),
-    game('grid-duel', '/games/grid-duel/', '⚡', '光路 / GRID DUEL', 'GRID DUEL', '光の軌跡で相手の道をふさごう。', 'Trap your rival with a trail of light.'),
-    game('cat-merge', '/games/cat-merge/', '🐱', 'Cat-merge', 'Cat-merge', '同じ猫を合体させて新しい猫を発見！', 'Merge matching cats to discover new ones.'),
-    game('merge-puzzle', '/games/merge-puzzle/', '🔢', 'マージパズル', 'Merge Puzzle', '同じ数字を合わせて2048を目指そう。', 'Combine tiles to reach 2048.'),
-    game('stack-shift', '/games/stack-shift/', '🏗️', 'STACK SHIFT', 'STACK SHIFT', 'タイミングよく重ねて高い塔を作ろう。', 'Time each drop to build a taller tower.'),
-    game('fruit-drop', '/games/fruit-drop/', '🍉', '果実ドロップ', 'Fruit Drop', '同じ果物をぶつけて大きくしよう。', 'Drop matching fruit to grow bigger fruit.'),
-    game('yoiyami-dungeon', '/games/yoiyami-dungeon/', '🗡️', '宵闇の迷宮', 'Twilight Dungeon', '3×3の迷宮で次の一手を選ぼう。', 'Plan each move in a 3×3 dungeon.'),
-    game('quick-reversi', '/games/quick-reversi/', '⚪', 'クイックリバーシ', 'Quick Reversi', '6×6の盤面で手軽に対局！', 'Flip discs in a quick 6×6 match.')
+    game('3-shoku-tsumire', true, 4, '/games/3-shoku-tsumire/', '🟩', '３色つみれ', 'Three-Color Tsumire', '同じ色を縦に3つ積もう。', 'Stack three of one color vertically.'),
+    game('money-catch-gate', true, 9, '/games/money-catch-gate/', '💰', 'マネーキャッチ・ゲート', 'Money Catch Gate', '爆弾を避けてお金を集めよう。', 'Catch cash and dodge bombs.'),
+    game('ot-jump', false, 4, '/ot-jump/', '🏃', 'ワンタップ・ジャンプ', 'One Tap Jump', 'ジャンプでマラソン完走に挑戦！', 'Jump your way through a marathon.'),
+    game('keyopen', false, 9, '/games/keyopen/', '🔐', 'カギを開けろ', 'Unlock the Lock', '光の針を点で止めよう。', 'Stop the needle on the dot.'),
+    game('crossword', false, 9, '/crossword/', '✏️', 'クロスワード集', 'Japanese Crosswords', 'ヒントやなぞなぞで7×7のマスを埋めよう。', 'Solve clues and riddles in Japanese.'),
+    game('achichi', false, 4, '/games/achichi/', '🌱', 'Achichi', 'Achichi', '小さな胚を育てて進化を見守ろう。', 'Raise a tiny creature and watch it evolve.'),
+    game('dennou-kaisen', false, 4, '/dennou-kaisen/', '🚢', '電脳海戦', 'Cyber Naval Warfare', 'レーダーで敵を探して艦隊を指揮。', 'Track enemies and command your fleet.'),
+    game('unchi-buriburi', false, 4, '/unchi-buriburi/', '💩', '絶叫！うんちブリブリ', 'Poop Panic!', '左右に揺れるうんちをよけよう！', 'Dodge the wobbling poop!'),
+    game('grid-duel', false, 9, '/games/grid-duel/', '⚡', '光路 / GRID DUEL', 'GRID DUEL', '光の軌跡で相手の道をふさごう。', 'Trap your rival with a trail of light.'),
+    game('cat-merge', false, 4, '/games/cat-merge/', '🐱', 'Cat-merge', 'Cat-merge', '同じ猫を合体させて新しい猫を発見！', 'Merge matching cats to discover new ones.'),
+    game('merge-puzzle', false, 4, '/games/merge-puzzle/', '🔢', 'マージパズル', 'Merge Puzzle', '同じ数字を合わせて2048を目指そう。', 'Combine tiles to reach 2048.'),
+    game('stack-shift', false, 9, '/games/stack-shift/', '🏗️', 'STACK SHIFT', 'STACK SHIFT', 'タイミングよく重ねて高い塔を作ろう。', 'Time each drop to build a taller tower.'),
+    game('fruit-drop', false, 4, '/games/fruit-drop/', '🍉', '果実ドロップ', 'Fruit Drop', '同じ果物をぶつけて大きくしよう。', 'Drop matching fruit to grow bigger fruit.'),
+    game('yoiyami-dungeon', false, 4, '/games/yoiyami-dungeon/', '🗡️', '宵闇の迷宮', 'Twilight Dungeon', '3×3の迷宮で次の一手を選ぼう。', 'Plan each move in a 3×3 dungeon.'),
+    game('quick-reversi', false, 9, '/games/quick-reversi/', '⚪', 'クイックリバーシ', 'Quick Reversi', '6×6の盤面で手軽に対局！', 'Flip discs in a quick 6×6 match.')
   ];
 
   const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
@@ -32,8 +32,26 @@
     games.find(g => g.slug === (aliases[name] || name));
   if (!current) return;
   const pool = games.filter(g => g !== current);
-  const picks = Array.from({ length: 3 }, () =>
-    pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  const picks = [];
+  function draw(slot, candidates) {
+    if (!candidates.length) return;
+    const weight = g => slot === 'popular' ? g.popularity : 1;
+    const total = candidates.reduce((sum, g) => sum + weight(g), 0);
+    let ticket = Math.random() * total;
+    for (const g of candidates) {
+      ticket -= weight(g);
+      if (ticket < 0) {
+        picks.push({ game: g, slot });
+        pool.splice(pool.indexOf(g), 1);
+        return;
+      }
+    }
+  }
+  const releases = pool.filter(g => g.isNew);
+  if (releases.length) draw('new', releases);
+  else draw('popular', pool);
+  draw('popular', pool);
+  draw('random', pool);
 
   // Keep the crossword board centered in its original full-height first row.
   if (/^\/crossword\/vol[12](\/|$)/.test(path)) {
@@ -54,7 +72,12 @@
     .pockeme-rec-card{display:flex;flex-direction:column;gap:7px;padding:14px;background:#1c304b;
       color:inherit;text-decoration:none;border:1px solid #365170;border-radius:14px}
     .pockeme-rec-card:is(:hover,:focus-visible){background:#243e60;border-color:#65f0d2}
+    .pockeme-rec-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2px}
     .pockeme-rec-icon{font-size:28px}
+    .pockeme-rec-badge-new,.pockeme-rec-badge-pop{margin-left:auto;padding:3px 7px;border-radius:10px;
+      font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.03em}
+    .pockeme-rec-badge-new{background:#65f0d2;color:#102538}
+    .pockeme-rec-badge-pop{background:#ffcd78;color:#482908}
     .pockeme-rec-desc{font-size:13px;color:#c5d4ea;margin-bottom:6px}
     .pockeme-rec-play{margin-top:auto;background:#65f0d2;color:#102538;text-align:center;border-radius:20px;padding:8px;font-weight:800}
     .pockeme-rec-home{display:block;text-align:center;padding:15px 0;color:#c2e6ff;font-size:14px}
@@ -73,19 +96,23 @@
   const panel = add(shadow, 'section', 'panel');
   const heading = add(panel, 'h2', 'heading');
   const list = add(panel, 'div', 'list');
-  const cards = picks.map(g => {
+  const cards = picks.map(({ game: g, slot }) => {
     const link = add(list, 'a', 'card');
     link.href = g.url;
     link.addEventListener('click', () => {
       window.dataLayer?.push?.({
-        event: 'select_recommend_game', from_game: current.slug, to_game: g.slug
+        event: 'select_recommend_game', from_game: current.slug, to_game: g.slug, slot_type: slot
       });
     });
-    add(link, 'span', 'icon', g.icon).setAttribute('aria-hidden', 'true');
+    const top = add(link, 'div', 'top');
+    add(top, 'span', 'icon', g.icon).setAttribute('aria-hidden', 'true');
+    if (slot === 'new') add(top, 'span', 'badge-new', 'NEW');
+    const popular = slot === 'popular' && add(top, 'span', 'badge-pop');
     const title = add(link, 'strong', 'title');
     const desc = add(link, 'span', 'desc');
     const play = add(link, 'span', 'play');
     return lang => {
+      if (popular) popular.textContent = lang === 'en' ? 'POPULAR' : '人気';
       title.textContent = g['title_' + lang];
       desc.textContent = g['desc_' + lang];
       play.textContent = lang === 'en' ? 'PLAY ▶' : '遊ぶ ▶';
