@@ -67,6 +67,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="hud" hidden><div><small id="scoreLabel"></small><strong id="score"></strong></div><small id="mode"></small><button id="reset">スタートに戻る</button></div>
 <div id="result" hidden><h2></h2><small id="caption"></small><strong id="total"></strong><div id="stats"></div><button class="primary" id="retry"></button><a class="share" target="_blank" rel="noopener" id="share"></a><button id="back"></button></div>
 </section></main>
+<div id="pockeme-recommend-root"></div>
 <article id="game-guide"></article>
 <script>
 'use strict';
@@ -320,4 +321,5 @@ function frame(t){let dt=Math.min(.05,(t-last)/1000);last=t;g.clearRect(0,0,360,
  if(state==='menu')hero(t);else{if(active()&&!paused)update(dt);draw()}
  requestAnimationFrame(frame)}
 display();requestAnimationFrame(frame);
-</script></body></html>
+</script><script src="/assets/js/recommend.js" defer></script>
+</body></html>

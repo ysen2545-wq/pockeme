@@ -75,7 +75,7 @@ nav button{padding:.5em .55em}
 nav button{white-space:nowrap}
 #help{color:#ceff45}
 main.running canvas{touch-action:none}
-main.running + .game-guide{display:none}
+main.running + #pockeme-recommend-root,main.running + #pockeme-recommend-root + .game-guide{display:none}
 .game-guide{
  width:min(680px,calc(100% - 28px));margin:24px auto max(48px,env(safe-area-inset-bottom));
  padding:clamp(18px,5vw,36px);border:1px solid #524275;border-radius:20px;
@@ -115,6 +115,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button id="register" hidden>ホームページに記録を登録する</button>
 <a id="rank" href="../records/">みんなの記録（ランキング）を見る ↗</a>
 </section><div id="notice" role="alert" hidden>保存できません。ブラウザの保存設定をご確認ください。</div></main>
+<div id="pockeme-recommend-root"></div>
 <section id="game-guide" class="game-guide" tabindex="-1">
   <div lang="ja">
     <h2>ワンタップ・ジャンプの遊び方・攻略のコツ</h2>
@@ -546,6 +547,7 @@ function frame(t){
 }
 requestAnimationFrame(frame);
 </script>
+<script src="/assets/js/recommend.js" defer></script>
 </body></html>
 
 

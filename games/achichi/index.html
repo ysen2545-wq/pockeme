@@ -388,6 +388,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <ol id="dexEntries"></ol>
 </aside>
 <dialog id="modal" aria-labelledby="modalTitle"><a class="portal-home" href="../../" aria-label="Pockemeのトップへ戻る">🏠 ホーム</a><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ja" lang="ja">JP</button>/<button data-lang="en" lang="en">EN</button></div><div id="content"></div><button class="primary" id="closeBtn">閉じる</button></dialog>
+<div id="pockeme-recommend-root"></div>
 <section id="game-guide" class="game-guide" tabindex="-1">
  <div lang="ja">
   <h2>Achichi（育てようミステリー胚）の遊び方・育成のコツ</h2>
@@ -1263,5 +1264,6 @@ addEventListener('pagehide',()=>{music.visibility(true);sync()})
 addEventListener('pageshow',()=>{music.visibility(document.hidden);sync()})
 document.addEventListener('visibilitychange',()=>{music.visibility(document.hidden);sync()})
 </script>
+<script src="/assets/js/recommend.js" defer></script>
 </body>
 </html>

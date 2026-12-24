@@ -331,6 +331,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <canvas id="confetti" aria-hidden="true" hidden></canvas>
 
+<div id="pockeme-recommend-root"></div>
 <section id="game-guide" class="game-guide" tabindex="-1">
   <div data-copy="ja" lang="ja">
     <h2>GRID DUEL（光路）の遊び方・攻略のコツ</h2>
@@ -1234,5 +1235,6 @@ resizeBoard();
 new ResizeObserver(resizeBoard).observe($("main"));
 window.addEventListener("resize", resizeBoard);
 </script>
+<script src="/assets/js/recommend.js" defer></script>
 </body>
 </html>
