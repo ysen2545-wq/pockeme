@@ -19,18 +19,19 @@ time{font:bold 1.2em monospace;color:var(--ink)}
 #play:not([hidden]){flex:1;display:grid;min-height:0;grid-template-rows:minmax(0,1fr) clamp(176px,38dvh,330px) auto}
 .layout{display:flex;align-items:center;justify-content:center;gap:2%;container-type:size;background:#faf8f1;--rail:clamp(65px,19cqw,88px)}
 #board{
-  --side:min(96cqh,calc(95cqw - var(--rail)));
+  --line:2px;
+  --side:calc(var(--n) * (var(--cell) + var(--line)) + var(--line));
   flex:none;width:var(--side);height:var(--side);
-  display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));
-  background:var(--ink);border:1px solid var(--ink);
+  display:grid;grid-template:repeat(var(--n),var(--cell))/repeat(var(--n),var(--cell));
+  background:var(--ink);padding:var(--line);gap:var(--line);
   container-type:inline-size;user-select:none;
 }
-/* Adjacent borders keep grid lines visible even when fractional gaps round to zero. */
-#board > *{min-width:0;min-height:0;border:1px solid var(--ink)}
+#board > *{min-width:0;min-height:0;border:0}
+#board > div{background:var(--ink)}
 .cell{background:white;position:relative;font-size:calc(53cqw / var(--n));padding-top:10%;line-height:1}
 .cell:before{content:attr(data-num);position:absolute;left:4%;top:4%;font:bold max(8px,calc(23cqw / var(--n))) Arial}
-.word{background:#cbf3e4}
-.active{background:var(--green);color:white}
+.word{background:#cbf3e4;box-shadow:inset 0 0 0 2px #a6e5d1}
+.active{background:var(--green);color:white;box-shadow:inset 0 0 0 2px var(--green)}
 .wrong{text-decoration:underline 3px #ef4444}
 aside{width:var(--rail);height:min(97cqh,400px);display:grid;grid-template-rows:10% 1fr 10% 12%;min-height:0;border-radius:12px;background:white;border:1px solid #dce6df;overflow:hidden;color:var(--green);font-size:clamp(12px,3.5vw,15px)}
 #clue{display:flex;align-items:center;flex-direction:column;gap:5px;min-height:0}

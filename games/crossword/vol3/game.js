@@ -129,6 +129,18 @@ function persist() {
 function solved() {
   return [...puzzle.solution].every((c,i)=>c==='■'||state.values[i]===c);
 }
+const layout=$('.layout');
+function sizeBoard() {
+  if(!puzzle || !layout.clientWidth) return;
+  const n=puzzle.size;
+  const line=parseFloat(getComputedStyle(board).columnGap);
+  const available=Math.min(layout.clientHeight*0.96,layout.clientWidth*0.95-$('aside').offsetWidth);
+  // n - 1 internal lines and two outer edges share the same width.
+  const cell=Math.max(1,Math.floor((available-(n+1)*line)/n));
+  board.style.setProperty('--cell',cell+'px');
+}
+new ResizeObserver(sizeBoard).observe(layout);
+
 function start(p,reset=false) {
   puzzle=p;
   const n=p.size;
@@ -154,6 +166,7 @@ function start(p,reset=false) {
   });
   $('#choose').value=p.id;
   $('#play').hidden=false;
+  sizeBoard();
   save(prefix+'current',p.id);
   persist();
   render();
