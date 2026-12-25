@@ -84,7 +84,9 @@ function add(parent,text,click,cls='') {
   parent.append(el);
   return el;
 }
+let nextTimer;
 function show(title) {
+  clearTimeout(nextTimer);
   $('h2').textContent=title;
   content.replaceChildren();
   modal.showModal();
@@ -130,6 +132,7 @@ function solved() {
   return [...puzzle.solution].every((c,i)=>c==='■'||state.values[i]===c);
 }
 function start(p,reset=false) {
+  clearTimeout(nextTimer);
   puzzle=p;
   const n=p.size;
   let old;
@@ -182,7 +185,7 @@ function render() {
     el.setAttribute('aria-label',[1+Math.floor(i/puzzle.size),1+i%puzzle.size,state.values[i]].join(', '));
   });
   $('#result').replaceChildren();
-  if(state.done) add($('#result'),t('✓ クリア記録・シェア','✓ Results & share'),finish,'action');
+  if(state.done) add($('#result'),t('✓ クリア記録・シェア','✓ Results & share'),()=>finish(),'action');
 }
 setInterval(()=>{
   if(state && !state.done && !document.hidden && !modal.open) {
@@ -203,13 +206,14 @@ function select(i,dir) {
 }
 $('#clue').onclick=()=>select(pos);
 function changed() {
+  if(state.done) return;
   checked=false;
   state.done=solved();
   persist();
   render();
   if(state.done) {
     save(prefix+'clear_'+puzzle.id,String(state.seconds));
-    finish();
+    finish(true);
   }
 }
 function clueOrder() {
@@ -435,13 +439,22 @@ function choose() {
   }
 }
 $('#choose').onchange=e=>start(puzzles.find(p=>p.id===e.target.value));
-function finish() {
-  show(t('全問正解！','Puzzle complete!'));
+function finish(autoAdvance=false) {
+  const next=puzzles[puzzles.indexOf(puzzle)+1];
+  show(next?t('全問正解！','Puzzle complete!'):t('全問クリア！','All puzzles complete!'));
   add(content,'✦ '+clock(state.seconds)+' ✦',null,'win');
   add(content,puzzle.title);
-  const next=puzzles[puzzles.indexOf(puzzle)+1];
-  if(next) add(content,t('次の問題へ →','Next puzzle →'),()=>{modal.close();start(next);},'action');
-  else add(content,t('問題選択','Choose a puzzle'),choose,'action');
+  if(next) {
+    // Only the currently displayed result can advance, whether tapped or timed.
+    const advanceOnce=()=>{
+      if(!modal.open || !button.isConnected || button.disabled) return;
+      button.disabled=true;
+      modal.close();
+      start(next);
+    };
+    const button=add(content,t('次の問題へ →','Next puzzle →'),advanceOnce,'action');
+    if(autoAdvance) nextTimer=setTimeout(advanceOnce,1500);
+  } else add(content,t('問題選択','Choose a puzzle'),choose,'action');
   const link=document.createElement('a');
   link.className='action';
   link.textContent=t('X でシェア','Share on X');
