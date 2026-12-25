@@ -12,7 +12,7 @@
     game('money-catch-gate', true, 9, '/games/money-catch-gate/', '💰', 'マネーキャッチ・ゲート', 'Money Catch Gate', '爆弾を避けてお金を集めよう。', 'Catch cash and dodge bombs.'),
     game('ot-jump', false, 4, '/ot-jump/', '🏃', 'ワンタップ・ジャンプ', 'One Tap Jump', 'ジャンプでマラソン完走に挑戦！', 'Jump your way through a marathon.'),
     game('keyopen', false, 9, '/games/keyopen/', '🔐', 'カギを開けろ', 'Unlock the Lock', '光の針を点で止めよう。', 'Stop the needle on the dot.'),
-    game('crossword', true, 9, '/games/crossword/', '✏️', 'Pockeme クロスワード', 'Pockeme Crosswords', 'ことば、なぞなぞ、一般常識、日本の地理の4作品。', 'Explore wordplay, riddles, general knowledge and Japanese geography.'),
+    game('crossword', true, 9, '/games/crossword/', '✏️', 'Pockeme クロスワード', 'Pockeme Crosswords', 'ことば、なぞなぞ、一般常識、日本の地理、四字熟語の5作品。', 'Explore wordplay, riddles, general knowledge, Japanese geography and idioms.'),
     game('achichi', false, 4, '/games/achichi/', '🌱', 'Achichi', 'Achichi', '小さな胚を育てて進化を見守ろう。', 'Raise a tiny creature and watch it evolve.'),
     game('dennou-kaisen', false, 4, '/dennou-kaisen/', '🚢', '電脳海戦', 'Cyber Naval Warfare', 'レーダーで敵を探して艦隊を指揮。', 'Track enemies and command your fleet.'),
     game('unchi-buriburi', false, 4, '/unchi-buriburi/', '💩', '絶叫！うんちブリブリ', 'Poop Panic!', '左右に揺れるうんちをよけよう！', 'Dodge the wobbling poop!'),
@@ -26,7 +26,7 @@
   ];
 
   const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
-  const aliases = { 'chishiki-biyori-2': 'crossword', reversi: 'quick-reversi', yoiyami: 'yoiyami-dungeon' };
+  const aliases = { 'chishiki-biyori-3': 'crossword', 'chishiki-biyori-2': 'crossword', reversi: 'quick-reversi', yoiyami: 'yoiyami-dungeon' };
   const name = path.split('/').pop().replace(/-guide$/, '');
   const current = games.find(g => (path + '/').startsWith(g.url)) ||
     games.find(g => g.slug === (aliases[name] || name));
@@ -54,7 +54,7 @@
   draw('random', pool);
 
   // Keep the crossword board centered in its original full-height first row.
-  if (path === '/games/chishiki-biyori-2' || /^\/games\/crossword\/vol[123](\/|$)/.test(path)) {
+  if (/^\/games\/chishiki-biyori-[23]$/.test(path) || /^\/games\/crossword\/vol[123](\/|$)/.test(path)) {
     const layout = document.createElement('style');
     layout.textContent = 'body.pockeme-rec-crossword{overflow-y:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}';
     document.head.append(layout);
