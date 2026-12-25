@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>クロスワード広場｜無料の日本語クロスワード｜Pockeme</title>
+<meta name="description" content="7×7の日本語クロスワードを無料で楽しもう。登録不要、ヒントと途中保存つき。スマホでもPCでも遊べます。">
+<link rel="canonical" href="https://pockeme.com/games/crossword/">
+<meta property="og:title" content="クロスワード広場 | Crossword Plaza – Pockeme">
+<meta property="og:description" content="タテとヨコのカギを解いて、7×7のマスをカタカナで埋めよう！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pockeme.com/games/crossword/">
+<meta property="og:image" content="https://pockeme.com/assets/ogp.png">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+if(location.hostname==='pockeme.com'||location.hostname==='www.pockeme.com'){
+  window.dataLayer=window.dataLayer||[];
+  dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+  const tag=document.createElement('script');
+  tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFZP5XR5';
+  document.head.append(tag);
+}
+</script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<header><nav><a href="/"><b>✦</b> Pockeme</a><button id="guide" data-en="How to play">遊び方</button><button id="ja">JP</button> / <button id="en">EN</button></nav></header>
+<main>
+<h1 data-en="Crossword Plaza">クロスワード広場</h1>
+<div id="status" role="status"></div>
+<section hidden id="play">
+<div class="bar"><button id="choose"><span id="title"></span> ▾</button><small id="level"></small><time></time></div>
+<div class="layout">
+<div id="board"></div>
+<div>
+<button id="clue"><strong></strong><span lang="ja"></span></button>
+<div class="tools">
+<button id="list" data-en="Clues">カギ一覧</button>
+<button id="hint" data-en="Hint">ヒント</button>
+<button id="check" data-en="Check">答え合わせ</button>
+<button id="reset" data-en="Reset">リセット</button>
+</div>
+<div id="keys"></div>
+<div id="result"></div>
+</div>
+</div>
+</section>
+<footer><a href="/" data-en="← Home">← ホームへ戻る</a></footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2></h2><article></article></dialog>
+</body></html>

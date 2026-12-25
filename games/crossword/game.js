@@ -1,0 +1,329 @@
+'use strict';
+const $ = selector => document.querySelector(selector);
+const board = $('#board'), modal = $('dialog'), content = $('article');
+const rows = ['アカサタナハマヤラワ','イキシチニヒミ　リヲ','ウクスツヌフムユルン','エケセテネヘメ　レ　','オコソトノホモヨロ　'];
+const marks = {
+  '゛':['ウカキクケコサシスセソタチツテトハヒフヘホ','ヴガギグゲゴザジズゼゾダヂヅデドバビブベボ'],
+  '゜':['ハヒフヘホ','パピプペポ'],
+  '小':['アイウエオツヤユヨワカケ','ァィゥェォッャュョヮヵヶ']
+};
+const alphabet = rows.join('').replaceAll('　','') + 'ー' + Object.values(marks).flat().join('');
+const directions = ['across','down'];
+
+// Number starts in reading order. Both directions share the same start number.
+function validate(p) {
+  function requireData(ok, reason) {
+    if (!ok) throw new Error(p.id + ' / ' + reason);
+  }
+  const n = p.size;
+  requireData([p.id,p.title,p.theme,p.difficulty].every(x=>typeof x==='string' && x.trim()), 'metadata');
+  requireData(Number.isInteger(n) && n>=2 && Array.isArray(p.grid) && p.grid.length===n &&
+    p.grid.every(r=>typeof r==='string' && r.length===n && [...r].every(c=>c==='■'||alphabet.includes(c))), 'grid');
+  const solution = p.grid.join('');
+  const white = i => !!solution[i] && solution[i]!=='■';
+  const words = [], numbers = {};
+  let num = 0;
+  for (let i=0;i<solution.length;i++) {
+    if (!white(i)) continue;
+    for (const dir of directions) {
+      const step = dir==='across' ? 1 : n;
+      const offset = dir==='across' ? i%n : Math.floor(i/n);
+      if (offset && white(i-step)) continue;
+      const cells = [];
+      for (let j=0;j<n-offset && white(i+j*step);j++) cells.push(i+j*step);
+      if (cells.length<2) continue;
+      numbers[i] ??= ++num;
+      const number = numbers[i];
+      const pair = p[dir]?.[number];
+      requireData(Array.isArray(pair) && pair[0]===cells.map(k=>solution[k]).join('') &&
+        typeof pair[1]==='string' && pair[1].trim(), dir+' '+number);
+      words.push({dir,number,cells,text:pair[1]});
+    }
+  }
+  for (const d of directions) requireData(p[d] && Object.keys(p[d]).length===words.filter(w=>w.dir===d).length,d);
+  requireData(words.length && [...solution].every((c,i)=>!white(i)||words.some(w=>w.cells.includes(i))), 'isolated cell');
+  return {...p,solution,words,numbers};
+}
+
+function read(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function save(key,value) {
+  try { localStorage.setItem(key,value); }
+  catch { $('#status').textContent=t('保存できません','Saving unavailable'); }
+}
+const prefix='pockeme_crossword_';
+let english, puzzles, puzzle, state, word, pos, last, cells, checked;
+const t = (ja,en) => english ? en : ja;
+const clock = seconds => [Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
+const label = w => (w.dir==='across'?t('ヨコ','Across'):t('タテ','Down'))+' '+w.number;
+function language(lang) {
+  english=lang==='en';
+  document.documentElement.lang=t('ja','en');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.dataset.ja ??= el.textContent;
+    el.textContent=t(el.dataset.ja,el.dataset.en);
+  });
+  $('#ja').setAttribute('aria-pressed',!english);
+  $('#en').setAttribute('aria-pressed',english);
+  keyboard();
+  if (puzzle) render();
+}
+for (const lang of ['ja','en']) $('#'+lang).onclick=()=>{
+  save('pockeme_lang',lang);
+  language(lang);
+};
+window.addEventListener('storage',e=>{if(e.key==='pockeme_lang') language(e.newValue);});
+
+function add(parent,text,click,cls='') {
+  const el=document.createElement(click?'button':'div');
+  el.textContent=text;
+  el.className=cls;
+  if (click) el.onclick=click;
+  parent.append(el);
+  return el;
+}
+function show(title) {
+  $('h2').textContent=title;
+  content.replaceChildren();
+  modal.showModal();
+  modal.scrollTop=0;
+}
+$('#guide').onclick=()=>{
+  show($('#guide').textContent);
+  for(const line of t([
+    '白いマスを選び、カギを頼りにカタカナを入れます。交差するマスをもう一度押すと、タテとヨコが切り替わります。',
+    '入力すると次の空きマスへ進みます。「゛」「゜」「小」は直前の文字を変えます。例：ツ → ゛ で ヅ。削除は直前の入力か選択した文字を消します。',
+    'PCでは日本語入力でかなを確定できます。矢印で移動、スペースで向きを変更、Backspaceで削除します。',
+    'ヒントで1文字を表示。答え合わせでは間違いに赤い下線が付きます。すべて正解でクリア！ 進み具合はこのブラウザに保存されます。'
+  ],[
+    'Select a white square and enter katakana. Tap a crossing twice to switch between Across and Down. Clues and answers stay in Japanese.',
+    'The cursor advances to an empty square. Use ゛, ゜ or 小 to modify the last kana. For example, ツ + ゛ gives ヅ. Delete removes the last entry or the selected letter.',
+    'On desktop, commit kana with a Japanese IME. Use arrows to move, Space to switch direction and Backspace to erase.',
+    'Hint reveals one letter. Check underlines errors in red. Complete every word correctly to win. Progress is saved in this browser.'
+  ])) add(content,line).style.marginBottom='12px';
+};
+
+function persist() {
+  state.pos=pos;
+  state.dir=word.dir;
+  save(prefix+puzzle.id,JSON.stringify(state));
+}
+function solved() {
+  return [...puzzle.solution].every((c,i)=>c==='■'||state.values[i]===c);
+}
+function start(p,reset=false) {
+  puzzle=p;
+  const n=p.size;
+  let old;
+  try {old=JSON.parse(read(prefix+p.id));} catch {}
+  state={values:Array(n*n).fill(''),seconds:0};
+  if (!reset && Array.isArray(old?.values) && old.values.length===n*n &&
+      old.values.every((c,i)=>c===''||(p.solution[i]!=='■' && typeof c==='string' && c.length===1 && alphabet.includes(c))) &&
+      Number.isSafeInteger(old.seconds) && old.seconds>=0) state=old;
+  state.done=solved();
+  word=p.words.find(w=>w.dir===state.dir && w.cells.includes(state.pos))||p.words[0];
+  pos=word.cells.includes(state.pos)?state.pos:word.cells[0];
+  last=null;
+  checked=false;
+  board.replaceChildren();
+  board.style.setProperty('--n',n);
+  cells=[...p.solution].map((c,i)=>{
+    if(c==='■') return add(board,'');
+    const button=add(board,'',()=>select(i),'cell');
+    button.dataset.num=p.numbers[i]||'';
+    return button;
+  });
+  $('#title').textContent=p.title;
+  $('#play').hidden=false;
+  save(prefix+'current',p.id);
+  persist();
+  render();
+}
+function render() {
+  $('#level').textContent=english ? ({初級:'Easy',中級:'Medium',上級:'Hard'}[puzzle.difficulty]||puzzle.difficulty) : puzzle.difficulty;
+  $('time').textContent=clock(state.seconds);
+  $('#clue strong').textContent=label(word);
+  $('#clue span').textContent=word.text;
+  cells.forEach((el,i)=>{
+    if(puzzle.solution[i]==='■') return;
+    el.textContent=state.values[i];
+    el.classList.toggle('word',word.cells.includes(i));
+    el.classList.toggle('active',pos===i);
+    el.classList.toggle('wrong',!!(checked && state.values[i] && state.values[i]!==puzzle.solution[i]));
+    el.setAttribute('aria-label',[1+Math.floor(i/puzzle.size),1+i%puzzle.size,el.textContent].join(', '));
+  });
+  $('#result').replaceChildren();
+  if(state.done) add($('#result'),t('✓ クリア記録・シェア','✓ Results & share'),finish,'action');
+}
+setInterval(()=>{
+  if(state && !state.done && !document.hidden && !modal.open) {
+    $('time').textContent=clock(++state.seconds);
+    persist();
+  }
+},1000);
+function select(i,dir) {
+  const options=puzzle.words.filter(w=>w.cells.includes(i));
+  if (!options.length) return;
+  word=options.find(w=>dir ? w.dir===dir : i===pos ? w!==word : w.dir===word.dir)||options[0];
+  pos=i;
+  last=null;
+  render();
+  persist();
+  ime.focus({preventScroll:true});
+}
+$('#clue').onclick=()=>select(pos);
+function changed() {
+  checked=false;
+  state.done=solved();
+  persist();
+  render();
+  if(state.done) {
+    save(prefix+'clear_'+puzzle.id,String(state.seconds));
+    finish();
+  }
+}
+function input(c) {
+  if(!state || state.done || modal.open) return;
+  const values=state.values;
+  if(c==='delete') {
+    if(last!=null) pos=last;
+    else if(!values[pos]) pos=word.cells[word.cells.indexOf(pos)-1]??pos;
+    values[pos]='';
+    last=null;
+  } else if(marks[c]) {
+    const i=last??pos;
+    const [base,modified]=marks[c];
+    const current=values[i];
+    if(!current) return;
+    let plain=current;
+    for(const [a,b] of Object.values(marks)) if(b.includes(current)) plain=a[b.indexOf(current)];
+    if(!base.includes(plain)) return;
+    values[i]=modified.includes(current)?plain:modified[base.indexOf(plain)];
+  } else {
+    if(!alphabet.includes(c)||c.length!==1) return;
+    values[pos]=c;
+    last=pos;
+    const idx=word.cells.indexOf(pos);
+    const order=word.cells.slice(idx+1).concat(word.cells.slice(0,idx));
+    pos=order.find(i=>!values[i])??pos;
+  }
+  changed();
+}
+function keyboard() {
+  const keys=$('#keys');
+  keys.replaceChildren();
+  for(const c of rows.join('')) {
+    if(c===' ') continue;
+    if(c==='　') add(keys,'');
+    else add(keys,c,()=>input(c));
+  }
+  for(const c of ['゛','゜','小','ー']) {
+    const key=add(keys,c,()=>input(c),'mod');
+    key.style.gridColumn='span 2';
+  }
+  add(keys,t('削除','Del'),()=>input('delete'),'del');
+}
+
+// A native text field receives committed IME text without opening the mobile keyboard.
+const ime=document.createElement('input');
+ime.inputMode='none';
+ime.autocomplete='off';
+ime.id='ime';
+ime.setAttribute('aria-label','かな / Kana');
+document.body.append(ime);
+function commit() {
+  const text=ime.value.normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+  ime.value='';
+  for(const c of text) input(c);
+}
+ime.oninput=e=>{if(!e.isComposing) commit();};
+ime.oncompositionend=()=>setTimeout(commit,0);
+document.addEventListener('keydown',e=>{
+  if(!state || modal.open || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const n=puzzle.size;
+  const moves={ArrowLeft:-1,ArrowRight:1,ArrowDown:n,ArrowUp:-n};
+  if(e.key in moves) {
+    const step=moves[e.key];
+    for(let i=pos+step;i>=0 && i<cells.length;i+=step) {
+      if(Math.abs(step)===1 && Math.floor(i/n)!==Math.floor(pos/n)) break;
+      if(puzzle.solution[i]!=='■') {select(i,Math.abs(step)===1?'across':'down'); break;}
+    }
+  } else if(e.key==='Backspace'||e.key==='Delete') input('delete');
+  else if(e.key===' ' && (e.target===ime||e.target===document.body)) select(pos);
+  else {
+    if(e.key.length===1 || e.key==='Process') ime.focus({preventScroll:true});
+    return;
+  }
+  e.preventDefault();
+});
+$('#hint').onclick=()=>input(puzzle.solution[pos]);
+$('#check').onclick=()=>{
+  if(state.done) return finish();
+  checked=true;
+  render();
+  const errors=state.values.filter((c,i)=>c && c!==puzzle.solution[i]).length;
+  const empty=[...puzzle.solution].filter((c,i)=>c!=='■'&&!state.values[i]).length;
+  show($('#check').textContent);
+  add(content,t('間違い '+errors+' マス ／ 空欄 '+empty+' マス',errors+' incorrect · '+empty+' empty'));
+  add(content,t('続ける','Continue'),()=>modal.close(),'action');
+};
+$('#reset').onclick=()=>{
+  show(t('最初からやり直しますか？','Restart puzzle?'));
+  add(content,t('入力とタイマーをリセットします。クリア記録は残ります。','Entries and timer will reset. Your clear record stays.'));
+  add(content,$('#reset').textContent,()=>{modal.close();start(puzzle,true);},'action');
+  add(content,t('キャンセル','Cancel'),()=>modal.close());
+};
+$('#list').onclick=()=>{
+  show($('#list').textContent);
+  for(const dir of directions) {
+    add(content,dir==='across'?t('ヨコ','Across'):t('タテ','Down'));
+    for(const w of puzzle.words.filter(w=>w.dir===dir)) {
+      add(content,w.number+'　'+w.text,()=>{
+        modal.close();
+        select(w.cells.find(i=>!state.values[i])??w.cells[0],dir);
+      },'entry');
+    }
+  }
+};
+function choose() {
+  show(t('問題選択','Choose a puzzle'));
+  for(const p of puzzles) {
+    const record=read(prefix+'clear_'+p.id);
+    add(content,p.title+' · '+p.size+'×'+p.size+(record?'　✓ '+clock(+record):''),()=>{
+      modal.close();
+      start(p);
+    });
+  }
+}
+$('#choose').onclick=choose;
+function finish() {
+  show(t('全問正解！','Puzzle complete!'));
+  add(content,'✦ '+clock(state.seconds)+' ✦',null,'win');
+  add(content,puzzle.title);
+  const next=puzzles[puzzles.indexOf(puzzle)+1];
+  if(next) add(content,t('次の問題へ →','Next puzzle →'),()=>{modal.close();start(next);},'action');
+  else add(content,t('問題選択','Choose a puzzle'),choose,'action');
+  const link=document.createElement('a');
+  link.className='action';
+  link.textContent=t('X でシェア','Share on X');
+  link.href='https://twitter.com/intent/tweet?'+new URLSearchParams({
+    text:t('クロスワード広場','Crossword Plaza')+' '+puzzle.title+' ✓ '+clock(state.seconds)+' #Pockeme',
+    url:$('link[rel=canonical]').href
+  });
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  content.append(link);
+}
+language(read('pockeme_lang'));
+async function init() {
+  const response=await fetch('puzzles.json',{cache:'no-cache'});
+  const data=await response.json();
+  if(!data.length || new Set(data.map(p=>p.id)).size!==data.length) throw new Error('Puzzle IDs');
+  puzzles=data.map(validate);
+  start(puzzles.find(p=>p.id===read(prefix+'current'))||puzzles[0]);
+  if(location.hash==='#game-guide') $('#guide').click();
+}
+init().catch(error=>{
+  $('#status').textContent=t('問題データを確認してください。','Check puzzle data. ')+error.message;
+});
