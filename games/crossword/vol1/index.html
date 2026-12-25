@@ -82,6 +82,14 @@ nav button:last-child{background:var(--sea);color:white}
 dialog i{position:fixed;top:-20px;width:9px;height:16px;animation:fall 2s linear both;pointer-events:none}
 @keyframes fall{to{transform:translate(30px,110dvh) rotate(600deg)}}
 @media(max-height:620px){header svg{height:18px}}
+body{overflow-y:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}
+#game-guide{width:min(94%,450px);padding:16px 20px;margin-top:16px;background:white;border-radius:16px;font-size:14px;line-height:1.7}
+#game-guide summary,#game-guide a{color:#0f766e;cursor:pointer;text-decoration:none}
+#game-guide details{margin-bottom:10px}
+.guide-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#back-top{background:#0f766e;color:white;border-radius:20px;padding:8px 12px}
+#game-guide [aria-pressed=true]{color:#0f766e;text-decoration:underline}
+#instructions{padding-top:10px}
 </style>
 </head>
 <body>
@@ -103,6 +111,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div id="keys"></div>
 </main>
+<section id="game-guide">
+  <details><summary data-en="How to play">遊び方</summary><div id="instructions" data-en="Choose a white square and use the Japanese clues to fill the grid in katakana. Tap or flick the keys. Use Hint for one letter and Check to check your entries.">白いマスを選び、タテとヨコのカギを頼りにカタカナを入れます。キーはタップやフリックで入力できます。「ヒント」で1文字を表示し、「答え合わせ」で入力内容を確認できます。</div></details>
+  <h3 data-en="About This Crossword (5 Puzzles Included)">このクロスワードについて（全5問収録）</h3>
+  <p data-en='Kana Days features five free 7×7 crosswords about everyday life. Solve clues about school supplies, household items, plants, animals, food and weather, then enter your answers in katakana. Play in your browser with flick input on your phone. No installation needed.'>『カナ日和』は、身近な言葉をカタカナで埋める、7×7マスの無料クロスワードです。全5問のカギには、学校や暮らしの道具、動植物、食べ物、天気などが登場します。インストールは不要。スマホのフリック入力で、空いた時間に言葉の脳トレを楽しめます。</p>
+  <div class="guide-actions">
+    <a href="../" data-en="← All crosswords">← クロスワード広場へ</a>
+    <span role="group" aria-label="説明の言語 / Guide language"><button type="button" data-lang="ja">JP</button> / <button type="button" data-lang="en">EN</button></span>
+    <button type="button" id="back-top" data-en="↑ Back to Top">↑ トップへ戻る</button>
+  </div>
+</section>
+<script>
+(() => {
+  const card=document.getElementById('game-guide');
+  function translate(lang) {
+    card.lang=lang==='en'?'en':'ja';
+    for(const el of card.querySelectorAll('[data-en]')) {
+      el.dataset.ja ??= el.textContent;
+      el.textContent=el.dataset[card.lang];
+    }
+    for(const button of card.querySelectorAll('[data-lang]'))
+      button.setAttribute('aria-pressed',button.dataset.lang===card.lang);
+  }
+  for(const button of card.querySelectorAll('[data-lang]')) button.onclick=()=>{
+    translate(button.dataset.lang);
+    try { localStorage.setItem('pockeme_lang',card.lang); } catch {}
+  };
+  card.querySelector('#back-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  window.addEventListener('storage',e=>{if(e.key==='pockeme_lang') translate(e.newValue);});
+  let saved;
+  try { saved=localStorage.getItem('pockeme_lang'); } catch {}
+  translate(saved);
+})();
+</script>
 <div id="guide"></div><div id="toast" hidden role="status"></div>
 <dialog><div id="medal"></div><h2></h2><div id="items"></div><nav></nav></dialog>
 <script>

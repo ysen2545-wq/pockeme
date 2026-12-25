@@ -78,6 +78,14 @@ label{height:90%;font-size:clamp(10px,2.9vw,14px);line-height:1.22;text-align:ce
 h2{white-space:pre-line}
 #question{font-size:min(4.2cqh,4vw,17px)}
 #tag{font-size:min(3.8cqh,15px)}
+body{overflow-y:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}
+#game-guide{width:min(94%,450px);padding:16px 20px;margin-top:16px;background:white;border-radius:16px;font-size:14px;line-height:1.7}
+#game-guide summary,#game-guide a{color:#0f766e;cursor:pointer;text-decoration:none}
+#game-guide details{margin-bottom:10px}
+.guide-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#back-top{background:#0f766e;color:white;border-radius:20px;padding:8px 12px}
+#game-guide [aria-pressed=true]{color:#0f766e;text-decoration:underline}
+#instructions{padding-top:10px}
 </style>
 <link rel="stylesheet" href="../board.css">
 </head>
@@ -100,6 +108,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div id="keys"></div>
 </main>
+<section id="game-guide">
+  <details><summary data-en="How to play">遊び方</summary><div id="instructions" data-en="Choose a white square and use the Japanese clues to fill the grid in katakana. Tap or flick the keys. Use Hint for one letter and Check to check your entries.">白いマスを選び、タテとヨコのカギを頼りにカタカナを入れます。キーはタップやフリックで入力できます。「ヒント」で1文字を表示し、「答え合わせ」で入力内容を確認できます。</div></details>
+  <h3 data-en="About This Crossword (5 Puzzles Included)">このクロスワードについて（全5問収録）</h3>
+  <p data-en='Riddle Crosswords offers five free 7×7 puzzles built around Japanese wordplay. Try classic riddles, combine sounds, read words backwards and spot puns and trick questions. Play in your browser with flick input on your phone, then read the explanation after each puzzle. No installation needed.'>『ひらめきパズル』は、なぞなぞと言葉遊びを組み合わせた7×7マスの無料クロスワードです。全5問で、定番のなぞなぞから、音の組み合わせや逆読み、ダジャレやひっかけまで楽しめます。インストール不要でスマホのフリック入力にも対応。クリア後は種明かしも読めます。</p>
+  <div class="guide-actions">
+    <a href="../" data-en="← All crosswords">← クロスワード広場へ</a>
+    <span role="group" aria-label="説明の言語 / Guide language"><button type="button" data-lang="ja">JP</button> / <button type="button" data-lang="en">EN</button></span>
+    <button type="button" id="back-top" data-en="↑ Back to Top">↑ トップへ戻る</button>
+  </div>
+</section>
+<script>
+(() => {
+  const card=document.getElementById('game-guide');
+  function translate(lang) {
+    card.lang=lang==='en'?'en':'ja';
+    for(const el of card.querySelectorAll('[data-en]')) {
+      el.dataset.ja ??= el.textContent;
+      el.textContent=el.dataset[card.lang];
+    }
+    for(const button of card.querySelectorAll('[data-lang]'))
+      button.setAttribute('aria-pressed',button.dataset.lang===card.lang);
+  }
+  for(const button of card.querySelectorAll('[data-lang]')) button.onclick=()=>{
+    translate(button.dataset.lang);
+    try { localStorage.setItem('pockeme_lang',card.lang); } catch {}
+  };
+  card.querySelector('#back-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  window.addEventListener('storage',e=>{if(e.key==='pockeme_lang') translate(e.newValue);});
+  let saved;
+  try { saved=localStorage.getItem('pockeme_lang'); } catch {}
+  translate(saved);
+})();
+</script>
 <div id="guide"></div><div id="toast" hidden role="status"></div>
 <dialog><div id="medal"></div><h2></h2><div id="items"></div><nav></nav></dialog>
 <script>
