@@ -1,6 +1,21 @@
 // 新しいお知らせはこの配列に追加。日付は YYYY-MM-DD。同日は配列の上から順に表示。リンクなしは url: null。
 const pockemeNews = [
   {
+    date: "2026-12-26", category: "crossword", url: "/games/crossword/",
+    games: [
+      {url: "/games/chishiki-biyori-2/", ja: "Vol.4 ちしき日和2を遊ぶ", en: "Play Vol. 4 · Chishiki Biyori 2"},
+      {url: "/games/chishiki-biyori-3/", ja: "Vol.5 ちしき日和3を遊ぶ", en: "Play Vol. 5 · Chishiki Biyori 3"}
+    ],
+    ja: {
+      title: "クロスワード集に『Vol.4 ちしき日和2 〜日本の地理〜』と『Vol.5 ちしき日和3 〜四字熟語〜』を追加しました",
+      body: "クロスワード広場が全5作品になりました。Vol.4では日本の地理や身近な生き物、料理の知識を試せます。Vol.5では四字熟語やことわざ、季節の行事に挑戦。どちらも7×7マスの全3問です。"
+    },
+    en: {
+      title: "Two new crosswords: Vol. 4 Chishiki Biyori 2 – Geography of Japan and Vol. 5 Chishiki Biyori 3 – Four-Character Idioms",
+      body: "Crossword Plaza now has five games. Test your knowledge of Japanese geography, wildlife and cooking in Vol. 4, or explore idioms, proverbs and seasonal events in Vol. 5. Each game includes three 7×7 puzzles."
+    }
+  },
+  {
     date: "2026-12-25", category: "crossword", url: "/games/crossword/vol3/",
     related: {url: "/games/crossword/", ja: "クロスワード広場へ", en: "Browse all crosswords"},
     ja: {
