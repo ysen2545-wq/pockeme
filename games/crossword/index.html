@@ -1,52 +1,108 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>クロスワード広場｜無料の日本語クロスワード｜Pockeme</title>
-<meta name="description" content="7×7の日本語クロスワードを無料で楽しもう。登録不要、ヒントと途中保存つき。スマホでもPCでも遊べます。">
-<link rel="canonical" href="https://pockeme.com/games/crossword/">
-<meta property="og:title" content="クロスワード広場 | Crossword Plaza – Pockeme">
-<meta property="og:description" content="タテとヨコのカギを解いて、7×7のマスをカタカナで埋めよう！">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://pockeme.com/games/crossword/">
-<meta property="og:image" content="https://pockeme.com/assets/ogp.png">
-<link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="style.css">
-<script>
-if(location.hostname==='pockeme.com'||location.hostname==='www.pockeme.com'){
-  window.dataLayer=window.dataLayer||[];
-  dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-  const tag=document.createElement('script');
-  tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFZP5XR5';
-  document.head.append(tag);
-}
-</script>
-<script defer src="game.js"></script>
+  <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Crossword Plaza | Pockeme">クロスワード広場｜Pockeme クロスワード（ポケミー）</title>
+  <meta name="description" content="カナ日和、ひらめきパズル、ちしき日和の3作品から選べる無料の日本語クロスワード。">
+  <link rel="canonical" href="https://pockeme.com/games/crossword/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pockeme（ポケミー）">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="クロスワード広場｜Pockeme クロスワード">
+  <meta property="og:description" content="カナ日和、ひらめきパズル、ちしき日和の3作品から選べる無料の日本語クロスワード。">
+  <meta property="og:url" content="https://pockeme.com/games/crossword/">
+  <meta property="og:image" content="https://pockeme.com/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ミント色の背景にポケットゲーム機を描いたPockemeのロゴ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e2f8ed">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/news.css">
+
+  <script defer src="/assets/js/news.js"></script>
+  <script src="/assets/js/main.js" defer></script>
+  <style>
+    .plaza{padding-block:clamp(30px,6vw,72px)}
+    .plaza h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px}
+    .series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+    .issue{display:flex;flex-direction:column;overflow:hidden;padding:0;color:inherit;text-decoration:none;border-radius:20px}
+    .issue:hover{box-shadow:0 8px 26px #14345425}
+    .cover{position:relative;display:grid;place-items:center;min-height:182px;background:radial-gradient(#ffffff28 1px,transparent 1.5px) 0 0/14px 14px,var(--bg)}
+    .cover b,.cover strong{position:absolute;top:12px;left:12px;border-radius:20px;background:#172d44;color:white;padding:3px 10px;font-size:13px}
+    .cover strong{left:auto;right:12px;background:#ffdc62;color:#172d44}
+    .tiles{display:grid;grid-template-columns:repeat(3,34px);gap:3px;padding:4px;border-radius:9px;background:#172d44;box-shadow:0 6px #11253766;transform:rotate(-7deg);color:#172d44;font-weight:900}
+    .tiles span{display:grid;place-items:center;height:34px;background:#fffaf0;border-radius:4px}
+    .tiles span:nth-child(3),.tiles span:nth-child(4),.tiles span:nth-child(6),.tiles span:nth-child(7){background:none}
+    .tiles span:nth-child(5){background:var(--accent)}
+    .copy{padding:20px;display:flex;flex-direction:column;flex:1;align-items:start}
+    .copy h2{margin:0;font-size:22px}
+    .copy p{margin:12px 0 22px}
+    .copy .button{margin-top:auto}
+    @media(max-width:800px){.series{grid-template-columns:1fr}.cover{min-height:168px}.copy{padding:16px}}
+  </style>
+  <script>if(location.hash==='#game-guide') location.replace('./vol3/#game-guide');</script>
 </head>
 <body>
-<header><nav><a href="/"><b>✦</b> Pockeme</a><button id="guide" data-en="How to play">遊び方</button><button id="ja">JP</button> / <button id="en">EN</button></nav></header>
-<main>
-<h1 data-en="Crossword Plaza">クロスワード広場</h1>
-<div id="status" role="status"></div>
-<section hidden id="play">
-<div class="bar"><button id="choose"><span id="title"></span> ▾</button><small id="level"></small><time></time></div>
-<div class="layout">
-<div id="board"></div>
-<div>
-<button id="clue"><strong></strong><span lang="ja"></span></button>
-<div class="tools">
-<button id="list" data-en="Clues">カギ一覧</button>
-<button id="hint" data-en="Hint">ヒント</button>
-<button id="check" data-en="Check">答え合わせ</button>
-<button id="reset" data-en="Reset">リセット</button>
-</div>
-<div id="keys"></div>
-<div id="result"></div>
-</div>
-</div>
-</section>
-<footer><a href="/" data-en="← Home">← ホームへ戻る</a></footer>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main" data-en="Skip to content">本文へ移動</a>
+<header class="site-header"><div class="shell header-inner">
+  <a class="brand" href="/index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="メインメニュー" data-label="Main menu"><a href="/index.html" data-en="Home">トップ</a><a href="/index.html#games" data-en="Games">ゲーム一覧</a><a href="/blog/index.html" data-en="Dev Blog">開発ブログ</a><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="/about.html" data-en="About">運営者情報</a></nav>
+  <div class="lang-switch" role="group" aria-label="言語 / Language"><button type="button" data-lang="ja" lang="ja" aria-label="日本語">JP</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+</div></header>
+<main id="main" class="shell plaza" tabindex="-1">
+  <h1 data-en="Crossword Plaza">クロスワード広場</h1>
+  <p data-en="Choose a 7×7 crossword. Clues and answers are in Japanese.">好きなテーマを選んで、7×7のマスをカタカナで埋めよう。</p>
+  <div class="series">
+    <a class="card issue" href="./vol1/" style="--bg:#137867;--accent:#ffd582">
+      <div class="cover"><b>Vol.1</b>
+        <div class="tiles" aria-hidden="true"><span>カ</span><span>ナ</span><span> </span><span> </span><span>ひ</span><span> </span><span> </span><span>日</span><span>和</span></div>
+      </div>
+      <div class="copy">
+        <h2 data-en="Kana Days">カナ日和</h2>
+        <p data-en="Find the connections between familiar Japanese words in a classic crossword.">身近なことばを手がかりに、タテとヨコのつながりを楽しむ定番クロスワード。</p>
+        <span class="button" data-en="Play now →">遊ぶ →</span>
+      </div>
+    </a>
+    <a class="card issue" href="./vol2/" style="--bg:#ae5319;--accent:#ffe88b">
+      <div class="cover"><b>Vol.2</b>
+        <div class="tiles" aria-hidden="true"><span>ナ</span><span>ゾ</span><span> </span><span> </span><span>？</span><span> </span><span> </span><span>ト</span><span>キ</span></div>
+      </div>
+      <div class="copy">
+        <h2 data-en="Riddle Crosswords">ひらめきパズル</h2>
+        <p data-en="Say the riddles and puns out loud. Can you hear the answer hidden in the clue?">なぞなぞやダジャレを声に出してみよう。意外なところに答えが隠れています。</p>
+        <span class="button" data-en="Play now →">遊ぶ →</span>
+      </div>
+    </a>
+    <a class="card issue" href="./vol3/" style="--bg:#355493;--accent:#a8f3d2">
+      <div class="cover"><b>Vol.3</b><strong>NEW</strong>
+        <div class="tiles" aria-hidden="true"><span>チ</span><span>シ</span><span> </span><span> </span><span>キ</span><span> </span><span> </span><span>日</span><span>和</span></div>
+      </div>
+      <div class="copy">
+        <h2 data-en="Chishiki Biyori">ちしき日和</h2>
+        <p data-en="Test your general knowledge with 13 clues about planets, plants and everyday objects.">星や植物、暮らしの道具まで。一般常識を問う13のカギで、知識を試そう。</p>
+        <span class="button" data-en="Play now →">遊ぶ →</span>
+      </div>
+    </a>
+  </div>
 </main>
-<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2></h2><article></article></dialog>
-</body></html>
+<footer class="site-footer"><div class="shell footer-inner">
+  <a class="brand" href="/index.html" aria-label="Pockeme（ポケミー） トップ" data-label="Pockeme home"><span class="brand-icon" aria-hidden="true">✦</span>Pockeme</a>
+  <nav class="nav" aria-label="フッターメニュー" data-label="Footer menu"><a href="/news/" data-en="News">お知らせ</a><a href="/reviews/" data-en="Reviews">レビュー</a><a href="/column/short-game-effects/"><span data-en="Features">特集コラム</span> <span aria-hidden="true">→</span></a><a href="/about.html" data-en="About">運営者情報</a><a href="/privacy.html" data-en="Privacy Policy">プライバシーポリシー</a><a href="/contact.html" data-en="Contact">お問い合わせ</a></nav>
+  <small>© <span data-copyright-year>2026</span> Pockeme</small>
+</div></footer>
+</body>
+</html>

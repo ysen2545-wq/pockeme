@@ -1,13 +1,13 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const board = $('#board'), modal = $('dialog'), content = $('article');
-const rows = ['アカサタナハマヤラワ','イキシチニヒミ　リヲ','ウクスツヌフムユルン','エケセテネヘメ　レ　','オコソトノホモヨロ　'];
+const rows = ['アイウエオ','カキクケコ','サシスセソ','タチツテト','ナニヌネノ','ハヒフヘホ','マミムメモ','ヤユヨ','ラリルレロ','ワヲンー'];
 const marks = {
   '゛':['ウカキクケコサシスセソタチツテトハヒフヘホ','ヴガギグゲゴザジズゼゾダヂヅデドバビブベボ'],
   '゜':['ハヒフヘホ','パピプペポ'],
   '小':['アイウエオツヤユヨワカケ','ァィゥェォッャュョヮヵヶ']
 };
-const alphabet = rows.join('').replaceAll('　','') + 'ー' + Object.values(marks).flat().join('');
+const alphabet = rows.join('') + Object.values(marks).flat().join('');
 const directions = ['across','down'];
 
 // Number starts in reading order. Both directions share the same start number.
@@ -67,6 +67,7 @@ function language(lang) {
   $('#ja').setAttribute('aria-pressed',!english);
   $('#en').setAttribute('aria-pressed',english);
   keyboard();
+  instructions();
   if (puzzle) render();
 }
 for (const lang of ['ja','en']) $('#'+lang).onclick=()=>{
@@ -91,18 +92,25 @@ function show(title) {
 }
 $('#guide').onclick=()=>{
   show($('#guide').textContent);
+  content.append($('#instructions').cloneNode(true));
+  content.firstChild.removeAttribute('id');
+};
+function instructions() {
+  $('#instructions').replaceChildren();
   for(const line of t([
     '白いマスを選び、カギを頼りにカタカナを入れます。交差するマスをもう一度押すと、タテとヨコが切り替わります。',
-    '入力すると次の空きマスへ進みます。「゛」「゜」「小」は直前の文字を変えます。例：ツ → ゛ で ヅ。削除は直前の入力か選択した文字を消します。',
+    'キーを左・上・右・下に払うと、イ・ウ・エ・オ段を入力できます。同じキーを続けて押しても文字が変わります。同じ行の文字を続けるときは少し待ちます。',
+    '「ワ」はワ→ヲ→ン→ーの順です。「゛゜」でハ→バ→パ、「小」でツ→ッのように直前の文字を変えます。入力後は次の空きマスに進みます。',
     'PCでは日本語入力でかなを確定できます。矢印で移動、スペースで向きを変更、Backspaceで削除します。',
     'ヒントで1文字を表示。答え合わせでは間違いに赤い下線が付きます。すべて正解でクリア！ 進み具合はこのブラウザに保存されます。'
   ],[
     'Select a white square and enter katakana. Tap a crossing twice to switch between Across and Down. Clues and answers stay in Japanese.',
-    'The cursor advances to an empty square. Use ゛, ゜ or 小 to modify the last kana. For example, ツ + ゛ gives ヅ. Delete removes the last entry or the selected letter.',
+    'Flick left, up, right or down for the i, u, e or o vowel. Tap repeatedly to cycle. Pause briefly for another letter on the same key.',
+    'ワ cycles through ワ, ヲ, ン, ー. Use ゛゜ for ハ → バ → パ and 小 for ツ → ッ. The cursor advances automatically.',
     'On desktop, commit kana with a Japanese IME. Use arrows to move, Space to switch direction and Backspace to erase.',
     'Hint reveals one letter. Check underlines errors in red. Complete every word correctly to win. Progress is saved in this browser.'
-  ])) add(content,line).style.marginBottom='12px';
-};
+  ])) add($('#instructions'),line).style.marginBottom='12px';
+}
 
 function persist() {
   state.pos=pos;
@@ -125,6 +133,7 @@ function start(p,reset=false) {
   word=p.words.find(w=>w.dir===state.dir && w.cells.includes(state.pos))||p.words[0];
   pos=word.cells.includes(state.pos)?state.pos:word.cells[0];
   last=null;
+  toggle=null;
   checked=false;
   board.replaceChildren();
   board.style.setProperty('--n',n);
@@ -134,13 +143,18 @@ function start(p,reset=false) {
     button.dataset.num=p.numbers[i]||'';
     return button;
   });
-  $('#title').textContent=p.title;
+  $('#choose').value=p.id;
   $('#play').hidden=false;
   save(prefix+'current',p.id);
   persist();
   render();
 }
 function render() {
+  for(const option of $('#choose').options) {
+    const p=puzzles[option.index];
+    const record=read(prefix+'clear_'+p.id);
+    option.textContent=p.title+(record!==null && p!==puzzle?' ✓ '+clock(+record):'');
+  }
   $('#level').textContent=english ? ({初級:'Easy',中級:'Medium',上級:'Hard'}[puzzle.difficulty]||puzzle.difficulty) : puzzle.difficulty;
   $('time').textContent=clock(state.seconds);
   $('#clue strong').textContent=label(word);
@@ -167,6 +181,7 @@ function select(i,dir) {
   if (!options.length) return;
   word=options.find(w=>dir ? w.dir===dir : i===pos ? w!==word : w.dir===word.dir)||options[0];
   pos=i;
+  toggle=null;
   last=null;
   render();
   persist();
@@ -183,7 +198,9 @@ function changed() {
     finish();
   }
 }
+let toggle=null;
 function input(c) {
+  toggle=null;
   if(!state || state.done || modal.open) return;
   const values=state.values;
   if(c==='delete') {
@@ -210,19 +227,104 @@ function input(c) {
   }
   changed();
 }
+function navigate(delta) {
+  const words=directions.flatMap(dir=>puzzle.words.filter(w=>w.dir===dir));
+  const w=words[(words.indexOf(word)+delta+words.length)%words.length];
+  select(w.cells.find(i=>!state.values[i])??w.cells[0],w.dir);
+}
+$('#prev').onclick=()=>navigate(-1);
+$('#next').onclick=()=>navigate(1);
+
+function enter(row,index) {
+  const now=performance.now();
+  const tap=index===0;
+  // Auto-advance leaves the previous square editable during the tap cycle.
+  if(tap && toggle?.row===row && now-toggle.time<750 && last!=null) {
+    index=(toggle.index+1)%row.length;
+    pos=last;
+  }
+  input(row[index]);
+  if(tap) toggle={row,index,time:now};
+}
+const preview=$('#preview');
+let pointer=null;
+// Handle keypad gestures with pointer events only, avoiding synthetic mouse clicks.
+$('#keys').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+function bindKey(key,row) {
+  const dirs=row==='ヤユヨ'?[0,-1,1,-1,2]:[0,1,2,3,4];
+  let x,y;
+  function direction(e) {
+    const dx=e.clientX-x,dy=e.clientY-y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<13) return 0;
+    return Math.abs(dx)>Math.abs(dy) ? (dx<0?1:3) : (dy<0?2:4);
+  }
+  key.onpointerdown=e=>{
+    if(pointer!==null || e.button!==0 || state.done) return;
+    pointer=e.pointerId;
+    key.setPointerCapture(pointer);
+    key.classList.add('held');
+    x=e.clientX;
+    y=e.clientY;
+    const rect=key.getBoundingClientRect();
+    preview.style.left=Math.max(0,Math.min(innerWidth-108,rect.left+rect.width/2-54))+'px';
+    preview.style.top=Math.max(0,Math.min(innerHeight-108,rect.top+rect.height/2-54))+'px';
+    dirs.forEach((index,d)=>{
+      const el=add(preview,row[index]||'');
+      el.style.gridArea=['2/2','2/1','1/2','2/3','3/2'][d];
+    });
+    key.onpointermove(e);
+  };
+  key.onpointermove=e=>{
+    if(pointer!==e.pointerId) return;
+    [...preview.children].forEach((el,i)=>el.classList.toggle('lit',direction(e)===i));
+  };
+  key.onpointerup=key.onpointercancel=key.onlostpointercapture=e=>{
+    if(pointer!==e.pointerId) return;
+    pointer=null;
+    key.classList.remove('held');
+    preview.replaceChildren();
+    const index=dirs[direction(e)];
+    if(e.type==='pointerup' && row[index]) enter(row,index);
+  };
+  key.onclick=e=>{if(e.detail===0) enter(row,0);};
+}
 function keyboard() {
   const keys=$('#keys');
   keys.replaceChildren();
-  for(const c of rows.join('')) {
-    if(c===' ') continue;
-    if(c==='　') add(keys,'');
-    else add(keys,c,()=>input(c));
+  pointer=null;
+  toggle=null;
+  preview.replaceChildren();
+  keys.oncontextmenu=e=>e.preventDefault();
+  function actionKey(text,action,cls) {
+    const key=add(keys,text,e=>{if(e.detail===0) action();},cls);
+    key.onpointerdown=e=>{
+      if(pointer!==null || e.button!==0) return;
+      pointer=e.pointerId;
+      key.setPointerCapture(pointer);
+    };
+    key.onpointerup=key.onpointercancel=key.onlostpointercapture=e=>{
+      if(pointer!==e.pointerId) return;
+      pointer=null;
+      if(e.type==='pointerup' && key.contains(document.elementFromPoint(e.clientX,e.clientY))) action();
+    };
+    return key;
   }
-  for(const c of ['゛','゜','小','ー']) {
-    const key=add(keys,c,()=>input(c),'mod');
-    key.style.gridColumn='span 2';
+  for(const row of rows.slice(0,9)) bindKey(add(keys,row[0],()=>{}),row);
+  actionKey('゛゜',()=>{
+    if(!state) return;
+    const c=state.values[last??pos];
+    input(c && 'バビブベボパピプペポ'.includes(c)?'゜':'゛');
+  },'mod');
+  bindKey(add(keys,'ワ',()=>{}),rows[9]);
+  actionKey('小',()=>input('小'),'mod');
+  for(const next of [false,true]) {
+    const key=actionKey(next?t('次のカギ','Next clue'):t('削除','Delete'),
+      next?()=>navigate(1):()=>input('delete'),next?'side forward':'side');
+    const icon=document.createElement('b');
+    icon.textContent=next?'→':'⌫';
+    icon.setAttribute('aria-hidden','true');
+    key.prepend(icon);
   }
-  add(keys,t('削除','Del'),()=>input('delete'),'del');
 }
 
 // A native text field receives committed IME text without opening the mobile keyboard.
@@ -296,7 +398,7 @@ function choose() {
     });
   }
 }
-$('#choose').onclick=choose;
+$('#choose').onchange=e=>start(puzzles.find(p=>p.id===e.target.value));
 function finish() {
   show(t('全問正解！','Puzzle complete!'));
   add(content,'✦ '+clock(state.seconds)+' ✦',null,'win');
@@ -308,21 +410,25 @@ function finish() {
   link.className='action';
   link.textContent=t('X でシェア','Share on X');
   link.href='https://twitter.com/intent/tweet?'+new URLSearchParams({
-    text:t('クロスワード広場','Crossword Plaza')+' '+puzzle.title+' ✓ '+clock(state.seconds)+' #Pockeme',
+    text:t('ちしき日和','Chishiki Biyori')+' '+puzzle.title+' ✓ '+clock(state.seconds)+' #Pockeme',
     url:$('link[rel=canonical]').href
   });
   link.target='_blank';
   link.rel='noopener noreferrer';
   content.append(link);
 }
-language(read('pockeme_lang'));
+language(read('pockeme_lang') || (/^ja/i.test(navigator.language)?'ja':'en'));
 async function init() {
   const response=await fetch('puzzles.json',{cache:'no-cache'});
   const data=await response.json();
   if(!data.length || new Set(data.map(p=>p.id)).size!==data.length) throw new Error('Puzzle IDs');
   puzzles=data.map(validate);
+  for(const p of puzzles) $('#choose').add(new Option(p.title,p.id));
   start(puzzles.find(p=>p.id===read(prefix+'current'))||puzzles[0]);
-  if(location.hash==='#game-guide') $('#guide').click();
+  if(location.hash==='#game-guide') {
+    $('#game-guide details').open=true;
+    $('#game-guide').scrollIntoView();
+  }
 }
 init().catch(error=>{
   $('#status').textContent=t('問題データを確認してください。','Check puzzle data. ')+error.message;

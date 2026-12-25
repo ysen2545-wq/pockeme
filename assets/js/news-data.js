@@ -1,6 +1,18 @@
 // 新しいお知らせはこの配列に追加。日付は YYYY-MM-DD。同日は配列の上から順に表示。リンクなしは url: null。
 const pockemeNews = [
   {
+    date: "2026-12-25", category: "crossword", url: "/games/crossword/vol3/",
+    related: {url: "/games/crossword/", ja: "クロスワード広場へ", en: "Browse all crosswords"},
+    ja: {
+      title: "「Vol.3 ちしき日和」を公開！ クロスワード広場に3作品がそろいました",
+      body: "一般常識を問う13のカギに挑戦してみませんか？ 新しい総合ページから「カナ日和」「ひらめきパズル」「ちしき日和」を選んで遊べます。"
+    },
+    en: {
+      title: "Vol. 3 Chishiki Biyori is here! Find all three games in Crossword Plaza",
+      body: "Test your general knowledge with 13 clues in Japanese. Our new crossword hub brings together Kana Days, Riddle Crosswords and Chishiki Biyori."
+    }
+  },
+  {
     "date": "2026-12-21",
     "category": "game",
     "url": "/games/money-catch-gate/",
@@ -36,13 +48,13 @@ const pockemeNews = [
     en: {"title":"Unlock the Vault is here!","body":"Tap when the glowing hand reaches the target. Each hit reverses the hand and speeds it up."}
   },
   {
-    date: "2026-12-17", category: "crossword", url: "/crossword/vol2/",
-    ja: {"title":"新作『Vol.2 ひらめきクロス｜なぞなぞパズル』を公開しました！","body":"やわらかい頭で解く言葉遊びクロスワードです。"},
+    date: "2026-12-17", category: "crossword", url: "/games/crossword/vol2/",
+    ja: {"title":"新作『Vol.2 ひらめきパズル｜なぞなぞパズル』を公開しました！","body":"やわらかい頭で解く言葉遊びクロスワードです。"},
     en: {"title":"New in Vol. 2: Riddle Crosswords!","body":"Think sideways to solve these Japanese word puzzles."}
   },
   {
-    date: "2026-12-16", category: "crossword", url: "/crossword/",
-    ja: {"title":"クロスワード専用ページを公開し、第1弾『Vol.1 かな日和』を追加しました","body":"7×7マスのカタカナクロスワードを全5ステージ楽しめます。"},
+    date: "2026-12-16", category: "crossword", url: "/games/crossword/",
+    ja: {"title":"クロスワード専用ページを公開し、第1弾『Vol.1 カナ日和』を追加しました","body":"7×7マスのカタカナクロスワードを全5ステージ楽しめます。"},
     en: {"title":"Crosswords are here with Vol. 1: Kana Days","body":"Solve five Japanese crosswords on 7×7 grids using katakana."}
   },
   {

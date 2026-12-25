@@ -12,7 +12,7 @@
     game('money-catch-gate', true, 9, '/games/money-catch-gate/', '💰', 'マネーキャッチ・ゲート', 'Money Catch Gate', '爆弾を避けてお金を集めよう。', 'Catch cash and dodge bombs.'),
     game('ot-jump', false, 4, '/ot-jump/', '🏃', 'ワンタップ・ジャンプ', 'One Tap Jump', 'ジャンプでマラソン完走に挑戦！', 'Jump your way through a marathon.'),
     game('keyopen', false, 9, '/games/keyopen/', '🔐', 'カギを開けろ', 'Unlock the Lock', '光の針を点で止めよう。', 'Stop the needle on the dot.'),
-    game('crossword', false, 9, '/crossword/', '✏️', 'クロスワード集', 'Japanese Crosswords', 'ヒントやなぞなぞで7×7のマスを埋めよう。', 'Solve clues and riddles in Japanese.'),
+    game('crossword', true, 9, '/games/crossword/', '✏️', 'Pockeme クロスワード', 'Pockeme Crosswords', 'ことば、なぞなぞ、一般常識の3作品。', 'Explore wordplay, riddles and general knowledge.'),
     game('achichi', false, 4, '/games/achichi/', '🌱', 'Achichi', 'Achichi', '小さな胚を育てて進化を見守ろう。', 'Raise a tiny creature and watch it evolve.'),
     game('dennou-kaisen', false, 4, '/dennou-kaisen/', '🚢', '電脳海戦', 'Cyber Naval Warfare', 'レーダーで敵を探して艦隊を指揮。', 'Track enemies and command your fleet.'),
     game('unchi-buriburi', false, 4, '/unchi-buriburi/', '💩', '絶叫！うんちブリブリ', 'Poop Panic!', '左右に揺れるうんちをよけよう！', 'Dodge the wobbling poop!'),
@@ -54,7 +54,7 @@
   draw('random', pool);
 
   // Keep the crossword board centered in its original full-height first row.
-  if (/^\/crossword\/vol[12](\/|$)/.test(path)) {
+  if (/^\/games\/crossword\/vol[123](\/|$)/.test(path)) {
     const layout = document.createElement('style');
     layout.textContent = 'body.pockeme-rec-crossword{overflow-y:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}';
     document.head.append(layout);

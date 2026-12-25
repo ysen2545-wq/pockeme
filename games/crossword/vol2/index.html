@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Vol.2 ひらめきパズル｜なぞなぞパズル</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+:root{--ink:#334155;--sea:#10B981;--mint:#fff0ac;--orange:#F59E0B}
+body{margin:0;background:radial-gradient(#f7e5af 1px,transparent 1px) 0 0/17px 17px,#FFFDF5;color:var(--ink);font:600 16px "Hiragino Sans","Yu Gothic UI",sans-serif;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
+main{background:#FFFDF5;width:min(100vw,480px);height:100%;display:grid;grid-template-rows:clamp(40px,6dvh,54px) minmax(0,1fr) clamp(160px,31dvh,292px);padding:env(safe-area-inset-top) 0 calc(4px + env(safe-area-inset-bottom, 0px));box-shadow:0 14px 60px #23364c22;overflow:hidden}
+@media(min-width:540px){main{height:min(96dvh,940px);border-radius:26px}}
+button,select{border:none;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border-radius:10px}
+button:active,select:active,#keys .held{background:var(--mint)!important;color:var(--ink)!important;transform:translateY(2px)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+header,article,nav{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 1.5%;border-bottom:1px solid #20334a15;display:grid;grid-template-columns:1fr auto 1fr 1.32fr 1.12fr 1fr;white-space:nowrap}
+header button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:clamp(9px,2.7vw,11px);height:100%;width:14%}
+header button{width:100%}
+#hint{color:#b65b15}
+@media(max-width:400px){
+ header label{padding:0 5px;gap:3px;font-size:12px}
+ header label i{width:14px;height:14px}
+}
+@media(max-width:345px){header label i{display:none}}
+label{position:relative;color:white;background:var(--sea);border-radius:12px;display:flex;align-items:center;height:70%;padding:0 8px;gap:6px;font-size:clamp(12px,3.6vw,16px)}
+label i{width:17px;height:17px;background:conic-gradient(white 25%,transparent 0 50%,white 0 75%,var(--orange) 0);border-radius:3px}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;color:black}
+#area{--rail:clamp(68px,18vw,76px);--gap:8px;container-type:size;display:flex;align-items:stretch;justify-content:center;gap:var(--gap);margin:3px 3px 4px}
+#board{--side:min(100cqh,calc(100cqw - var(--rail) - var(--gap)));align-self:center;flex:none;width:var(--side);height:var(--side);display:grid;grid-template:repeat(7,minmax(0,1fr))/repeat(7,minmax(0,1fr));gap:1px;background:var(--ink);padding:2px;border-radius:12px;overflow:hidden;box-shadow:0 3px 0 #20334a20;container-type:inline-size}
+#board button{position:relative;border-radius:3px;background:white;font-size:7.7cqi;line-height:1;padding-top:2.2cqi}
+#board button:nth-child(1){border-top-left-radius:10px}
+#board button:nth-child(7){border-top-right-radius:10px}
+#board button:nth-child(43){border-bottom-left-radius:10px}
+#board button:nth-child(49){border-bottom-right-radius:10px}
+#board button b{pointer-events:none}
+#board button b.pop{animation-duration:.18s}
+#board small{position:absolute;top:3%;left:5%;font:700 3.45cqi/1 Arial}
+#board .word{background:var(--mint)}
+#board .focus{background:var(--sea);color:white}
+.focus:after{content:"";position:absolute;width:2cqi;height:2cqi;bottom:6%;right:6%;background:#ffde67;clip-path:polygon(0 0,100% 50%,0 100%)}
+.down .focus:after{transform:rotate(90deg)}
+#board .bad{box-shadow:inset 0 0 0 3px #ef7040}
+b{display:inline-block}
+.pop{animation:pop .24s ease-out}
+@keyframes pop{from{transform:scale(.6)}60%{transform:scale(1.22)}}
+article{flex:0 0 var(--rail);min-width:0;flex-direction:column;overflow:hidden;background:white;border:1px solid #dedfd8;border-radius:14px;box-shadow:0 2px 4px #20334a09}
+article>button{display:flex;align-items:center;justify-content:center;width:100%;flex:0 0 clamp(32px,11cqh,46px);font-size:15px;color:var(--sea);background:#eef7f4;border-radius:0}
+#clue{flex:1;min-height:0;width:100%;display:flex;flex-direction:row-reverse;align-items:stretch;padding:6px 2px;gap:2px;overflow:auto}
+#tag,#question{writing-mode:vertical-rl;text-orientation:upright;text-align:start}
+#tag{flex:none;color:var(--sea);font-size:clamp(11px,4cqh,15px);line-height:20px;white-space:nowrap}
+#tag strong{display:inline-block;text-combine-upright:all;text-align:center;min-height:20px;background:#ffd876;color:#743807;border-radius:5px;margin-bottom:4px}
+#question{flex:1;min-width:0;font-size:clamp(14px,min(4.6cqh,4.3vw),17px);line-height:1.18;overflow-wrap:anywhere;overflow:auto;touch-action:pan-x pan-y}
+#list{gap:3px;font-size:13px;border-top:1px solid #cee7e2}
+#list svg{width:17px;height:17px}
+#keys{background:#fff0c4;display:grid;grid-template:repeat(4,1fr)/repeat(3,1fr) .84fr;gap:clamp(4px,.85dvh,9px);padding:1.35dvh 3.5% 1.7dvh}
+#keys button{background:white;box-shadow:0 3px 0 #bacbc6;font-size:clamp(18px,3dvh,26px);touch-action:none;display:grid;place-content:center;justify-items:center}
+#keys .aux{background:#f5faf8;color:var(--sea);font-size:19px}
+#keys .tall{grid-row:span 2;font-size:13px;gap:5px}
+#keys .next{background:var(--sea);color:white;box-shadow:0 3px #075d59}
+#guide{position:fixed;pointer-events:none;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);filter:drop-shadow(0 4px 9px #10203044);font-size:21px}
+#guide span{background:white;border-radius:10px;display:grid;place-items:center}
+#guide .lit{background:var(--orange);color:#182b40}
+dialog{width:min(90%,410px);max-height:82dvh;padding:22px;border:0;border-radius:22px;color:inherit;text-align:center;background:#FFFDF5}
+dialog::backdrop{background:#12263cc4}
+h2{margin:8px 0 16px;font-size:21px}
+nav{gap:8px;margin-top:16px}
+nav button{background:#fff0c4;flex:auto;padding:14px 5px;font-size:14px}
+nav button:last-child{background:var(--sea);color:white}
+#items{max-height:51dvh;overflow:auto}
+#items button{display:block;text-align:left;border-bottom:1px solid #ddd;width:100%;font-size:14px;padding:13px 5px}
+#items span{color:var(--sea);margin-right:9px}
+#toast{position:fixed;top:15%;background:#172940ed;color:white;padding:12px 20px;border-radius:25px;pointer-events:none;font-size:14px}
+#medal{font-size:44px;color:#F59E0B}
+dialog i{position:fixed;top:-20px;width:9px;height:16px;animation:fall 2s linear both;pointer-events:none}
+@keyframes fall{to{transform:translate(30px,110dvh) rotate(600deg)}}
+@media(max-height:620px){header svg{height:18px}}
+label{height:90%;font-size:clamp(10px,2.9vw,14px);line-height:1.22;text-align:center;gap:2px;padding:0 4px;background:#087e62}
+#stage{font-size:.92em}
+#board button.split{border-top:3px solid var(--ink)}
+#board .focus,#keys .next{color:#102d28}
+#tag,#items span,article>button,#keys .aux{color:#087859}
+#share{display:block;background:#253246;color:white;border-radius:10px;padding:12px;text-decoration:none}
+h2{white-space:pre-line}
+#question{font-size:min(4.2cqh,4vw,17px)}
+#tag{font-size:min(3.8cqh,15px)}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main aria-label="Vol.2 ひらめきパズル｜なぞなぞパズル">
+<header><button id="home">ホーム</button><label><span>Vol.2 ひらめきパズル<br><span id="stage"></span></span>⌄<select aria-label="ステージ選択"></select></label>
+<button id="hint">ヒント</button><button id="check">答え合わせ</button><button id="reset">リセット</button><button id="sound"></button></header>
+<div id="area">
+  <div id="board"></div>
+  <article aria-label="カギ">
+    <button id="prev" aria-label="前のカギ">▲</button>
+    <div id="clue" aria-live="polite"><span id="tag"></span><span id="question"></span></div>
+    <button id="forward" aria-label="次のカギ">▼</button>
+    <button id="list">一覧</button>
+  </article>
+</div>
+<div id="keys"></div>
+</main>
+<div id="guide"></div><div id="toast" hidden role="status"></div>
+<dialog><div id="medal"></div><h2></h2><div id="items"></div><nav></nav></dialog>
+<script>
+"use strict";
+const HOME_URL = "../index.html";
+document.getElementById("home").onclick = () => window.location.assign(HOME_URL);
+const stages=[
+  {
+    "theme": "定番なぞなぞ入門",
+    "rows": [
+      "イルカ#フライ",
+      "ヌ#メ#カ#ス",
+      "#タラ#イカ#",
+      "パンダ#モメン",
+      "ン#ケシゴム#",
+      "ツキ#カ#シカ",
+      "#リス#カシ#"
+    ],
+    "bars": [
+      23,
+      25,
+      32
+    ],
+    "story": "イルカ＝いつも居るか、フライ＝フライパン、パンツ＝はくパンなど、定番なぞなぞ満載でした！"
+  },
+  {
+    "rows": [
+      "####ウ##",
+      "ク###タコ#",
+      "マ#ニジ#オ#",
+      "デンワ#アリ#",
+      "##トケイ##",
+      "#クリ#スイカ",
+      "イモ####キ"
+    ],
+    "story": "「酢（す）」と「イカ」を続けて読むとスイカ。すっぱい海の幸が、甘い夏の果物に変身！"
+  },
+  {
+    "rows": [
+      "##スズメ##",
+      "#クシ#ガ##",
+      "サル##ネ##",
+      "#マクラ#リ#",
+      "###ジカン#",
+      "##カオ#ゴマ",
+      "#マメ####"
+    ],
+    "story": "「鈴（すず）」に「目（め）」をつけるとスズメ。リンリン鳴るはずが、チュンチュン！"
+  },
+  {
+    theme:"ダジャレ＆ひっかけワード",
+    rows:["カサ#タイコ#","メ#クラ#メ#","#クマ#カカオ","トラ#スイミン","ラ#カイ###","#イニ#ウマ#","カシ#トラ##"],
+    across:{
+      カサ:"雨が降ると開いて、晴れると閉じる花は？",
+      タイコ:"叩くとドンと鳴る、お祭りにある楽器は？",
+      クラ:"馬の背中に乗せる道具と、昔の倉庫の呼び名は？",
+      クマ:"夜ふかしすると目の下にできる動物は？",
+      カカオ:"チョコレートの原料になる、木の実の名前は？",
+      トラ:["トラックの中にいつも隠れている動物は？","しましま模様の強いネコ科の動物は？"],
+      スイミン:"寝ているときにとる「おやすみ」の漢字２文字は？",
+      カイ:"砂浜で拾える〇〇がら。アサリやハマグリの仲間を何と呼ぶ？",
+      イニ:"食べたものはどこに入る？「〇〇入る」の２文字を、体の中から探そう！",
+      ウマ:"おいしいものを食べたときに叫ぶ動物は？",
+      カシ:"歌の言葉と、おやつに食べる甘いものは？"
+    },
+    down:{
+      カメ:"浦島太郎を背中に乗せて竜宮城へ連れて行った動物は？",
+      タラ:"冬の鍋料理に欠かせない白身の魚は？",
+      コメカミ:"お米をかむときに動く、目と耳の間の部分は？",
+      クマ:"はちみつが大好きな森の動物は？",
+      オン:"スイッチを入れるときの２文字の言葉は？",
+      トラ:"十二支の３番目の動物は？",
+      クラ:"「暗い」から「い」を取ると現れる、昔の倉庫は？",
+      カイ:"なぞなぞが解けた！「正解」の後ろ２文字は？",
+      スイ:"水曜日の「水」を音読みすると？",
+      カニ:"ハサミを持って横歩きする海の生き物は？",
+      ウラ:"表（おもて）の反対は？",
+      イシ:"道路に落ちている硬いものと、病院の先生は？"
+    },
+    story:"お米をかむと動くのが「こめかみ」。「トラック」の中には「トラ」が隠れていました！"
+  },
+  {
+    theme:"なぞなぞマスター最終試験",
+    rows:["サイフ#トケイ","ル#ネコ#ン#","#ウシ#カキ#","カミ#クマ#キ","メ#タツ#サル","#トラ#ウマ#","ヘビ#イヌ##"],
+    bars:[16],
+    across:{
+      サイフ:"お金と一緒に大きな動物が入っているものは？",
+      トケイ:"毎日２４時間ずっと針を動かし続けているものは？",
+      ネコ:"寝ころぶのが大好きな動物は？",
+      ウシ:"「モー」と鳴くけれど、もう終わりではない動物は？",
+      カキ:"秋に実る甘い果物と、海のミルクと呼ばれる貝は？",
+      カミ:"頭の上に生えているものと、絵を描くときに使う白いものは？",
+      クマ:"まくらの中に逆立ちして隠れている動物は？",
+      タツ:"十二支の中で唯一、空を飛ぶ伝説の生き物は？",
+      サル:"「バイバイ！」と去っていく動物は？",
+      トラ:"トランペットの中から飛び出してくる動物は？",
+      ウマ:"逆立ちすると「マウ（舞う）」になる動物は？",
+      ヘビ:"足がないのにスルスル進む、長い動物は？",
+      イヌ:"「ワン！」と鳴く人間のベストパートナーは？"
+    },
+    down:{
+      サル:"木登りが得意な、お尻の赤い動物は？",
+      フネ:"海の上をスイスイ進む乗り物は？",
+      ケンキ:"工事現場で働く「建設機械」。漢字を１つおきに拾って読むと？",
+      ウミ:"塩辛い水がいっぱい広がっている場所は？",
+      カマ:"草を刈るときに使う、三日月型の道具は？",
+      カメ:"１００年くらい長生きすると言われる甲羅の動物は？",
+      クツ:"出かけるときに玄関ではくものは？",
+      キル:"洋服を身につけることと、ハサミでチョキンとすることは？",
+      タラ:"雪の降る季節に美味しい白身の魚は？",
+      サマ:"お殿「〜」、お姫「〜」の後ろにつく言葉は？",
+      トビ:"空を高く舞うタカの仲間の鳥は？",
+      ウヌ:"自分自身を指す昔の言葉。「うぬぼれ」の最初の２文字は？"
+    },
+    story:"「サイフ」には大きなサイがすっぽり。「まくら」を逆さに読むと「らくま」で、最後にクマが顔を出します！"
+  }
+];
+const clues={
+  "イルカ": "いつも家のなかにいる、海の動物は？",
+  "フライ": "パンはパンでも、食べられないパンは？",
+  "タラ": "お鍋に入れると美味しい、雪の季節の魚は？",
+  "イカ": "テストで0点ばかりとる海の生き物は？",
+  "パンダ": "パンはパンでも、白と黒の動物は？",
+  "モメン": "お豆腐の材料になる、布の名前は？",
+  "ケシゴム": "勉強すればするほど、小さくなっていくものは？",
+  "ツキ": "夜空に浮かぶ、幸運のシンボルは？",
+  "シカ": "歯医者さんにいつもいる動物は？",
+  "リス": "スリが逆立ちすると、どんな動物になる？",
+  "カシ": "食べることもできるし、歌にもついているものは？",
+  "イヌ": "ワンと鳴くけれど、お椀ではない動物は？",
+  "カメラ": "撮るときに「チーズ！」と言う機械は？",
+  "フカイ": "「浅い」の反対は？",
+  "イス": "「ア」をつけると冷たくて甘くなる家具は？",
+  "タン": "焼肉屋さんで最初に頼む、牛のベロは？",
+  "ダケ": "「これ〜」と限定するときにつける言葉",
+  "パンツ": "パンはパンでも、はくパンは？",
+  "カメムシ": "触るとくさい匂いを出す虫は？",
+  "キリ": "穴をあける道具と、濃くなると前が見えなくなる天気は？",
+  "シシ": "「ライオン」を漢字一文字で読んだときの読み方は？",
+  "スイカ": "お酢にイカを入れたら、夏の果物になったよ。何？",
+  "カキ": "木にも海にもある、秋においしいものは？",
+  "アイス": "愛のあとに「す」と言うと、口でとけるものは？",
+  "トケイ": "針があっても縫えず、時を刻むものは？",
+  "ニワトリ": "庭に二羽いると早口言葉になる鳥は？",
+  "ニジ": "お昼の２時と同じ音の、雨上がりの橋は？",
+  "クリ": "「びっくり」のしっぽに隠れた、とげとげの木の実は？",
+  "クモ": "空に浮かんだり、糸を出したりするのは？",
+  "デンワ": "「出んわ」と言いながら鳴り続けるものは？",
+  "アリ": "ありがとうの先頭を歩く小さな虫は？",
+  "コオリ": "水がカチンと怒って固まったら何になる？",
+  "タコ": "空では糸を引き、海では墨を吐くのは？",
+  "ウタ": "口から出ても、耳から入っても、メロディーがあるものは？",
+  "イモ": "妹の頭の二文字で焼きたてがおいしいものは？",
+  "クマデ": "クマの手を借りて落ち葉を集める道具は？",
+  "クルマ": "「来る魔法」の最初の三文字で走るものは？",
+  "クシ": "歯がいっぱいあるのに髪しか通さないものは？",
+  "スシ": "回っても目が回らない、シャリに乗ったごちそうは？",
+  "マクラ": "寝るときに頭をのせる、落語の出だしは？",
+  "ラジオ": "顔が見えないのにおしゃべりな放送は？",
+  "ジカン": "つぶしても、たっても、時計が教えてくれるものは？",
+  "カオ": "目が二つ、鼻が一つ。合わせると会ったことになるのは？",
+  "カメ": "背中の家ごと引っ越す、のんびり屋さんは？",
+  "リンゴ": "鈴がリンと鳴ってから、五を足すと赤くなる果物は？",
+  "サル": "いつも去るのに木にいる動物は？",
+  "スズメ": "鈴に目がつくとチュンチュン鳴くよ。何？",
+  "メガネ": "耳にかけるのに、目を助けるものは？",
+  "マメ": "よく働く人をほめる言葉で、節分にまくものは？",
+  "ゴマ": "すって料理に使ったり、人のご機嫌を取ったりするものは？"
+};
+const $=s=>document.querySelector(s), board=$('#board'), select=$('select'), dialog=$('dialog'), guide=$('#guide');
+const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+for(const [id,d] of Object.entries({
+home:"M3 10 12 3l9 7v10h-6v-7H9v7H3z",
+hint:"M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4",
+check:"M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4L21 5",
+reset:"M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6",
+list:"M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"
+}))$('#'+id).insertAdjacentHTML('afterbegin',icon(d));
+let audio,on=true;
+function unlock(){
+ if(!on||audio)return;
+ try{audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{on=false;speaker()}
+}
+document.addEventListener('pointerdown',unlock,true);
+document.addEventListener('keydown',unlock,true);
+function tone(freq,duration=.08,delay=0){
+ if(!on||!audio)return;
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
+ o.frequency.value=freq;o.connect(g);g.connect(audio.destination);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.008);
+ g.gain.exponentialRampToValueAtTime(.001,t+duration);o.start(t);o.stop(t+duration);
+}
+function speaker(){
+ $('#sound').innerHTML=icon("M3 9h4l5-5v16l-5-5H3z"+(on?"M16 8q4 4 0 8M19 5q7 7 0 14":"M16 9l6 6m0-6-6 6"))+(on?'音ON':'音OFF')
+}
+speaker();
+$('#sound').onclick=()=>{
+ on=!on;
+ if(on){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();tone(720)}catch{on=false;notify('音声を利用できません')}}
+ speaker()
+};
+let timer;
+function notify(msg){
+ const t=$('#toast');t.hidden=false;t.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,1900)
+}
+const storageKey='hirameki-cross-v2';
+let state={level:0,games:[]};
+try{state=JSON.parse(localStorage.getItem(storageKey))||state}catch{}
+let game,answer,words,nums,cells,last,won,warning=false;
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{if(!warning)notify('この環境では保存できません');warning=true}
+}
+function puzzle(stage){
+ const grid=stage.rows.join(''),words=[],nums={};let n=0;
+ for(let i=0;i<49;i++){
+  if(grid[i]=='#')continue;
+  for(const step of [1,7]){
+   const split=k=>step===7&&stage.bars?.includes(k);
+   // 第1面の「カメムシ」と「シシ」は末尾と先頭のシを共有する。
+   const share=k=>stage===stages[0]&&step===7&&k===40;
+   if((step==1?i%7:i>=7)&&grid[i-step]!='#'&&!split(i)&&!share(i))continue;
+   let ids=[i];
+   for(let j=i+step;j<49&&!split(j)&&!(share(j-step)&&i!==j-step)&&(step==7||j%7)&&grid[j]!='#';j+=step)ids.push(j);
+   if(ids.length<2)continue;
+   const key=ids.map(k=>grid[k]).join('');
+   nums[i]??=++n;
+   const hints=step===1?stage.across:stage.down;
+   const hint=hints?hints[key]:step===7&&key==='シカ'?'奈良公園にたくさんいる動物は？':clues[key];
+   const text=Array.isArray(hint)?hint[words.filter(w=>w.step===step&&w.key===key).length]:hint;
+   words.push({ids,key,step,num:nums[i],dir:step==1?'ヨコ':'タテ',text})
+  }
+ }
+ if(stage.rows.length!==7||stage.rows.some(r=>!/^[ァ-ヶー#]{7}$/.test(r))||
+ words.some(w=>!w.text)||[...grid].some((c,i)=>c!=='#'&&!words.some(w=>w.ids.includes(i))))throw Error('盤面とカギの対応を確認してください');
+ return {grid,words,nums}
+}
+const puzzles=stages.map(puzzle);
+const current=()=>words[game.w],complete=()=>answer.every(i=>game.v[i]===stages[state.level].rows[i/7|0][i%7]);
+function header(){
+ select.innerHTML=stages.map((_,i)=>'<option>ステージ '+(i+1)+(state.games[i]?.done?' ✓':'')+'</option>').join('');
+ select.selectedIndex=state.level;$('#stage').textContent=select.selectedOptions[0].text
+}
+function trackGame(event){
+ window.dataLayer.push({event,game_name:'crossword_vol2',stage:state.level+1});
+}
+let playing=false;
+function beginPlay(){
+ if(!playing){playing=true;trackGame('game_start')}
+}
+function start(level){
+ playing=false;
+ state.level=level;const p=puzzles[level];words=p.words;nums=p.nums;
+ answer=[];board.replaceChildren();cells=Array.from(p.grid,(c,i)=>{
+ const e=document.createElement(c=='#'?'div':'button');board.append(e);
+ if(c!='#'){
+ answer.push(i);e.innerHTML='<small>'+(nums[i]||'')+'</small><b></b>';e.onclick=()=>pick(i)
+ }
+ return e
+ });
+ game=state.games[level]??={v:Array(49).fill(''),w:0,pos:answer[0],done:false};
+ last=null;won=complete();header();paint()
+}
+select.onchange=()=>start(select.selectedIndex);
+function paint(pop){
+ const w=current();board.className=w.step==7?'down':'';
+ for(const i of answer){
+ const e=cells[i],b=e.lastChild;
+ e.className=i==game.pos?'focus':w.ids.includes(i)?'word':'';
+ if(stages[state.level].bars?.includes(i))e.classList.add('split');
+ b.textContent=game.v[i];
+ if(pop===i){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+ }
+ $('#tag').innerHTML='<strong>'+w.num+'</strong>'+(w.step==1?'→ ':'↓ ')+w.dir+'のカギ　'+w.ids.length+'文字';
+ const question=$('#question');
+ if(question.textContent!==w.text){
+  question.textContent=w.text;
+  question.scrollLeft=question.scrollTop=$('#clue').scrollTop=0
+ }
+ save()
+}
+function pick(i){
+ const options=words.filter(w=>w.ids.includes(i)),w=current();
+ const next=i===game.pos?options[(options.indexOf(w)+1)%options.length]:options.find(a=>a.step===w.step)||options[0];
+ game.w=words.indexOf(next);game.pos=i;last=null;tone(520);paint()
+}
+function jump(w){
+ last=null;game.w=words.indexOf(w);game.pos=w.ids.find(i=>!game.v[i])??w.ids[0];tone(510);paint()
+}
+function offset(n){return words[(game.w+n+words.length)%words.length]}
+$('#prev').onclick=()=>jump(offset(-1));$('#forward').onclick=()=>jump(offset(1));
+function advance(empty){
+ const ids=current().ids,tail=ids.slice(ids.indexOf(game.pos)+1);
+ const i=empty?tail.find(k=>!game.v[k]):tail[0];
+ if(i!==undefined){game.pos=i;return}
+ const step=current().step;
+ const order=answer.slice();
+ if(step===7)order.sort((a,b)=>a%7-b%7||a-b);
+ const at=order.indexOf(game.pos);
+ for(const k of order.slice(at+1).concat(order.slice(0,at))){
+  if(game.v[k])continue;
+  const index=words.findIndex(w=>w.step===step&&w.ids.includes(k));
+  if(index>=0){game.w=index;game.pos=k;return}
+ }
+ for(let n=1;n<=words.length;n++){
+ const w=offset(n),j=w.ids.find(k=>!game.v[k]);
+ if(j!==undefined){game.w=words.indexOf(w);game.pos=j;return}
+ }
+}
+function modal(title,actions,star=false){
+ $('h2').textContent=title;$('#items').replaceChildren();$('#medal').textContent=star?'✦ ★ ✦':'';
+ const nav=$('nav');nav.replaceChildren();
+ for(const [name,fn] of actions){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{dialog.close();fn?.()};nav.append(b)
+ }
+ dialog.querySelectorAll('i').forEach(e=>e.remove());
+ dialog.showModal();dialog.classList.remove('pop');void dialog.offsetWidth;dialog.classList.add('pop')
+}
+$('#list').onclick=()=>{
+ modal(stages[state.level].theme||'カギ一覧',[['閉じる']]);
+ $('#medal').innerHTML='<div style="font-size:13px;color:var(--sea)">Vol.2 ひらめきパズル｜なぞなぞパズル</div>';
+ for(const w of words){
+ const b=document.createElement('button');
+ b.innerHTML='<span>'+w.num+' '+w.dir+'</span>'+w.text+(w.ids.every(i=>game.v[i])?'　✓':'');
+ b.onclick=()=>{dialog.close();jump(w)};$('#items').append(b)
+ }
+};
+$('#reset').onclick=()=>modal('この面の入力を消しますか？',[['戻る'],['リセット',()=>{
+ game.v.fill('');game.pos=answer[0];game.w=0;start(state.level)
+}]]);
+function celebrate(){
+ last=null;game.done=true;header();save();
+ [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i===5?.65:.24,i*.13));
+ modal('ステージクリア！\nやわらか頭度 100%💡',[['盤面を見る'],['次のステージへ',()=>start((state.level+1)%stages.length)]],true);
+ const share=document.createElement('a');
+ share.id='share';share.target='_blank';share.rel='noopener';
+ share.textContent='X（旧Twitter）で結果をシェア';
+ share.href='https://twitter.com/intent/tweet?text='+encodeURIComponent('『'+document.title+'』ステージ'+(state.level+1)+'をクリア！やわらか頭度100%💡 あなたは解ける？ #ひらめきパズル #pockeme');
+ $('#items').innerHTML='<strong>なぞなぞ種明かし</strong><p>'+stages[state.level].story+'</p>';
+ $('#items').append(share);
+ for(let i=0;i<54;i++){
+ const p=document.createElement('i');p.style.cssText='left:'+Math.random()*98+'%;background:'+['#ff9241','#18b5a0','#ffd866'][i%3]+';animation-delay:'+Math.random()+'s';dialog.append(p)
+ }
+}
+const correct=i=>stages[state.level].rows[i/7|0][i%7];
+function change(i,c,move=false){
+ if(c||game.v[i])beginPlay();
+ game.v[i]=c;if(move)advance(move==="empty");paint(i);
+ const full=complete();if(full&&!won){trackGame('stage_clear');celebrate()}won=full
+}
+$('#hint').onclick=()=>{
+ if(won)return celebrate();
+ const i=[game.pos,...current().ids,...answer].find(k=>game.v[k]!=correct(k));
+ beginPlay();trackGame('use_hint');
+ if(i!==game.pos)pick(i);
+ last=null;tone(750);tone(990,.15,.09);change(i,correct(i),"empty");
+};
+$('#check').onclick=()=>{
+ if(won)return celebrate();
+ const wrong=answer.filter(i=>game.v[i]&&game.v[i]!=correct(i));
+ wrong.forEach(i=>cells[i].classList.add('bad'));
+ notify(wrong.length?'オレンジの '+wrong.length+' マスを見直そう':'ここまで正解！　残り '+answer.filter(i=>!game.v[i]).length+' マス')
+};
+
+function enter(row,dir){
+ const time=performance.now();
+ if(dir===0&&last?.row===row&&time-last.time<700){
+ last.index=(last.index+1)%row.length;last.time=time;change(last.i,row[last.index])
+ }else{
+ const i=game.pos;
+ last={i,w:game.w,row:dir===0?row:null,index:dir,time};
+ change(i,row[dir],true)
+ }
+ tone(680+dir*55)
+}
+function convert(groups){
+ const i=last?.i??game.pos,c=game.v[i],g=c&&groups.split(' ').find(a=>a.includes(c));
+ if(!g)return notify('変換できる文字を選んでください');
+ if(last)last.row=null;
+ change(i,g[(g.indexOf(c)+1)%g.length]);tone(810)
+}
+function erase(){
+ if(last){game.pos=last.i;game.w=last.w}
+ else if(!game.v[game.pos]){
+ const indices=current().ids;game.pos=indices[indices.indexOf(game.pos)-1]??game.pos
+ }
+ last=null;tone(290,.14);change(game.pos,'')
+}
+const rows=['アイウエオ','カキクケコ','サシスセソ','BS','タチツテト','ナニヌネノ','ハヒフヘホ','マミムメモ','ヤユヨ','ラリルレロ','次へ','゛゜','ワヲンー','小'];
+let pointer=null;
+function bindKey(b,row){
+ const dirs=row==='ヤユヨ'?[0,-1,1,-1,2]:[0,1,2,3,4];
+ let x,y,dir;
+ function track(e){
+ const dx=e.clientX-x,dy=e.clientY-y;
+ const d=Math.max(Math.abs(dx),Math.abs(dy))<13?0:Math.abs(dx)>Math.abs(dy)?dx<0?1:3:dy<0?2:4;
+ dir=dirs[d];
+ Array.from(guide.children).forEach((el,k)=>el.className=k===d?'lit':'')
+ }
+ b.onpointerdown=e=>{
+ if(pointer!==null||e.button!==0)return;
+ pointer=e.pointerId;b.setPointerCapture(pointer);x=e.clientX;y=e.clientY;b.classList.add('held');
+ const r=b.getBoundingClientRect(),s=Math.min(48,innerWidth/7);
+ guide.style.cssText='width:'+s*3+'px;height:'+s*3+'px;left:'+Math.max(2,Math.min(innerWidth-3*s-2,r.left+r.width/2-s*1.5))+'px;top:'+Math.max(0,r.top-3*s-5)+'px';
+ guide.innerHTML=dirs.map((i,k)=>'<span style="grid-area:'+['2/2','2/1','1/2','2/3','3/2'][k]+';visibility:'+(row[i]?'visible':'hidden')+'">'+(row[i]||'')+'</span>').join('');
+ track(e)
+ };
+ b.onpointermove=e=>{if(e.pointerId===pointer&&b.hasPointerCapture(pointer))track(e)};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
+ if(pointer!==e.pointerId)return;
+ pointer=null;guide.replaceChildren();b.classList.remove('held');
+ if(e.type==='pointerup'){track(e);if(row[dir])enter(row,dir)}
+ };
+ b.onclick=e=>{if(e.detail===0)enter(row,0)}
+}
+for(const row of rows){
+ const b=document.createElement('button');$('#keys').append(b);
+ if(row.length>=3){b.textContent=row[0];bindKey(b,row);continue}
+ b.className='aux';b.textContent=row==='゛゜'?'゛゜小':row;
+ if(row==='BS'||row==='次へ'){
+ const next=row==='次へ';b.className+=' tall'+(next?' next':'');
+ b.innerHTML=icon(next?'M3 12h14m-6-6 6 6-6 6M21 5v14':'M9 5h12v14H9l-7-7zM12 9l6 6m0-6-6 6')+(next?'次の空き':'削除');
+ b.onclick=next?()=>{last=null;advance(true);paint();tone(550)}:erase
+ }else b.onclick=()=>convert(row==='小'?'ヤャ ユュ ヨョ ツッ アァ イィ ウゥ エェ オォ ワヮ':'カガ キギ クグ ケゲ コゴ サザ シジ スズ セゼ ソゾ タダ チヂ ツヅッ テデ トド ハバパ ヒビピ フブプ ヘベペ ホボポ ウヴゥ ヤャ ユュ ヨョ アァ イィ エェ オォ ワヮ')
+}
+document.addEventListener('contextmenu',e=>e.preventDefault());
+start(state.level);
+</script>
+<div id="pockeme-recommend-root"></div>
+<script src="/assets/js/recommend.js" defer></script>
+</body>
+</html>

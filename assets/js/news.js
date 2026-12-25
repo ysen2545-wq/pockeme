@@ -4,7 +4,7 @@
   const feed = document.querySelector('[data-news]');
   const preview = feed?.dataset.news === 'latest';
   const sorted = feed ? [...pockemeNews].sort((a, b) => b.date.localeCompare(a.date)) : [];
-  const entries = preview ? sorted.slice(0, 3) : sorted;
+  const entries = preview ? sorted.slice(0, 1) : sorted;
   const categories = {
     game: {ja: '新作公開', en: 'NEW GAME'},
     crossword: {ja: 'クロスワード', en: 'Crosswords'},
