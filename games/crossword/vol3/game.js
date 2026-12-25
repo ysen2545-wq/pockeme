@@ -212,18 +212,41 @@ function changed() {
     finish();
   }
 }
+function clueOrder() {
+  return directions.flatMap(dir=>puzzle.words.filter(w=>w.dir===dir));
+}
+function advance() {
+  const empty=i=>!state.values[i];
+  const idx=word.cells.indexOf(pos);
+  const next=word.cells.slice(idx+1).find(empty)??word.cells.slice(0,idx).find(empty);
+  if(next!==undefined) {
+    pos=next;
+    return;
+  }
+  const words=clueOrder();
+  const start=words.indexOf(word);
+  for(let offset=1;offset<words.length;offset++) {
+    const candidate=words[(start+offset)%words.length];
+    const first=candidate.cells.find(empty);
+    if(first!==undefined) {
+      word=candidate;
+      pos=first;
+      return;
+    }
+  }
+}
 let toggle=null;
 function input(c) {
   toggle=null;
   if(!state || state.done || modal.open) return;
   const values=state.values;
   if(c==='delete') {
-    if(last!=null) pos=last;
+    if(last) ({pos,word}=last);
     else if(!values[pos]) pos=word.cells[word.cells.indexOf(pos)-1]??pos;
     values[pos]='';
     last=null;
   } else if(marks[c]) {
-    const i=last??pos;
+    const i=last?.pos??pos;
     const [base,modified]=marks[c];
     const current=values[i];
     if(!current) return;
@@ -234,15 +257,13 @@ function input(c) {
   } else {
     if(!alphabet.includes(c)||c.length!==1) return;
     values[pos]=c;
-    last=pos;
-    const idx=word.cells.indexOf(pos);
-    const order=word.cells.slice(idx+1).concat(word.cells.slice(0,idx));
-    pos=order.find(i=>!values[i])??pos;
+    last={pos,word};
+    advance();
   }
   changed();
 }
 function navigate(delta) {
-  const words=directions.flatMap(dir=>puzzle.words.filter(w=>w.dir===dir));
+  const words=clueOrder();
   const w=words[(words.indexOf(word)+delta+words.length)%words.length];
   select(w.cells.find(i=>!state.values[i])??w.cells[0],w.dir);
 }
@@ -250,14 +271,15 @@ $('#prev').onclick=()=>navigate(-1);
 $('#next').onclick=()=>navigate(1);
 
 function enter(row,index) {
+  if(!state || state.done || modal.open) return;
   const now=performance.now();
   const tap=index===0;
   // Auto-advance leaves the previous square editable during the tap cycle.
   if(tap && toggle?.row===row && now-toggle.time<750 && last!=null) {
     index=(toggle.index+1)%row.length;
-    pos=last;
-  }
-  input(row[index]);
+    state.values[last.pos]=row[index];
+    changed();
+  } else input(row[index]);
   if(tap) toggle={row,index,time:now};
 }
 const preview=$('#preview');
@@ -326,7 +348,7 @@ function keyboard() {
   for(const row of rows.slice(0,9)) bindKey(add(keys,row[0],()=>{}),row);
   actionKey('゛゜',()=>{
     if(!state) return;
-    const c=state.values[last??pos];
+    const c=state.values[last?.pos??pos];
     input(c && 'バビブベボパピプペポ'.includes(c)?'゜':'゛');
   },'mod');
   bindKey(add(keys,'ワ',()=>{}),rows[9]);
