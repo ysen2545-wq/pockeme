@@ -129,18 +129,6 @@ function persist() {
 function solved() {
   return [...puzzle.solution].every((c,i)=>c==='■'||state.values[i]===c);
 }
-const layout=$('.layout');
-function sizeBoard() {
-  if(!puzzle || !layout.clientWidth) return;
-  const n=puzzle.size;
-  const line=parseFloat(getComputedStyle(board).columnGap);
-  const available=Math.min(layout.clientHeight*0.96,layout.clientWidth*0.95-$('aside').offsetWidth);
-  // n - 1 internal lines and two outer edges share the same width.
-  const cell=Math.max(1,Math.floor((available-(n+1)*line)/n));
-  board.style.setProperty('--cell',cell+'px');
-}
-new ResizeObserver(sizeBoard).observe(layout);
-
 function start(p,reset=false) {
   puzzle=p;
   const n=p.size;
@@ -161,12 +149,15 @@ function start(p,reset=false) {
   cells=[...p.solution].map((c,i)=>{
     if(c==='■') return add(board,'');
     const button=add(board,'',()=>select(i),'cell');
-    button.dataset.num=p.numbers[i]||'';
+    const number=document.createElement('small');
+    number.textContent=p.numbers[i]||'';
+    button.append(number,document.createElement('b'));
     return button;
   });
+  cells[n-1].classList.add('top-right');
+  cells[n*(n-1)].classList.add('bottom-left');
   $('#choose').value=p.id;
   $('#play').hidden=false;
-  sizeBoard();
   save(prefix+'current',p.id);
   persist();
   render();
@@ -181,13 +172,14 @@ function render() {
   $('time').textContent=clock(state.seconds);
   $('#clue strong').textContent=label(word);
   $('#clue span').textContent=word.text;
+  board.classList.toggle('down',word.dir==='down');
   cells.forEach((el,i)=>{
     if(puzzle.solution[i]==='■') return;
-    el.textContent=state.values[i];
-    el.classList.toggle('word',word.cells.includes(i));
-    el.classList.toggle('active',pos===i);
-    el.classList.toggle('wrong',!!(checked && state.values[i] && state.values[i]!==puzzle.solution[i]));
-    el.setAttribute('aria-label',[1+Math.floor(i/puzzle.size),1+i%puzzle.size,el.textContent].join(', '));
+    el.lastElementChild.textContent=state.values[i];
+    el.classList.toggle('word',pos!==i && word.cells.includes(i));
+    el.classList.toggle('focus',pos===i);
+    el.classList.toggle('bad',!!(checked && state.values[i] && state.values[i]!==puzzle.solution[i]));
+    el.setAttribute('aria-label',[1+Math.floor(i/puzzle.size),1+i%puzzle.size,state.values[i]].join(', '));
   });
   $('#result').replaceChildren();
   if(state.done) add($('#result'),t('✓ クリア記録・シェア','✓ Results & share'),finish,'action');
