@@ -90,10 +90,19 @@ function show(title) {
   modal.showModal();
   modal.scrollTop=0;
 }
-$('#guide').onclick=()=>{
-  show($('#guide').textContent);
-  content.append($('#instructions').cloneNode(true));
-  content.firstChild.removeAttribute('id');
+function openGuide(behavior) {
+  $('#game-guide details').open=true;
+  $('#game-guide').scrollIntoView({behavior,block:'start'});
+}
+$('#guide').onclick=e=>{
+  e.stopPropagation();
+  openGuide('smooth');
+  $('#game-guide summary').focus({preventScroll:true});
+};
+$('#back-top').onclick=e=>{
+  e.stopPropagation();
+  window.scrollTo({top:0,behavior:'smooth'});
+  $('#guide').focus({preventScroll:true});
 };
 function instructions() {
   $('#instructions').replaceChildren();
@@ -425,10 +434,7 @@ async function init() {
   puzzles=data.map(validate);
   for(const p of puzzles) $('#choose').add(new Option(p.title,p.id));
   start(puzzles.find(p=>p.id===read(prefix+'current'))||puzzles[0]);
-  if(location.hash==='#game-guide') {
-    $('#game-guide details').open=true;
-    $('#game-guide').scrollIntoView();
-  }
+  if(location.hash==='#game-guide') openGuide('auto');
 }
 init().catch(error=>{
   $('#status').textContent=t('問題データを確認してください。','Check puzzle data. ')+error.message;

@@ -37,7 +37,7 @@ if(location.hostname==='pockeme.com'||location.hostname==='www.pockeme.com'){
   <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg><span data-en="Reset">リセット</span></button>
 </header>
 <div class="bar"><h1 data-en="Chishiki Biyori">Vol.3 ちしき日和</h1><small id="level"></small><time></time>
-<button id="guide" data-en="How to play">遊び方</button><button id="ja">JP</button>/<button id="en">EN</button></div>
+<button id="guide" aria-controls="game-guide" data-en="How to play">遊び方</button><button id="ja">JP</button>/<button id="en">EN</button></div>
 <div id="status" role="status"></div>
 <section hidden id="play">
   <div class="layout">
@@ -56,7 +56,10 @@ if(location.hostname==='pockeme.com'||location.hostname==='www.pockeme.com'){
 <div id="preview" aria-hidden="true"></div>
 <section id="game-guide">
   <details><summary data-en="How to play">遊び方</summary><div id="instructions"></div></details>
-  <a href="../" data-en="← All crosswords">← クロスワード広場へ</a>
+  <div class="guide-actions">
+    <a href="../" data-en="← All crosswords">← クロスワード広場へ</a>
+    <button type="button" id="back-top" data-en="↑ Back to Top">↑ トップへ戻る</button>
+  </div>
 </section>
 <div id="pockeme-recommend-root"></div>
 <script defer src="/assets/js/recommend.js"></script>
