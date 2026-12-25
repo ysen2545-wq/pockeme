@@ -170,9 +170,9 @@ function render() {
   for(const option of $('#choose').options) {
     const p=puzzles[option.index];
     const record=read(prefix+'clear_'+p.id);
-    option.textContent=p.title+(record!==null && p!==puzzle?' ✓ '+clock(+record):'');
+    option.textContent=puzzleLabel(p)+(record!==null && p!==puzzle?' ✓ '+clock(+record):'');
   }
-  $('#level').textContent=english ? ({初級:'Easy',中級:'Medium',上級:'Hard'}[puzzle.difficulty]||puzzle.difficulty) : puzzle.difficulty;
+  $('#level').textContent=english ? ({初級:'Easy','初級〜中級':'Easy–Medium',中級:'Medium',上級:'Hard'}[puzzle.difficulty]||puzzle.difficulty) : puzzle.difficulty;
   $('time').textContent=clock(state.seconds);
   $('#clue strong').textContent=label(word);
   $('#clue span').textContent=word.text;
@@ -468,11 +468,16 @@ $('#list').onclick=()=>{
     }
   }
 };
+function puzzleLabel(p) {
+  const number=puzzles.indexOf(p)+1;
+  const title=p.title.replace(/\s+第1問$/,'');
+  return t('第'+number+'問：','Puzzle '+number+' · ')+title;
+}
 function choose() {
   show(t('問題選択','Choose a puzzle'));
   for(const p of puzzles) {
     const record=read(prefix+'clear_'+p.id);
-    add(content,p.title+' · '+p.size+'×'+p.size+(record?'　✓ '+clock(+record):''),()=>{
+    add(content,puzzleLabel(p)+' · '+p.size+'×'+p.size+(record?'　✓ '+clock(+record):''),()=>{
       modal.close();
       start(p);
     });
