@@ -10,13 +10,15 @@ function validate(p) {
     if (!ok) throw new Error(p.id + ' / ' + reason);
   }
   const n = p.size;
+  const proverb=p.mode==='proverb';
+  const accepts=proverb ? c=>isKanji(c) || (typeof c==='string' && /^[ぁ-ゖ]$/u.test(c)) : isKanji;
   requireData([p.id,p.title,p.theme,p.difficulty].every(x=>typeof x==='string' && x.trim()), 'metadata');
   requireData(Number.isInteger(n) && n>=2 && Array.isArray(p.grid) && p.grid.length===n &&
-    p.grid.every(r=>typeof r==='string' && [...r].length===n && [...r].every(c=>c==='■'||isKanji(c))), 'grid');
+    p.grid.every(r=>typeof r==='string' && [...r].length===n && [...r].every(c=>c==='■'||accepts(c))), 'grid');
   const solution = [...p.grid.join('')];
   const extras=p.extras??[];
-  requireData(Array.isArray(extras) && extras.every(isKanji), 'extras');
-  const candidates=[...new Set([...solution.filter(isKanji), ...extras])];
+  requireData(Array.isArray(extras) && extras.every(accepts), 'extras');
+  const candidates=[...new Set([...solution.filter(accepts), ...extras])];
   const white = i => !!solution[i] && solution[i]!=='■';
   const words = [], numbers = {};
   let num = 0;
@@ -32,14 +34,22 @@ function validate(p) {
       numbers[i] ??= ++num;
       const number = numbers[i];
       const pair = p[dir]?.[number];
-      requireData(cells.length===4 && Array.isArray(pair) && pair[0]===cells.map(k=>solution[k]).join('') &&
+      requireData((proverb ? cells.length<=5 : cells.length===4) && Array.isArray(pair) && pair[0]===cells.map(k=>solution[k]).join('') &&
         pair.length===3 && pair.every(x=>typeof x==='string' && x.trim()), dir+' '+number);
-      words.push({dir,number,cells,answer:pair[0],reading:pair[1],text:pair[2]});
+      const [answer,prompt,meaning]=pair;
+      if(proverb) {
+        const blanks=prompt.match(/〇+/g);
+        requireData(blanks?.length===1 && blanks[0].length===cells.length, 'blanks '+number);
+      }
+      words.push({dir,number,cells,answer,meaning,
+        text:proverb ? prompt : meaning,
+        reading:proverb ? null : prompt,
+        complete:proverb ? prompt.replace(/〇+/,answer) : answer});
     }
   }
   for (const d of directions) requireData(p[d] && Object.keys(p[d]).length===words.filter(w=>w.dir===d).length,d);
   requireData(words.length && [...solution].every((c,i)=>!white(i)||words.some(w=>w.cells.includes(i))), 'isolated cell');
-  return {...p,solution,words,numbers,candidates};
+  return {...p,solution,words,numbers,candidates,accepts,proverb};
 }
 
 function read(key) {
@@ -103,17 +113,18 @@ $('#back-top').onclick=e=>{
   $('#guide').focus({preventScroll:true});
 };
 function instructions() {
+  const proverb=puzzle?.proverb;
   $('#instructions').replaceChildren();
   for(const line of t([
-    '白いマスを選び、カギの意味に合う四字熟語を漢字で入れます。交差するマスをもう一度押すとタテとヨコが切り替わります。',
-    '下の漢字は何度でも使えます。使わない漢字もあります。4マスを埋めると次の空きがあるカギに移ります。',
+    proverb ? 'ことわざの〇に入る部分だけを、漢字とひらがなで入力します。〇一つにつき1文字です。交差するマスをもう一度押すと向きが変わります。' : '白いマスを選び、カギの意味に合う四字熟語を漢字で入れます。交差するマスをもう一度押すとタテとヨコが切り替わります。',
+    '下の文字は何度でも使えます。使わない文字もあります。選んだカギを埋めると次の空きがあるカギに移ります。',
     'PCではマスをクリックして日本語入力で変換を確定します。矢印で移動、スペースで向きを変更、Backspaceで削除できます。',
-    'ヒントは1文字を表示し、答え合わせは間違いを赤枠で示します。進み具合は自動保存されます。クリア後は読み方と意味を復習できます。'
+    'ヒントは1文字を表示し、答え合わせは間違いを赤枠で示します。進み具合は自動保存されます。クリア後は答えと意味を復習できます。'
   ],[
-    'Choose a white square and use the Japanese clue to complete a four-kanji idiom. Tap a crossing again to switch direction.',
-    'Tap any kanji as often as needed. Some are decoys. Filling four squares moves you to the next unfinished clue.',
-    'On a computer, click a square and confirm kanji with a Japanese IME. Use arrows to move, Space to switch direction and Backspace to delete.',
-    'Hint reveals one character. Check marks mistakes in red. Progress saves automatically. Review readings and meanings after solving.'
+    proverb ? 'Fill only the circles in each Japanese proverb. Enter one kanji or hiragana per circle. Tap a crossing again to switch direction.' : 'Choose a white square and use the Japanese clue to complete a four-kanji idiom. Tap a crossing again to switch direction.',
+    'Tap any character as often as needed. Some are decoys. Finishing a clue moves you to the next unfinished clue.',
+    'On a computer, click a square and confirm text with a Japanese IME. Use arrows to move, Space to switch direction and Backspace to delete.',
+    'Hint reveals one character. Check marks mistakes in red. Progress saves automatically. Review answers and meanings after solving.'
   ])) add($('#instructions'),line).style.marginBottom='12px';
 }
 
@@ -134,12 +145,13 @@ function start(p,reset=false) {
     [choices[i],choices[j]]=[choices[j],choices[i]];
   }
   keyboard();
+  instructions();
   const n=p.size;
   let old;
   try {old=JSON.parse(read(prefix+p.id));} catch {}
   state={values:Array(n*n).fill(''),seconds:0};
   if (!reset && Array.isArray(old?.values) && old.values.length===n*n &&
-      old.values.every((c,i)=>c===''||(p.solution[i]!=='■' && isKanji(c))) &&
+      old.values.every((c,i)=>c===''||(p.solution[i]!=='■' && p.accepts(c))) &&
       Number.isSafeInteger(old.seconds) && old.seconds>=0) state=old;
   state.done=solved();
   word=p.words.find(w=>w.dir===state.dir && w.cells.includes(state.pos))||p.words[0];
@@ -184,7 +196,7 @@ function render() {
     el.setAttribute('aria-label',[1+Math.floor(i/puzzle.size),1+i%puzzle.size,state.values[i]].join(', '));
   });
   $('#result').replaceChildren();
-  if(state.done) add($('#result'),t('✓ 読みと意味を復習','✓ Review idioms'),()=>finish(),'action');
+  if(state.done) add($('#result'),puzzle.proverb?t('✓ ことわざを復習','✓ Review proverbs'):t('✓ 読みと意味を復習','✓ Review idioms'),()=>finish(),'action');
 }
 setInterval(()=>{
   if(state && !state.done && !document.hidden && !modal.open) {
@@ -246,7 +258,7 @@ function input(c) {
     state.values[pos]='';
     last=null;
   } else {
-    if(!isKanji(c)) return;
+    if(!puzzle.accepts(c)) return;
     state.values[pos]=c;
     last={pos,word};
     advance();
@@ -275,7 +287,7 @@ const ime=document.createElement('input');
 ime.inputMode=matchMedia('(pointer:coarse)').matches?'none':'text';
 ime.autocomplete='off';
 ime.id='ime';
-ime.setAttribute('aria-label','漢字 / Kanji');
+ime.setAttribute('aria-label','文字入力 / Character input');
 document.body.append(ime);
 let composing=false;
 function commit() {
@@ -370,13 +382,17 @@ function finish() {
   const next=puzzles[puzzles.indexOf(puzzle)+1];
   show(next?t('全問正解！','Puzzle complete!'):t('全問クリア！','All puzzles complete!'));
   add(content,'✦ '+clock(state.seconds)+' ✦',null,'win');
-  add(content,t('四字熟語の復習','Review idioms'),null,'review-title');
+  add(content,puzzle.proverb?t('ことわざの復習','Review proverbs'):t('四字熟語の復習','Review idioms'),null,'review-title');
   for(const w of clueOrder()) {
     const item=add(content,'',null,'review');
     item.lang='ja';
-    add(item,w.answer,null,'answer');
-    add(item,w.reading,null,'reading');
-    add(item,w.text);
+    if(puzzle.proverb) {
+      add(item,w.text);
+      add(item,t('空欄の正解：','Answer: ')+w.answer,null,'reading');
+    }
+    add(item,w.complete,null,'answer');
+    if(w.reading) add(item,w.reading,null,'reading');
+    add(item,w.meaning);
   }
   if(next) add(content,t('次の問題へ →','Next puzzle →'),()=>{
     modal.close();
