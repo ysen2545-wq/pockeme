@@ -58,6 +58,7 @@ const t = (ja,en) => english ? en : ja;
 const clock = seconds => [Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
 const label = w => (w.dir==='across'?t('ヨコ','Across'):t('タテ','Down'))+' '+w.number;
 function language(lang) {
+  commitTap();
   english=lang==='en';
   document.documentElement.lang=t('ja','en');
   document.querySelectorAll('[data-en]').forEach(el=>{
@@ -132,6 +133,7 @@ function solved() {
   return [...puzzle.solution].every((c,i)=>c==='■'||state.values[i]===c);
 }
 function start(p,reset=false) {
+  cancelTap();
   clearTimeout(nextTimer);
   puzzle=p;
   const n=p.size;
@@ -145,7 +147,6 @@ function start(p,reset=false) {
   word=p.words.find(w=>w.dir===state.dir && w.cells.includes(state.pos))||p.words[0];
   pos=word.cells.includes(state.pos)?state.pos:word.cells[0];
   last=null;
-  toggle=null;
   checked=false;
   board.replaceChildren();
   board.style.setProperty('--n',n);
@@ -194,11 +195,12 @@ setInterval(()=>{
   }
 },1000);
 function select(i,dir) {
+  commitTap();
+  if(modal.open) return;
   const options=puzzle.words.filter(w=>w.cells.includes(i));
   if (!options.length) return;
   word=options.find(w=>dir ? w.dir===dir : i===pos ? w!==word : w.dir===word.dir)||options[0];
   pos=i;
-  toggle=null;
   last=null;
   render();
   persist();
@@ -207,7 +209,7 @@ function select(i,dir) {
 $('#clue').onclick=()=>select(pos);
 function changed() {
   if(state.done) return;
-  checked=false;
+  checked=puzzle.words.every(w=>w.cells.every(i=>state.values[i]));
   state.done=solved();
   persist();
   render();
@@ -239,10 +241,49 @@ function advance() {
     }
   }
 }
-let toggle=null;
+// A multi-tap candidate is visible but does not count as a filled square yet.
+let pending=null;
+function cancelTap() {
+  if(!pending) return;
+  clearTimeout(pending.timer);
+  pending=null;
+}
+function commitTap() {
+  if(!pending) return;
+  const {row,index}=pending;
+  cancelTap();
+  commitKana(row[index]);
+}
+window.addEventListener('pagehide',commitTap);
+document.addEventListener('visibilitychange',()=>{if(document.hidden) commitTap();});
+function commitKana(c) {
+  if(!state || state.done || modal.open || c.length!==1 || !alphabet.includes(c)) return;
+  state.values[pos]=c;
+  last={pos,word};
+  advance();
+  changed();
+}
+function modifiedKana(current,mark) {
+  if(!current) return current;
+  const [base,modified]=marks[mark];
+  let plain=current;
+  for(const [a,b] of Object.values(marks)) if(b.includes(current)) plain=a[b.indexOf(current)];
+  if(!base.includes(plain)) return current;
+  return modified.includes(current)?plain:modified[base.indexOf(plain)];
+}
 function input(c) {
-  toggle=null;
   if(!state || state.done || modal.open) return;
+  if(pending && marks[c]) {
+    const {row,index}=pending;
+    cancelTap();
+    return commitKana(modifiedKana(row[index],c));
+  }
+  if(c==='delete' && pending) {
+    cancelTap();
+    render();
+    return;
+  }
+  commitTap();
   const values=state.values;
   if(c==='delete') {
     if(last) ({pos,word}=last);
@@ -251,22 +292,14 @@ function input(c) {
     last=null;
   } else if(marks[c]) {
     const i=last?.pos??pos;
-    const [base,modified]=marks[c];
-    const current=values[i];
-    if(!current) return;
-    let plain=current;
-    for(const [a,b] of Object.values(marks)) if(b.includes(current)) plain=a[b.indexOf(current)];
-    if(!base.includes(plain)) return;
-    values[i]=modified.includes(current)?plain:modified[base.indexOf(plain)];
-  } else {
-    if(!alphabet.includes(c)||c.length!==1) return;
-    values[pos]=c;
-    last={pos,word};
-    advance();
-  }
+    values[i]=modifiedKana(values[i],c);
+  } else return commitKana(c);
   changed();
 }
 function navigate(delta) {
+  const before=word;
+  commitTap();
+  if(modal.open || (delta===1 && word!==before)) return;
   const words=clueOrder();
   const w=words[(words.indexOf(word)+delta+words.length)%words.length];
   select(w.cells.find(i=>!state.values[i])??w.cells[0],w.dir);
@@ -276,15 +309,14 @@ $('#next').onclick=()=>navigate(1);
 
 function enter(row,index) {
   if(!state || state.done || modal.open) return;
-  const now=performance.now();
-  const tap=index===0;
-  // Auto-advance leaves the previous square editable during the tap cycle.
-  if(tap && toggle?.row===row && now-toggle.time<750 && last!=null) {
-    index=(toggle.index+1)%row.length;
-    state.values[last.pos]=row[index];
-    changed();
-  } else input(row[index]);
-  if(tap) toggle={row,index,time:now};
+  if(index!==0) return input(row[index]);
+  if(pending?.row===row) {
+    index=(pending.index+1)%row.length;
+    cancelTap();
+  } else commitTap();
+  if(state.done) return;
+  pending={row,index,timer:setTimeout(commitTap,750)};
+  cells[pos].lastElementChild.textContent=row[index];
 }
 const preview=$('#preview');
 let pointer=null;
@@ -332,7 +364,6 @@ function keyboard() {
   const keys=$('#keys');
   keys.replaceChildren();
   pointer=null;
-  toggle=null;
   preview.replaceChildren();
   keys.oncontextmenu=e=>e.preventDefault();
   function actionKey(text,action,cls) {
@@ -352,7 +383,7 @@ function keyboard() {
   for(const row of rows.slice(0,9)) bindKey(add(keys,row[0],()=>{}),row);
   actionKey('゛゜',()=>{
     if(!state) return;
-    const c=state.values[last?.pos??pos];
+    const c=pending?pending.row[pending.index]:state.values[last?.pos??pos];
     input(c && 'バビブベボパピプペポ'.includes(c)?'゜':'゛');
   },'mod');
   bindKey(add(keys,'ワ',()=>{}),rows[9]);
@@ -399,8 +430,13 @@ document.addEventListener('keydown',e=>{
   }
   e.preventDefault();
 });
-$('#hint').onclick=()=>input(puzzle.solution[pos]);
+$('#hint').onclick=()=>{
+  commitTap();
+  input(puzzle.solution[pos]);
+};
 $('#check').onclick=()=>{
+  commitTap();
+  if(modal.open) return;
   if(state.done) return finish();
   checked=true;
   render();
@@ -411,12 +447,16 @@ $('#check').onclick=()=>{
   add(content,t('続ける','Continue'),()=>modal.close(),'action');
 };
 $('#reset').onclick=()=>{
+  commitTap();
+  if(modal.open) return;
   show(t('最初からやり直しますか？','Restart puzzle?'));
   add(content,t('入力とタイマーをリセットします。クリア記録は残ります。','Entries and timer will reset. Your clear record stays.'));
   add(content,$('#reset').textContent,()=>{modal.close();start(puzzle,true);},'action');
   add(content,t('キャンセル','Cancel'),()=>modal.close());
 };
 $('#list').onclick=()=>{
+  commitTap();
+  if(modal.open) return;
   show($('#list').textContent);
   for(const dir of directions) {
     add(content,dir==='across'?t('ヨコ','Across'):t('タテ','Down'));
@@ -438,7 +478,11 @@ function choose() {
     });
   }
 }
-$('#choose').onchange=e=>start(puzzles.find(p=>p.id===e.target.value));
+$('#choose').onchange=e=>{
+  const next=puzzles.find(p=>p.id===e.target.value);
+  commitTap();
+  if(!modal.open) start(next);
+};
 function finish(autoAdvance=false) {
   const next=puzzles[puzzles.indexOf(puzzle)+1];
   show(next?t('全問正解！','Puzzle complete!'):t('全問クリア！','All puzzles complete!'));
