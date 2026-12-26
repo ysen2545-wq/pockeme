@@ -16,7 +16,7 @@ button,a{font:inherit;color:inherit;text-decoration:none;font-weight:800;cursor:
 button:active{transform:translateY(2px)}nav,header,footer{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px}nav{padding-top:max(8px,env(safe-area-inset-top))}nav a:first-child{background:#193354;color:white}nav button{margin-left:auto}header{justify-content:space-around;padding:0 8px 9px}header div{text-align:center;font-size:11px;font-weight:800;color:#476387}header b{display:block;color:#193354;font-size:23px;line-height:1.2}
 meter{display:block;width:78px;height:19px}footer{justify-content:center;padding-bottom:max(9px,env(safe-area-inset-bottom))}footer button{flex:auto;font-size:12px;padding:0 4px}button:disabled{opacity:.5}
 section{position:relative;flex:1;overflow:hidden;container-type:size;background:linear-gradient(#7cd6ff,#cff4ff 64%,#fff6d4)}
-canvas{width:100%;height:100%;display:block;touch-action:manipulation}#fx{position:absolute;inset:0;pointer-events:none}
+canvas{width:100%;height:100%;display:block}#fx{position:absolute;inset:0;pointer-events:none}
 [hidden]{display:none!important}#menu,#over{position:absolute;inset:0;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:5cqh 0 4cqh}
 h1{font:1000 min(13cqw,9cqh)/.91 system-ui;letter-spacing:-.045em;margin:0;color:white;-webkit-text-stroke:7px #193354;paint-order:stroke fill;text-shadow:0 6px #193354;transform:rotate(-4deg)}
 h1 span{color:#ffda54;font-size:1.17em}#subtitle{margin-top:1.9cqh;font-size:min(4cqw,3.6cqh);font-weight:900;letter-spacing:.12em}
@@ -32,10 +32,18 @@ article,aside{background:white;line-height:1.8;padding:18px 22px}article h3{marg
 #controls [aria-pressed=true]{background:#193354;color:white}
 #controls button:disabled{opacity:1}
 #pad{background:#dbf1ff;padding:7px 0 15px;text-align:center;color:#335778;font-size:12px;font-weight:bold}
-#rail{width:min(72%,286px);height:44px;margin:9px auto 0;border-radius:28px;display:flex;align-items:center;justify-content:space-between;background:#badbed;border:2px solid #92bdd7;position:relative;touch-action:none;padding:0 16px;font-size:20px}
-#knob{position:absolute;left:50%;margin-left:-29px;width:58px;height:52px;background:#ffda54;border:2px solid #193354;border-radius:24px;box-shadow:0 3px #193354;display:grid;place-items:center;cursor:grab;touch-action:none;color:#193354}
+#rail{width:min(72%,286px);height:44px;margin:9px auto 0;border-radius:28px;display:flex;align-items:center;justify-content:space-between;background:#badbed;border:2px solid #92bdd7;position:relative;padding:0 16px;font-size:20px}
+#knob{position:absolute;left:50%;margin-left:-29px;width:58px;height:52px;background:#ffda54;border:2px solid #193354;border-radius:24px;box-shadow:0 3px #193354;display:grid;place-items:center;cursor:grab;color:#193354}
 #rail.off{opacity:.45}
-@media(max-height:650px){nav{padding-block:3px}header{padding-bottom:3px}#controls{margin-bottom:3px}#pad{padding:3px 0 10px}#pad span{display:none}#rail{margin-top:4px}#status{font-size:11px;padding:3px 10px}}
+#pad,#rail,#knob,canvas{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+}
+#padHint,#rail b,#knob span{pointer-events:none}
+@media(max-height:650px){nav{padding-block:3px}header{padding-bottom:3px}#controls{margin-bottom:3px}#pad{padding:3px 0 10px}#padHint{display:none}#rail{margin-top:4px}#status{font-size:11px;padding:3px 10px}}
 </style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -52,7 +60,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="panel"><span id="choose"></span><div id="levels"><button></button><button></button><button></button></div><button class="primary" id="start"></button></div></div>
 <div id="over" hidden><div class="panel"><h2 id="end"></h2><span id="badge"></span><b id="total"></b><div id="record"></div><button class="primary" id="retry"></button><button id="change"></button><a href="#more" id="next"></a></div></div>
 <canvas id="fx"></canvas></section>
-<div id="pad" hidden><span id="padHint"></span><div id="rail"><b>‹</b><div id="knob">↔</div><b>›</b></div></div>
+<div id="pad" hidden><span id="padHint"></span><div id="rail"><b>‹</b><div id="knob"><span aria-hidden="true">↔</span></div><b>›</b></div></div>
 <footer><button id="music"></button><button id="sound"></button><button id="reset"></button><button id="back"></button></footer>
 </main>
 <aside id="more" hidden><div id="pockeme-recommend-root"></div><div id="fallback"></div></aside>
