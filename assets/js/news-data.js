@@ -1,6 +1,17 @@
 // 新しいお知らせはこの配列に追加。日付は YYYY-MM-DD。同日は配列の上から順に表示。リンクなしは url: null。
 const pockemeNews = [
   {
+    date: "2026-12-26", category: "game", url: "/games/balance-tower/",
+    ja: {
+      title: "新作バランスゲーム『おっとっと！タワー』を公開しました",
+      body: "幅の違うブロックを落として、どこまで高く積めるかな？ オートでは左右に動くブロックをタイミングよくタップ。マニュアルでは、スマホのジョイスティックやPCのマウスで重心を狙って落とせます。"
+    },
+    en: {
+      title: "OTTOTTO! TOWER is here! How high can you stack?",
+      body: "Stack blocks of different widths without tipping the tower. In Auto, time your tap as each block moves back and forth. In Manual, line up your drop by eye with the joystick on your phone or the mouse on your computer."
+    }
+  },
+  {
     date: "2026-12-26", category: "crossword", url: "/games/crossword/",
     games: [
       {url: "/games/chishiki-biyori-2/", ja: "Vol.4 ちしき日和2を遊ぶ", en: "Play Vol. 4 · Chishiki Biyori 2"},
