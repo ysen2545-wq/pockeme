@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おっとっと！タワー | OTTOTTO! TOWER</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#dfeefa;color:#193354;font:15px system-ui,"Yu Gothic",sans-serif}body{margin:0}main,article,aside{width:min(100%,480px);margin:auto}
+main{height:min(100dvh,920px);min-height:520px;display:flex;flex-direction:column;background:#f7fcff;box-shadow:0 6px 40px #28548624;user-select:none}
+button,a{font:inherit;color:inherit;text-decoration:none;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,nav a{border:1px solid #caddeb;background:white;border-radius:12px;padding:0 9px;min-height:36px;display:grid;place-items:center}
+button:active{transform:translateY(2px)}nav,header,footer{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px}nav{padding-top:max(8px,env(safe-area-inset-top))}nav a:first-child{background:#193354;color:white}nav button{margin-left:auto}header{justify-content:space-around;padding:0 8px 9px}header div{text-align:center;font-size:11px;font-weight:800;color:#476387}header b{display:block;color:#193354;font-size:23px;line-height:1.2}
+meter{display:block;width:78px;height:19px}footer{justify-content:center;padding-bottom:max(9px,env(safe-area-inset-bottom))}footer button{flex:auto;font-size:12px;padding:0 4px}button:disabled{opacity:.5}
+section{position:relative;flex:1;overflow:hidden;container-type:size;background:linear-gradient(#7cd6ff,#cff4ff 64%,#fff6d4)}
+canvas{width:100%;height:100%;display:block;touch-action:manipulation}#fx{position:absolute;inset:0;pointer-events:none}
+[hidden]{display:none!important}#menu,#over{position:absolute;inset:0;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:5cqh 0 4cqh}
+h1{font:1000 min(13cqw,9cqh)/.91 system-ui;letter-spacing:-.045em;margin:0;color:white;-webkit-text-stroke:7px #193354;paint-order:stroke fill;text-shadow:0 6px #193354;transform:rotate(-4deg)}
+h1 span{color:#ffda54;font-size:1.17em}#subtitle{margin-top:1.9cqh;font-size:min(4cqw,3.6cqh);font-weight:900;letter-spacing:.12em}
+.panel{width:91%;max-width:410px;padding:clamp(8px,2.3cqh,18px);background:#fffffff5;border:2px solid #193354;border-radius:22px;box-shadow:0 5px #193354;font-weight:800;font-size:min(4cqw,3.6cqh)}
+#levels{display:flex;gap:6px;margin:1.7cqh 0}#levels button{flex:1;padding:1cqh 0;font-size:min(3.6cqw,3.5cqh);border:2px solid #dae6f1}#levels small{font-size:11px;color:#476387}#levels [aria-pressed=true]{background:#d4f6ff;border-color:#1677b6;color:#075d99}
+.primary,#change{width:100%;border:2px solid #193354;background:#ffd64f;box-shadow:0 3px #193354;min-height:clamp(38px,8cqh,56px);font-size:1.18em;margin-bottom:4px}
+#over{justify-content:center;background:#15325855}#change{background:white;margin-top:10px;font-size:1em}#total{font-size:64px;display:block}#badge{background:#ffe387;border-radius:20px;padding:3px 12px}#over h2{margin:0 0 10px}#record{margin-bottom:16px}
+#status{position:absolute;top:2%;left:50%;transform:translateX(-50%);background:#193354;color:white;border-radius:22px;padding:6px 15px;font-size:13px;font-weight:bold;white-space:nowrap;pointer-events:none}
+article,aside{background:white;line-height:1.8;padding:18px 22px}article h3{margin-bottom:0}article p{margin-top:4px}article a,aside a{color:#086aad}aside a{display:block;padding:8px}table{width:100%;text-align:center;font-size:13px;background:#eef8ff}td,th{padding:5px}
+
+#controls{display:flex;gap:4px;padding:3px;background:#e1eef8;border-radius:14px;margin:0 auto 6px;width:min(83%,320px)}
+#controls button{flex:1;background:transparent;border:0;color:#49647e;font-size:13px;min-height:32px}
+#controls [aria-pressed=true]{background:#193354;color:white}
+#controls button:disabled{opacity:1}
+#pad{background:#dbf1ff;padding:7px 0 15px;text-align:center;color:#335778;font-size:12px;font-weight:bold}
+#rail{width:min(72%,286px);height:44px;margin:9px auto 0;border-radius:28px;display:flex;align-items:center;justify-content:space-between;background:#badbed;border:2px solid #92bdd7;position:relative;touch-action:none;padding:0 16px;font-size:20px}
+#knob{position:absolute;left:50%;margin-left:-29px;width:58px;height:52px;background:#ffda54;border:2px solid #193354;border-radius:24px;box-shadow:0 3px #193354;display:grid;place-items:center;cursor:grab;touch-action:none;color:#193354}
+#rail.off{opacity:.45}
+@media(max-height:650px){nav{padding-block:3px}header{padding-bottom:3px}#controls{margin-bottom:3px}#pad{padding:3px 0 10px}#pad span{display:none}#rail{margin-top:4px}#status{font-size:11px;padding:3px 10px}}
+</style></head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TFZP5XR5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main id="top">
+<nav><a href="../../index.html" id="home"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg></a>
+<a href="#game-guide" id="help"></a><button id="lang"></button></nav>
+<div id="controls" role="group"><button id="auto"></button><button id="manual"></button></div>
+<header><div><span id="scoreLabel"></span><b id="score"></b></div><div><span id="balance"></span><meter id="meter" max="1" low=".35" high=".7" optimum="0"></meter></div><div><span id="bestLabel"></span><b id="best"></b></div></header>
+<section><canvas id="field"></canvas><div id="status" hidden></div>
+<div id="menu"><div><h1>OTTOTTO!<br><span>TOWER</span></h1><div id="subtitle"></div></div>
+<div class="panel"><span id="choose"></span><div id="levels"><button></button><button></button><button></button></div><button class="primary" id="start"></button></div></div>
+<div id="over" hidden><div class="panel"><h2 id="end"></h2><span id="badge"></span><b id="total"></b><div id="record"></div><button class="primary" id="retry"></button><button id="change"></button><a href="#more" id="next"></a></div></div>
+<canvas id="fx"></canvas></section>
+<div id="pad" hidden><span id="padHint"></span><div id="rail"><b>‹</b><div id="knob">↔</div><b>›</b></div></div>
+<footer><button id="music"></button><button id="sound"></button><button id="reset"></button><button id="back"></button></footer>
+</main>
+<aside id="more" hidden><div id="pockeme-recommend-root"></div><div id="fallback"></div></aside>
+<article id="game-guide"></article>
+<script src="../../assets/js/recommend.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), read=k=>{try{return localStorage.getItem(k)}catch{}}, save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const modes=[
+ {base:248,speed:99,widths:[68,94,126,158,190],bag:[0,1,2,2,3,3,4]},
+ {base:166,speed:148,widths:[42,68,100,138,178],bag:[0,1,2,3,4]},
+ {base:98,speed:211,widths:[30,54,92,144,212],bag:[0,0,0,1,2,3,4,4,4]}
+];
+let manual=read('balanceTower.control')==='manual';
+const key=i=>(manual?'balanceTower.manual.best.':'balanceTower.best.')+i;
+const loadScores=()=>modes.map((_,i)=>Number(read(key(i)))||0);
+let records=loadScores();
+let en=read('pockeme_lang')==='en',level=1,phase='menu',score=0,high=false,bgm=read('towerMusic')==='1',se=read('towerSE')!=='0';
+const L=(ja,english)=>en?english:ja;
+function ui(){
+ $('controls').ariaLabel=L('操作モード','Controls');
+ $('auto').textContent=L('オート','AUTO');
+ $('manual').textContent=L('マニュアル','MANUAL');
+ $('auto').setAttribute('aria-pressed',!manual);
+ $('manual').setAttribute('aria-pressed',manual);
+ $('controls').hidden=phase==='over';
+ $('pad').hidden=!manual||!playing();
+ $('padHint').textContent=L('つまみを左右に動かして、離すと落下','Slide the knob and release to drop');
+ $('rail').classList.toggle('off',phase!=='aim');
+ document.documentElement.lang=en?'en':'ja';
+ const names=L(['かんたん','ふつう','むずかしい'],['Easy','Normal','Hard']), best=L('ベスト','Best');
+ const labels={help:L('? 遊び方','? How to play'),lang:en?'JP / 【EN】':'【JP】 / EN',scoreLabel:L('段数','Score'),bestLabel:names[level]+' · '+best,subtitle:L('おっとっと！タワー','TAP TO STACK'),choose:L('難易度を選ぼう','Choose difficulty'),start:L('スタート ▶','Start ▶'),end:L('ゲームオーバー','Game over'),badge:L('★ 新記録！','★ New best!'),retry:L('もう一度遊ぶ','Play again'),change:L('難易度変更','Change difficulty'),next:L('おすすめゲーム ↓','More games ↓'),music:'BGM '+(bgm?'ON':'OFF'),sound:'SE '+(se?'ON':'OFF'),reset:L('↻ リセット','↻ Reset'),back:L('タイトル','Title'),score,best:records[level],total:score,record:names[level]+' · '+best+' '+records[level]};
+ for(const id in labels) $(id).textContent=labels[id];
+ $('home').ariaLabel=L('ホーム','Home');
+ Array.from($('levels').children).forEach((b,i)=>{
+ b.innerHTML=names[i]+'<small>★ '+records[i]+'</small>';b.setAttribute('aria-pressed',i===level);
+ b.onclick=()=>{level=i;ui()};
+ });
+ $('menu').hidden=phase!=='menu';$('more').hidden=$('over').hidden=phase!=='over';$('badge').hidden=!high;
+ $('status').hidden=!playing();$('reset').disabled=$('back').disabled=phase==='menu';
+ if(!window.Matter){$('start').disabled=true;$('start').textContent=L('通信を確認して再読み込み','Check connection and reload')}
+ $('fallback').innerHTML='<strong>'+L('次に遊ぶおすすめゲーム','More games to play')+'</strong><a href="../3-shoku-tsumire/index.html">🟩 '+L('３色つみれ','Three-Color Tsumire')+'</a><a href="../stack-shift/index.html">🏗️ STACK SHIFT</a>';
+ $('fallback').hidden=!!$('pockeme-recommend-root').shadowRoot;
+ $('game-guide').innerHTML=L(
+ '<h2>おっとっと！タワーの遊び方</h2><p>難易度を選んでスタート。記録は難易度と操作モードごとに保存されます。プレイ中にモードを変えると同じ難易度で最初から始まります。</p><h3>オート</h3><p>左右に動くブロックをタップ、左クリック、またはスペースキーで落とします。</p><h3>マニュアル</h3><p>スマホでは下の黄色いつまみを左右にずらすと移動します。大きくずらすほど速く、中央に戻すと止まります。少し動かしてから指を離すと落下します。</p><p>PCではゲーム画面でマウスを左右に動かし、左クリックで落下。← → または A・D で移動し、スペースキーか ↓ でも落とせます。</p><h3>積み方</h3><p>オートでは、左右の破線がブロックの落下位置を示します。マニュアルでは落下ガイドが表示されません。中央の印を目安に、目測で重心を合わせるスリルを楽しみましょう。落下中と安定待ち中は操作できません。</p><p>着地後、全ブロックがほぼ水平（傾き8度以内）で落ち着くと、すぐに1段加算。着地から1.2秒後も判定中なら、全て8度以内で成功、8度を超えるものがあればゲームオーバーです。</p><p>どれか1つでも約35度を超えて倒れたり、中心が落下開始時の最上段の中心（初回は土台の上面）からブロック2個分下がったりすると、即ゲームオーバー。赤い点線は今回落とすブロックの限界です。↻ で同じ難易度を最初から、タイトルで難易度を選び直せます。</p><h3>難易度と速さ</h3><p>画面幅を360とした値です。オートの初速は毎秒の移動距離。1段ごとに初速の2%ずつ加速し、最大1.8倍になります。</p>',
+ '<h2>How to play OTTOTTO! TOWER</h2><p>Best scores are saved separately for each difficulty and control mode. Switching modes during play restarts the same difficulty.</p><h3>Auto</h3><p>Tap the field, left-click or press Space to drop the moving block.</p><h3>Manual</h3><p>On touchscreens, slide the yellow knob left or right. Slide farther to move faster or return to center to stop. Release after moving to drop.</p><p>On desktop, aim with the mouse over the playfield and left-click to drop. You can also move with ← → or A and D, then press Space or ↓ to drop.</p><h3>Stacking</h3><p>In Auto, dashed lines show where the edges of the block will land. Manual hides the drop guides for an extra challenge. Use the center mark to judge the balance by eye. Controls lock during the fall and while the blocks settle.</p><p>Score a level as soon as all blocks settle within 8° of horizontal. If still settling 1.2 seconds after landing, you score only if every block is within 8°. Otherwise the run ends.</p><p>Game over immediately if any block tips past about 35° or its center falls two block heights below the center of the previous top block at release (the platform surface on the first drop). The red dashed line marks the limit for the current drop. Reset restarts this difficulty. Title lets you choose again.</p><h3>Difficulty and speed</h3><p>The field is 360 units wide. Auto speed is in units per second and increases by 2% of the starting speed per level, up to 1.8×.</p>')+
+ '<table><tr>'+L('<th>難易度</th><th>土台幅</th><th>ブロック幅</th><th>初速</th>','<th>Mode</th><th>Base</th><th>Widths</th><th>Speed</th>')+'</tr>'+modes.map((m,i)=>'<tr><td>'+names[i]+'</td><td>'+m.base+'</td><td>'+m.widths.join(' / ')+'</td><td>'+m.speed+'</td></tr>').join('')+'</table>'+
+ L('<p>かんたんは標準とワイドが多め。ふつうは5種類が均等。むずかしいは極細と超ワイドが各3分の1です。</p><h3>高く積むコツ</h3><p>広いブロックは中央に置いて次の足場に。右に寄ったら次は少し左へ。下の段から重心が外れないように調整しましょう。傾きの警告が出たら、揺れが収まるまで待ちましょう。</p><a href="#top">↑ ゲームに戻る</a>',
+ '<p>Easy favors standard and wide blocks. Normal gives equal odds to all five sizes. On Hard the narrowest and widest each appear one third of the time.</p><h3>Stack higher</h3><p>Center wide blocks for a solid landing surface. After a rightward offset, aim slightly left to keep the combined weight over the support below. Watch the tilt warning and wait for movement to stop.</p><a href="#top">↑ Back to game</a>');
+}
+addEventListener('DOMContentLoaded',ui);
+addEventListener('storage',e=>{if(e.key==='pockeme_lang'){en=e.newValue==='en';ui()}});
+$('lang').onclick=()=>{en=!en;save('pockeme_lang',en?'en':'ja');ui()};
+for(const type of ['pointerdown','click','keydown']) document.addEventListener(type,e=>{
+ const control=e.target.closest('button,a');if(control){e.stopPropagation();if(type==='click'&&e.detail)control.blur()}
+});
+let ac,musicBus,effectBus,beat=0;
+function unlock(){
+ if(!window.AudioContext)return;
+ if(!ac){
+ ac=new AudioContext();musicBus=ac.createGain();effectBus=ac.createGain();
+ musicBus.connect(ac.destination);effectBus.connect(ac.destination)
+ }
+ ac.resume().catch(()=>{});musicBus.gain.value=bgm&&playing()?1:0;effectBus.gain.value=se?1:0
+}
+function tone(f,end,d=.16,v=.08,type='sine',delay=0,bus=effectBus){
+ if(!ac||!bus)return;
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
+ o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g).connect(bus);o.start(t);o.stop(t+d)
+}
+setInterval(()=>{
+ if(!playing()||!ac||!bgm||document.hidden)return;
+ const f=[294,440,587,0,370,554,659,440,247,370,494,0,330,440,554,0][beat++%16];
+ if(f)tone(f,f,.42,.032,'sine',0,musicBus)
+},310);
+$('music').onclick=()=>{bgm=!bgm;save('towerMusic',+bgm);unlock();ui()};
+$('sound').onclick=()=>{se=!se;save('towerSE',+se);unlock();tone(650,850)};
+
+const M=window.Matter, playing=()=>phase==='aim'||phase==='fall';
+const quietSteps=24, landingLimit=1200, dropLimit=2500;
+let droppedAt,landedAt,fallSteps,landingSteps;
+let engine,base,blocks=[],moving,last,contact,still,cam=0,danger=false,tilt=0,particles=[],flash=0;
+const H=28, fallDistance=2*H, tipAngle=.61, levelAngle=8*Math.PI/180, dt=1/120, rand=Math.random;
+function next(){
+ const m=modes[level],i=m.bag[Math.floor(rand()*m.bag.length)],w=m.widths[i],dir=rand()<.5?1:-1;
+ moving={i,w,x:manual?w/2+5+rand()*(350-w):(dir>0?w/2+5:355-w/2),dir};phase='aim';still=0
+}
+function start(){
+ clearInput();
+ engine=M.Engine.create({positionIterations:16,velocityIterations:12});
+ engine.gravity.y=1.45;
+ base=M.Bodies.rectangle(180,12,modes[level].base,24,{isStatic:true,friction:1,frictionStatic:1,restitution:0});
+ M.Composite.add(engine.world,base);
+ M.Events.on(engine,'collisionStart',e=>{
+ if(phase!=='fall'||contact)return;
+ const hit=e.pairs.find(p=>p.bodyA===last||p.bodyB===last);
+ if(!hit)return;
+ contact=true;landedAt=performance.now();landingSteps=0;
+ const f=380-last.w*1.28;
+ tone(f,f*.32,.22,.19,'triangle');tone(1050,180,.07,.09);
+ const p=hit.collision.supports[0]||last.position;
+ for(let i=0;i<15;i++)particles.push({x:p.x,y:p.y,vx:rand()*144-72,vy:-rand()*88,life:.38});
+ navigator.vibrate?.(12)
+ });
+ blocks=[];particles=[];cam=score=tilt=flash=beat=0;danger=high=false;
+ next();unlock();ui();document.activeElement.blur();window.scrollTo(0,0)
+}
+$('start').onclick=$('retry').onclick=$('reset').onclick=start;
+$('change').onclick=$('back').onclick=()=>{
+ clearInput();phase='menu';blocks=[];particles=[];score=cam=tilt=0;danger=false;if(musicBus)musicBus.gain.value=0;ui()
+};
+let height=540;
+const gap=()=>Math.min(height*.84,height-64)-Math.max(54,height*.16);
+// Freeze the reference height at release so a collapsing support cannot move the limit.
+function nextLimit(){
+ return blocks.reduce((y,b)=>Math.min(y,b.position.y),base.bounds.min.y)+fallDistance
+}
+function drop(){
+ if(phase!=='aim')return;
+ clearInput();$('rail').classList.add('off');unlock();contact=false;phase='fall';droppedAt=performance.now();fallSteps=0;
+ const {x,w,i}=moving;
+ last=M.Bodies.rectangle(x,cam-gap(),w,H,{friction:.97,frictionStatic:1,restitution:0,frictionAir:.006,slop:.015});
+ Object.assign(last,{w,i,lossY:nextLimit()});blocks.push(last);M.Composite.add(engine.world,last);
+ tone(1260,240,.63,.055);tone(1040,160,.56,.025,'triangle')
+}
+const knob=$('knob'),rail=$('rail'),field=$('field');
+const held=new Set(),movement=['ArrowLeft','ArrowRight','KeyA','KeyD'];
+let drag=null,axis=0;
+function clearInput(){
+ const id=drag?.id;
+ drag=null;axis=0;held.clear();knob.style.transform='';
+ if(id!=null&&knob.hasPointerCapture(id))knob.releasePointerCapture(id)
+}
+function switchMode(value){
+ if(value===manual||phase==='over')return;
+ if(playing()&&(score||phase==='fall')&&!confirm(L('操作モードを変更して最初から遊びますか？','Switch controls and restart this run?')))return;
+ manual=value;save('balanceTower.control',manual?'manual':'auto');records=loadScores();
+ if(playing())start();else ui()
+}
+$('manual').onclick=()=>switchMode(true);
+$('auto').onclick=()=>switchMode(false);
+function aim(x){
+ const edge=moving.w/2+5;
+ moving.x=Math.min(360-edge,Math.max(edge,x))
+}
+function mouseAim(e){
+ if(!manual||phase!=='aim'||drag||e.pointerType!=='mouse')return;
+ const box=field.getBoundingClientRect();
+ aim(360*(e.clientX-box.left)/box.width)
+}
+field.onpointermove=mouseAim;
+field.onpointerdown=e=>{
+ if(e.button!==0||drag||phase!=='aim'||(manual&&e.pointerType!=='mouse'))return;
+ mouseAim(e);drop()
+};
+rail.onpointerdown=rail.onpointermove=rail.onpointerup=rail.onclick=e=>e.stopPropagation();
+knob.onpointerdown=e=>{
+ e.stopPropagation();
+ if(!manual||phase!=='aim'||drag||e.button!==0)return;
+ e.preventDefault();unlock();held.clear();knob.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,moved:false,span:Math.max(1,(rail.clientWidth-knob.offsetWidth)/2)}
+};
+knob.onpointermove=e=>{
+ e.stopPropagation();
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x;
+ if(Math.abs(dx)>=5)drag.moved=true;
+ axis=Math.abs(dx)<5?0:Math.max(-1,Math.min(1,dx/drag.span));
+ knob.style.transform='translateX('+axis*drag.span+'px)'
+};
+knob.onpointerup=e=>{
+ e.stopPropagation();
+ if(drag?.id!==e.pointerId)return;
+ const release=drag.moved;
+ clearInput();if(release)drop()
+};
+knob.onpointercancel=knob.onlostpointercapture=e=>{
+ e.stopPropagation();if(drag?.id===e.pointerId)clearInput()
+};
+window.addEventListener('blur',clearInput);
+document.addEventListener('visibilitychange',clearInput);
+window.addEventListener('keyup',e=>held.delete(e.code));
+window.addEventListener('keydown',e=>{
+ if(!playing()||drag||scrollY>=100||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('button,a'))return;
+ const steer=manual&&movement.includes(e.code);
+ if(!steer&&e.code!=='Space'&&!(manual&&e.code==='ArrowDown'))return;
+ e.preventDefault();if(e.repeat||phase!=='aim')return;
+ if(steer)held.add(e.code);else drop()
+});
+function finish(){
+ clearInput();phase='over';if(musicBus)musicBus.gain.value=0;
+ [490,370,247,165].forEach((n,i)=>tone(n,n*.5,.35,.1,'triangle',i*.095));navigator.vibrate?.(55);ui()
+}
+function step(){
+ if(!playing())return;
+ M.Engine.update(engine,1000*dt);
+ let top=0,quiet=true;tilt=0;
+ for(const b of blocks){
+ if(b.position.y>=b.lossY||Math.abs(b.angle)>tipAngle){finish();return}
+ if(b.speed>.65||b.angularSpeed>.018)quiet=false;
+ tilt=Math.max(tilt,Math.abs(b.angle));
+ if(phase==='aim'||b!==last||contact)top=Math.min(top,b.bounds.min.y)
+ }
+ cam+=(top-cam)*.042;
+ if(tilt>.145&&!danger){danger=true;tone(290,180,.2,.065,'square');tone(290,180,.2,.05,'square',.21)}
+ if(tilt<.08)danger=false;
+ if(phase==='aim'){
+ if(manual){
+   const right=held.has('ArrowRight')||held.has('KeyD');
+   const left=held.has('ArrowLeft')||held.has('KeyA');
+   aim(moving.x+(drag?axis*240:(right-left)*160)*dt);
+   return
+ }
+ const m=modes[level],edge=moving.w/2+5;
+ moving.x+=moving.dir*m.speed*Math.min(1.8,1+score*.02)*dt;
+ if(moving.x<edge||moving.x>360-edge){moving.x=Math.max(edge,Math.min(360-edge,moving.x));moving.dir*=-1}
+ return
+ }
+ // Check both clocks so a slow frame rate cannot extend the wait.
+ const now=performance.now();
+ const expired=++fallSteps*dt*1000>=dropLimit||now-droppedAt>=dropLimit;
+ if(!contact){
+   if(!expired)return;
+   // A missed collision event can still leave a block resting on the tower.
+   if(!quiet){finish();return}
+ }else{
+   still=quiet&&tilt<=levelAngle?still+1:0;
+   const settled=still>=quietSteps;
+   const timedOut=++landingSteps*dt*1000>=landingLimit||now-landedAt>=landingLimit;
+   if(!settled&&!timedOut&&!expired)return;
+ }
+
+ if(tilt>levelAngle){finish();return}
+ score++;flash=.4;
+ const f=392*2**((score-1)/12);
+ tone(f,f,.28,.095);tone(f*1.5,f*1.5,.38,.06,'sine',.08);
+ if(score>records[level]){
+ records[level]=score;save(key(level),score);
+ if(!high)for(let i=0;i<85;i++)particles.push({x:rand()*360,y:-rand()*110,vx:rand()*90-45,vy:100+rand()*130,life:3,color:colors[i%5]});
+ high=true
+ }
+ next();ui()
+}
+const c=$('field').getContext('2d'),fx=$('fx').getContext('2d'),colors=['#ff8194','#b79cff','#ffce48','#4edcb4','#ff975d'],ink='#193354';
+function resize(){
+ let box=c.canvas.getBoundingClientRect();height=360*box.height/box.width;
+ for(const ctx of [c,fx]){
+ ctx.canvas.width=360*3;ctx.canvas.height=Math.round(height*3);ctx.scale(3,3)
+ }
+}
+new ResizeObserver(resize).observe(c.canvas);resize();
+function rect(x,y,w,h,r,fill,stroke,l=2){
+ c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=l;c.stroke()}
+}
+function dot(x,y,r,color){
+ c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=color;c.fill()
+}
+function block(x,y,w,i,a=0,shine=0,face=false){
+ c.save();c.translate(x,y);c.rotate(a);
+ rect(-w/2,-14,w,28,5,colors[i],ink,2.3);
+ rect(2-w/2,6,w-4,6,3,'#61284b30');rect(4-w/2,-11,w-8,3,2,'#ffffff85');
+ for(let k=18;k<w/2-5;k+=14){
+ for(const s of [-1,1]){rect(s*k-4,-4,8,2,1,'#54233624');rect(s*k-2,1,5,2,1,'#54233624')}
+ }
+ if(face){
+ for(const s of [-1,1]){rect(s*9-2,-5,4,7,2,ink);dot(14*s,2,2.4,'#f3616e')}
+ c.beginPath();c.arc(0,0,4,.15,3);c.strokeStyle=ink;c.lineWidth=1.7;c.stroke()
+ }else{dot(0,0,6,ink);dot(0,0,3,'white')}
+ if(shine)rect(-w/2,-14,w,28,5,'rgba(255,255,255,'+shine+')');
+ c.restore()
+}
+function sky(t){
+ c.clearRect(0,0,360,height);
+ for(let i=0;i<7;i++){
+ let x=((i*211+t*.005)%520)-80,y=(height*(i*.19+.08)-cam*.13)%(height+80)-15;
+ c.save();c.translate(x,y);c.scale(.56+i*.08,.56+i*.08);c.globalAlpha=.74;
+ dot(-21,0,13,'white');dot(0,-8,21,'white');dot(22,-1,14,'white');rect(-40,-2,80,16,8,'white');c.restore()
+ }
+ for(let i=0;i<13;i++){
+ const x=i*33-22,y=height*(.7+.12*Math.sin(i*7.6));
+ rect(x,y,40,height,6,'#91cde4');
+ for(let k=0;k<3;k++)rect(x+6+k*10,y+11,5,10,1,'#c4e9f5')
+ }
+ for(let i=0;i<10;i++)dot(i*43,height+8,38+16*Math.cos(i*2),'#63b9cc')
+}
+function draw(t,d){
+ sky(t);fx.clearRect(0,0,360,height);
+ const y0=Math.min(height*.84,height-64)-cam;
+ if(phase==='menu'){
+ const bottom=$('levels').parentNode.getBoundingClientRect().top-c.canvas.getBoundingClientRect().top;
+ const end=bottom*360/c.canvas.clientWidth-7;
+ c.save();c.translate(180,end);const s=Math.max(.24,Math.min(1.55,(end-height*.34)/92));c.scale(s,s);
+ block(0,-14,140,3,0,0,true);block(-10,-42,104,2,0,0,true);block(8,-71,65,0,.11*Math.sin(t*.002),0,true);
+ for(let i of [-1,1]){
+ c.fillStyle='white';c.font='bold 23px system-ui';c.fillText('✦',i*83-9,-42+i*11)
+ }
+ c.restore()
+ }else{
+ c.save();c.translate(0,y0);
+ const w=modes[level].base;
+ rect(180-w/2,0,w,24,6,'#365580',ink,3);rect(183-w/2,3,w-6,4,2,'#739ac5');
+ for(let i=-1;i<=1;i++)dot(180+i*(w/2-12),14,3,'#b8d8ec');
+ const limit=phase==='aim'?nextLimit():last.lossY;
+ c.setLineDash([5,5]);c.strokeStyle='#e04759';c.lineWidth=2;c.beginPath();c.moveTo(0,limit);c.lineTo(360,limit);c.stroke();c.setLineDash([]);
+ if(phase==='aim'){
+ const {x,w,i}=moving,y=cam-gap();
+ if(!manual){
+   c.fillStyle='#ffffff38';c.fillRect(x-w/2,y,w,-y);
+   c.setLineDash([5,5]);c.strokeStyle='#19598c99';c.lineWidth=1.4;
+   for(const edge of [x-w/2,x+w/2]){c.beginPath();c.moveTo(edge,y);c.lineTo(edge,0);c.stroke()}
+   c.setLineDash([]);
+ }
+ block(x,y,w,i)
+ }
+ for(const b of blocks)block(b.position.x,b.position.y,b.w,b.i,b.angle,b===last?flash*1.9:0);
+ c.restore()
+ }
+ flash=Math.max(0,flash-d);
+ for(const p of particles){
+ p.life-=d;p.x+=p.vx*d;p.y+=p.vy*d;p.vy+=d*(p.color?70:270);
+ fx.save();fx.translate(p.x,p.y+(p.color?0:y0));fx.rotate(p.life*6);fx.fillStyle=p.color||'#fff5de';fx.globalAlpha=Math.min(1,p.life*3);fx.fillRect(-2,-2,4,p.color?9:4);fx.restore()
+ }
+ particles=particles.filter(p=>p.life>0);
+ $('meter').value=Math.min(1,tilt/.2);
+ const msg=danger?L('⚠ 傾き注意','⚠ Tilting'):L('バランス','Balance');
+ if($('balance').textContent!==msg)$('balance').textContent=msg;
+ $('balance').style.color=danger?'#ce3549':'';
+ const hint=phase==='aim'?(manual?L('左右に動かして狙う','Move to aim'):L('タップで落とす','Tap to drop')):phase==='fall'&&!contact?L('落下中','Dropping'):L('安定待ち…','Stabilizing…');
+ if($('status').textContent!==hint)$('status').textContent=hint
+}
+let prev=0,acc=0;
+function frame(t){
+ const d=Math.min(.066,(t-prev)/1000);prev=t;acc+=d;
+ while(acc>=dt){step();acc-=dt}
+ draw(t,d);requestAnimationFrame(frame)
+}
+ui();requestAnimationFrame(frame)
+</script></body></html>

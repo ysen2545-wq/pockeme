@@ -8,6 +8,7 @@
     return { slug, isNew, popularity, url, icon, title_ja, title_en, desc_ja, desc_en };
   }
   const games = [
+    game('balance-tower', true, 4, '/games/balance-tower/', '⚖️', 'おっとっと！タワー', 'OTTOTTO! TOWER', '重心を狙って、倒さず高く積もう！', 'Time your drops and keep the tower balanced!'),
     game('3-shoku-tsumire', true, 4, '/games/3-shoku-tsumire/', '🟩', '３色つみれ', 'Three-Color Tsumire', '同じ色を縦に3つ積もう。', 'Stack three of one color vertically.'),
     game('money-catch-gate', true, 9, '/games/money-catch-gate/', '💰', 'マネーキャッチ・ゲート', 'Money Catch Gate', '爆弾を避けてお金を集めよう。', 'Catch cash and dodge bombs.'),
     game('ot-jump', false, 4, '/ot-jump/', '🏃', 'ワンタップ・ジャンプ', 'One Tap Jump', 'ジャンプでマラソン完走に挑戦！', 'Jump your way through a marathon.'),
