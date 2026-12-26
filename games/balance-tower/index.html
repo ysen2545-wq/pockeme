@@ -13,8 +13,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:#dfeefa;color:#193354;font:15px system-ui,"Yu Gothic",sans-serif}body{margin:0}main,article,aside{width:min(100%,480px);margin:auto}
 main{height:min(100dvh,920px);min-height:520px;display:flex;flex-direction:column;background:#f7fcff;box-shadow:0 6px 40px #28548624;user-select:none}
 button,a{font:inherit;color:inherit;text-decoration:none;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,nav a{border:1px solid #caddeb;background:white;border-radius:12px;padding:0 9px;min-height:36px;display:grid;place-items:center}
-button:active{transform:translateY(2px)}nav,header,footer{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px}nav{padding-top:max(8px,env(safe-area-inset-top))}nav a:first-child{background:#193354;color:white}nav button{margin-left:auto}header{justify-content:space-around;padding:0 8px 9px}header div{text-align:center;font-size:11px;font-weight:800;color:#476387}header b{display:block;color:#193354;font-size:23px;line-height:1.2}
-meter{display:block;width:78px;height:19px}footer{justify-content:center;padding-bottom:max(9px,env(safe-area-inset-bottom))}footer button{flex:auto;font-size:12px;padding:0 4px}button:disabled{opacity:.5}
+button:active{transform:translateY(2px)}nav,header{display:flex;align-items:center;gap:6px;padding:7px 12px;font-size:13px}nav{padding-top:max(8px,env(safe-area-inset-top))}nav a:first-child{background:#193354;color:white}nav button{margin-left:auto}header{justify-content:space-around;padding:0 8px 9px}header div{text-align:center;font-size:11px;font-weight:800;color:#476387}header b{display:block;color:#193354;font-size:23px;line-height:1.2}
+meter{display:block;width:78px;height:19px}button:disabled{opacity:.5}
 section{position:relative;flex:1;overflow:hidden;container-type:size;background:linear-gradient(#7cd6ff,#cff4ff 64%,#fff6d4)}
 canvas{width:100%;height:100%;display:block}#fx{position:absolute;inset:0;pointer-events:none}
 [hidden]{display:none!important}#menu,#over{position:absolute;inset:0;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:5cqh 0 4cqh}
@@ -44,6 +44,17 @@ article,aside{background:white;line-height:1.8;padding:18px 22px}article h3{marg
 }
 #padHint,#rail b,#knob span{pointer-events:none}
 @media(max-height:650px){nav{padding-block:3px}header{padding-bottom:3px}#controls{margin-bottom:3px}#pad{padding:3px 0 10px}#padHint{display:none}#rail{margin-top:4px}#status{font-size:11px;padding:3px 10px}}
+#pad{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+#modeName{font-size:12px;color:#345776;margin-left:auto}
+#settings{width:min(92vw,350px);max-height:90dvh;border:2px solid #193354;border-radius:22px;padding:20px;color:#193354;background:#f7fcff;box-shadow:0 6px #193354;text-align:center}
+#settings::backdrop{background:#10284499}
+#settings h2{font-size:19px;margin:0 0 16px}
+#settings button{min-height:44px;font-size:14px}
+#settings #controls{width:100%;margin:0}
+#options,#question{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#resume,#yes{background:#ffda54;border:2px solid #193354}
+html:has(#settings[open]){overflow:hidden}
 </style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -52,8 +63,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <main id="top">
 <nav><a href="../../index.html" id="home"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg></a>
-<a href="#game-guide" id="help"></a><button id="lang"></button></nav>
-<div id="controls" role="group"><button id="auto"></button><button id="manual"></button></div>
+<a href="#game-guide" id="help"></a><strong id="modeName"></strong><button id="gear" aria-haspopup="dialog" aria-controls="settings"></button></nav>
 <header><div><span id="scoreLabel"></span><b id="score"></b></div><div><span id="balance"></span><meter id="meter" max="1" low=".35" high=".7" optimum="0"></meter></div><div><span id="bestLabel"></span><b id="best"></b></div></header>
 <section><canvas id="field"></canvas><div id="status" hidden></div>
 <div id="menu"><div><h1>OTTOTTO!<br><span>TOWER</span></h1><div id="subtitle"></div></div>
@@ -61,7 +71,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="over" hidden><div class="panel"><h2 id="end"></h2><span id="badge"></span><b id="total"></b><div id="record"></div><button class="primary" id="retry"></button><button id="change"></button><a href="#more" id="next"></a></div></div>
 <canvas id="fx"></canvas></section>
 <div id="pad" hidden><span id="padHint"></span><div id="rail"><b>‹</b><div id="knob"><span aria-hidden="true">↔</span></div><b>›</b></div></div>
-<footer><button id="music"></button><button id="sound"></button><button id="reset"></button><button id="back"></button></footer>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<h2 id="settingsTitle"></h2>
+<div id="options">
+<div id="controls" role="group"><button id="auto"></button><button id="manual"></button></div>
+<div class="pair"><button id="music"></button><button id="sound"></button></div>
+<button id="lang"></button>
+<div class="pair"><button id="reset"></button><button id="back"></button></div>
+<button id="resume" autofocus></button>
+</div>
+<div id="question" hidden><div class="pair"><button id="cancel"></button><button id="yes"></button></div></div>
+</dialog>
 </main>
 <aside id="more" hidden><div id="pockeme-recommend-root"></div><div id="fallback"></div></aside>
 <article id="game-guide"></article>
@@ -81,7 +101,15 @@ const loadScores=()=>modes.map((_,i)=>Number(read(key(i)))||0);
 let records=loadScores();
 let en=read('pockeme_lang')==='en',level=1,phase='menu',score=0,high=false,bgm=read('towerMusic')==='1',se=read('towerSE')!=='0';
 const L=(ja,english)=>en?english:ja;
+const settings=$('settings');
+let pausedAt=0,pending=null;
 function ui(){
+ $('gear').textContent=L('⚙ 設定','⚙ MENU');
+ $('modeName').textContent=manual?L('マニュアル','MANUAL'):L('オート','AUTO');
+ $('resume').textContent=L('閉じる','Close');
+ $('cancel').textContent=L('キャンセル','Cancel');
+ $('yes').textContent=L('はい','Yes');
+ $('settingsTitle').textContent=L('設定','Settings');
  $('controls').ariaLabel=L('操作モード','Controls');
  $('auto').textContent=L('オート','AUTO');
  $('manual').textContent=L('マニュアル','MANUAL');
@@ -93,7 +121,7 @@ function ui(){
  $('rail').classList.toggle('off',phase!=='aim');
  document.documentElement.lang=en?'en':'ja';
  const names=L(['かんたん','ふつう','むずかしい'],['Easy','Normal','Hard']), best=L('ベスト','Best');
- const labels={help:L('? 遊び方','? How to play'),lang:en?'JP / 【EN】':'【JP】 / EN',scoreLabel:L('段数','Score'),bestLabel:names[level]+' · '+best,subtitle:L('おっとっと！タワー','TAP TO STACK'),choose:L('難易度を選ぼう','Choose difficulty'),start:L('スタート ▶','Start ▶'),end:L('ゲームオーバー','Game over'),badge:L('★ 新記録！','★ New best!'),retry:L('もう一度遊ぶ','Play again'),change:L('難易度変更','Change difficulty'),next:L('おすすめゲーム ↓','More games ↓'),music:'BGM '+(bgm?'ON':'OFF'),sound:'SE '+(se?'ON':'OFF'),reset:L('↻ リセット','↻ Reset'),back:L('タイトル','Title'),score,best:records[level],total:score,record:names[level]+' · '+best+' '+records[level]};
+ const labels={help:L('? 遊び方','? How to play'),lang:en?'JP / 【EN】':'【JP】 / EN',scoreLabel:L('段数','Score'),bestLabel:names[level]+' · '+best,subtitle:L('おっとっと！タワー','TAP TO STACK'),choose:L('難易度を選ぼう','Choose difficulty'),start:L('スタート ▶','Start ▶'),end:L('ゲームオーバー','Game over'),badge:L('★ 新記録！','★ New best!'),retry:L('もう一度遊ぶ','Play again'),change:L('難易度変更','Change difficulty'),next:L('おすすめゲーム ↓','More games ↓'),music:'BGM '+(bgm?'ON':'OFF'),sound:'SE '+(se?'ON':'OFF'),reset:L('↻ リセット','↻ Reset'),back:L('タイトルへ戻る','Back to title'),score,best:records[level],total:score,record:names[level]+' · '+best+' '+records[level]};
  for(const id in labels) $(id).textContent=labels[id];
  $('home').ariaLabel=L('ホーム','Home');
  Array.from($('levels').children).forEach((b,i)=>{
@@ -106,8 +134,8 @@ function ui(){
  $('fallback').innerHTML='<strong>'+L('次に遊ぶおすすめゲーム','More games to play')+'</strong><a href="../3-shoku-tsumire/index.html">🟩 '+L('３色つみれ','Three-Color Tsumire')+'</a><a href="../stack-shift/index.html">🏗️ STACK SHIFT</a>';
  $('fallback').hidden=!!$('pockeme-recommend-root').shadowRoot;
  $('game-guide').innerHTML=L(
- '<h2>おっとっと！タワーの遊び方</h2><p>難易度を選んでスタート。記録は難易度と操作モードごとに保存されます。プレイ中にモードを変えると同じ難易度で最初から始まります。</p><h3>オート</h3><p>左右に動くブロックをタップ、左クリック、またはスペースキーで落とします。</p><h3>マニュアル</h3><p>スマホでは下の黄色いつまみを左右にずらすと移動します。大きくずらすほど速く、中央に戻すと止まります。少し動かしてから指を離すと落下します。</p><p>PCではゲーム画面でマウスを左右に動かし、左クリックで落下。← → または A・D で移動し、スペースキーか ↓ でも落とせます。</p><h3>積み方</h3><p>オートでは、左右の破線がブロックの落下位置を示します。マニュアルでは落下ガイドが表示されません。中央の印を目安に、目測で重心を合わせるスリルを楽しみましょう。落下中と安定待ち中は操作できません。</p><p>着地後、全ブロックがほぼ水平（傾き8度以内）で落ち着くと、すぐに1段加算。着地から1.2秒後も判定中なら、全て8度以内で成功、8度を超えるものがあればゲームオーバーです。</p><p>どれか1つでも約35度を超えて倒れたり、中心が落下開始時の最上段の中心（初回は土台の上面）からブロック2個分下がったりすると、即ゲームオーバー。赤い点線は今回落とすブロックの限界です。↻ で同じ難易度を最初から、タイトルで難易度を選び直せます。</p><h3>難易度と速さ</h3><p>画面幅を360とした値です。オートの初速は毎秒の移動距離。1段ごとに初速の2%ずつ加速し、最大1.8倍になります。</p>',
- '<h2>How to play OTTOTTO! TOWER</h2><p>Best scores are saved separately for each difficulty and control mode. Switching modes during play restarts the same difficulty.</p><h3>Auto</h3><p>Tap the field, left-click or press Space to drop the moving block.</p><h3>Manual</h3><p>On touchscreens, slide the yellow knob left or right. Slide farther to move faster or return to center to stop. Release after moving to drop.</p><p>On desktop, aim with the mouse over the playfield and left-click to drop. You can also move with ← → or A and D, then press Space or ↓ to drop.</p><h3>Stacking</h3><p>In Auto, dashed lines show where the edges of the block will land. Manual hides the drop guides for an extra challenge. Use the center mark to judge the balance by eye. Controls lock during the fall and while the blocks settle.</p><p>Score a level as soon as all blocks settle within 8° of horizontal. If still settling 1.2 seconds after landing, you score only if every block is within 8°. Otherwise the run ends.</p><p>Game over immediately if any block tips past about 35° or its center falls two block heights below the center of the previous top block at release (the platform surface on the first drop). The red dashed line marks the limit for the current drop. Reset restarts this difficulty. Title lets you choose again.</p><h3>Difficulty and speed</h3><p>The field is 360 units wide. Auto speed is in units per second and increases by 2% of the starting speed per level, up to 1.8×.</p>')+
+ '<h2>おっとっと！タワーの遊び方</h2><p>右上の設定で操作モードを選び、難易度を選んでスタート。プレイ中に設定を開くと一時停止します。記録は難易度と操作モードごとに保存されます。プレイ中にモードを変えると同じ難易度で最初から始まります。</p><h3>オート</h3><p>左右に動くブロックをタップ、左クリック、またはスペースキーで落とします。</p><h3>マニュアル</h3><p>スマホでは下の黄色いつまみを左右にずらすと移動します。大きくずらすほど速く、中央に戻すと止まります。少し動かしてから指を離すと落下します。</p><p>PCではゲーム画面でマウスを左右に動かし、左クリックで落下。← → または A・D で移動し、スペースキーか ↓ でも落とせます。</p><h3>積み方</h3><p>オートでは、左右の破線がブロックの落下位置を示します。マニュアルでは落下ガイドが表示されません。中央の印を目安に、目測で重心を合わせるスリルを楽しみましょう。落下中と安定待ち中は操作できません。</p><p>着地後、全ブロックがほぼ水平（傾き8度以内）で落ち着くと、すぐに1段加算。着地から1.2秒後も判定中なら、全て8度以内で成功、8度を超えるものがあればゲームオーバーです。</p><p>どれか1つでも約35度を超えて倒れたり、中心が落下開始時の最上段の中心（初回は土台の上面）からブロック2個分下がったりすると、即ゲームオーバー。赤い点線は今回落とすブロックの限界です。↻ で同じ難易度を最初から、タイトルで難易度を選び直せます。</p><h3>難易度と速さ</h3><p>画面幅を360とした値です。オートの初速は毎秒の移動距離。1段ごとに初速の2%ずつ加速し、最大1.8倍になります。</p>',
+ '<h2>How to play OTTOTTO! TOWER</h2><p>Choose your controls in the top-right menu. Opening it pauses play. Best scores are saved separately for each difficulty and control mode. Switching modes during play restarts the same difficulty.</p><h3>Auto</h3><p>Tap the field, left-click or press Space to drop the moving block.</p><h3>Manual</h3><p>On touchscreens, slide the yellow knob left or right. Slide farther to move faster or return to center to stop. Release after moving to drop.</p><p>On desktop, aim with the mouse over the playfield and left-click to drop. You can also move with ← → or A and D, then press Space or ↓ to drop.</p><h3>Stacking</h3><p>In Auto, dashed lines show where the edges of the block will land. Manual hides the drop guides for an extra challenge. Use the center mark to judge the balance by eye. Controls lock during the fall and while the blocks settle.</p><p>Score a level as soon as all blocks settle within 8° of horizontal. If still settling 1.2 seconds after landing, you score only if every block is within 8°. Otherwise the run ends.</p><p>Game over immediately if any block tips past about 35° or its center falls two block heights below the center of the previous top block at release (the platform surface on the first drop). The red dashed line marks the limit for the current drop. Reset restarts this difficulty. Title lets you choose again.</p><h3>Difficulty and speed</h3><p>The field is 360 units wide. Auto speed is in units per second and increases by 2% of the starting speed per level, up to 1.8×.</p>')+
  '<table><tr>'+L('<th>難易度</th><th>土台幅</th><th>ブロック幅</th><th>初速</th>','<th>Mode</th><th>Base</th><th>Widths</th><th>Speed</th>')+'</tr>'+modes.map((m,i)=>'<tr><td>'+names[i]+'</td><td>'+m.base+'</td><td>'+m.widths.join(' / ')+'</td><td>'+m.speed+'</td></tr>').join('')+'</table>'+
  L('<p>かんたんは標準とワイドが多め。ふつうは5種類が均等。むずかしいは極細と超ワイドが各3分の1です。</p><h3>高く積むコツ</h3><p>広いブロックは中央に置いて次の足場に。右に寄ったら次は少し左へ。下の段から重心が外れないように調整しましょう。傾きの警告が出たら、揺れが収まるまで待ちましょう。</p><a href="#top">↑ ゲームに戻る</a>',
  '<p>Easy favors standard and wide blocks. Normal gives equal odds to all five sizes. On Hard the narrowest and widest each appear one third of the time.</p><h3>Stack higher</h3><p>Center wide blocks for a solid landing surface. After a rightward offset, aim slightly left to keep the combined weight over the support below. Watch the tilt warning and wait for movement to stop.</p><a href="#top">↑ Back to game</a>');
@@ -125,7 +153,7 @@ function unlock(){
  ac=new AudioContext();musicBus=ac.createGain();effectBus=ac.createGain();
  musicBus.connect(ac.destination);effectBus.connect(ac.destination)
  }
- ac.resume().catch(()=>{});musicBus.gain.value=bgm&&playing()?1:0;effectBus.gain.value=se?1:0
+ ac.resume().catch(()=>{});musicBus.gain.value=bgm&&playing()&&!settings.open?1:0;effectBus.gain.value=se?1:0
 }
 function tone(f,end,d=.16,v=.08,type='sine',delay=0,bus=effectBus){
  if(!ac||!bus)return;
@@ -135,7 +163,7 @@ function tone(f,end,d=.16,v=.08,type='sine',delay=0,bus=effectBus){
  o.connect(g).connect(bus);o.start(t);o.stop(t+d)
 }
 setInterval(()=>{
- if(!playing()||!ac||!bgm||document.hidden)return;
+ if(settings.open||!playing()||!ac||!bgm||document.hidden)return;
  const f=[294,440,587,0,370,554,659,440,247,370,494,0,330,440,554,0][beat++%16];
  if(f)tone(f,f,.42,.032,'sine',0,musicBus)
 },310);
@@ -171,8 +199,9 @@ function start(){
  blocks=[];particles=[];cam=score=tilt=flash=beat=0;danger=high=false;
  next();unlock();ui();document.activeElement.blur();window.scrollTo(0,0)
 }
-$('start').onclick=$('retry').onclick=$('reset').onclick=start;
-$('change').onclick=$('back').onclick=()=>{
+$('start').onclick=$('retry').onclick=start;
+$('change').onclick=showTitle;
+function showTitle(){
  clearInput();phase='menu';blocks=[];particles=[];score=cam=tilt=0;danger=false;if(musicBus)musicBus.gain.value=0;ui()
 };
 let height=540;
@@ -182,7 +211,7 @@ function nextLimit(){
  return blocks.reduce((y,b)=>Math.min(y,b.position.y),base.bounds.min.y)+fallDistance
 }
 function drop(){
- if(phase!=='aim')return;
+ if(settings.open||phase!=='aim')return;
  clearInput();$('rail').classList.add('off');unlock();contact=false;phase='fall';droppedAt=performance.now();fallSteps=0;
  const {x,w,i}=moving;
  last=M.Bodies.rectangle(x,cam-gap(),w,H,{friction:.97,frictionStatic:1,restitution:0,frictionAir:.006,slop:.015});
@@ -197,11 +226,56 @@ function clearInput(){
  drag=null;axis=0;held.clear();knob.style.transform='';
  if(id!=null&&knob.hasPointerCapture(id))knob.releasePointerCapture(id)
 }
+function showOptions(){
+ pending=null;
+ $('options').hidden=false;$('question').hidden=true;
+ $('settingsTitle').textContent=L('設定','Settings');
+ $('resume').focus()
+}
+function closeSettings(){
+ if(!settings.open)return;
+ const elapsed=performance.now()-pausedAt;
+ if(phase==='fall'){
+   droppedAt+=elapsed;
+   if(contact)landedAt+=elapsed
+ }
+ pending=null;settings.close();$('gear').blur();
+ prev=performance.now();acc=0;
+ if(musicBus)musicBus.gain.value=bgm&&playing()?1:0
+}
+function requestAction(action,modeChange=false){
+ if(playing()&&(score>=1||(modeChange&&phase==='fall'))){
+   pending=action;
+   $('settingsTitle').textContent=modeChange
+     ?L('操作モードを変更して最初から遊びますか？','Switch controls and restart this run?')
+     :L('進行中のゲームをリセットしますか？','Reset current game?');
+   $('options').hidden=true;$('question').hidden=false;$('cancel').focus();
+   return
+ }
+ closeSettings();action()
+}
+$('gear').onclick=e=>{
+ e.stopPropagation();clearInput();pausedAt=performance.now();
+ if(musicBus)musicBus.gain.value=0;
+ showOptions();settings.showModal()
+};
+for(const el of [settings,$('gear')]){
+ for(const type of ['pointerdown','pointerup','pointermove','click','keydown','keyup','touchstart','touchend']){
+   el.addEventListener(type,e=>e.stopPropagation())
+ }
+}
+settings.oncancel=e=>{e.preventDefault();if(pending)showOptions();else closeSettings()};
+$('resume').onclick=closeSettings;
+$('cancel').onclick=showOptions;
+$('yes').onclick=()=>{const action=pending;if(action){closeSettings();action()}};
+$('reset').onclick=()=>requestAction(start);
+$('back').onclick=()=>requestAction(showTitle);
 function switchMode(value){
  if(value===manual||phase==='over')return;
- if(playing()&&(score||phase==='fall')&&!confirm(L('操作モードを変更して最初から遊びますか？','Switch controls and restart this run?')))return;
+ requestAction(()=>{
  manual=value;save('balanceTower.control',manual?'manual':'auto');records=loadScores();
  if(playing())start();else ui()
+ },true)
 }
 $('manual').onclick=()=>switchMode(true);
 $('auto').onclick=()=>switchMode(false);
@@ -210,19 +284,19 @@ function aim(x){
  moving.x=Math.min(360-edge,Math.max(edge,x))
 }
 function mouseAim(e){
- if(!manual||phase!=='aim'||drag||e.pointerType!=='mouse')return;
+ if(settings.open||!manual||phase!=='aim'||drag||e.pointerType!=='mouse')return;
  const box=field.getBoundingClientRect();
  aim(360*(e.clientX-box.left)/box.width)
 }
 field.onpointermove=mouseAim;
 field.onpointerdown=e=>{
- if(e.button!==0||drag||phase!=='aim'||(manual&&e.pointerType!=='mouse'))return;
+ if(settings.open||e.button!==0||drag||phase!=='aim'||(manual&&e.pointerType!=='mouse'))return;
  mouseAim(e);drop()
 };
 rail.onpointerdown=rail.onpointermove=rail.onpointerup=rail.onclick=e=>e.stopPropagation();
 knob.onpointerdown=e=>{
  e.stopPropagation();
- if(!manual||phase!=='aim'||drag||e.button!==0)return;
+ if(settings.open||!manual||phase!=='aim'||drag||e.button!==0)return;
  e.preventDefault();unlock();held.clear();knob.setPointerCapture(e.pointerId);
  drag={id:e.pointerId,x:e.clientX,moved:false,span:Math.max(1,(rail.clientWidth-knob.offsetWidth)/2)}
 };
@@ -247,7 +321,7 @@ window.addEventListener('blur',clearInput);
 document.addEventListener('visibilitychange',clearInput);
 window.addEventListener('keyup',e=>held.delete(e.code));
 window.addEventListener('keydown',e=>{
- if(!playing()||drag||scrollY>=100||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('button,a'))return;
+ if(settings.open||!playing()||drag||scrollY>=100||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('button,a'))return;
  const steer=manual&&movement.includes(e.code);
  if(!steer&&e.code!=='Space'&&!(manual&&e.code==='ArrowDown'))return;
  e.preventDefault();if(e.repeat||phase!=='aim')return;
@@ -397,6 +471,7 @@ function draw(t,d){
 }
 let prev=0,acc=0;
 function frame(t){
+ if(settings.open){prev=t;requestAnimationFrame(frame);return}
  const d=Math.min(.066,(t-prev)/1000);prev=t;acc+=d;
  while(acc>=dt){step();acc-=dt}
  draw(t,d);requestAnimationFrame(frame)
