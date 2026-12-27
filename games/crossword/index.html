@@ -44,6 +44,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .tiles span{display:grid;place-items:center;height:34px;background:#fffaf0;border-radius:4px}
     .tiles span:nth-child(3),.tiles span:nth-child(4),.tiles span:nth-child(6),.tiles span:nth-child(7){background:none}
     .tiles span:nth-child(5){background:var(--accent)}
+    @keyframes board-float{
+      0%,100%{translate:0 0}
+      50%{translate:0 -4px}
+    }
+    @keyframes letter-wave{
+      0%,20%,100%{transform:scale(1);box-shadow:0 0 0 transparent}
+      10%{transform:scale(1.08);box-shadow:0 0 9px #fff2afbb}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      .tiles{animation:board-float 3.6s ease-in-out infinite;transition:transform .3s ease-in-out}
+      .issue:is(:hover,:active,:focus-visible) .tiles{transform:rotate(-3deg) scale(1.06)}
+      .tiles span:is(:nth-child(-n+2),:nth-child(n+8)){animation:letter-wave 3.6s ease-in-out infinite}
+      .tiles span:nth-child(2){animation-delay:.22s}
+      .tiles span:nth-child(8){animation-delay:.44s}
+      .tiles span:nth-child(9){animation-delay:.66s}
+    }
     .copy{padding:20px;display:flex;flex-direction:column;flex:1;align-items:start}
     .copy h2{margin:0;font-size:22px}
     .copy p{margin:12px 0 22px}
