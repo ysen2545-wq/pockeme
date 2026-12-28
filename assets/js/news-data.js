@@ -1,6 +1,18 @@
 // 新しいお知らせはこの配列に追加。日付は YYYY-MM-DD。同日は配列の上から順に表示。リンクなしは url: null。
 const pockemeNews = [
   {
+    date: "2026-12-28", category: "crossword", url: "/games/crossword/",
+    related: {url: "/games/crossword/", ja: "今日の1問に挑戦する →", en: "Play today’s crossword →"},
+    ja: {
+      title: "クロスワードに毎日切り替わる「今日の1問」を追加しました",
+      body: "全5作品・19問の中から、毎日1問が登場します。問題が切り替わるのは日本時間の午前0時。毎日クリアして連続記録を伸ばしましょう。クリア画面からは、結果をXでシェアできます。"
+    },
+    en: {
+      title: 'Added "Daily Crossword" challenge that updates every day',
+      body: "Try one of 19 Japanese crosswords from all five volumes. The puzzle changes every day at midnight in Japan. Solve it each day to build your streak and share your results on X."
+    }
+  },
+  {
     date: "2026-12-26", category: "game", url: "/games/balance-tower/",
     ja: {
       title: "新作バランスゲーム『おっとっと！タワー』を公開しました",
