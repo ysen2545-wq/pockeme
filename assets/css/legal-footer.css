@@ -1,0 +1,31 @@
+#pockeme-legal {
+  all: initial;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 16px;
+  width: 100%;
+  padding: 12px 10px calc(12px + env(safe-area-inset-bottom));
+  background: #141b29;
+  color: #d9e4f1;
+  font: 500 13px/1.5 system-ui, sans-serif;
+}
+#pockeme-legal a {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#pockeme-legal a:hover { text-decoration: underline; }
+#pockeme-legal a:focus-visible { outline: 2px solid #9ce9d0; }
+#pockeme-legal a span { all: unset; }
+#pockeme-legal span[lang=en],
+html:lang(en) #pockeme-legal span[lang=ja],
+body:has(#game-guide[lang=en]) #pockeme-legal span[lang=ja] { display: none; }
+html:lang(en) #pockeme-legal span[lang=en],
+body:has(#game-guide[lang=en]) #pockeme-legal span[lang=en] { display: inline; }
