@@ -13,7 +13,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#151319">
-<title data-en="The Dusk Labyrinth">宵闇の迷宮</title>
+<title data-english="The Dusk Labyrinth – Free Roguelite Card Game - pockeme">宵闇の迷宮｜スマホでサクッと遊べる無料ローグライトカードゲーム - pockeme</title>
+  <meta name="description" content="3×3の盤面で隣のカードを選び、装備と残り体力をやりくりしながら地下100階を目指そう。一手ずつ進めるターン制で、スマホでもPCでもじっくり考えて遊べる無料のダンジョン探索ゲームです。" data-english="Choose adjacent cards on a 3×3 board, manage gear and health, and plan each turn on your way to floor 100.">
+  <script defer src="/assets/js/page-meta.js"></script>
 <style>
 :root{color-scheme:dark;--gold:#d7b476;--muted:#bdad99;--line:#6c5439;font-family:system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -419,7 +421,6 @@ for (const parent of document.querySelectorAll('.toolbar,dialog .menu')) {
 }
 function localize() {
   document.documentElement.lang = lang;
-  document.title = tr('宵闇の迷宮','The Dusk Labyrinth');
   for (const el of staticText) el.textContent = el.dataset[lang];
   for (const el of labels) el.setAttribute('aria-label',tr(el.dataset.originalLabel,el.dataset.label));
   for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed',button.dataset.lang === lang);

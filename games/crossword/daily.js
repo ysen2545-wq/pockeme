@@ -99,6 +99,10 @@
   menu.disabled = true;
   render();
   window.crosswordDaily = {
+    metadata: {
+      ja: ['今日の1問｜毎日更新の無料クロスワード・脳トレパズル - pockeme', '日本時間の午前0時に更新する無料クロスワード。全5作品19問から毎日1問が登場します。スマホのフリック入力や文字選択で、スキマ時間に手軽に脳トレ。登録不要で連続クリア記録に挑戦でき、結果はXでシェアできます。'],
+      en: ['Daily Crossword – A Free Japanese Puzzle Every Day - pockeme', 'Play one of 19 Japanese crosswords each day. The puzzle changes at midnight in Japan. Build a streak and share your result on X.']
+    },
     number, suffix: ':daily:' + date + ':', t,
     finish(container) {
       if (day !== today()) return refresh();

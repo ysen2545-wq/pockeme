@@ -9,8 +9,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>３色つみれ | 3-SHOKU TSUMIRE</title>
-<meta name="description" content="ワンタップでブロックを積む無料ゲーム。3段同色消しで幅を回復し、連鎖でハイスコアを狙おう。">
+<title data-english="3-Shoku Tsumire – One-Tap Block Stacking Puzzle - pockeme">３色つみれ｜ワンタップで遊べる無料ブロック積み上げパズル - pockeme</title>
+  <meta name="description" content="動くブロックをタップで止め、同じ色を縦に3段そろえて消そう。細くなった足場を連鎖で回復できる無料ブラウザゲームです。スマホのほか、PCのクリックやスペースキーでも遊べます。" data-english="Tap to stack moving blocks. Match three layers of one color to restore your platform and set up a chain reaction.">
+  <script defer src="/assets/js/page-meta.js"></script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:#0f172a;color:#f8fbff;font-family:system-ui,"Yu Gothic",sans-serif;--b:#00d2ff;--r:#ff5e7e;--y:#ffd166}
 body{margin:0}button,a{color:inherit;font:inherit;font-weight:750;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -78,7 +79,6 @@ let en=read('pockeme_lang')==='en',level=1,state='menu',points=0,maxChain=0,stac
 const L=(jp,eng)=>en?eng:jp,names=()=>L(['初級','中級','上級'],['EASY','NORMAL','HARD']),key=i=>'tsumire_best_'+i,best=i=>Number(read(key(i)))||0;
 function ui(){
  document.documentElement.lang=en?'en':'ja';
- document.title=L('３色つみれ','3-SHOKU TSUMIRE');
  $('#home').ariaLabel=L('ホーム','Home');$('#help span').textContent=L('遊び方','How to Play');
  $('#lang').innerHTML=en?'<span>JP /</span> EN':'JP <span>/ EN</span>';
  $('h1').innerHTML=L('<i>３</i><em>色</em>つみれ','<i>3-</i><em>SHOKU</em> TSUMIRE');$('#sub').textContent=L('3-SHOKU TSUMIRE','３色つみれ');

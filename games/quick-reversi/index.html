@@ -12,7 +12,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Reversi（リバーシ）</title>
+<title data-english="Quick Reversi – Play Free Against AI - pockeme">クイックリバーシ｜登録不要・無料でAIと対戦できるオセロ風ブラウザゲーム - pockeme</title>
+  <meta name="description" content="短時間で遊べる6×6とじっくり考える8×8の盤面でAIと対戦。相手の石を挟んで裏返し、四隅を狙おう。スマホやPCでインストールせずに楽しめる無料のリバーシです。" data-english="Play a quick 6×6 match or a classic 8×8 game against the computer. Flip discs and fight for corners without signing up.">
+  <script defer src="/assets/js/page-meta.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;margin:0;overscroll-behavior:none}
@@ -244,7 +246,6 @@ const localized = document.querySelectorAll('[data-en]');
 for (const el of localized) el.dataset.ja = el.textContent;
 function applyLanguage() {
   document.documentElement.lang = language;
-  document.title = tr('クイックリバーシ', 'Quick Reversi') + ' | Pockeme';
   for (const el of localized) el.textContent = el.dataset[language];
   for (const el of document.querySelectorAll('[data-lang]')) {
     el.setAttribute('aria-pressed', el.dataset.lang === language);

@@ -10,14 +10,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
 <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>スキマ時間に遊べる無料ブラウザゲーム集 | Pockeme（ポケミー）</title>
-  <meta name="description" content="通勤中や待ち時間に、インストールも登録も不要。リバーシやパズルなど20本の無料ブラウザゲームと、初心者から楽しめる攻略を紹介します。">
+  <title data-english="pockeme – Free Mini Games and Puzzles Without Sign-Up">pockeme｜登録不要・無料で遊べるミニゲーム＆パズル集</title>
+  <meta name="description" content="pockeme（ポケミー）は、スマホやPCのブラウザで登録不要・インストール不要ですぐに遊べる無料ミニゲーム＆パズル集です。毎日更新のクロスワードや落ちものパズルなど、通勤・通学のスキマ時間に楽しめる軽量ゲームを多数公開中。" data-english="Play free browser games on your phone or computer without signing up or installing an app. Try a daily Japanese crossword or a quick block puzzle.">
+  <script defer src="/assets/js/page-meta.js"></script>
   <link rel="canonical" href="https://pockeme.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pockeme（ポケミー）">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="スキマ時間に遊べる無料ブラウザゲーム集 | Pockeme">
-  <meta property="og:description" content="通勤中や待ち時間に、インストールも登録も不要。リバーシやパズルなど20本の無料ブラウザゲームと、初心者から楽しめる攻略を紹介します。">
+  <meta property="og:title" content="pockeme｜登録不要・無料で遊べるミニゲーム＆パズル集">
+  <meta property="og:description" content="pockeme（ポケミー）は、スマホやPCのブラウザで登録不要・インストール不要ですぐに遊べる無料ミニゲーム＆パズル集です。毎日更新のクロスワードや落ちものパズルなど、通勤・通学のスキマ時間に楽しめる軽量ゲームを多数公開中。">
   <meta property="og:url" content="https://pockeme.com/">
   <meta property="og:image" content="https://pockeme.com/assets/ogp.png">
   <meta property="og:image:width" content="1200">
@@ -58,7 +59,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main" tabindex="-1">
 <section class="shell hero" aria-labelledby="hero-title">
 <canvas class="hero-canvas" aria-hidden="true"></canvas>
-<div class="hero-copy"><h1 id="hero-title">ひと息ついたら、<br><span>ポケットゲーム。</span></h1><p>通勤時間や待ち時間に、サッと遊べるポケットゲーム集。インストール不要のブラウザゲームを、その日の気分で。</p><a class="button" href="#games">ゲームを選ぶ <span aria-hidden="true">↓</span></a></div>
+<div class="hero-copy"><h1 id="hero-title">ひと息ついたら、<br><span>ポケットゲーム。</span></h1><p>通勤・通学のスキマ時間に、無料のブラウザゲームをひとつ。登録不要で、スマホでもPCでもすぐに遊べます。</p><a class="button" href="#games">ゲームを選ぶ <span aria-hidden="true">↓</span></a></div>
 <div class="hero-art" aria-hidden="true"><img class="hero-pocket" src="assets/hero-pocket.png" alt="" width="1024" height="1024" fetchpriority="high"></div>
 <button class="hero-motion" type="button" hidden>背景を一時停止</button>
 </section>
@@ -433,7 +434,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     "運営者情報": "About",
     "ひと息ついたら、": "Take a break.",
     "ポケットゲーム。": "Play a game.",
-    "通勤時間や待ち時間に、サッと遊べるポケットゲーム集。インストール不要のブラウザゲームを、その日の気分で。": "On the train or waiting in line? Pick a game to suit your mood and play right in your browser. No download needed.",
+    "通勤・通学のスキマ時間に、無料のブラウザゲームをひとつ。登録不要で、スマホでもPCでもすぐに遊べます。": "Fill a short break with a free browser game. Play on your phone or computer without signing up.",
     "ゲームを選ぶ": "Browse games",
     "背景を一時停止": "Pause background",
     "特集コラム『5分のゲーム休憩で、気分はどう変わる？』": "Feature: How does a five-minute gaming break affect your mood?",
@@ -507,7 +508,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     "メインメニュー": "Main menu",
     "フッターメニュー": "Footer menu"
 }));
-  const title = document.title;
   const motion = document.querySelector('.hero-motion');
   const texts = [];
   const labels = [];
@@ -640,7 +640,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function render(lang) {
     document.documentElement.lang = lang;
     const en = lang === 'en';
-    document.title = en ? 'Free Browser Games for Short Breaks | Pockeme' : title;
     for (const [node, ja, translation] of texts) node.data = en ? translation : ja;
     for (const [el, ja, translation] of labels) el.setAttribute('aria-label', en ? translation : ja);
     updateCount();

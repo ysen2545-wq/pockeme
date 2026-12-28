@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pockeme.com/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://pockeme.com/games/reversi</loc></url>
-  <url><loc>https://pockeme.com/games/quick-reversi/</loc></url>
-  <url><loc>https://pockeme.com/games/yoiyami</loc></url>
-  <url><loc>https://pockeme.com/games/yoiyami-dungeon/</loc></url>
-  <url><loc>https://pockeme.com/games/fruit-drop-guide</loc></url>
-  <url><loc>https://pockeme.com/games/fruit-drop/</loc></url>
-  <url><loc>https://pockeme.com/games/stack-shift-guide</loc></url>
-  <url><loc>https://pockeme.com/games/stack-shift/</loc></url>
-  <url><loc>https://pockeme.com/games/merge-puzzle-guide</loc></url>
-  <url><loc>https://pockeme.com/games/merge-puzzle/</loc></url>
-  <url><loc>https://pockeme.com/games/cat-merge-guide</loc></url>
-  <url><loc>https://pockeme.com/games/cat-merge/</loc></url>
+  <url><loc>https://pockeme.com/games/reversi</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/quick-reversi/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/yoiyami</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/yoiyami-dungeon/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/fruit-drop-guide</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/fruit-drop/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/stack-shift-guide</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/stack-shift/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/merge-puzzle-guide</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/merge-puzzle/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/cat-merge-guide</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/cat-merge/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/news/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/column/short-game-effects/</loc></url>
   <url><loc>https://pockeme.com/blog/</loc></url>
@@ -24,13 +24,14 @@
   <url><loc>https://pockeme.com/about</loc></url>
   <url><loc>https://pockeme.com/privacy</loc></url>
   <url><loc>https://pockeme.com/contact</loc></url>
-  <url><loc>https://pockeme.com/games/money-catch-gate/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://pockeme.com/games/money-catch-gate/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/games/crossword/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://pockeme.com/games/crossword/daily</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/games/crossword/vol1/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/games/crossword/vol2/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/games/crossword/vol3/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/games/chishiki-biyori-2/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/games/chishiki-biyori-3/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://pockeme.com/reviews/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://pockeme.com/games/balance-tower/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://pockeme.com/games/balance-tower/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
