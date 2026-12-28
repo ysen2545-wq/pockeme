@@ -49,6 +49,7 @@
     const hub = card.dataset.daily === 'hub';
     const series = volumes[volume-1];
     card.href = path;
+    if (card.dataset.daily === 'link') return;
     card.replaceChildren();
     if (hub) {
       const tag = document.createElement('small');

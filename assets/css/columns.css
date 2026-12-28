@@ -1,0 +1,24 @@
+.columns .article-wrap { padding-bottom: 3rem; overflow-wrap: anywhere; }
+.columns .article-head { background: linear-gradient(125deg,#192441,#2b3858); }
+.columns .article-head h1 { line-height: 1.4; text-wrap: pretty; }
+.columns :is(time,small,strong) { color: var(--deep); font-weight: 750; }
+.columns time { display: block; margin-bottom: .6rem; letter-spacing: .08em; }
+.columns .article-wrap p { color: #d2dced; line-height: 1.95; font-size: 1rem; }
+.columns .article-wrap h2 { margin-top: 2rem; line-height: 1.5; }
+.columns .article-wrap .pick {
+  display: block;
+  margin: 1.25rem 0;
+  padding: clamp(1rem,4vw,1.65rem);
+  background: var(--home-panel);
+  border: 1px solid var(--home-edge);
+  border-radius: 1.15rem;
+  box-shadow: none;
+}
+.columns .pick :is(h2,h3) { margin: .45rem 0; line-height: 1.5; color: var(--ink); }
+.columns .pick h2 { font-size: clamp(1.2rem,3vw,1.45rem); }
+.columns .story { text-decoration: none; }
+.columns .story:hover { border-color: var(--deep); }
+.columns .story strong { display: block; margin-top: .85rem; }
+.columns .button { margin-top: 1rem; background: #6ee7b7; color: var(--paper); }
+.columns .button:hover { background: #c5ffea; color: var(--paper); }
+.columns .lang-switch button { min-width: 40px; min-height: 38px; }
