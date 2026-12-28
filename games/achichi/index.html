@@ -455,7 +455,7 @@ const $=id=>document.getElementById(id), H=3600000, key='embryoDiary.v1'
 // Keep the original Japanese messages in embryoDiary.v1, including queued events.
 let lang
 try{lang=localStorage.getItem('pockeme_lang')}catch{}
-if(lang!=='en'&&lang!=='ja')lang=/^ja(?:-|$)/i.test(navigator.language)?'ja':'en'
+if(lang!=='en'&&lang!=='ja')lang='ja'
 const english={
  "図鑑": "Bestiary",
  "？ 遊び方": "? How to Play",

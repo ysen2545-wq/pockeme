@@ -215,7 +215,7 @@ const prefix='pockeme_mcg_v1_',saveKey=prefix+'savings'
 let volatile=false
 function read(key){try{return localStorage.getItem(key)}catch{volatile=true;return null}}
 function write(key,value){try{localStorage.setItem(key,value)}catch{volatile=true}}
-let en=(read('pockeme_lang')||(/^ja/i.test(navigator.language)?'ja':'en'))==='en'
+let en=read('pockeme_lang')==='en'
 const L=(ja,eng)=>en?eng:ja,money=n=>en?'$'+fmt(n/100):'¥'+fmt(n)
 const levels=[0,100000,500000,1000000,10000000,100000000]
 const titleAt=i=>L(['貯金初心者','コツコツ貯金家','貯金上手','ミリオネア','大富豪','伝説の億万長者'],['New Saver','Steady Saver','Smart Saver','Millionaire','Tycoon','Legendary Billionaire'])[i]

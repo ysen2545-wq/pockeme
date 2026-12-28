@@ -324,7 +324,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 const $ = id => document.getElementById(id);
 let lang;
 try { lang=localStorage.getItem("pockeme_lang"); } catch {}
-if(lang!=="ja" && lang!=="en") lang=/^ja(?:-|$)/i.test(navigator.language)?"ja":"en";
+if(lang!=="ja" && lang!=="en") lang='ja';
 const english={
   "電脳海戦": "Cyber Naval Warfare",
   "？ 遊び方": "? How to Play",

@@ -398,7 +398,7 @@ const board = $('board');
 const langKey = 'pockeme_lang';
 let lang;
 try { lang = localStorage.getItem(langKey); } catch {}
-if (lang !== 'ja' && lang !== 'en') lang = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
+if (lang !== 'ja' && lang !== 'en') lang = 'ja';
 const tr = (ja,en) => lang === 'en' ? en : ja;
 const staticText = document.querySelectorAll('[data-en]');
 for (const el of staticText) el.dataset.ja = el.textContent;

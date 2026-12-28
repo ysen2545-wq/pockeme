@@ -9,7 +9,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ワンタップ・ジャンプ 完走記録 | Pockeme</title>
+<title>ワンタップ・ジャンプの完走記録｜42.195kmのタイムランキング - pockeme</title>
+<meta name="description" content="ワンタップ・ジャンプで42.195kmを走り切ったプレイヤーの完走タイムを紹介。ランキングを見て次の挑戦の目標を決めよう。">
 <link rel="canonical" href="https://pockeme.com/records/">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -244,15 +245,15 @@ while(walker.nextNode()){
  if(translation)texts.push([node,node.data,node.data.replace(ja,translation)])
 }
 const switches=document.querySelectorAll('[data-lang]');
+const japanesePageTitle = document.title;
 function language(lang){
  en=lang==='en';document.documentElement.lang=lang;
- document.title=$('h1').dataset.en+' | Pockeme';
- if(!en)document.title='ワンタップ・ジャンプ 完走記録 | Pockeme';
+ document.title=en ? $('h1').dataset.en+' | Pockeme' : japanesePageTitle;
  for(const [node,ja,eng] of texts)node.data=en?eng:ja;
  switches.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  paint()
 }
-let lang=navigator.language.startsWith('ja')?'ja':'en';
+let lang='ja';
 try{lang=localStorage.getItem('pockeme_lang')||lang}catch{}
 language(lang);
 switches.forEach(b=>b.onclick=()=>{language(b.dataset.lang);try{localStorage.setItem('pockeme_lang',b.dataset.lang)}catch{}});

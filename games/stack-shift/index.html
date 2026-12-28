@@ -305,8 +305,7 @@ let width, height, scale, originX, baseY, pixelRatio;
 
 const langKey = 'pockeme_lang';
 const savedLanguage = readSetting(langKey);
-let language = ['ja', 'en'].includes(savedLanguage) ? savedLanguage :
-  (/^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en');
+let language = savedLanguage === 'en' ? 'en' : 'ja';
 const tr = (ja, en) => language === 'en' ? en : ja;
 const texts = document.querySelectorAll('[data-en]');
 for (const el of texts) el.dataset.ja = el.textContent;

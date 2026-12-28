@@ -237,7 +237,7 @@ const sound = get('sound');
 const languageKey = 'pockeme_lang';
 let language;
 try { language = localStorage.getItem(languageKey); } catch {}
-if (!['ja','en'].includes(language)) language = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
+if (!['ja','en'].includes(language)) language = 'ja';
 const tr = (ja, en) => language === 'en' ? en : ja;
 for (const slot of document.querySelectorAll('.language-slot')) {
   slot.replaceWith(get('languageTemplate').content.cloneNode(true));

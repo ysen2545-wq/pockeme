@@ -512,7 +512,7 @@ function finish(autoAdvance=false) {
   link.rel='noopener noreferrer';
   content.append(link);
 }
-language(read('pockeme_lang') || (/^ja/i.test(navigator.language)?'ja':'en'));
+language(read('pockeme_lang') === 'en' ? 'en' : 'ja');
 async function init() {
   const response=await fetch('puzzles.json',{cache:'no-cache'});
   const data=await response.json();

@@ -78,8 +78,7 @@
   function sync() {
     let saved;
     try { saved = localStorage.getItem(key); } catch {}
-    const fallback = /^ja(?:-|$)/i.test(navigator.language) ? 'ja' : 'en';
-    render(saved === 'ja' || saved === 'en' ? saved : fallback);
+    render(saved === 'en' ? 'en' : 'ja');
   }
   for (const button of buttons) button.addEventListener('click', () => {
     const lang = button.dataset.lang;

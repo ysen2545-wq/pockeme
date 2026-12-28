@@ -11,7 +11,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#131011">
-  <title>絶叫！うんちブリブリ</title>
+  <title>絶叫！うんちブリブリ｜落下物をよける無料アクションゲーム - pockeme</title>
+<meta name="description" content="左右に揺れながら落ちてくるウンチをかわし、ハイスコアに挑戦。スマホのスライド操作やPCのキーボードで遊べる無料の反射神経ゲームです。">
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; overscroll-behavior: none; }
@@ -243,12 +244,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     byId('result').textContent = messages[language].result(score, dodged, elapsed.toFixed(1));
   }
 
+  const japanesePageTitle = document.title;
   function applyLanguage(value) {
     language = String(value).toLowerCase() === 'en' ? 'en' : 'ja';
     const english = language === 'en';
     const copy = messages[language];
     document.documentElement.lang = language;
-    document.title = copy.title;
+    document.title = english ? copy.title : japanesePageTitle;
     for (const { element, text, label } of translations) {
       if (text !== null) element.textContent = english ? element.dataset.en : text;
       if (element.dataset.enLabel !== undefined) element.setAttribute('aria-label', english ? element.dataset.enLabel : label);

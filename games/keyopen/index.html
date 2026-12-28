@@ -150,7 +150,7 @@ const speed=[1.45,2.35,3.55], tolerance=[.194,.151,.123];
 const key=()=> 'vaultShift.streak.'+mode;
 const pad=n=>String(n).padStart(2,'0');
 
-let language=navigator.language.startsWith('ja')?'ja':'en';
+let language='ja';
 try{
  const saved=localStorage.getItem('pockeme_lang');
  if(saved==='ja'||saved==='en')language=saved;

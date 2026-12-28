@@ -445,8 +445,7 @@ try {
 } catch { /* Start with a clean score. */ }
 const languageKey = "pockeme_lang";
 const savedLanguage = readStorage(languageKey);
-let language = ["ja", "en"].includes(savedLanguage) ? savedLanguage :
-  (/^ja(?:-|$)/i.test(navigator.language) ? "ja" : "en");
+let language = savedLanguage === 'en' ? 'en' : 'ja';
 const tr = (ja, en) => language === "en" ? en : ja;
 let lastOutcome;
 function showScores() {

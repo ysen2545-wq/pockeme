@@ -292,7 +292,7 @@ const languageKey = "pockeme_lang";
 let language;
 try { language = localStorage.getItem(languageKey); } catch {}
 if (language !== "ja" && language !== "en") {
-  language = /^ja(?:-|$)/i.test(navigator.language) ? "ja" : "en";
+  language = 'ja';
 }
 const tr = (ja,en) => language === "en" ? en : ja;
 const texts = document.querySelectorAll("[data-en]");

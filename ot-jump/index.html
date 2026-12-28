@@ -10,7 +10,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TFZP5XR5');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ワンタップ・ジャンプ</title>
+<title>ワンタップ・ジャンプ｜障害物をよけて42.195kmの完走に挑戦 - pockeme</title>
+<meta name="description" content="タイミングよくタップして障害物を飛び越える無料アクションゲーム。スマホやPCで前回の続きから走り、42.195kmの自己ベストを目指しましょう。">
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#090819;color:white;font:bold 15px Arial,"Yu Gothic",sans-serif;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:100vh auto;grid-template-rows:100dvh auto}
@@ -204,6 +205,7 @@ function select(i){
  Array.from(levels.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  ui()
 }
+const japanesePageTitle = document.title;
 let lang='ja';
 try{if(localStorage.getItem('pockeme_lang')==='en')lang='en'}catch{}
 const tr=(ja,en)=>lang==='en'?en:ja;
@@ -226,7 +228,7 @@ function ui(){
  $('#help').hidden=panel.hidden;
  $('#help').textContent=tr('？ 遊び方','? How to Play');
  $('#backToGame').textContent=tr('▲ ゲームに戻る','▲ Back to Game');
- document.title=tr('ワンタップ・ジャンプ','ONE-TAP JUMP');
+ document.title=tr(japanesePageTitle,'ONE-TAP JUMP');
  canvas.setAttribute('aria-label',instructions()+' '+jumpHelp());
  $('#language').setAttribute('aria-label',tr('英語に切り替え','Switch to Japanese'));
  homeBtn.textContent=tr('⌂ ホーム','⌂ HOME');
