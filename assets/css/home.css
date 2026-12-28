@@ -50,7 +50,8 @@
 .home .hero-pocket {
   width: min(100%, 60vw, 15rem);
   height: auto;
-  filter: drop-shadow(0 12px 12px #070d2466);
+  transform: rotate(40deg);
+  filter: drop-shadow(8px 9px 12px #070d2466);
 }
 @media (min-width: 47rem) {
   .home .hero-pocket { width: min(100%, 22rem); }
