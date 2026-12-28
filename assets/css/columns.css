@@ -22,3 +22,7 @@
 .columns .button { margin-top: 1rem; background: #6ee7b7; color: var(--paper); }
 .columns .button:hover { background: #c5ffea; color: var(--paper); }
 .columns .lang-switch button { min-width: 40px; min-height: 38px; }
+
+.columns .article-copy ol { padding-inline-start: 1.65rem; color: #d2dced; line-height: 1.9; }
+.columns .article-copy ol li + li { margin-top: .85rem; }
+.columns .article-copy ol li::marker { color: var(--deep); font-weight: 750; }
