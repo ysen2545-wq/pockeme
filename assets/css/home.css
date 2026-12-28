@@ -46,8 +46,15 @@
 .home .hero::before { background: linear-gradient(180deg, #192441dc, #19244180 48%, transparent 78%); }
 .home .hero p { color: #ced9e9; }
 .home .hero-art::before { background-image: radial-gradient(#92a4d3 1px, transparent 1px); }
-.home .spark { color: #9ce9d0; }
-.home .spark:last-child { color: #deb4ff; }
+.home .hero-art { min-width: 0; }
+.home .hero-pocket {
+  width: min(100%, 60vw, 15rem);
+  height: auto;
+  filter: drop-shadow(0 12px 12px #070d2466);
+}
+@media (min-width: 47rem) {
+  .home .hero-pocket { width: min(100%, 22rem); }
+}
 .home .hero-copy .button { color: #0f1420; background: #6ee7b7; }
 .home .hero-copy .button:hover { background: #9ce9d0; }
 .home .hero-motion { color: #d9e4f1; background: #172238; border-color: #566783; }
