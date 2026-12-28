@@ -52,7 +52,8 @@ function save(key,value) {
   try { localStorage.setItem(key,value); }
   catch { $('#status').textContent=t('保存できません','Saving unavailable'); }
 }
-const prefix='pockeme_crossword_';
+const daily=window.crosswordDaily;
+const prefix='pockeme_crossword_'+(daily?.suffix||'');
 let english, puzzles, puzzle, state, word, pos, last, cells, checked;
 const t = (ja,en) => english ? en : ja;
 const clock = seconds => [Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':');
@@ -485,9 +486,10 @@ $('#choose').onchange=e=>{
 };
 function finish(autoAdvance=false) {
   const next=puzzles[puzzles.indexOf(puzzle)+1];
-  show(next?t('全問正解！','Puzzle complete!'):t('全問クリア！','All puzzles complete!'));
+  show(daily?t('今日の1問クリア！','Daily crossword complete!'):next?t('全問正解！','Puzzle complete!'):t('全問クリア！','All puzzles complete!'));
   add(content,'✦ '+clock(state.seconds)+' ✦',null,'win');
   add(content,puzzle.title);
+  if(daily) return daily.finish(content);
   if(next) {
     // Only the currently displayed result can advance, whether tapped or timed.
     const advanceOnce=()=>{
@@ -517,7 +519,8 @@ async function init() {
   if(!data.length || new Set(data.map(p=>p.id)).size!==data.length) throw new Error('Puzzle IDs');
   puzzles=data.map(validate);
   for(const p of puzzles) $('#choose').add(new Option(p.title,p.id));
-  start(puzzles.find(p=>p.id===read(prefix+'current'))||puzzles[0]);
+  start(daily ? puzzles.find(p=>Number(p.id)===daily.number)
+              : puzzles.find(p=>p.id===read(prefix+'current'))||puzzles[0]);
   if(location.hash==='#game-guide') openGuide('auto');
 }
 init().catch(error=>{

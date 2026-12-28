@@ -1,0 +1,31 @@
+a[data-daily]:empty {display:none}
+a[data-daily] {
+  display:grid;
+  place-items:center;
+  gap:.35rem;
+  min-width:0;
+  padding:.75rem .35rem;
+  background:linear-gradient(115deg,#ffe796,#ffb64c);
+  color:#302140;
+  font-weight:800;
+  line-height:1.45;
+  text-align:center;
+  text-decoration:none;
+  border-radius:14px;
+  overflow-wrap:anywhere;
+}
+a[data-daily]:hover {filter:brightness(1.06)}
+a[data-daily="hub"] {
+  margin:1.25rem 0;
+  padding:1.2rem .4rem;
+  font-size:clamp(1rem,4vw,1.45rem);
+  box-shadow:0 5px 0 #b76426;
+}
+a[data-daily] small {
+  color:white;
+  background:#392951;
+  font-size:.8rem;
+  padding:.2rem .85rem;
+  border-radius:2rem;
+}
+a[data-daily] span {font-size:.85em}

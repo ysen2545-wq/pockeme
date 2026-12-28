@@ -146,6 +146,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <div id="guide"></div><div id="toast" hidden role="status"></div>
 <dialog><div id="medal"></div><h2></h2><div id="items"></div><nav></nav></dialog>
+<script src="/games/crossword/daily.js"></script>
 <script>
 "use strict";
 const HOME_URL = "../index.html";
@@ -327,7 +328,8 @@ let timer;
 function notify(msg){
  const t=$('#toast');t.hidden=false;t.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,1900)
 }
-const storageKey='kana-biyori-v1';
+const daily=window.crosswordDaily;
+const storageKey='kana-biyori-v1'+(daily?.suffix||'');
 let state={level:0,games:[]};
 try{state=JSON.parse(localStorage.getItem(storageKey))||state}catch{}
 let game,answer,words,nums,cells,last,won,warning=false;
@@ -353,7 +355,7 @@ function puzzle(stage){
 const current=()=>words[game.w],complete=()=>answer.every(i=>game.v[i]===stages[state.level].rows[i/7|0][i%7]);
 function header(){
  select.innerHTML=stages.map((_,i)=>'<option>ステージ '+(i+1)+(state.games[i]?.done?' ✓':'')+'</option>').join('');
- select.selectedIndex=state.level;$('#stage').textContent=select.selectedOptions[0].text
+ select.selectedIndex=state.level;if(!daily) $('#stage').textContent=select.selectedOptions[0].text
 }
 function trackGame(event){
  window.dataLayer.push({event,game_name:'crossword_vol1',stage:state.level+1});
@@ -435,7 +437,10 @@ $('#reset').onclick=()=>modal('この面の入力を消しますか？',[['戻�
 function celebrate(){
  last=null;game.done=true;header();save();
  [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i===5?.65:.24,i*.13));
- modal('ステージ '+(state.level+1)+' クリア！',[['盤面を見る'],['次のステージへ',()=>start((state.level+1)%stages.length)]],true);
+ if(daily){
+   modal(daily.t('今日の1問クリア！','Daily crossword complete!'),[[daily.t('盤面を見る','View board')]],true);
+   daily.finish($('nav'));
+ }else modal('ステージ '+(state.level+1)+' クリア！',[['盤面を見る'],['次のステージへ',()=>start((state.level+1)%stages.length)]],true);
  for(let i=0;i<54;i++){
  const p=document.createElement('i');p.style.cssText='left:'+Math.random()*98+'%;background:'+['#ff9241','#18b5a0','#ffd866'][i%3]+';animation-delay:'+Math.random()+'s';dialog.append(p)
  }
@@ -522,7 +527,7 @@ for(const row of rows){
  }else b.onclick=()=>convert(row==='小'?'ヤャ ユュ ヨョ ツッ アァ イィ ウゥ エェ オォ ワヮ':'カガ キギ クグ ケゲ コゴ サザ シジ スズ セゼ ソゾ タダ チヂ ツヅ テデ トド ハバパ ヒビピ フブプ ヘベペ ホボポ ウヴ')
 }
 document.addEventListener('contextmenu',e=>e.preventDefault());
-start(state.level);
+start(daily ? daily.number-1 : state.level);
 </script>
 <div id="pockeme-recommend-root"></div>
 <script src="/assets/js/recommend.js" defer></script>
