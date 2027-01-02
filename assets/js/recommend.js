@@ -23,7 +23,7 @@
     game('stack-shift', false, 9, '/games/stack-shift/', '🏗️', 'STACK SHIFT', 'STACK SHIFT', 'タイミングよく重ねて高い塔を作ろう。', 'Time each drop to build a taller tower.'),
     game('fruit-drop', false, 4, '/games/fruit-drop/', '🍉', '果実ドロップ', 'Fruit Drop', '同じ果物をぶつけて大きくしよう。', 'Drop matching fruit to grow bigger fruit.'),
     game('yoiyami-dungeon', false, 4, '/games/yoiyami-dungeon/', '🗡️', '宵闇の迷宮', 'Twilight Dungeon', '3×3の迷宮で次の一手を選ぼう。', 'Plan each move in a 3×3 dungeon.'),
-    game('quick-reversi', false, 9, '/games/quick-reversi/', '⚪', 'クイックリバーシ', 'Quick Reversi', '6×6の盤面で手軽に対局！', 'Flip discs in a quick 6×6 match.')
+    game('quick-reversi', false, 9, '/games/quick-reversi/', '⚪', 'クイックリバーシ', 'Pockeme Quick Reversi', '6×6の盤面で手軽に対局！', 'Flip discs in a quick 6×6 match.')
   ];
 
   const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');

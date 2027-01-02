@@ -143,6 +143,6 @@ const pockemeNews = [
   {
     date: "2026-12-01", category: "game", url: "/games/quick-reversi/",
     ja: {"title":"Vol.1「クイックリバーシ」＆Pockeme（ポケミー）を公開しました","body":"スキマ時間にサッと遊べる無料ブラウザゲーム集「Pockeme（ポケミー）」と、1分決着のスピードリバーシを公開しました。"},
-    en: {"title":"Pockeme launches with Vol. 1: Quick Reversi","body":"Pockeme brings you free browser games for short breaks. Start with a one-minute match of Quick Reversi."}
+    en: {"title":"Pockeme launches with Vol. 1: Pockeme Quick Reversi","body":"Pockeme brings you free browser games for short breaks. Start with a one-minute match of Pockeme Quick Reversi."}
   }
 ];
